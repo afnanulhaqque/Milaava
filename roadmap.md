@@ -1,0 +1,3 @@
+- [ ] Build the complete event catalog and scrollable invitation studio at `/`.
+- [ ] Add editable invitation details, Google Maps links, and calendar downloads.
+- [ ] Verify desktop/mobile presentation, page metadata, tests, diagnostics, and commit the finished changes.
