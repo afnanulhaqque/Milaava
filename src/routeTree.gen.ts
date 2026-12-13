@@ -15,6 +15,7 @@ import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CoOrganizerRouteImport } from './routes/co-organizer'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomizeRouteImport } from './routes/customize'
 import { Route as EventsRouteImport } from './routes/events'
@@ -23,6 +24,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as OrganizerRouteImport } from './routes/organizer'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -94,6 +96,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoOrganizerRoute = CoOrganizerRouteImport.update({
+  id: '/co-organizer',
+  path: '/co-organizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -132,6 +139,11 @@ const OrderSuccessRoute = OrderSuccessRouteImport.update({
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganizerRoute = OrganizerRouteImport.update({
+  id: '/organizer',
+  path: '/organizer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackagesRoute = PackagesRouteImport.update({
@@ -342,6 +354,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/co-organizer': typeof CoOrganizerRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
   '/events': typeof EventsRouteWithChildren
@@ -350,6 +363,7 @@ export interface FileRoutesByFullPath {
   '/order-confirmation': typeof OrderConfirmationRoute
   '/order-success': typeof OrderSuccessRoute
   '/orders': typeof OrdersRoute
+  '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
   '/shop': typeof ShopRouteWithChildren
@@ -398,6 +412,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/co-organizer': typeof CoOrganizerRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
   '/faq': typeof FaqRoute
@@ -405,6 +420,7 @@ export interface FileRoutesByTo {
   '/order-confirmation': typeof OrderConfirmationRoute
   '/order-success': typeof OrderSuccessRoute
   '/orders': typeof OrdersRoute
+  '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
   '/shop': typeof ShopRouteWithChildren
@@ -454,6 +470,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/co-organizer': typeof CoOrganizerRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
   '/events': typeof EventsRouteWithChildren
@@ -462,6 +479,7 @@ export interface FileRoutesById {
   '/order-confirmation': typeof OrderConfirmationRoute
   '/order-success': typeof OrderSuccessRoute
   '/orders': typeof OrdersRoute
+  '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
   '/shop': typeof ShopRouteWithChildren
@@ -512,6 +530,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cart'
     | '/checkout'
+    | '/co-organizer'
     | '/contact'
     | '/customize'
     | '/events'
@@ -520,6 +539,7 @@ export interface FileRouteTypes {
     | '/order-confirmation'
     | '/order-success'
     | '/orders'
+    | '/organizer'
     | '/packages'
     | '/payment'
     | '/shop'
@@ -568,6 +588,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cart'
     | '/checkout'
+    | '/co-organizer'
     | '/contact'
     | '/customize'
     | '/faq'
@@ -575,6 +596,7 @@ export interface FileRouteTypes {
     | '/order-confirmation'
     | '/order-success'
     | '/orders'
+    | '/organizer'
     | '/packages'
     | '/payment'
     | '/shop'
@@ -623,6 +645,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cart'
     | '/checkout'
+    | '/co-organizer'
     | '/contact'
     | '/customize'
     | '/events'
@@ -631,6 +654,7 @@ export interface FileRouteTypes {
     | '/order-confirmation'
     | '/order-success'
     | '/orders'
+    | '/organizer'
     | '/packages'
     | '/payment'
     | '/shop'
@@ -680,6 +704,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
+  CoOrganizerRoute: typeof CoOrganizerRoute
   ContactRoute: typeof ContactRoute
   CustomizeRoute: typeof CustomizeRoute
   EventsRoute: typeof EventsRouteWithChildren
@@ -688,6 +713,7 @@ export interface RootRouteChildren {
   OrderConfirmationRoute: typeof OrderConfirmationRoute
   OrderSuccessRoute: typeof OrderSuccessRoute
   OrdersRoute: typeof OrdersRoute
+  OrganizerRoute: typeof OrganizerRoute
   PackagesRoute: typeof PackagesRoute
   PaymentRoute: typeof PaymentRoute
   ShopRoute: typeof ShopRouteWithChildren
@@ -739,6 +765,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/co-organizer': {
+      id: '/co-organizer'
+      path: '/co-organizer'
+      fullPath: '/co-organizer'
+      preLoaderRoute: typeof CoOrganizerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -795,6 +828,13 @@ declare module '@tanstack/react-router' {
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organizer': {
+      id: '/organizer'
+      path: '/organizer'
+      fullPath: '/organizer'
+      preLoaderRoute: typeof OrganizerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/packages': {
@@ -1197,6 +1237,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
+  CoOrganizerRoute: CoOrganizerRoute,
   ContactRoute: ContactRoute,
   CustomizeRoute: CustomizeRoute,
   EventsRoute: EventsRouteWithChildren,
@@ -1205,6 +1246,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrderConfirmationRoute: OrderConfirmationRoute,
   OrderSuccessRoute: OrderSuccessRoute,
   OrdersRoute: OrdersRoute,
+  OrganizerRoute: OrganizerRoute,
   PackagesRoute: PackagesRoute,
   PaymentRoute: PaymentRoute,
   ShopRoute: ShopRouteWithChildren,

@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
+export type PlatformRole = "platform_admin" | "event_organizer" | "co_organizer" | "guest";
+
 export type AccountProfile = {
   name: string;
   email: string;
   phone?: string;
   role?: "customer" | "viewer" | "editor" | "admin";
+  platformRole?: PlatformRole;
 };
 
 type AccountState = {
@@ -36,6 +39,18 @@ export function clearFallbackAccount() {
   localStorage.removeItem(ACCOUNT_STORAGE_KEY);
 }
 
+function resolvePlatformRole(raw: unknown): PlatformRole {
+  if (
+    raw === "platform_admin" ||
+    raw === "event_organizer" ||
+    raw === "co_organizer" ||
+    raw === "guest"
+  ) {
+    return raw;
+  }
+  return "guest";
+}
+
 function accountFromUser(user: {
   email?: string;
   user_metadata?: Record<string, unknown>;
@@ -43,16 +58,18 @@ function accountFromUser(user: {
 }): AccountProfile | null {
   if (!user.email) return null;
 
+  const platformRole = resolvePlatformRole(user.app_metadata?.role ?? user.user_metadata?.role);
   return {
     name: String(user.user_metadata?.full_name ?? user.email.split("@")[0]),
     email: user.email,
     phone: typeof user.user_metadata?.phone === "string" ? user.user_metadata.phone : "",
     role:
-      user.app_metadata?.role === "admin" ||
-      user.app_metadata?.role === "editor" ||
-      user.app_metadata?.role === "viewer"
-        ? (user.app_metadata.role as "admin" | "editor" | "viewer")
-        : "customer",
+      platformRole === "platform_admin" || user.app_metadata?.role === "admin"
+        ? "admin"
+        : user.app_metadata?.role === "editor" || user.app_metadata?.role === "viewer"
+          ? (user.app_metadata.role as "editor" | "viewer")
+          : "customer",
+    platformRole,
   };
 }
 

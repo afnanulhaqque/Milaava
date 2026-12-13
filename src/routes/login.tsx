@@ -20,7 +20,15 @@ function LoginPage() {
 
   useEffect(() => {
     if (!checkingSession && account) {
-      void navigate({ to: "/account" });
+      const target =
+        account.platformRole === "platform_admin"
+          ? "/admin"
+          : account.platformRole === "event_organizer"
+            ? "/organizer"
+            : account.platformRole === "co_organizer"
+              ? "/co-organizer"
+              : "/account";
+      void navigate({ to: target });
     }
   }, [account, checkingSession, navigate]);
 
@@ -48,7 +56,16 @@ function LoginPage() {
         if (mode === "signup" && !result.data.session) {
           setMessage("Check your email to confirm your account.");
         } else {
-          await navigate({ to: "/account" });
+          const role = result.data.user?.user_metadata?.role ?? result.data.user?.app_metadata?.role;
+          const target =
+            role === "platform_admin"
+              ? "/admin"
+              : role === "event_organizer"
+                ? "/organizer"
+                : role === "co_organizer"
+                  ? "/co-organizer"
+                  : "/account";
+          await navigate({ to: target });
         }
       } else {
         writeFallbackAccount({ name: name || email.split("@")[0], email });
