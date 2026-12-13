@@ -1,7 +1,16 @@
 import os
 
-from fastapi import FastAPI
+from datetime import datetime, timezone
+
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from app.security import (
+    generate_opaque_qr_token,
+    is_event_expired_for_retention,
+    verify_payment_signature,
+)
 
 
 def get_cors_origins() -> list[str]:
@@ -25,3 +34,51 @@ app.add_middleware(
 @app.get("/api/health", tags=["health"])
 def health_check() -> dict[str, str]:
     return {"status": "ok"}
+
+
+class PaymentVerificationRequest(BaseModel):
+    order_id: str = Field(min_length=1)
+    provider_reference: str = Field(min_length=1)
+    amount_cents: int = Field(ge=0)
+    currency: str = Field(default="PKR", min_length=3, max_length=3)
+    signature: str = Field(min_length=1)
+
+
+@app.post("/api/payments/verify", tags=["payments"])
+def verify_payment(payload: PaymentVerificationRequest) -> dict[str, object]:
+    verified = verify_payment_signature(
+        order_id=payload.order_id,
+        provider_reference=payload.provider_reference,
+        amount_cents=payload.amount_cents,
+        currency=payload.currency,
+        signature=payload.signature,
+    )
+    if not verified:
+        raise HTTPException(status_code=400, detail="Invalid payment signature")
+    return {
+        "verified": True,
+        "verified_by_server": True,
+        "order_id": payload.order_id,
+        "provider_reference": payload.provider_reference,
+        "verified_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+@app.post("/api/qr/generate", tags=["qr"])
+def create_opaque_qr() -> dict[str, str]:
+    return {"token": generate_opaque_qr_token()}
+
+
+class RetentionCheckRequest(BaseModel):
+    end_at: str
+    retention_days_after_expiry: int = Field(default=30, ge=0)
+
+
+@app.post("/api/retention/evaluate", tags=["retention"])
+def evaluate_retention(payload: RetentionCheckRequest) -> dict[str, bool]:
+    return {
+        "should_purge": is_event_expired_for_retention(
+            end_at_iso=payload.end_at,
+            retention_days_after_expiry=payload.retention_days_after_expiry,
+        )
+    }
