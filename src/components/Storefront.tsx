@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Globe2, Heart, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { useLocale } from "@/lib/localization";
+import { LocalizedTree, useLocale } from "@/lib/localization";
 
 function InstagramIcon() {
   return (
@@ -30,18 +30,23 @@ function PinterestIcon() {
 }
 
 export function Brand({ light = false }: { light?: boolean }) {
+  const { locale } = useLocale();
   return (
     <Link
       to="/"
       className={`brand-lockup${light ? " brand-light" : ""}`}
-      aria-label="Milaava home"
+      aria-label={locale === "ur" ? "ملاوا، مرکزی صفحہ" : "Milaava home"}
     >
       <span className="brand-mark">
         <Sparkles />
       </span>
       <span className="brand-name">
-        Milaava
-        {light && <span className="brand-tagline">Bring Everyone Together</span>}
+        {locale === "ur" ? "ملاوا" : "Milaava"}
+        {light && (
+          <span className="brand-tagline">
+            {locale === "ur" ? "سب کو ایک جگہ لائیں" : "Bring Everyone Together"}
+          </span>
+        )}
       </span>
     </Link>
   );
@@ -84,7 +89,7 @@ export function Header() {
             type="button"
             className="menu-button"
             onClick={() => setOpen(!open)}
-            aria-label={t.switchLanguage === "زبان تبدیل کریں" ? "مینو کھولیں یا بند کریں" : "Toggle menu"}
+            aria-label={locale === "ur" ? "مینو کھولیں یا بند کریں" : "Toggle menu"}
           >
             <Menu />
           </button>
@@ -145,10 +150,13 @@ export function Footer() {
 }
 
 export function StoreLayout({ children }: { children: ReactNode }) {
+  const { locale } = useLocale();
   return (
     <>
       <Header />
-      <main>{children}</main>
+      <main>
+        <LocalizedTree locale={locale}>{children}</LocalizedTree>
+      </main>
       <Footer />
     </>
   );
