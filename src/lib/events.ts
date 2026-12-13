@@ -1,11 +1,19 @@
 import { supabase } from "@/lib/supabase";
 import { getEventPackage, type EventPackageSlug } from "@/data/event-packages";
 
+export type GuestCategory = "family" | "friends" | "colleagues";
+
 export type EventRsvp = {
   id: string;
   guestName: string;
   attending: boolean;
+  status?: "yes" | "no" | "maybe";
   partySize: number;
+  guestLimit?: number;
+  category?: GuestCategory;
+  familyGroup?: string;
+  blocked?: boolean;
+  functionIds?: string[];
   message: string;
   createdAt: string;
   qrToken?: string;
@@ -23,13 +31,15 @@ export type EventPhoto = {
   url: string;
   caption: string;
   addedAt: string;
+  approved?: boolean;
 };
 
 export type EventTask = {
   id: string;
   title: string;
-  category: "Food" | "Gifts" | "Purchases" | "Other";
+  category: "Food" | "Gifts" | "Purchases" | "Transport" | "Accessories" | "Other";
   assignee: string;
+  quantity?: number;
   completed: boolean;
   createdAt: string;
 };
@@ -68,7 +78,10 @@ export type EventPage = {
   rsvps: EventRsvp[];
   confirmedGuests?: number;
   pollOptions: EventPollOption[];
+  pollClosed?: boolean;
+  finalPollOptionId?: string;
   photos: EventPhoto[];
+  albumVisibility?: "public" | "approved_only" | "hidden";
   tasks: EventTask[];
 };
 
@@ -467,25 +480,199 @@ export async function submitRsvp(
   const event = events[eventIndex];
   if (!event || eventIndex < 0) throw new Error("This event could not be found.");
 
+  const existingIndex = event.rsvps.findIndex(
+    (rsvp) => rsvp.guestName.trim().toLowerCase() === input.guestName.trim().toLowerCase(),
+  );
+  const existingRsvp = existingIndex >= 0 ? event.rsvps[existingIndex] : undefined;
   const confirmedGuests = event.rsvps
-    .filter((rsvp) => rsvp.attending)
+    .filter((rsvp, idx) => rsvp.attending && idx !== existingIndex)
     .reduce((total, rsvp) => total + rsvp.partySize, 0);
   if (input.attending && confirmedGuests + input.partySize > event.capacity) {
     throw new Error("There are not enough places left for this RSVP.");
   }
 
+  const nextRsvp: EventRsvp = {
+    ...input,
+    id: existingRsvp?.id ?? crypto.randomUUID(),
+    createdAt: new Date().toISOString(),
+    qrToken: input.attending
+      ? (existingRsvp?.qrToken ?? crypto.randomUUID().slice(0, 8).toUpperCase())
+      : undefined,
+    checkedInAt: existingRsvp?.checkedInAt ?? null,
+  };
+
+  const nextRsvps =
+    existingIndex >= 0
+      ? event.rsvps.map((rsvp, idx) => (idx === existingIndex ? nextRsvp : rsvp))
+      : [...event.rsvps, nextRsvp];
+
   const updated: EventPage = {
     ...event,
-    rsvps: [
-      ...event.rsvps,
-      {
-        ...input,
-        id: crypto.randomUUID(),
-        createdAt: new Date().toISOString(),
-        qrToken: input.attending ? crypto.randomUUID().slice(0, 8).toUpperCase() : undefined,
-        checkedInAt: null,
-      },
-    ],
+    rsvps: nextRsvps,
+  };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function addGuestManually(
+  slug: string,
+  guest: {
+    guestName: string;
+    category?: GuestCategory;
+    familyGroup?: string;
+    guestLimit?: number;
+  },
+): Promise<EventPage> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((e) => e.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const nextRsvp: EventRsvp = {
+    id: crypto.randomUUID(),
+    guestName: guest.guestName.trim(),
+    attending: false,
+    status: "maybe",
+    partySize: 1,
+    guestLimit: guest.guestLimit && guest.guestLimit > 0 ? guest.guestLimit : 1,
+    category: guest.category ?? "family",
+    familyGroup: guest.familyGroup?.trim() || undefined,
+    message: "",
+    createdAt: new Date().toISOString(),
+    checkedInAt: null,
+  };
+
+  const updated: EventPage = { ...event, rsvps: [...event.rsvps, nextRsvp] };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function importGuestsCsv(slug: string, csvText: string): Promise<EventPage> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((e) => e.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const lines = csvText
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const imported: EventRsvp[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const cols = lines[i].split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+    const name = cols[0];
+    if (!name || (i === 0 && name.toLowerCase() === "name")) continue;
+    const rawCat = (cols[1] ?? "").toLowerCase();
+    const category: GuestCategory =
+      rawCat === "friends" || rawCat === "colleagues" ? rawCat : "family";
+    const familyGroup = cols[2] || undefined;
+    const guestLimit = Math.max(1, Number(cols[3] ?? 1) || 1);
+    imported.push({
+      id: crypto.randomUUID(),
+      guestName: name,
+      attending: false,
+      status: "maybe",
+      partySize: 1,
+      guestLimit,
+      category,
+      familyGroup,
+      message: "",
+      createdAt: new Date().toISOString(),
+      checkedInAt: null,
+    });
+  }
+
+  const updated: EventPage = { ...event, rsvps: [...event.rsvps, ...imported] };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function updateGuestEntry(
+  slug: string,
+  rsvpId: string,
+  action: "remove" | "block" | "unblock",
+): Promise<EventPage> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((e) => e.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const nextRsvps =
+    action === "remove"
+      ? event.rsvps.filter((r) => r.id !== rsvpId)
+      : event.rsvps.map((r) =>
+          r.id === rsvpId ? { ...r, blocked: action === "block", attending: action === "block" ? false : r.attending } : r,
+        );
+
+  const updated: EventPage = { ...event, rsvps: nextRsvps };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function moderateEventPhoto(
+  slug: string,
+  photoId: string,
+  action: "approve" | "delete",
+): Promise<EventPage> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((e) => e.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const nextPhotos =
+    action === "delete"
+      ? event.photos.filter((p) => p.id !== photoId)
+      : event.photos.map((p) => (p.id === photoId ? { ...p, approved: true } : p));
+
+  const updated: EventPage = { ...event, photos: nextPhotos };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function setAlbumVisibility(
+  slug: string,
+  visibility: "public" | "approved_only" | "hidden",
+): Promise<EventPage> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((e) => e.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const updated: EventPage = { ...event, albumVisibility: visibility };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function closeEventPoll(slug: string): Promise<EventPage> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((e) => e.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const updated: EventPage = { ...event, pollClosed: true };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function selectFinalPollDate(slug: string, optionId: string): Promise<EventPage> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((e) => e.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const option = event.pollOptions.find((o) => o.id === optionId);
+  const updated: EventPage = {
+    ...event,
+    pollClosed: true,
+    finalPollOptionId: optionId,
+    start: option ? option.label : event.start,
   };
   events[eventIndex] = updated;
   writeStoredEvents(events);

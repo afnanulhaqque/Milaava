@@ -27,6 +27,7 @@ import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as OrganizerRouteImport } from './routes/organizer'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PaymentRouteImport } from './routes/payment'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrackOrderRouteImport } from './routes/track-order'
@@ -154,6 +155,11 @@ const PackagesRoute = PackagesRouteImport.update({
 const PaymentRoute = PaymentRouteImport.update({
   id: '/payment',
   path: '/payment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -366,6 +372,7 @@ export interface FileRoutesByFullPath {
   '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
@@ -423,6 +430,7 @@ export interface FileRoutesByTo {
   '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
@@ -482,6 +490,7 @@ export interface FileRoutesById {
   '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
@@ -542,6 +551,7 @@ export interface FileRouteTypes {
     | '/organizer'
     | '/packages'
     | '/payment'
+    | '/reset-password'
     | '/shop'
     | '/terms'
     | '/track-order'
@@ -599,6 +609,7 @@ export interface FileRouteTypes {
     | '/organizer'
     | '/packages'
     | '/payment'
+    | '/reset-password'
     | '/shop'
     | '/terms'
     | '/track-order'
@@ -657,6 +668,7 @@ export interface FileRouteTypes {
     | '/organizer'
     | '/packages'
     | '/payment'
+    | '/reset-password'
     | '/shop'
     | '/terms'
     | '/track-order'
@@ -716,6 +728,7 @@ export interface RootRouteChildren {
   OrganizerRoute: typeof OrganizerRoute
   PackagesRoute: typeof PackagesRoute
   PaymentRoute: typeof PaymentRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ShopRoute: typeof ShopRouteWithChildren
   TermsRoute: typeof TermsRoute
   TrackOrderRoute: typeof TrackOrderRoute
@@ -849,6 +862,13 @@ declare module '@tanstack/react-router' {
       path: '/payment'
       fullPath: '/payment'
       preLoaderRoute: typeof PaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -1249,6 +1269,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrganizerRoute: OrganizerRoute,
   PackagesRoute: PackagesRoute,
   PaymentRoute: PaymentRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ShopRoute: ShopRouteWithChildren,
   TermsRoute: TermsRoute,
   TrackOrderRoute: TrackOrderRoute,

@@ -19,22 +19,30 @@ import {
   Utensils,
   Users,
 } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { StoreLayout } from "@/components/Storefront";
 import {
   addEventPhoto,
   addEventTask,
+  addGuestManually,
   checkInByQrToken,
+  closeEventPoll,
   countConfirmedGuests,
   getEvent,
+  importGuestsCsv,
+  moderateEventPhoto,
+  selectFinalPollDate,
+  setAlbumVisibility,
   submitPollVote,
   submitRsvp,
   toggleEventTask,
   toggleGuestCheckIn,
+  updateGuestEntry,
   type EventPage,
   type EventRsvp,
   type EventTask,
+  type GuestCategory,
 } from "@/lib/events";
 import { createGoogleMapsUrl } from "@/lib/invitation";
 import { localeCode, useLocale } from "@/lib/localization";
@@ -53,7 +61,10 @@ function EventPageView() {
   const [latestRsvp, setLatestRsvp] = useState<EventRsvp | null>(null);
   const [rsvpError, setRsvpError] = useState("");
   const [guestSearch, setGuestSearch] = useState("");
-  const [guestFilter, setGuestFilter] = useState<"all" | "attending" | "checked_in" | "declined">("all");
+  const [guestFilter, setGuestFilter] = useState<
+    "all" | "attending" | "maybe" | "checked_in" | "declined"
+  >("all");
+  const [categoryFilter, setCategoryFilter] = useState<"all" | GuestCategory>("all");
   const [qrInput, setQrInput] = useState("");
   const [checkInFeedback, setCheckInFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -111,15 +122,26 @@ function EventPageView() {
     eventForm.preventDefault();
     setRsvpError("");
     const form = new FormData(eventForm.currentTarget);
+    const rawStatus = String(form.get("attending") ?? "yes");
+    const status: "yes" | "no" | "maybe" =
+      rawStatus === "no" ? "no" : rawStatus === "maybe" ? "maybe" : "yes";
+    const guestName = String(form.get("guestName") ?? "").trim();
+    const functionIds = form.getAll("functionIds").map(String).filter(Boolean);
     try {
       const updated = await submitRsvp(slug, {
-        guestName: String(form.get("guestName") ?? "").trim(),
-        attending: form.get("attending") === "yes",
+        guestName,
+        attending: status === "yes",
+        status,
         partySize: Number(form.get("partySize") ?? 1),
+        functionIds,
         message: String(form.get("message") ?? "").trim(),
       });
       setEvent(updated);
-      setLatestRsvp(updated.rsvps[updated.rsvps.length - 1] ?? null);
+      const saved =
+        updated.rsvps.find(
+          (r) => r.guestName.trim().toLowerCase() === guestName.toLowerCase(),
+        ) ?? updated.rsvps[updated.rsvps.length - 1];
+      setLatestRsvp(saved ?? null);
       setSubmitted(true);
     } catch (error) {
       setRsvpError(error instanceof Error ? error.message : "Your RSVP could not be saved.");
@@ -174,6 +196,95 @@ function EventPageView() {
         message: error instanceof Error ? error.message : "Could not update check-in status.",
       });
     }
+  }
+
+  async function handleAddGuest(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const guestName = String(form.get("guestName") ?? "").trim();
+    if (!guestName) return;
+    const updated = await addGuestManually(slug, {
+      guestName,
+      category: (form.get("category") as GuestCategory) || "family",
+      familyGroup: String(form.get("familyGroup") ?? "").trim(),
+      guestLimit: Number(form.get("guestLimit") ?? 1),
+    });
+    setEvent(updated);
+    e.currentTarget.reset();
+  }
+
+  async function handleCsvImport(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const updated = await importGuestsCsv(slug, text);
+    setEvent(updated);
+    e.target.value = "";
+  }
+
+  function handleExportCsv() {
+    if (!event) return;
+    const header = "Name,Status,PartySize,GuestLimit,Category,FamilyGroup,Blocked";
+    const rows = event.rsvps.map((r) =>
+      [
+        `"${r.guestName.replace(/"/g, '""')}"`,
+        r.attending ? "attending" : (r.status ?? "declined"),
+        r.partySize,
+        r.guestLimit ?? 1,
+        r.category ?? "family",
+        `"${(r.familyGroup ?? "").replace(/"/g, '""')}"`,
+        r.blocked ? "yes" : "no",
+      ].join(","),
+    );
+    const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${event.slug}-guests.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleGuestAction(rsvpId: string, action: "remove" | "block" | "unblock") {
+    const updated = await updateGuestEntry(slug, rsvpId, action);
+    setEvent(updated);
+  }
+
+  async function handlePhotoFileUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      if (typeof reader.result === "string") {
+        const updated = await addEventPhoto(slug, {
+          url: reader.result,
+          caption: file.name.replace(/\.[^.]+$/, ""),
+        });
+        setEvent(updated);
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  }
+
+  async function handleModeratePhoto(photoId: string, action: "approve" | "delete") {
+    const updated = await moderateEventPhoto(slug, photoId, action);
+    setEvent(updated);
+  }
+
+  async function handleAlbumVisibilityChange(visibility: "public" | "approved_only" | "hidden") {
+    const updated = await setAlbumVisibility(slug, visibility);
+    setEvent(updated);
+  }
+
+  async function handleClosePoll() {
+    const updated = await closeEventPoll(slug);
+    setEvent(updated);
+  }
+
+  async function handleSelectFinalDate(optionId: string) {
+    const updated = await selectFinalPollDate(slug, optionId);
+    setEvent(updated);
   }
 
   async function voteOnDate(eventForm: FormEvent<HTMLFormElement>) {
@@ -388,14 +499,22 @@ function EventPageView() {
                 <div>
                   <strong>Scan to open this event</strong>
                   <p>Share the invitation digitally or print the code for family and guests.</p>
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(`You're invited to ${event.title}! View details & RSVP: ${eventUrl}`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 mt-2 text-sm font-medium underline"
-                  >
-                    <Share2 className="h-4 w-4" /> Share on WhatsApp
-                  </a>
+                  <div className="flex flex-wrap items-center gap-4 mt-2">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(`You're invited to ${event.title}! View details & RSVP: ${eventUrl}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium underline"
+                    >
+                      <Share2 className="h-4 w-4" /> Share on WhatsApp
+                    </a>
+                    <a
+                      href={`mailto:?subject=${encodeURIComponent(`You're invited: ${event.title}`)}&body=${encodeURIComponent(`You're invited to ${event.title}!\n\nView details & RSVP here: ${eventUrl}`)}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium underline"
+                    >
+                      Share via Email
+                    </a>
+                  </div>
                 </div>
               </div>
             )}
@@ -423,6 +542,13 @@ function EventPageView() {
                     </p>
                   </div>
                 )}
+                <button
+                  type="button"
+                  className="secondary-button mt-4"
+                  onClick={() => setSubmitted(false)}
+                >
+                  Update response
+                </button>
               </div>
             ) : (
               <>
@@ -431,12 +557,19 @@ function EventPageView() {
                 <form onSubmit={submit}>
                   <label>
                     Your name
-                    <input name="guestName" autoComplete="name" required maxLength={100} />
+                    <input
+                      name="guestName"
+                      autoComplete="name"
+                      required
+                      maxLength={100}
+                      defaultValue={latestRsvp?.guestName ?? ""}
+                    />
                   </label>
                   <label>
                     Your response
-                    <select name="attending">
+                    <select name="attending" defaultValue={latestRsvp?.status ?? "yes"}>
                       <option value="yes">Joyfully accepts</option>
+                      <option value="maybe">Maybe attending</option>
                       <option value="no">Regretfully declines</option>
                     </select>
                   </label>
@@ -447,13 +580,37 @@ function EventPageView() {
                       type="number"
                       min="1"
                       max={availableSeats}
-                      defaultValue="1"
+                      defaultValue={latestRsvp?.partySize ?? 1}
                       required
                     />
                   </label>
+                  {event.functions.length > 0 && (
+                    <fieldset className="space-y-2 border-0 p-0">
+                      <legend className="text-sm font-medium">Functions you will attend</legend>
+                      <div className="flex flex-wrap gap-3">
+                        {event.functions.map((fn) => (
+                          <label key={fn.id} className="inline-flex items-center gap-1.5 text-sm">
+                            <input
+                              type="checkbox"
+                              name="functionIds"
+                              value={fn.id}
+                              defaultChecked={latestRsvp?.functionIds?.includes(fn.id) ?? true}
+                            />
+                            {fn.title}
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                  )}
                   <label>
                     A note for the host{" "}
-                    <textarea name="message" rows={3} maxLength={500} placeholder="Optional" />
+                    <textarea
+                      name="message"
+                      rows={3}
+                      maxLength={500}
+                      placeholder="Optional"
+                      defaultValue={latestRsvp?.message ?? ""}
+                    />
                   </label>
                   {rsvpError && (
                     <p className="event-error" role="alert">
@@ -485,37 +642,78 @@ function EventPageView() {
             </p>
           )}
           <div className="event-coordination-grid">
-            <article className="event-coordination-card">
+            <article id="poll" className="event-coordination-card">
               <div className="event-card-heading">
                 <span>
                   <BarChart3 />
                 </span>
-                <div>
-                  <p>DATE POLL</p>
+                <div className="flex-1">
+                  <p>DATE POLL {event.pollClosed ? "· CLOSED" : ""}</p>
                   <h3>Which day works best?</h3>
                 </div>
+                {eventUrl && (
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(`Help us pick a date for ${event.title}! Vote here: ${eventUrl}#poll`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded border px-2.5 py-1 text-xs font-medium"
+                  >
+                    Share poll
+                  </a>
+                )}
               </div>
               {event.pollOptions.length > 0 ? (
                 <form onSubmit={voteOnDate}>
                   {event.pollOptions.map((option) => (
-                    <label className="event-poll-option" key={option.id}>
-                      <input type="radio" name="pollOption" value={option.id} required />
-                      <span>
-                        {new Date(option.label).toLocaleDateString(localeCode(locale), {
-                          weekday: "short",
-                          month: "short",
-                          day: "numeric",
-                          hour: "numeric",
-                          minute: "2-digit",
-                        })}
-                      </span>
-                      <strong>{option.votes} votes</strong>
-                    </label>
+                    <div key={option.id} className="flex items-center justify-between gap-2">
+                      <label className="event-poll-option flex-1">
+                        <input
+                          type="radio"
+                          name="pollOption"
+                          value={option.id}
+                          required
+                          disabled={event.pollClosed}
+                        />
+                        <span>
+                          {new Date(option.label).toLocaleDateString(localeCode(locale), {
+                            weekday: "short",
+                            month: "short",
+                            day: "numeric",
+                            hour: "numeric",
+                            minute: "2-digit",
+                          })}
+                          {event.finalPollOptionId === option.id && " ✓ Final date"}
+                        </span>
+                        <strong>{option.votes} votes</strong>
+                      </label>
+                      {event.finalPollOptionId !== option.id && (
+                        <button
+                          type="button"
+                          onClick={() => void handleSelectFinalDate(option.id)}
+                          className="rounded border px-2 py-1 text-xs"
+                        >
+                          Select final
+                        </button>
+                      )}
+                    </div>
                   ))}
-                  <button type="submit" className="outline-button">
-                    {pollVoted ? <Check /> : <BarChart3 />}
-                    {pollVoted ? "Vote saved" : "Vote for this date"}
-                  </button>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {!event.pollClosed && (
+                      <>
+                        <button type="submit" className="outline-button">
+                          {pollVoted ? <Check /> : <BarChart3 />}
+                          {pollVoted ? "Vote saved" : "Vote for this date"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleClosePoll()}
+                          className="secondary-button text-xs"
+                        >
+                          Close poll
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </form>
               ) : (
                 <p className="event-empty-copy">The host has not added date options yet.</p>
@@ -527,21 +725,83 @@ function EventPageView() {
                 <span>
                   <ImagePlus />
                 </span>
-                <div>
+                <div className="flex-1">
                   <p>MEMORIES</p>
                   <h3>Shared photo album</h3>
                 </div>
+                <select
+                  value={event.albumVisibility ?? "public"}
+                  onChange={(e) =>
+                    void handleAlbumVisibilityChange(
+                      e.target.value as "public" | "approved_only" | "hidden",
+                    )
+                  }
+                  aria-label="Album visibility"
+                  className="rounded border px-2 py-1 text-xs"
+                >
+                  <option value="public">Public</option>
+                  <option value="approved_only">Approved only</option>
+                  <option value="hidden">Hidden</option>
+                </select>
               </div>
-              {event.photos.length > 0 && (
-                <div className="event-photo-grid">
-                  {event.photos.map((photo) => (
-                    <figure key={photo.id}>
-                      <img src={photo.url} alt={photo.caption || "Event memory"} />
-                      {photo.caption && <figcaption>{photo.caption}</figcaption>}
-                    </figure>
-                  ))}
+              {eventUrl && (
+                <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border p-2.5 text-xs">
+                  <QRCodeSVG value={`${eventUrl}#album`} size={64} level="M" marginSize={1} />
+                  <div className="flex-1 min-w-[160px]">
+                    <strong>Album upload link & QR</strong>
+                    <p className="opacity-70 break-all">{eventUrl}#album</p>
+                  </div>
                 </div>
               )}
+              {event.albumVisibility !== "hidden" && event.photos.length > 0 && (
+                <div className="event-photo-grid">
+                  {event.photos
+                    .filter((p) => event.albumVisibility !== "approved_only" || p.approved)
+                    .map((photo) => (
+                      <figure key={photo.id}>
+                        <img src={photo.url} alt={photo.caption || "Event memory"} />
+                        {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                          {!photo.approved ? (
+                            <button
+                              type="button"
+                              onClick={() => void handleModeratePhoto(photo.id, "approve")}
+                              className="rounded border px-2 py-0.5"
+                            >
+                              Approve
+                            </button>
+                          ) : (
+                            <a
+                              href={photo.url}
+                              download={photo.caption || `memory-${photo.id}.jpg`}
+                              className="rounded border px-2 py-0.5"
+                            >
+                              Download
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => void handleModeratePhoto(photo.id, "delete")}
+                            className="rounded border px-2 py-0.5 text-red-600"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </figure>
+                    ))}
+                </div>
+              )}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <label className="secondary-button cursor-pointer text-xs">
+                  <ImagePlus /> Upload image
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoFileUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
               <form onSubmit={addPhoto} className="event-inline-form">
                 <input
                   name="photoUrl"
@@ -667,6 +927,78 @@ function EventPageView() {
             )}
           </div>
 
+          <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3 lg:grid-cols-6">
+            <div className="rounded-lg border p-2.5">
+              <span className="opacity-70">Total invited</span>
+              <div className="mt-0.5 text-base font-semibold">{event.capacity}</div>
+            </div>
+            <div className="rounded-lg border p-2.5">
+              <span className="opacity-70">Confirmed</span>
+              <div className="mt-0.5 text-base font-semibold">
+                {event.rsvps.filter((r) => r.attending).length}
+              </div>
+            </div>
+            <div className="rounded-lg border p-2.5">
+              <span className="opacity-70">Declined</span>
+              <div className="mt-0.5 text-base font-semibold">
+                {event.rsvps.filter((r) => !r.attending && r.status !== "maybe").length}
+              </div>
+            </div>
+            <div className="rounded-lg border p-2.5">
+              <span className="opacity-70">Maybe</span>
+              <div className="mt-0.5 text-base font-semibold">
+                {event.rsvps.filter((r) => r.status === "maybe").length}
+              </div>
+            </div>
+            <div className="rounded-lg border p-2.5">
+              <span className="opacity-70">No response</span>
+              <div className="mt-0.5 text-base font-semibold">
+                {Math.max(0, event.capacity - event.rsvps.length)}
+              </div>
+            </div>
+            <div className="rounded-lg border p-2.5">
+              <span className="opacity-70">Expected attendees</span>
+              <div className="mt-0.5 text-base font-semibold">
+                {event.rsvps
+                  .filter((r) => r.attending)
+                  .reduce((sum, r) => sum + r.partySize, 0)}
+              </div>
+            </div>
+          </div>
+
+          <form onSubmit={handleAddGuest} className="mt-4 flex flex-wrap items-end gap-2 rounded-lg border p-3 text-xs">
+            <label className="flex-1 min-w-[140px]">
+              Guest name
+              <input name="guestName" required placeholder="e.g. Tariq Mahmood" className="mt-1 w-full rounded border px-2.5 py-1.5 text-sm" />
+            </label>
+            <label>
+              Category
+              <select name="category" className="mt-1 block rounded border px-2.5 py-1.5 text-sm">
+                <option value="family">Family</option>
+                <option value="friends">Friends</option>
+                <option value="colleagues">Colleagues</option>
+              </select>
+            </label>
+            <label>
+              Family group
+              <input name="familyGroup" placeholder="e.g. Khan Family" className="mt-1 block w-32 rounded border px-2.5 py-1.5 text-sm" />
+            </label>
+            <label>
+              Limit
+              <input name="guestLimit" type="number" min="1" defaultValue="1" className="mt-1 block w-16 rounded border px-2.5 py-1.5 text-sm" />
+            </label>
+            <button type="submit" className="primary-button text-xs">
+              Add guest
+            </button>
+            <label className="secondary-button cursor-pointer text-xs">
+              Import CSV
+              <input type="file" accept=".csv,text/csv" onChange={handleCsvImport} className="hidden" />
+            </label>
+            <button type="button" onClick={handleExportCsv} className="secondary-button text-xs">
+              Export CSV
+            </button>
+          </form>
+
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[200px]">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 opacity-50" />
@@ -683,6 +1015,7 @@ function EventPageView() {
                 [
                   ["all", "All"],
                   ["attending", "Attending"],
+                  ["maybe", "Maybe"],
                   ["checked_in", "Checked In"],
                   ["declined", "Not Attending"],
                 ] as const
@@ -698,6 +1031,17 @@ function EventPageView() {
                   {label}
                 </button>
               ))}
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value as "all" | GuestCategory)}
+                className="rounded-full border px-3 py-1.5 font-medium"
+                aria-label="Filter by category"
+              >
+                <option value="all">All categories</option>
+                <option value="family">Family</option>
+                <option value="friends">Friends</option>
+                <option value="colleagues">Colleagues</option>
+              </select>
             </div>
           </div>
 
@@ -707,9 +1051,13 @@ function EventPageView() {
                 if (guestSearch && !rsvp.guestName.toLowerCase().includes(guestSearch.toLowerCase())) {
                   return false;
                 }
+                if (categoryFilter !== "all" && (rsvp.category ?? "family") !== categoryFilter) {
+                  return false;
+                }
                 if (guestFilter === "attending") return rsvp.attending;
+                if (guestFilter === "maybe") return rsvp.status === "maybe";
                 if (guestFilter === "checked_in") return rsvp.attending && Boolean(rsvp.checkedInAt);
-                if (guestFilter === "declined") return !rsvp.attending;
+                if (guestFilter === "declined") return !rsvp.attending && rsvp.status !== "maybe";
                 return true;
               })
               .map((rsvp) => (
@@ -720,8 +1068,28 @@ function EventPageView() {
                   <div>
                     <strong>{rsvp.guestName}</strong>{" "}
                     <span className="opacity-70">
-                      · {rsvp.attending ? `Attending (${rsvp.partySize})` : "Not attending"}
+                      ·{" "}
+                      {rsvp.blocked
+                        ? "Blocked"
+                        : rsvp.attending
+                          ? `Attending (${rsvp.partySize})`
+                          : rsvp.status === "maybe"
+                            ? "Maybe attending"
+                            : "Not attending"}
                     </span>
+                    {rsvp.category && (
+                      <span className="ml-2 rounded bg-neutral-100 px-2 py-0.5 text-xs capitalize">
+                        {rsvp.category}
+                      </span>
+                    )}
+                    {rsvp.familyGroup && (
+                      <span className="ml-1 rounded bg-neutral-100 px-2 py-0.5 text-xs">
+                        {rsvp.familyGroup}
+                      </span>
+                    )}
+                    {rsvp.guestLimit && (
+                      <span className="ml-1 text-xs opacity-60">Limit: {rsvp.guestLimit}</span>
+                    )}
                     {rsvp.qrToken && (
                       <span className="ml-2 rounded bg-neutral-100 px-2 py-0.5 font-mono text-xs">
                         {rsvp.qrToken}
@@ -729,18 +1097,44 @@ function EventPageView() {
                     )}
                     {rsvp.message && <p className="mt-0.5 text-xs opacity-75">{rsvp.message}</p>}
                   </div>
-                  {rsvp.attending && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {eventUrl && !rsvp.blocked && (
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(`Hi ${rsvp.guestName}, you're invited to ${event.title}! RSVP here: ${eventUrl}`)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-md border px-2.5 py-1.5 text-xs font-medium"
+                      >
+                        Invite
+                      </a>
+                    )}
+                    {rsvp.attending && !rsvp.blocked && (
+                      <button
+                        type="button"
+                        onClick={() => void handleToggleCheckIn(rsvp.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium ${
+                          rsvp.checkedInAt ? "border-emerald-600 bg-emerald-50 text-emerald-700" : ""
+                        }`}
+                      >
+                        <UserCheck className="h-3.5 w-3.5" />
+                        {rsvp.checkedInAt ? "Checked in" : "Check in"}
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => void handleToggleCheckIn(rsvp.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium ${
-                        rsvp.checkedInAt ? "border-emerald-600 bg-emerald-50 text-emerald-700" : ""
-                      }`}
+                      onClick={() => void handleGuestAction(rsvp.id, rsvp.blocked ? "unblock" : "block")}
+                      className="rounded-md border px-2.5 py-1.5 text-xs"
                     >
-                      <UserCheck className="h-3.5 w-3.5" />
-                      {rsvp.checkedInAt ? "Checked in" : "Check in"}
+                      {rsvp.blocked ? "Unblock" : "Block"}
                     </button>
-                  )}
+                    <button
+                      type="button"
+                      onClick={() => void handleGuestAction(rsvp.id, "remove")}
+                      className="rounded-md border px-2.5 py-1.5 text-xs text-red-600"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
               ))}
             {event.rsvps.length === 0 && (
