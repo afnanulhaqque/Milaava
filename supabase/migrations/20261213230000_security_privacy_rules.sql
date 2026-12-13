@@ -8,7 +8,7 @@
 -- 7. Provide event deletion and data export options.
 -- 8. Establish a retention policy for photos and guest data after event expiry.
 
-ALTER TABLE IF EXISTS public.event_pages
+ALTER TABLE IF EXISTS public.events
   ADD COLUMN IF NOT EXISTS visibility text NOT NULL DEFAULT 'unlisted'
     CHECK (visibility IN ('public', 'unlisted', 'private')),
   ADD COLUMN IF NOT EXISTS access_code_hash text,
@@ -25,13 +25,13 @@ SELECT
   slug,
   category,
   title,
-  start_at,
-  end_at,
+  starts_at,
+  ends_at,
   venue,
   cover_image_url,
   status,
   visibility
-FROM public.event_pages
+FROM public.events
 WHERE status = 'published'
   AND visibility = 'public'
   AND data_purged_at IS NULL;
@@ -51,7 +51,7 @@ FROM public.event_rsvps;
 CREATE TABLE IF NOT EXISTS public.payment_verifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   order_id text NOT NULL,
-  event_id uuid REFERENCES public.event_pages(id) ON DELETE CASCADE,
+  event_id uuid REFERENCES public.events(id) ON DELETE CASCADE,
   provider text NOT NULL,
   provider_reference text NOT NULL UNIQUE,
   amount_cents integer NOT NULL CHECK (amount_cents >= 0),
@@ -75,7 +75,7 @@ CREATE POLICY "Service role manages payment verifications"
 -- 6. Opaque QR tokens (no PII encoded)
 CREATE TABLE IF NOT EXISTS public.event_qr_tokens (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  event_id uuid NOT NULL REFERENCES public.event_pages(id) ON DELETE CASCADE,
+  event_id uuid NOT NULL REFERENCES public.events(id) ON DELETE CASCADE,
   rsvp_id uuid REFERENCES public.event_rsvps(id) ON DELETE CASCADE,
   opaque_token text NOT NULL UNIQUE,
   expires_at timestamptz,
@@ -100,7 +100,7 @@ BEGIN
     'photos', COALESCE((SELECT jsonb_agg(to_jsonb(p)) FROM public.event_photos p WHERE p.event_id = e.id), '[]'::jsonb)
   )
   INTO v_result
-  FROM public.event_pages e
+  FROM public.events e
   WHERE e.id = p_event_id
     AND e.owner_id = auth.uid();
 
@@ -114,7 +114,7 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 AS $$
 BEGIN
-  DELETE FROM public.event_pages
+  DELETE FROM public.events
   WHERE id = p_event_id
     AND owner_id = auth.uid();
 
@@ -133,10 +133,10 @@ DECLARE
 BEGIN
   WITH expired_events AS (
     SELECT id
-    FROM public.event_pages
-    WHERE end_at IS NOT NULL
+    FROM public.events
+    WHERE ends_at IS NOT NULL
       AND data_purged_at IS NULL
-      AND (end_at + make_interval(days => retention_days_after_expiry)) <= p_now
+      AND (ends_at + make_interval(days => retention_days_after_expiry)) <= p_now
   ),
   deleted_photos AS (
     DELETE FROM public.event_photos
@@ -147,7 +147,7 @@ BEGIN
     WHERE event_id IN (SELECT id FROM expired_events)
   ),
   marked_events AS (
-    UPDATE public.event_pages
+    UPDATE public.events
     SET data_purged_at = p_now
     WHERE id IN (SELECT id FROM expired_events)
     RETURNING id

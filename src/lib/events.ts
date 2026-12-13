@@ -8,6 +8,8 @@ export type EventRsvp = {
   partySize: number;
   message: string;
   createdAt: string;
+  qrToken?: string;
+  checkedInAt?: string | null;
 };
 
 export type EventPollOption = {
@@ -476,12 +478,95 @@ export async function submitRsvp(
     ...event,
     rsvps: [
       ...event.rsvps,
-      { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString() },
+      {
+        ...input,
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+        qrToken: input.attending ? crypto.randomUUID().slice(0, 8).toUpperCase() : undefined,
+        checkedInAt: null,
+      },
     ],
   };
   events[eventIndex] = updated;
   writeStoredEvents(events);
   return updated;
+}
+
+export function normalizeQrToken(raw: string, slug?: string): string {
+  const trimmed = raw.trim();
+  const prefix = slug ? `milaava-checkin:${slug}:` : "milaava-checkin:";
+  if (trimmed.toLowerCase().startsWith(prefix.toLowerCase())) {
+    const parts = trimmed.split(":");
+    return (parts[parts.length - 1] ?? "").trim().toUpperCase();
+  }
+  return trimmed.toUpperCase();
+}
+
+export async function toggleGuestCheckIn(
+  slug: string,
+  rsvpId: string,
+): Promise<{ event: EventPage; guest: EventRsvp; checkedIn: boolean }> {
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((event) => event.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const target = event.rsvps.find((rsvp) => rsvp.id === rsvpId);
+  if (!target) throw new Error("Guest not found.");
+
+  const nextCheckedInAt = target.checkedInAt ? null : new Date().toISOString();
+  const updatedGuest: EventRsvp = {
+    ...target,
+    qrToken: target.qrToken ?? (target.attending ? target.id.slice(0, 8).toUpperCase() : undefined),
+    checkedInAt: nextCheckedInAt,
+  };
+
+  const updated: EventPage = {
+    ...event,
+    rsvps: event.rsvps.map((rsvp) => (rsvp.id === rsvpId ? updatedGuest : rsvp)),
+  };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return { event: updated, guest: updatedGuest, checkedIn: Boolean(nextCheckedInAt) };
+}
+
+export async function checkInByQrToken(
+  slug: string,
+  rawToken: string,
+): Promise<{ event: EventPage; guest: EventRsvp; alreadyCheckedIn: boolean }> {
+  const token = normalizeQrToken(rawToken, slug);
+  if (!token) throw new Error("Please enter or scan a valid QR pass.");
+
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((event) => event.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+
+  const target = event.rsvps.find(
+    (rsvp) =>
+      rsvp.attending &&
+      ((rsvp.qrToken && rsvp.qrToken.toUpperCase() === token) ||
+        rsvp.id.slice(0, 8).toUpperCase() === token ||
+        rsvp.id.toUpperCase() === token),
+  );
+  if (!target) throw new Error("No attending guest matches this QR pass.");
+
+  if (target.checkedInAt) {
+    return { event, guest: target, alreadyCheckedIn: true };
+  }
+
+  const updatedGuest: EventRsvp = {
+    ...target,
+    qrToken: target.qrToken ?? target.id.slice(0, 8).toUpperCase(),
+    checkedInAt: new Date().toISOString(),
+  };
+  const updated: EventPage = {
+    ...event,
+    rsvps: event.rsvps.map((rsvp) => (rsvp.id === target.id ? updatedGuest : rsvp)),
+  };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return { event: updated, guest: updatedGuest, alreadyCheckedIn: false };
 }
 
 export function countConfirmedGuests(event: EventPage) {

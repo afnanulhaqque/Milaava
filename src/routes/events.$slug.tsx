@@ -11,7 +11,11 @@ import {
   ImagePlus,
   ListChecks,
   MapPin,
+  QrCode,
+  Search,
+  Share2,
   ShoppingBag,
+  UserCheck,
   Utensils,
   Users,
 } from "lucide-react";
@@ -21,12 +25,15 @@ import { StoreLayout } from "@/components/Storefront";
 import {
   addEventPhoto,
   addEventTask,
+  checkInByQrToken,
   countConfirmedGuests,
   getEvent,
   submitPollVote,
   submitRsvp,
   toggleEventTask,
+  toggleGuestCheckIn,
   type EventPage,
+  type EventRsvp,
   type EventTask,
 } from "@/lib/events";
 import { createGoogleMapsUrl } from "@/lib/invitation";
@@ -43,7 +50,12 @@ function EventPageView() {
   const [event, setEvent] = useState<EventPage | null>(null);
   const [loadError, setLoadError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [latestRsvp, setLatestRsvp] = useState<EventRsvp | null>(null);
   const [rsvpError, setRsvpError] = useState("");
+  const [guestSearch, setGuestSearch] = useState("");
+  const [guestFilter, setGuestFilter] = useState<"all" | "attending" | "checked_in" | "declined">("all");
+  const [qrInput, setQrInput] = useState("");
+  const [checkInFeedback, setCheckInFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
   const [coordinationError, setCoordinationError] = useState("");
@@ -107,6 +119,7 @@ function EventPageView() {
         message: String(form.get("message") ?? "").trim(),
       });
       setEvent(updated);
+      setLatestRsvp(updated.rsvps[updated.rsvps.length - 1] ?? null);
       setSubmitted(true);
     } catch (error) {
       setRsvpError(error instanceof Error ? error.message : "Your RSVP could not be saved.");
@@ -118,8 +131,48 @@ function EventPageView() {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
+    } catch {
+      setCopyError("Could not copy the link.");
+    }
+  }
+
+  async function handleQrCheckIn(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setCheckInFeedback(null);
+    try {
+      const result = await checkInByQrToken(slug, qrInput);
+      setEvent(result.event);
+      setQrInput("");
+      setCheckInFeedback({
+        type: "success",
+        message: result.alreadyCheckedIn
+          ? `${result.guest.guestName} (Party of ${result.guest.partySize}) is already checked in.`
+          : `Checked in ${result.guest.guestName} (Party of ${result.guest.partySize}).`,
+      });
     } catch (error) {
-      setCopyError(error instanceof Error ? error.message : "The event link could not be copied.");
+      setCheckInFeedback({
+        type: "error",
+        message: error instanceof Error ? error.message : "Could not check in guest.",
+      });
+    }
+  }
+
+  async function handleToggleCheckIn(rsvpId: string) {
+    setCheckInFeedback(null);
+    try {
+      const result = await toggleGuestCheckIn(slug, rsvpId);
+      setEvent(result.event);
+      setCheckInFeedback({
+        type: "success",
+        message: result.checkedIn
+          ? `Checked in ${result.guest.guestName}.`
+          : `Marked ${result.guest.guestName} as not checked in.`,
+      });
+    } catch (error) {
+      setCheckInFeedback({
+        type: "error",
+        message: error instanceof Error ? error.message : "Could not update check-in status.",
+      });
     }
   }
 
@@ -335,6 +388,14 @@ function EventPageView() {
                 <div>
                   <strong>Scan to open this event</strong>
                   <p>Share the invitation digitally or print the code for family and guests.</p>
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(`You're invited to ${event.title}! View details & RSVP: ${eventUrl}`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-2 text-sm font-medium underline"
+                  >
+                    <Share2 className="h-4 w-4" /> Share on WhatsApp
+                  </a>
                 </div>
               </div>
             )}
@@ -348,6 +409,20 @@ function EventPageView() {
                 <p className="page-kicker">RESPONSE RECEIVED</p>
                 <h2>Thank you for letting us know.</h2>
                 <p>Your host's guest list has been updated.</p>
+                {latestRsvp?.attending && latestRsvp.qrToken && (
+                  <div className="mt-4 flex flex-col items-center gap-2 rounded-xl border bg-white p-4 text-center">
+                    <QRCodeSVG
+                      value={`milaava-checkin:${event.slug}:${latestRsvp.qrToken}`}
+                      size={128}
+                      level="M"
+                      marginSize={1}
+                    />
+                    <strong className="text-sm">Your Entry QR Pass: {latestRsvp.qrToken}</strong>
+                    <p className="text-xs opacity-75">
+                      Save or screenshot this pass for quick QR check-in at the venue.
+                    </p>
+                  </div>
+                )}
               </div>
             ) : (
               <>
@@ -539,6 +614,138 @@ function EventPageView() {
                 </p>
               )}
             </article>
+          </div>
+        </section>
+
+        <section className="event-coordination-section" aria-label="Guest management and QR check-in">
+          <div className="event-coordination-header">
+            <div>
+              <p className="page-kicker">HOST TOOLS</p>
+              <h2>Guest Management & QR Check-in</h2>
+            </div>
+            <div className="flex flex-wrap gap-3 text-sm">
+              <span className="rounded-full border px-3 py-1">
+                Confirmed: <strong>{confirmed}</strong> / {event.capacity}
+              </span>
+              <span className="rounded-full border px-3 py-1">
+                Checked in:{" "}
+                <strong>
+                  {event.rsvps
+                    .filter((r) => r.attending && r.checkedInAt)
+                    .reduce((sum, r) => sum + r.partySize, 0)}
+                </strong>
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4 rounded-xl border p-4">
+            <form onSubmit={handleQrCheckIn} className="flex flex-wrap items-center gap-2">
+              <QrCode className="h-5 w-5 opacity-70" />
+              <input
+                type="text"
+                value={qrInput}
+                onChange={(e) => setQrInput(e.target.value)}
+                placeholder="Scan or enter guest QR pass (e.g. A1B2C3D4)"
+                className="flex-1 min-w-[220px] rounded-md border px-3 py-2 text-sm"
+                aria-label="Guest QR pass code"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 rounded-md bg-black px-4 py-2 text-sm font-medium text-white"
+              >
+                <UserCheck className="h-4 w-4" /> Check in
+              </button>
+            </form>
+            {checkInFeedback && (
+              <p
+                className={`mt-2 text-sm ${
+                  checkInFeedback.type === "error" ? "text-red-600" : "text-emerald-700"
+                }`}
+              >
+                {checkInFeedback.message}
+              </p>
+            )}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 opacity-50" />
+              <input
+                type="search"
+                value={guestSearch}
+                onChange={(e) => setGuestSearch(e.target.value)}
+                placeholder="Search guests by name..."
+                className="w-full rounded-md border py-2 pl-9 pr-3 text-sm"
+              />
+            </div>
+            <div className="flex flex-wrap gap-1.5 text-xs">
+              {(
+                [
+                  ["all", "All"],
+                  ["attending", "Attending"],
+                  ["checked_in", "Checked In"],
+                  ["declined", "Not Attending"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setGuestFilter(key)}
+                  className={`rounded-full border px-3 py-1.5 font-medium ${
+                    guestFilter === key ? "bg-black text-white" : ""
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 space-y-2">
+            {event.rsvps
+              .filter((rsvp) => {
+                if (guestSearch && !rsvp.guestName.toLowerCase().includes(guestSearch.toLowerCase())) {
+                  return false;
+                }
+                if (guestFilter === "attending") return rsvp.attending;
+                if (guestFilter === "checked_in") return rsvp.attending && Boolean(rsvp.checkedInAt);
+                if (guestFilter === "declined") return !rsvp.attending;
+                return true;
+              })
+              .map((rsvp) => (
+                <div
+                  key={rsvp.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3 text-sm"
+                >
+                  <div>
+                    <strong>{rsvp.guestName}</strong>{" "}
+                    <span className="opacity-70">
+                      · {rsvp.attending ? `Attending (${rsvp.partySize})` : "Not attending"}
+                    </span>
+                    {rsvp.qrToken && (
+                      <span className="ml-2 rounded bg-neutral-100 px-2 py-0.5 font-mono text-xs">
+                        {rsvp.qrToken}
+                      </span>
+                    )}
+                    {rsvp.message && <p className="mt-0.5 text-xs opacity-75">{rsvp.message}</p>}
+                  </div>
+                  {rsvp.attending && (
+                    <button
+                      type="button"
+                      onClick={() => void handleToggleCheckIn(rsvp.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium ${
+                        rsvp.checkedInAt ? "border-emerald-600 bg-emerald-50 text-emerald-700" : ""
+                      }`}
+                    >
+                      <UserCheck className="h-3.5 w-3.5" />
+                      {rsvp.checkedInAt ? "Checked in" : "Check in"}
+                    </button>
+                  )}
+                </div>
+              ))}
+            {event.rsvps.length === 0 && (
+              <p className="event-empty-copy">No RSVPs yet. Share your event link or WhatsApp invite to start collecting responses.</p>
+            )}
           </div>
         </section>
       </section>

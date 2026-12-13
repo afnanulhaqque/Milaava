@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS public.platform_roles (
 
 CREATE TABLE IF NOT EXISTS public.event_co_organizers (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  event_id uuid NOT NULL REFERENCES public.event_pages(id) ON DELETE CASCADE,
+  event_id uuid NOT NULL REFERENCES public.events(id) ON DELETE CASCADE,
   user_id uuid NOT NULL,
   assigned_by uuid NOT NULL,
   assigned_features text[] NOT NULL DEFAULT ARRAY[]::text[],
@@ -30,14 +30,14 @@ CREATE POLICY "Organizers manage co-organizers for own events"
   FOR ALL
   USING (
     EXISTS (
-      SELECT 1 FROM public.event_pages e
+      SELECT 1 FROM public.events e
       WHERE e.id = event_co_organizers.event_id
         AND e.owner_id = auth.uid()
     )
   )
   WITH CHECK (
     EXISTS (
-      SELECT 1 FROM public.event_pages e
+      SELECT 1 FROM public.events e
       WHERE e.id = event_co_organizers.event_id
         AND e.owner_id = auth.uid()
     )
@@ -57,7 +57,7 @@ CREATE POLICY "Unauthenticated guests can submit RSVPs"
   FOR INSERT
   WITH CHECK (
     EXISTS (
-      SELECT 1 FROM public.event_pages e
+      SELECT 1 FROM public.events e
       WHERE e.id = event_rsvps.event_id
         AND e.status = 'published'
     )
