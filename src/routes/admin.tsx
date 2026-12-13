@@ -35,6 +35,7 @@ import {
 } from "@/data/orders";
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { useAccount } from "@/lib/account";
+import { AnalyticsDashboard } from "@/components/AnalyticsDashboard";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin Dashboard" }] }),
@@ -887,50 +888,7 @@ function ReviewsModule() {
 }
 
 function ReportsModule() {
-  return (
-    <>
-      <div className="report-summary">
-        <article>
-          <span>Gross sales</span>
-          <strong>PKR 184,500</strong>
-          <small>+18.4%</small>
-        </article>
-        <article>
-          <span>Net revenue</span>
-          <strong>PKR 84,500</strong>
-          <small>+12.5%</small>
-        </article>
-        <article>
-          <span>Refunds</span>
-          <strong>PKR 4,200</strong>
-          <small>-2.1%</small>
-        </article>
-        <article>
-          <span>Average order</span>
-          <strong>PKR 3,520</strong>
-          <small>+6.8%</small>
-        </article>
-      </div>
-      <section className="admin-panel">
-        <PanelHeading title="Sales report" action="Download CSV" />
-        <div className="chart-bars report-chart" aria-label="Sales report chart">
-          {[38, 52, 48, 66, 58, 82, 72, 88, 77, 92, 86, 100].map((height, index) => (
-            <div key={index}>
-              <span style={{ height: `${height}%` }} />
-            </div>
-          ))}
-        </div>
-        <div className="chart-labels">
-          <span>Jan</span>
-          <span>Mar</span>
-          <span>May</span>
-          <span>Jul</span>
-          <span>Sep</span>
-          <span>Nov</span>
-        </div>
-      </section>
-    </>
-  );
+  return <AnalyticsDashboard />;
 }
 
 function SettingsModule() {
