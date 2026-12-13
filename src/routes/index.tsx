@@ -76,6 +76,9 @@ function HomePage() {
             lasting memories.
           </p>
           <div className="hero-actions">
+            <Link to="/events/new" className="primary-button">
+              Create an event <ArrowRight />
+            </Link>
             <Link to="/shop" className="primary-button">
               Explore Card Gallery <ArrowRight />
             </Link>

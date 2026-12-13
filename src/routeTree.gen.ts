@@ -17,6 +17,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomizeRouteImport } from './routes/customize'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
@@ -46,6 +47,9 @@ import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminRevisionsRouteImport } from './routes/admin.revisions'
+import { Route as EventsIndexRouteImport } from './routes/events.index'
+import { Route as EventsSlugRouteImport } from './routes/events.$slug'
+import { Route as EventsNewRouteImport } from './routes/events.new'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ShopAllCardsRouteImport } from './routes/shop.all-cards'
 import { Route as ShopBirthdayRouteImport } from './routes/shop.birthday'
@@ -98,6 +102,11 @@ const ContactRoute = ContactRouteImport.update({
 const CustomizeRoute = CustomizeRouteImport.update({
   id: '/customize',
   path: '/customize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -245,6 +254,21 @@ const AdminRevisionsRoute = AdminRevisionsRouteImport.update({
   path: '/revisions',
   getParentRoute: () => AdminRoute,
 } as any)
+const EventsIndexRoute = EventsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EventsRoute,
+} as any)
+const EventsSlugRoute = EventsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => EventsRoute,
+} as any)
+const EventsNewRoute = EventsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => EventsRoute,
+} as any)
 const ProductIdRoute = ProductIdRouteImport.update({
   id: '/product/$id',
   path: '/product/$id',
@@ -320,6 +344,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
+  '/events': typeof EventsRouteWithChildren
   '/faq': typeof FaqRoute
   '/login': typeof LoginRoute
   '/order-confirmation': typeof OrderConfirmationRoute
@@ -349,6 +374,8 @@ export interface FileRoutesByFullPath {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/events/new': typeof EventsNewRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
   '/shop/birthday': typeof ShopBirthdayRoute
@@ -359,6 +386,7 @@ export interface FileRoutesByFullPath {
   '/shop/other-occasions': typeof ShopOtherOccasionsRoute
   '/shop/religious': typeof ShopReligiousRoute
   '/shop/wedding': typeof ShopWeddingRoute
+  '/events/': typeof EventsIndexRoute
   '/product/$id/information': typeof ProductIdInformationRoute
   '/product/$id/packages': typeof ProductIdPackagesRoute
   '/product/$id/preview': typeof ProductIdPreviewRoute
@@ -401,6 +429,8 @@ export interface FileRoutesByTo {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/events/new': typeof EventsNewRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
   '/shop/birthday': typeof ShopBirthdayRoute
@@ -411,6 +441,7 @@ export interface FileRoutesByTo {
   '/shop/other-occasions': typeof ShopOtherOccasionsRoute
   '/shop/religious': typeof ShopReligiousRoute
   '/shop/wedding': typeof ShopWeddingRoute
+  '/events': typeof EventsIndexRoute
   '/product/$id/information': typeof ProductIdInformationRoute
   '/product/$id/packages': typeof ProductIdPackagesRoute
   '/product/$id/preview': typeof ProductIdPreviewRoute
@@ -425,6 +456,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
+  '/events': typeof EventsRouteWithChildren
   '/faq': typeof FaqRoute
   '/login': typeof LoginRoute
   '/order-confirmation': typeof OrderConfirmationRoute
@@ -454,6 +486,8 @@ export interface FileRoutesById {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/events/new': typeof EventsNewRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
   '/shop/birthday': typeof ShopBirthdayRoute
@@ -464,6 +498,7 @@ export interface FileRoutesById {
   '/shop/other-occasions': typeof ShopOtherOccasionsRoute
   '/shop/religious': typeof ShopReligiousRoute
   '/shop/wedding': typeof ShopWeddingRoute
+  '/events/': typeof EventsIndexRoute
   '/product/$id/information': typeof ProductIdInformationRoute
   '/product/$id/packages': typeof ProductIdPackagesRoute
   '/product/$id/preview': typeof ProductIdPreviewRoute
@@ -479,6 +514,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/customize'
+    | '/events'
     | '/faq'
     | '/login'
     | '/order-confirmation'
@@ -508,6 +544,8 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
+    | '/events/$slug'
+    | '/events/new'
     | '/product/$id'
     | '/shop/all-cards'
     | '/shop/birthday'
@@ -518,6 +556,7 @@ export interface FileRouteTypes {
     | '/shop/other-occasions'
     | '/shop/religious'
     | '/shop/wedding'
+    | '/events/'
     | '/product/$id/information'
     | '/product/$id/packages'
     | '/product/$id/preview'
@@ -560,6 +599,8 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
+    | '/events/$slug'
+    | '/events/new'
     | '/product/$id'
     | '/shop/all-cards'
     | '/shop/birthday'
@@ -570,6 +611,7 @@ export interface FileRouteTypes {
     | '/shop/other-occasions'
     | '/shop/religious'
     | '/shop/wedding'
+    | '/events'
     | '/product/$id/information'
     | '/product/$id/packages'
     | '/product/$id/preview'
@@ -583,6 +625,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/customize'
+    | '/events'
     | '/faq'
     | '/login'
     | '/order-confirmation'
@@ -612,6 +655,8 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
+    | '/events/$slug'
+    | '/events/new'
     | '/product/$id'
     | '/shop/all-cards'
     | '/shop/birthday'
@@ -622,6 +667,7 @@ export interface FileRouteTypes {
     | '/shop/other-occasions'
     | '/shop/religious'
     | '/shop/wedding'
+    | '/events/'
     | '/product/$id/information'
     | '/product/$id/packages'
     | '/product/$id/preview'
@@ -636,6 +682,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   CustomizeRoute: typeof CustomizeRoute
+  EventsRoute: typeof EventsRouteWithChildren
   FaqRoute: typeof FaqRoute
   LoginRoute: typeof LoginRoute
   OrderConfirmationRoute: typeof OrderConfirmationRoute
@@ -706,6 +753,13 @@ declare module '@tanstack/react-router' {
       path: '/customize'
       fullPath: '/customize'
       preLoaderRoute: typeof CustomizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -911,6 +965,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRevisionsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/events/': {
+      id: '/events/'
+      path: '/'
+      fullPath: '/events/'
+      preLoaderRoute: typeof EventsIndexRouteImport
+      parentRoute: typeof EventsRoute
+    }
+    '/events/$slug': {
+      id: '/events/$slug'
+      path: '/$slug'
+      fullPath: '/events/$slug'
+      preLoaderRoute: typeof EventsSlugRouteImport
+      parentRoute: typeof EventsRoute
+    }
+    '/events/new': {
+      id: '/events/new'
+      path: '/new'
+      fullPath: '/events/new'
+      preLoaderRoute: typeof EventsNewRouteImport
+      parentRoute: typeof EventsRoute
+    }
     '/product/$id': {
       id: '/product/$id'
       path: '/product/$id'
@@ -1058,6 +1133,21 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface EventsRouteChildren {
+  EventsSlugRoute: typeof EventsSlugRoute
+  EventsNewRoute: typeof EventsNewRoute
+  EventsIndexRoute: typeof EventsIndexRoute
+}
+
+const EventsRouteChildren: EventsRouteChildren = {
+  EventsSlugRoute: EventsSlugRoute,
+  EventsNewRoute: EventsNewRoute,
+  EventsIndexRoute: EventsIndexRoute,
+}
+
+const EventsRouteWithChildren =
+  EventsRoute._addFileChildren(EventsRouteChildren)
+
 interface ShopRouteChildren {
   ShopAllCardsRoute: typeof ShopAllCardsRoute
   ShopBirthdayRoute: typeof ShopBirthdayRoute
@@ -1109,6 +1199,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   CustomizeRoute: CustomizeRoute,
+  EventsRoute: EventsRouteWithChildren,
   FaqRoute: FaqRoute,
   LoginRoute: LoginRoute,
   OrderConfirmationRoute: OrderConfirmationRoute,

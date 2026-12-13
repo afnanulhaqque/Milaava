@@ -63,3 +63,13 @@ Create the `invitation-images` Storage bucket and configure its access policies
 in Supabase before enabling customer uploads. Payment integration is deferred
 until a provider is selected; credentials must be stored in `backend/.env`,
 never in source control or browser variables.
+
+### Event pages and RSVPs
+
+Apply `supabase/migrations/20261213000000_event_pages.sql` to the Supabase
+project after setting the frontend's `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY`. Signed-in customers can create events and review their
+RSVP list; guests can open public event links and submit responses without an
+account. RSVP capacity is checked in a database transaction. If Supabase is not
+configured, event setup and RSVPs run as a browser-local preview and links will
+not work on other devices.

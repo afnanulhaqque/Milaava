@@ -25,6 +25,9 @@ describe("App routing", () => {
     "/shop/religious",
     "/shop/family-events",
     "/shop/other-occasions",
+    "/events",
+    "/events/new",
+    "/events/ayesha-hamza-mehndi",
     "/product/royal-mehndi/preview",
     "/product/royal-mehndi/information",
     "/product/royal-mehndi/packages",
@@ -52,5 +55,16 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
+  it.each([
+    ["/events", "/events/"],
+    ["/events/new", "/events/new"],
+    ["/events/ayesha-hamza-mehndi", "/events/$slug"],
+  ])("matches the event flow route %s", (path, routeId) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes(path);
+
+    expect(matches.at(-1)?.routeId).toBe(routeId);
   });
 });
