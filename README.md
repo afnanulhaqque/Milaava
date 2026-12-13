@@ -57,6 +57,10 @@ The frontend requires Node.js and npm. The API requires Python 3.11 or later.
 
    The API health check is available at `http://127.0.0.1:8000/api/health`.
 
+For Vercel Services, run `vercel dev` from the repository root. It starts the
+frontend and FastAPI service together and exposes the API at `/api/*` through
+the shared project domain.
+
 The Supabase browser client is initialized only when its public environment
 variables are present. Never put a Supabase service-role key in the frontend.
 Create the `invitation-images` Storage bucket and configure its access policies
