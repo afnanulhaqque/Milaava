@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, Languages, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { Globe2, Heart, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useLocale } from "@/lib/localization";
 
@@ -68,8 +68,8 @@ export function Header() {
             aria-label={`${t.switchLanguage}: ${locale === "en" ? "English" : "Urdu"}`}
             title={locale === "en" ? "اردو" : "English"}
           >
-            <Languages />
-            <span>{locale === "en" ? "EN" : "UR"}</span>
+            <Globe2 />
+            <span>{locale === "en" ? "EN" : "اردو"}</span>
           </button>
           <Link to="/shop" className="icon-link" aria-label={t.search}>
             <Search />

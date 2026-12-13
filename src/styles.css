@@ -28,6 +28,20 @@ html[dir="rtl"] body {
   font-family: "Noto Nastaliq Urdu", "DM Sans", sans-serif;
 }
 
+html[dir="rtl"] .store-header-inner,
+html[dir="rtl"] .footer-grid,
+html[dir="rtl"] .footer-bottom,
+html[dir="rtl"] .store-nav,
+html[dir="rtl"] .header-tools {
+  direction: ltr;
+}
+
+html[dir="rtl"] .store-nav a,
+html[dir="rtl"] .footer-grid,
+html[dir="rtl"] .footer-bottom {
+  text-align: right;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -1509,6 +1523,41 @@ main {
 .icon-link svg,
 .menu-button svg {
   width: 1.12rem;
+}
+.icon-link.locale-toggle {
+  width: auto;
+  min-width: 4.15rem;
+  height: 2.45rem;
+  grid-template-columns: 1.05rem auto;
+  gap: 0.38rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--background) 88%, var(--card));
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+.icon-link.locale-toggle:hover {
+  border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
+  background: var(--card);
+  transform: translateY(-1px);
+}
+.icon-link.locale-toggle:focus-visible {
+  outline: 3px solid color-mix(in oklch, var(--ring) 45%, transparent);
+  outline-offset: 2px;
+}
+.icon-link.locale-toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke-width: 1.8;
+}
+.icon-link.locale-toggle span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 .menu-button {
   display: none;
@@ -4838,6 +4887,15 @@ main {
     width: min(100% - 2rem, 38rem);
     min-height: 4.5rem;
   }
+  .header-tools {
+    gap: 0.15rem;
+  }
+  .icon-link.locale-toggle {
+    min-width: 3.55rem;
+    grid-template-columns: 1rem auto;
+    gap: 0.25rem;
+    padding-inline: 0.48rem;
+  }
   .store-nav {
     position: absolute;
     top: 4.5rem;
@@ -4860,9 +4918,6 @@ main {
   }
   .menu-button {
     display: grid;
-  }
-  .icon-link:first-child {
-    display: none;
   }
   .hero {
     min-height: auto;
