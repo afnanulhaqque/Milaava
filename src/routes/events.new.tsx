@@ -3,7 +3,12 @@ import { ArrowRight, CalendarDays, ImagePlus, Plus, Trash2 } from "lucide-react"
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { eventCategories } from "@/data/event-categories";
-import { eventPackages, getEventPackage, type EventPackageSlug } from "@/data/event-packages";
+import {
+  canPublishEvent,
+  eventPackages,
+  getEventPackage,
+  type EventPackageSlug,
+} from "@/data/event-packages";
 import { createEvent, type EventFunction } from "@/lib/events";
 import { supabase } from "@/lib/supabase";
 
@@ -60,6 +65,14 @@ function CreateEventPage() {
     const submitter = event.nativeEvent instanceof SubmitEvent ? event.nativeEvent.submitter : null;
     const status =
       submitter instanceof HTMLButtonElement && submitter.value === "draft" ? "draft" : "published";
+    const paymentStatus: "unpaid" | "paid" = "unpaid";
+    if (status === "published" && !canPublishEvent(paymentStatus)) {
+      setError(
+        "Publishing an event requires a paid package. Save as a draft for free or complete payment first.",
+      );
+      setSaving(false);
+      return;
+    }
     const eventStart = new Date(start);
     const eventEnd = new Date(end);
     if (

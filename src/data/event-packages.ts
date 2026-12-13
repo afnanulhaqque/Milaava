@@ -64,6 +64,45 @@ export const eventPackages = [
 
 export type EventPackageSlug = (typeof eventPackages)[number]["slug"];
 
+export const COMMERCIAL_RULES = {
+  eventsPerPackage: 1,
+  allowFreePublishedEvent: false,
+  allowFreeDownloadableInvitations: false,
+  allowPackageUpgradesByDifference: true,
+  allowPaidExtensions: true,
+} as const;
+
+export const EXTENSION_PRICE_PER_30_DAYS_INR = 499;
+
 export function getEventPackage(slug: EventPackageSlug) {
   return eventPackages.find((item) => item.slug === slug) ?? eventPackages[0];
+}
+
+export function calculatePackageUpgradeDifference(
+  currentSlug: EventPackageSlug,
+  targetSlug: EventPackageSlug,
+) {
+  const current = getEventPackage(currentSlug);
+  const target = getEventPackage(targetSlug);
+  const differenceInr = Math.max(0, target.price - current.price);
+  return {
+    valid: target.price > current.price,
+    differenceInr,
+    differenceCents: differenceInr * 100,
+  };
+}
+
+export function calculateExtensionPrice(days: number) {
+  if (days <= 0) return { days: 0, priceInr: 0, priceCents: 0 };
+  const blocks = Math.ceil(days / 30);
+  const priceInr = blocks * EXTENSION_PRICE_PER_30_DAYS_INR;
+  return {
+    days,
+    priceInr,
+    priceCents: priceInr * 100,
+  };
+}
+
+export function canPublishEvent(paymentStatus: "unpaid" | "paid") {
+  return paymentStatus === "paid";
 }
