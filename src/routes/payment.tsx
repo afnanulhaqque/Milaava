@@ -5,7 +5,7 @@ import { StoreLayout } from "@/components/Storefront";
 import { readOrder, updateOrder, type CheckoutOrder } from "@/data/orders";
 
 export const Route = createFileRoute("/payment")({
-  head: () => ({ meta: [{ title: "Payment | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Payment | Milaava" }] }),
   component: PaymentPage,
 });
 

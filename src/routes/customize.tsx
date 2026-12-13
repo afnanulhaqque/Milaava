@@ -5,7 +5,7 @@ import { StoreLayout } from "@/components/Storefront";
 import { listEvents, type EventPage } from "@/lib/events";
 
 export const Route = createFileRoute("/customize")({
-  head: () => ({ meta: [{ title: "Customize Your Invitation | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Customize Your Invitation | Milaava" }] }),
   component: CustomizePage,
 });
 

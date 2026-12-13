@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { StoreLayout } from "@/components/Storefront";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms & Conditions | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Terms & Conditions | Milaava" }] }),
   component: TermsPage,
 });
 

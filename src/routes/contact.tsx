@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [{ title: "Contact Us | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Contact Us | Milaava" }] }),
   component: ContactPage,
 });
 
@@ -20,7 +20,7 @@ function ContactPage() {
     const message = String(form.get("message") ?? "").trim();
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
 
-    window.location.href = `mailto:hello@momentsinmotion.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hello@milaava.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   }
 
@@ -38,10 +38,10 @@ function ContactPage() {
             <h2>WhatsApp</h2>
             <p>Fastest response, Mon-Sat 10am-6pm</p>
           </a>
-          <a href="mailto:hello@momentsinmotion.pk">
+          <a href="mailto:hello@milaava.pk">
             <Mail />
             <h2>Email</h2>
-            <p>hello@momentsinmotion.pk</p>
+            <p>hello@milaava.pk</p>
           </a>
         </div>
         <form className="contact-form" onSubmit={submitContactForm}>

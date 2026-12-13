@@ -5,7 +5,7 @@ import { StoreLayout } from "@/components/Storefront";
 import { getOrderStatus, readOrder, type CheckoutOrder } from "@/data/orders";
 
 export const Route = createFileRoute("/order-success")({
-  head: () => ({ meta: [{ title: "Order Confirmed | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Order Confirmed | Milaava" }] }),
   component: OrderSuccessPage,
 });
 

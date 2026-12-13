@@ -7,7 +7,7 @@ import { createEvent } from "@/lib/events";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/events/new")({
-  head: () => ({ meta: [{ title: "Create an Event | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Create an Event | Milaava" }] }),
   component: CreateEventPage,
 });
 

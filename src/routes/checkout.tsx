@@ -12,7 +12,7 @@ import {
 import { eventCategories } from "@/data/event-categories";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Checkout | Milaava" }] }),
   component: CheckoutPage,
 });
 

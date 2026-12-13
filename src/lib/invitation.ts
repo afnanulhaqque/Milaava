@@ -34,7 +34,7 @@ export function createCalendarFile(event: InvitationEvent) {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Riwaayat Studio//Digital Invitation//EN",
+    "PRODID:-//Milaava//Digital Invitation//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:${crypto.randomUUID()}@riwaayat.studio`,

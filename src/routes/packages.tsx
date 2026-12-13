@@ -4,7 +4,7 @@ import { StoreLayout } from "@/components/Storefront";
 import { packageOfferings } from "@/data/packages";
 
 export const Route = createFileRoute("/packages")({
-  head: () => ({ meta: [{ title: "Packages | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Packages | Milaava" }] }),
   component: PackagesPage,
 });
 

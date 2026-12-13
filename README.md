@@ -1,4 +1,4 @@
-# Moments In Motion Invites
+# Milaava Invites
 
 a website who provide a service of - Digital Wedding cards that scroll and having all the detail of the events - like mehndi function on X/X/20XX date at xyz location with a direct add event details to calender and a google maps location.
 

@@ -15,7 +15,7 @@ import { countConfirmedGuests, getEvent, submitRsvp, type EventPage } from "@/li
 import { createGoogleMapsUrl } from "@/lib/invitation";
 
 export const Route = createFileRoute("/events/$slug")({
-  head: () => ({ meta: [{ title: "Event | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Event | Milaava" }] }),
   component: EventPageView,
 });
 

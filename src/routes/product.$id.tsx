@@ -8,7 +8,7 @@ import { readList, writeList } from "@/data/store";
 import { SampleCard } from "@/components/SampleCard";
 
 export const Route = createFileRoute("/product/$id")({
-  head: () => ({ meta: [{ title: "Card Details | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Card Details | Milaava" }] }),
   component: ProductPage,
 });
 

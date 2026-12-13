@@ -130,7 +130,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
           <div className="admin-brand">
             <div>M</div>
             <span>
-              <strong>Moments In Motion</strong>
+              <strong>Milaava</strong>
               <small>Studio Admin</small>
             </span>
           </div>
@@ -911,11 +911,11 @@ function SettingsModule() {
       <div className="settings-grid">
         <label>
           Store name
-          <input defaultValue="Moments In Motion" />
+          <input defaultValue="Milaava" />
         </label>
         <label>
           Support email
-          <input type="email" defaultValue="hello@momentsinmotion.pk" />
+          <input type="email" defaultValue="hello@milaava.pk" />
         </label>
         <label>
           WhatsApp number

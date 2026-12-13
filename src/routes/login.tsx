@@ -6,7 +6,7 @@ import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { useAccount, writeFallbackAccount } from "@/lib/account";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Login or Sign Up | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Login or Sign Up | Milaava" }] }),
   component: LoginPage,
 });
 
@@ -70,7 +70,7 @@ function LoginPage() {
           <p className="auth-intro">
             {mode === "login"
               ? "Sign in to review orders and keep your invitation details close."
-              : "Join Moments In Motion to save designs and manage your orders."}
+              : "Join Milaava to save designs and manage your orders."}
           </p>
           <div className="auth-tabs" role="tablist" aria-label="Account form">
             <button

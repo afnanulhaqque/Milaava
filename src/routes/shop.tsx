@@ -11,7 +11,7 @@ export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>) => ({
     category: typeof search.category === "string" ? search.category : "All",
   }),
-  head: () => ({ meta: [{ title: "Card Gallery | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Card Gallery | Milaava" }] }),
   component: ShopPage,
 });
 

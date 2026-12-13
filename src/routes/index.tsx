@@ -50,7 +50,7 @@ const categoryIcons: Record<string, LucideIcon> = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Moments In Motion | Invitation Cards" },
+      { title: "Milaava | Invitation Cards" },
       {
         name: "description",
         content: "Beautiful invitation cards for weddings and every special occasion.",
@@ -66,7 +66,7 @@ function HomePage() {
       <section className="hero page-width">
         <div className="hero-copy">
           <p className="hero-kicker">
-            <span /> HANDCRAFTED DIGITAL INVITATIONS
+            <span /> BRING EVERYONE TOGETHER
           </p>
           <h1>
             Make Every <em>Occasion</em> Special

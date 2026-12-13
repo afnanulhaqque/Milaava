@@ -28,7 +28,7 @@ import {
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/account")({
-  head: () => ({ meta: [{ title: "My Account | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "My Account | Milaava" }] }),
   component: AccountPage,
 });
 
@@ -408,11 +408,11 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                       <p>Mon-Sat, 10am-6pm</p>
                     </div>
                   </a>
-                  <a href="mailto:hello@momentsinmotion.pk">
+                  <a href="mailto:hello@milaava.pk">
                     <Mail />
                     <div>
                       <strong>Email us</strong>
-                      <p>hello@momentsinmotion.pk</p>
+                      <p>hello@milaava.pk</p>
                     </div>
                   </a>
                   <Link to="/orders">

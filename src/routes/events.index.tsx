@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { countConfirmedGuests, listEvents, type EventPage } from "@/lib/events";
 
 export const Route = createFileRoute("/events/")({
-  head: () => ({ meta: [{ title: "My Events | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "My Events | Milaava" }] }),
   component: EventsPage,
 });
 

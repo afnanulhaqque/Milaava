@@ -51,7 +51,7 @@ const ORDER_PROGRESS: OrderStatus[] = [
 ];
 
 export const Route = createFileRoute("/track-order")({
-  head: () => ({ meta: [{ title: "Track Your Order | Moments In Motion" }] }),
+  head: () => ({ meta: [{ title: "Track Your Order | Milaava" }] }),
   component: TrackOrderPage,
 });
 
@@ -177,7 +177,7 @@ function TrackOrderPage() {
                           src={order.preview.url}
                           alt={`Watermarked preview version ${order.preview.version}`}
                         />
-                        <span className="preview-watermark">MOMENTS IN MOTION · PREVIEW</span>
+                        <span className="preview-watermark">MILAAVA · PREVIEW</span>
                       </div>
                       {order.notificationSentAt && (
                         <p className="approval-notice">

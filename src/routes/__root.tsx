@@ -79,13 +79,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Riwaayat Studio | Digital Invitations" },
+      { title: "Milaava | Bring Everyone Together" },
       {
         name: "description",
-        content: "Thoughtful digital invitations for weddings and life's celebrations.",
+        content: "Beautiful digital invitations that bring everyone together.",
       },
-      { name: "author", content: "Riwaayat Studio" },
-      { property: "og:title", content: "Riwaayat Studio | Digital Invitations" },
+      { name: "author", content: "Milaava" },
+      { property: "og:title", content: "Milaava | Bring Everyone Together" },
       {
         property: "og:description",
         content: "Make a beautiful, scrollable invitation for every reason to gather.",

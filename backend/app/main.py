@@ -12,7 +12,7 @@ def get_cors_origins() -> list[str]:
     return [origin.strip() for origin in configured_origins.split(",") if origin.strip()]
 
 
-app = FastAPI(title="Moments In Motion API", version="0.1.0")
+app = FastAPI(title="Milaava API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
