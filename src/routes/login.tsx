@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
+import { useAccount, writeFallbackAccount } from "@/lib/account";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Login or Sign Up | Moments In Motion" }] }),
@@ -15,6 +16,13 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+  const { account, loading: checkingSession } = useAccount();
+
+  useEffect(() => {
+    if (!checkingSession && account) {
+      void navigate({ to: "/account" });
+    }
+  }, [account, checkingSession, navigate]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,10 +51,7 @@ function LoginPage() {
           await navigate({ to: "/account" });
         }
       } else {
-        localStorage.setItem(
-          "mim-account",
-          JSON.stringify({ name: name || email.split("@")[0], email }),
-        );
+        writeFallbackAccount({ name: name || email.split("@")[0], email });
         await navigate({ to: "/account" });
       }
     } catch (error) {
@@ -125,8 +130,12 @@ function LoginPage() {
                 </button>
               </span>
             </label>
-            {message && <p className="auth-message" role="alert">{message}</p>}
-            <button type="submit" className="primary-button" disabled={loading}>
+            {message && (
+              <p className="auth-message" role="alert">
+                {message}
+              </p>
+            )}
+            <button type="submit" className="primary-button" disabled={loading || checkingSession}>
               {loading ? "Please wait..." : mode === "login" ? "Login" : "Create account"}
             </button>
           </form>

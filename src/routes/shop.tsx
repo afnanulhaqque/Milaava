@@ -5,6 +5,7 @@ import { StoreLayout } from "@/components/Storefront";
 import { eventCategories } from "@/data/event-categories";
 import { products, type ProductFormat } from "@/data/products";
 import { readList, writeList } from "@/data/store";
+import { SampleCard } from "@/components/SampleCard";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -18,6 +19,15 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
   const { category } = Route.useSearch();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(category === "All" ? initialCategory : category);
+  const [expandedCategory, setExpandedCategory] = useState(
+    () =>
+      eventCategories.find(
+        (item) =>
+          item.name === (category === "All" ? initialCategory : category) ||
+          item.events.includes(category === "All" ? initialCategory : category),
+      )?.name ?? null,
+  );
+  const expandedCategoryData = eventCategories.find((item) => item.name === expandedCategory);
   const [filters, setFilters] = useState({
     style: "All",
     color: "All",
@@ -28,11 +38,6 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
     maxPrice: "",
   });
   const [wishlist, setWishlist] = useState<string[]>(() => readList("mim-wishlist"));
-  const categories = [
-    "All",
-    ...eventCategories.map((category) => category.name),
-    ...eventCategories.flatMap((category) => category.events),
-  ];
   const options = (values: string[]) => [...new Set(values)].sort();
   const styles = options(products.map((product) => product.style));
   const colors = options(products.map((product) => product.color));
@@ -43,7 +48,13 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
     () =>
       products.filter(
         (p) =>
-          (active === "All" || p.category === active) &&
+          (active === "All" ||
+            p.category === active ||
+            eventCategories.some(
+              (category) =>
+                category.name === active &&
+                (p.category === category.name || category.events.includes(p.category)),
+            )) &&
           (filters.style === "All" || p.style === filters.style) &&
           (filters.color === "All" || p.color === filters.color) &&
           (filters.language === "All" || p.language === filters.language) &&
@@ -85,30 +96,67 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
       </section>
       <section className="shop-section page-width">
         <div className="shop-toolbar">
-          <div className="shop-event-filter">
+          <div className="shop-toolbar-heading">
             <span className="filter-label">Event type</span>
+            <label className="shop-search">
+              <Search />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search designs"
+              />
+            </label>
+          </div>
+          <div className="shop-event-filter">
             <div className="filter-tabs" role="group" aria-label="Filter by event type">
-              {categories.map((item) => (
+              <button
+                type="button"
+                className={active === "All" ? "active" : ""}
+                aria-pressed={active === "All"}
+                onClick={() => {
+                  setActive("All");
+                  setExpandedCategory(null);
+                }}
+              >
+                All occasions
+              </button>
+              {eventCategories.map((category) => (
                 <button
-                  key={item}
+                  key={category.name}
                   type="button"
-                  className={active === item ? "active" : ""}
-                  aria-pressed={active === item}
-                  onClick={() => setActive(item)}
+                  className={active === category.name ? "active" : ""}
+                  aria-pressed={active === category.name}
+                  aria-expanded={expandedCategory === category.name}
+                  onClick={() => {
+                    setActive(category.name);
+                    setExpandedCategory((current) =>
+                      current === category.name ? null : category.name,
+                    );
+                  }}
                 >
-                  {item}
+                  {category.name}
                 </button>
               ))}
             </div>
+            {expandedCategoryData && (
+              <div className="filter-subcategory-panel">
+                <span>{expandedCategoryData.name} occasions</span>
+                <div className="filter-category-options">
+                  {expandedCategoryData.events.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      className={active === item ? "active" : ""}
+                      aria-pressed={active === item}
+                      onClick={() => setActive(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-          <label className="shop-search">
-            <Search />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search designs"
-            />
-          </label>
         </div>
         <div className="shop-filters" role="group" aria-label="Card filters">
           <label className="shop-filter">
@@ -217,11 +265,7 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
                   aria-label={`View ${product.name} card`}
                 >
                   {product.badge && <span className="product-badge">{product.badge}</span>}
-                  <div className="card-preview">
-                    <span>WITH LOVE</span>
-                    <strong>{product.category}</strong>
-                    <i />
-                  </div>
+                  <SampleCard product={product} />
                 </Link>
                 <div className="product-meta">
                   <div>

@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Baby,
   CakeSlice,
-  Check,
   CheckCircle2,
   CreditCard,
   Flag,
@@ -25,12 +24,11 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { eventCategories } from "@/data/event-categories";
-import { packageOfferings } from "@/data/packages";
 import { products } from "@/data/products";
 import inviteCover from "@/assets/riwaayat-cover.png.asset.json";
+import { SampleCard } from "@/components/SampleCard";
 
 const categoryIcons: Record<string, LucideIcon> = {
   sparkles: Sparkles,
@@ -63,26 +61,6 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const [activeCategoryName, setActiveCategoryName] = useState(eventCategories[0]?.name ?? "");
-  const [selectedEvent, setSelectedEvent] = useState("");
-  const activeCategory =
-    eventCategories.find((category) => category.name === activeCategoryName) ?? eventCategories[0];
-  const eventTotal = eventCategories.reduce((total, category) => total + category.events.length, 0);
-  const categories = [
-    ["Wedding", "01"],
-    ["Nikkah", "02"],
-    ["Mehndi", "03"],
-    ["Birthday", "04"],
-    ["Engagement", "05"],
-  ];
-  const extras = [
-    ["Additional revision", "200"],
-    ["Animated invitation", "500"],
-    ["Urdu typography", "300"],
-    ["Custom illustration", "500"],
-    ["Urgent delivery", "500"],
-    ["Printed card order", "Custom quotation"],
-  ];
   return (
     <StoreLayout>
       <section className="hero page-width">
@@ -133,80 +111,27 @@ function HomePage() {
           </Link>
         </div>
         <div className="category-cards">
-          {categories.map(([name, number]) => (
-            <Link
-              key={name}
-              to="/shop"
-              search={{ category: name }}
-              className={`category-card category-${name.toLowerCase()}`}
-            >
-              <span className="category-number">{number}</span>
-              <div>
-                <h3>{name}</h3>
-                <p>
-                  Explore designs <ArrowRight />
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+          {eventCategories.map((category, index) => {
+            const Icon = categoryIcons[category.icon] ?? Sparkles;
 
-      <section className="events-section">
-        <div className="page-width">
-          <div className="section-title events-heading">
-            <div>
-              <p>EVERY SPECIAL MOMENT</p>
-              <h2>Explore Events</h2>
-            </div>
-            <p className="events-total">
-              <span>{eventTotal}</span> invitation occasions
-            </p>
-          </div>
-          <div className="category-grid" aria-label="Event categories">
-            {eventCategories.map((category) => {
-              const Icon = categoryIcons[category.icon] ?? Sparkles;
-              const isActive = category.name === activeCategory?.name;
-
-              return (
-                <button
-                  key={category.name}
-                  type="button"
-                  className={`category-option${isActive ? " is-active" : ""}`}
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    setActiveCategoryName(category.name);
-                    setSelectedEvent("");
-                  }}
-                >
-                  <Icon />
-                  <span>{category.name}</span>
-                  <span className="category-count">{category.events.length}</span>
-                </button>
-              );
-            })}
-          </div>
-          {activeCategory && (
-            <div className="event-listing">
-              <div className="event-listing-heading">
-                <h3>{activeCategory.name}</h3>
-                <span>{activeCategory.events.length} events</span>
-              </div>
-              <div className="event-chip-list">
-                {activeCategory.events.map((eventName) => (
-                  <button
-                    key={eventName}
-                    type="button"
-                    className={`event-chip${selectedEvent === eventName ? " event-chip-selected" : ""}`}
-                    aria-pressed={selectedEvent === eventName}
-                    onClick={() => setSelectedEvent(eventName)}
-                  >
-                    {eventName}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+            return (
+              <Link
+                key={category.name}
+                to="/shop"
+                search={{ category: category.name }}
+                className={`category-card category-${category.name.toLowerCase().replaceAll(" ", "-")}`}
+              >
+                <span className="category-number">{String(index + 1).padStart(2, "0")}</span>
+                <Icon className="category-card-icon" />
+                <div>
+                  <h3>{category.name}</h3>
+                  <p>
+                    {category.events.length} events <ArrowRight />
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -251,66 +176,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="packages-section" id="packages">
-        <div className="page-width">
-          <div className="section-title centered">
-            <div>
-              <p>SIMPLE, FLEXIBLE PRICING</p>
-              <h2>Choose Your Package</h2>
-            </div>
-          </div>
-          <div className="package-grid">
-            {packageOfferings.map((item) => (
-              <article
-                className={`package-card${item.featured ? " featured" : ""}`}
-                key={item.name}
-              >
-                {item.featured && <span className="package-ribbon">Most popular</span>}
-                <div className="package-heading">
-                  <p>{item.description}</p>
-                  <h3>{item.name}</h3>
-                  <div className="package-price">
-                    <span>Rs.</span>
-                    <strong>{item.price.toLocaleString("en-IN")}</strong>
-                  </div>
-                </div>
-                <ul>
-                  {item.features.map((feature) => (
-                    <li key={feature}>
-                      <Check />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/customize"
-                  className={item.featured ? "primary-button" : "outline-button"}
-                >
-                  Choose {item.name} <ArrowRight />
-                </Link>
-              </article>
-            ))}
-          </div>
-
-          <div className="extras-panel">
-            <div className="extras-heading">
-              <p>MAKE IT YOURS</p>
-              <h3>Additional Paid Services</h3>
-              <span>You can also add these separately</span>
-            </div>
-            <div className="extras-grid">
-              {extras.map(([name, price]) => (
-                <div className="extra-item" key={name}>
-                  <span>{name}</span>
-                  <strong>{price === "Custom quotation" ? price : `PKR ${price}`}</strong>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="custom-banner page-width">
+      <section className="custom-banner">
         <div>
           <p>CUSTOM DESIGN SERVICE</p>
           <h2>
@@ -448,11 +314,7 @@ function ProductCard({ product }: { product: (typeof products)[number] }) {
         style={{ background: `linear-gradient(145deg, ${product.palette}, ${product.accent})` }}
       >
         {product.badge && <span className="product-badge">{product.badge}</span>}
-        <div className="card-preview">
-          <span>WITH LOVE</span>
-          <strong>{product.category}</strong>
-          <i />
-        </div>
+        <SampleCard product={product} />
       </Link>
       <div className="product-meta">
         <div>

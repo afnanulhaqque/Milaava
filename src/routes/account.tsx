@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Bell,
   CheckCircle2,
@@ -15,10 +15,17 @@ import {
   ShoppingBag,
   UserRound,
 } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { readList } from "@/data/store";
 import { getOrderStatus, readOrder } from "@/data/orders";
+import {
+  clearFallbackAccount,
+  useAccount,
+  writeFallbackAccount,
+  type AccountProfile,
+} from "@/lib/account";
+import { getSupabaseClient, supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [{ title: "My Account | Moments In Motion" }] }),
@@ -26,45 +33,98 @@ export const Route = createFileRoute("/account")({
 });
 
 export function AccountPage({ initialSection = "Overview" }: { initialSection?: string }) {
-  const [activeSection, setActiveSection] = useState(initialSection);
   const [profileSaved, setProfileSaved] = useState(false);
-  const account =
-    typeof window === "undefined"
-      ? null
-      : (() => {
-          try {
-            return JSON.parse(localStorage.getItem("mim-account") ?? "null") as {
-              name?: string;
-              email?: string;
-            } | null;
-          } catch {
-            return null;
-          }
-        })();
+  const [profileError, setProfileError] = useState("");
+  const [logoutError, setLogoutError] = useState("");
+  const { account, loading, refresh } = useAccount();
+  const navigate = useNavigate();
   const wishlistCount = readList("mim-wishlist").length;
   const latestOrder = readOrder();
 
-  const sections = [
-    { label: "Overview", icon: LayoutDashboard },
-    { label: "My Orders", icon: ShoppingBag },
-    { label: "Active Orders", icon: PackageSearch },
-    { label: "Pending Approval", icon: Clock3 },
-    { label: "Completed Orders", icon: CheckCircle2 },
-    { label: "My Downloads", icon: Download },
-    { label: "Wishlist", icon: Heart },
-    { label: "My Profile", icon: UserRound },
-    { label: "Support", icon: LifeBuoy },
+  useEffect(() => {
+    if (!loading && !account) {
+      void navigate({ to: "/login" });
+    }
+  }, [account, loading, navigate]);
+
+  const sections: Array<{
+    label: string;
+    icon: typeof LayoutDashboard;
+    to:
+      | "/account"
+      | "/account/orders"
+      | "/account/active-orders"
+      | "/account/pending-approvals"
+      | "/account/completed-orders"
+      | "/account/downloads"
+      | "/account/wishlist"
+      | "/account/profile"
+      | "/account/support";
+  }> = [
+    { label: "Overview", icon: LayoutDashboard, to: "/account" },
+    { label: "My Orders", icon: ShoppingBag, to: "/account/orders" },
+    { label: "Active Orders", icon: PackageSearch, to: "/account/active-orders" },
+    { label: "Pending Approval", icon: Clock3, to: "/account/pending-approvals" },
+    { label: "Completed Orders", icon: CheckCircle2, to: "/account/completed-orders" },
+    { label: "My Downloads", icon: Download, to: "/account/downloads" },
+    { label: "Wishlist", icon: Heart, to: "/account/wishlist" },
+    { label: "My Profile", icon: UserRound, to: "/account/profile" },
+    { label: "Support", icon: LifeBuoy, to: "/account/support" },
   ];
 
-  function saveProfile(event: FormEvent<HTMLFormElement>) {
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setProfileSaved(false);
+    setProfileError("");
     const form = new FormData(event.currentTarget);
-    const nextAccount = {
+    const nextAccount: AccountProfile = {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
+      phone: String(form.get("phone") ?? ""),
     };
-    localStorage.setItem("mim-account", JSON.stringify(nextAccount));
-    setProfileSaved(true);
+
+    try {
+      if (supabase) {
+        const { error } = await getSupabaseClient().auth.updateUser({
+          data: { full_name: nextAccount.name, phone: nextAccount.phone },
+        });
+        if (error) throw error;
+      } else {
+        writeFallbackAccount(nextAccount);
+      }
+
+      refresh(nextAccount);
+      setProfileSaved(true);
+    } catch (error) {
+      setProfileError(
+        error instanceof Error ? error.message : "Your profile could not be updated.",
+      );
+    }
+  }
+
+  async function logout() {
+    setLogoutError("");
+    try {
+      if (supabase) {
+        const { error } = await getSupabaseClient().auth.signOut();
+        if (error) throw error;
+      } else {
+        clearFallbackAccount();
+      }
+      await navigate({ to: "/login" });
+    } catch (error) {
+      setLogoutError(error instanceof Error ? error.message : "We could not sign you out.");
+    }
+  }
+
+  if (loading || !account) {
+    return (
+      <StoreLayout>
+        <section className="page-width account-page" aria-busy="true">
+          <p>Loading your account...</p>
+        </section>
+      </StoreLayout>
+    );
   }
 
   return (
@@ -93,26 +153,26 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
               </div>
             </div>
             <nav className="dashboard-nav" aria-label="Customer dashboard">
-              {sections.map(({ label, icon: Icon }) => (
-                <button
-                  type="button"
-                  key={label}
-                  className={activeSection === label ? "active" : ""}
-                  onClick={() => setActiveSection(label)}
-                >
+              {sections.map(({ label, icon: Icon, to }) => (
+                <Link key={label} to={to} className={initialSection === label ? "active" : ""}>
                   <Icon />
                   <span>{label}</span>
                   {label === "Wishlist" && wishlistCount > 0 && <b>{wishlistCount}</b>}
-                </button>
+                </Link>
               ))}
             </nav>
-            <Link to="/login" className="dashboard-login">
-              Login / Sign up
-            </Link>
+            <button type="button" className="dashboard-login" onClick={() => void logout()}>
+              Sign out
+            </button>
+            {logoutError && (
+              <p className="dashboard-error" role="alert">
+                {logoutError}
+              </p>
+            )}
           </aside>
 
           <div className="dashboard-content">
-            {activeSection === "Overview" && (
+            {initialSection === "Overview" && (
               <>
                 <div className="dashboard-title">
                   <div>
@@ -124,7 +184,7 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                   </Link>
                 </div>
                 <div className="dashboard-stats">
-                  <button type="button" onClick={() => setActiveSection("My Orders")}>
+                  <Link to="/account/orders">
                     <span>
                       <ShoppingBag />
                     </span>
@@ -132,8 +192,8 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                       <strong>1</strong>
                       <p>My Orders</p>
                     </div>
-                  </button>
-                  <button type="button" onClick={() => setActiveSection("Active Orders")}>
+                  </Link>
+                  <Link to="/account/active-orders">
                     <span>
                       <PackageSearch />
                     </span>
@@ -141,8 +201,8 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                       <strong>1</strong>
                       <p>Active Orders</p>
                     </div>
-                  </button>
-                  <button type="button" onClick={() => setActiveSection("Pending Approval")}>
+                  </Link>
+                  <Link to="/account/pending-approvals">
                     <span>
                       <Clock3 />
                     </span>
@@ -150,8 +210,8 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                       <strong>1</strong>
                       <p>Pending Approval</p>
                     </div>
-                  </button>
-                  <button type="button" onClick={() => setActiveSection("Wishlist")}>
+                  </Link>
+                  <Link to="/account/wishlist">
                     <span>
                       <Heart />
                     </span>
@@ -159,7 +219,7 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                       <strong>{wishlistCount}</strong>
                       <p>Wishlist</p>
                     </div>
-                  </button>
+                  </Link>
                 </div>
                 <div className="dashboard-order-card">
                   <div className="dashboard-order-head">
@@ -208,29 +268,29 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
               </>
             )}
 
-            {activeSection === "My Orders" && (
+            {initialSection === "My Orders" && (
               <OrderSection title="My Orders" emptyText="All purchased invitations appear here." />
             )}
-            {activeSection === "Active Orders" && (
+            {initialSection === "Active Orders" && (
               <OrderSection
                 title="Active Orders"
                 emptyText="Orders currently being designed appear here."
               />
             )}
-            {activeSection === "Pending Approval" && (
+            {initialSection === "Pending Approval" && (
               <OrderSection
                 title="Pending Approval"
                 emptyText="Previews waiting for your approval appear here."
               />
             )}
-            {activeSection === "Completed Orders" && (
+            {initialSection === "Completed Orders" && (
               <OrderSection
                 title="Completed Orders"
                 emptyText="Finished orders will appear here."
               />
             )}
 
-            {activeSection === "My Downloads" && (
+            {initialSection === "My Downloads" && (
               <DashboardPanel title="My Downloads" kicker="PURCHASED CARD FILES">
                 {latestOrder?.format !== "Printed" ? (
                   <div className="download-delivery">
@@ -280,7 +340,7 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
               </DashboardPanel>
             )}
 
-            {activeSection === "Wishlist" && (
+            {initialSection === "Wishlist" && (
               <DashboardPanel title="Wishlist" kicker="SAVED DESIGNS">
                 <div className="dashboard-empty">
                   <Heart />
@@ -301,7 +361,7 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
               </DashboardPanel>
             )}
 
-            {activeSection === "My Profile" && (
+            {initialSection === "My Profile" && (
               <DashboardPanel title="My Profile" kicker="PERSONAL INFORMATION">
                 <form className="profile-form" onSubmit={saveProfile}>
                   <label>
@@ -314,7 +374,12 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                   </label>
                   <label>
                     Phone number
-                    <input name="phone" type="tel" placeholder="03XX XXX XXXX" />
+                    <input
+                      name="phone"
+                      type="tel"
+                      defaultValue={account.phone || ""}
+                      placeholder="03XX XXX XXXX"
+                    />
                   </label>
                   <button type="submit" className="primary-button">
                     Save changes
@@ -324,11 +389,16 @@ export function AccountPage({ initialSection = "Overview" }: { initialSection?: 
                       Your profile has been updated.
                     </p>
                   )}
+                  {profileError && (
+                    <p className="auth-message" role="alert">
+                      {profileError}
+                    </p>
+                  )}
                 </form>
               </DashboardPanel>
             )}
 
-            {activeSection === "Support" && (
+            {initialSection === "Support" && (
               <DashboardPanel title="Customer Support" kicker="CONTACT AND ORDER ASSISTANCE">
                 <div className="support-options">
                   <a href="https://wa.me/923001234567" target="_blank" rel="noreferrer">

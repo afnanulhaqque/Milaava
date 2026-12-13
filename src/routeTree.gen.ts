@@ -14,7 +14,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CartRouteImport } from './routes/cart'
-import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomizeRouteImport } from './routes/customize'
@@ -29,10 +28,13 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrackOrderRouteImport } from './routes/track-order'
 import { Route as WishlistRouteImport } from './routes/wishlist'
+import { Route as AccountActiveOrdersRouteImport } from './routes/account.active-orders'
+import { Route as AccountCompletedOrdersRouteImport } from './routes/account.completed-orders'
 import { Route as AccountDownloadsRouteImport } from './routes/account.downloads'
 import { Route as AccountOrdersRouteImport } from './routes/account.orders'
 import { Route as AccountPendingApprovalsRouteImport } from './routes/account.pending-approvals'
 import { Route as AccountProfileRouteImport } from './routes/account.profile'
+import { Route as AccountSupportRouteImport } from './routes/account.support'
 import { Route as AccountWishlistRouteImport } from './routes/account.wishlist'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
@@ -81,11 +83,6 @@ const AdminRoute = AdminRouteImport.update({
 const CartRoute = CartRouteImport.update({
   id: '/cart',
   path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CategoriesRoute = CategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -158,6 +155,16 @@ const WishlistRoute = WishlistRouteImport.update({
   path: '/wishlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountActiveOrdersRoute = AccountActiveOrdersRouteImport.update({
+  id: '/active-orders',
+  path: '/active-orders',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountCompletedOrdersRoute = AccountCompletedOrdersRouteImport.update({
+  id: '/completed-orders',
+  path: '/completed-orders',
+  getParentRoute: () => AccountRoute,
+} as any)
 const AccountDownloadsRoute = AccountDownloadsRouteImport.update({
   id: '/downloads',
   path: '/downloads',
@@ -176,6 +183,11 @@ const AccountPendingApprovalsRoute = AccountPendingApprovalsRouteImport.update({
 const AccountProfileRoute = AccountProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountSupportRoute = AccountSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
   getParentRoute: () => AccountRoute,
 } as any)
 const AccountWishlistRoute = AccountWishlistRouteImport.update({
@@ -305,7 +317,6 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
-  '/categories': typeof CategoriesRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
@@ -320,10 +331,13 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
+  '/account/active-orders': typeof AccountActiveOrdersRoute
+  '/account/completed-orders': typeof AccountCompletedOrdersRoute
   '/account/downloads': typeof AccountDownloadsRoute
   '/account/orders': typeof AccountOrdersRoute
   '/account/pending-approvals': typeof AccountPendingApprovalsRoute
   '/account/profile': typeof AccountProfileRoute
+  '/account/support': typeof AccountSupportRoute
   '/account/wishlist': typeof AccountWishlistRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/customers': typeof AdminCustomersRoute
@@ -355,7 +369,6 @@ export interface FileRoutesByTo {
   '/account': typeof AccountRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
-  '/categories': typeof CategoriesRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
@@ -370,10 +383,13 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
+  '/account/active-orders': typeof AccountActiveOrdersRoute
+  '/account/completed-orders': typeof AccountCompletedOrdersRoute
   '/account/downloads': typeof AccountDownloadsRoute
   '/account/orders': typeof AccountOrdersRoute
   '/account/pending-approvals': typeof AccountPendingApprovalsRoute
   '/account/profile': typeof AccountProfileRoute
+  '/account/support': typeof AccountSupportRoute
   '/account/wishlist': typeof AccountWishlistRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/customers': typeof AdminCustomersRoute
@@ -406,7 +422,6 @@ export interface FileRoutesById {
   '/account': typeof AccountRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
-  '/categories': typeof CategoriesRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
@@ -421,10 +436,13 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
+  '/account/active-orders': typeof AccountActiveOrdersRoute
+  '/account/completed-orders': typeof AccountCompletedOrdersRoute
   '/account/downloads': typeof AccountDownloadsRoute
   '/account/orders': typeof AccountOrdersRoute
   '/account/pending-approvals': typeof AccountPendingApprovalsRoute
   '/account/profile': typeof AccountProfileRoute
+  '/account/support': typeof AccountSupportRoute
   '/account/wishlist': typeof AccountWishlistRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/customers': typeof AdminCustomersRoute
@@ -458,7 +476,6 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/cart'
-    | '/categories'
     | '/checkout'
     | '/contact'
     | '/customize'
@@ -473,10 +490,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/track-order'
     | '/wishlist'
+    | '/account/active-orders'
+    | '/account/completed-orders'
     | '/account/downloads'
     | '/account/orders'
     | '/account/pending-approvals'
     | '/account/profile'
+    | '/account/support'
     | '/account/wishlist'
     | '/admin/categories'
     | '/admin/customers'
@@ -508,7 +528,6 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/cart'
-    | '/categories'
     | '/checkout'
     | '/contact'
     | '/customize'
@@ -523,10 +542,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/track-order'
     | '/wishlist'
+    | '/account/active-orders'
+    | '/account/completed-orders'
     | '/account/downloads'
     | '/account/orders'
     | '/account/pending-approvals'
     | '/account/profile'
+    | '/account/support'
     | '/account/wishlist'
     | '/admin/categories'
     | '/admin/customers'
@@ -558,7 +580,6 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/cart'
-    | '/categories'
     | '/checkout'
     | '/contact'
     | '/customize'
@@ -573,10 +594,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/track-order'
     | '/wishlist'
+    | '/account/active-orders'
+    | '/account/completed-orders'
     | '/account/downloads'
     | '/account/orders'
     | '/account/pending-approvals'
     | '/account/profile'
+    | '/account/support'
     | '/account/wishlist'
     | '/admin/categories'
     | '/admin/customers'
@@ -609,7 +633,6 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   CartRoute: typeof CartRoute
-  CategoriesRoute: typeof CategoriesRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   CustomizeRoute: typeof CustomizeRoute
@@ -662,13 +685,6 @@ declare module '@tanstack/react-router' {
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/categories': {
-      id: '/categories'
-      path: '/categories'
-      fullPath: '/categories'
-      preLoaderRoute: typeof CategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -769,6 +785,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WishlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/active-orders': {
+      id: '/account/active-orders'
+      path: '/active-orders'
+      fullPath: '/account/active-orders'
+      preLoaderRoute: typeof AccountActiveOrdersRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/completed-orders': {
+      id: '/account/completed-orders'
+      path: '/completed-orders'
+      fullPath: '/account/completed-orders'
+      preLoaderRoute: typeof AccountCompletedOrdersRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/account/downloads': {
       id: '/account/downloads'
       path: '/downloads'
@@ -795,6 +825,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/account/profile'
       preLoaderRoute: typeof AccountProfileRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/support': {
+      id: '/account/support'
+      path: '/support'
+      fullPath: '/account/support'
+      preLoaderRoute: typeof AccountSupportRouteImport
       parentRoute: typeof AccountRoute
     }
     '/account/wishlist': {
@@ -969,18 +1006,24 @@ declare module '@tanstack/react-router' {
 }
 
 interface AccountRouteChildren {
+  AccountActiveOrdersRoute: typeof AccountActiveOrdersRoute
+  AccountCompletedOrdersRoute: typeof AccountCompletedOrdersRoute
   AccountDownloadsRoute: typeof AccountDownloadsRoute
   AccountOrdersRoute: typeof AccountOrdersRoute
   AccountPendingApprovalsRoute: typeof AccountPendingApprovalsRoute
   AccountProfileRoute: typeof AccountProfileRoute
+  AccountSupportRoute: typeof AccountSupportRoute
   AccountWishlistRoute: typeof AccountWishlistRoute
 }
 
 const AccountRouteChildren: AccountRouteChildren = {
+  AccountActiveOrdersRoute: AccountActiveOrdersRoute,
+  AccountCompletedOrdersRoute: AccountCompletedOrdersRoute,
   AccountDownloadsRoute: AccountDownloadsRoute,
   AccountOrdersRoute: AccountOrdersRoute,
   AccountPendingApprovalsRoute: AccountPendingApprovalsRoute,
   AccountProfileRoute: AccountProfileRoute,
+  AccountSupportRoute: AccountSupportRoute,
   AccountWishlistRoute: AccountWishlistRoute,
 }
 
@@ -1063,7 +1106,6 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   CartRoute: CartRoute,
-  CategoriesRoute: CategoriesRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   CustomizeRoute: CustomizeRoute,

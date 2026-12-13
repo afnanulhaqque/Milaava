@@ -5,6 +5,7 @@ import { StoreLayout } from "@/components/Storefront";
 import { packageOfferings } from "@/data/packages";
 import { products } from "@/data/products";
 import { readList, writeList } from "@/data/store";
+import { SampleCard } from "@/components/SampleCard";
 
 export const Route = createFileRoute("/product/$id")({
   head: () => ({ meta: [{ title: "Card Details | Moments In Motion" }] }),
@@ -72,12 +73,11 @@ export function ProductPage() {
             >
               {product.badge && <span className="detail-badge">{product.badge}</span>}
               <span className="preview-view-label">{previews[preview].label} view</span>
-              <div className="detail-card">
-                <span>{preview === 2 ? "WITH LOVE" : "YOU'RE INVITED"}</span>
-                <strong>{product.category}</strong>
-                <i />
-                <p>{preview === 1 ? "Sunday · 5:30 PM" : "A Day to Celebrate"}</p>
-              </div>
+              <SampleCard
+                product={product}
+                variant="detail"
+                view={preview === 0 ? "front" : preview === 1 ? "details" : "back"}
+              />
             </div>
             <div className="preview-thumbnails" aria-label="Preview images">
               {previews.map((item, index) => (

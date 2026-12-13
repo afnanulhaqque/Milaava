@@ -27,7 +27,6 @@ export function Header() {
         <Brand />
         <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
           <Link to="/shop">Shop</Link>
-          <Link to="/categories">Categories</Link>
           <Link to="/packages">Packages</Link>
           <Link to="/customize">Customize</Link>
           <Link to="/account">My Account</Link>
@@ -69,7 +68,6 @@ export function Footer() {
         <div>
           <h3>Explore</h3>
           <Link to="/shop">Shop</Link>
-          <Link to="/categories">Categories</Link>
           <Link to="/packages">Packages</Link>
           <Link to="/customize">Customization</Link>
           <Link to="/track-order">Track Order</Link>
