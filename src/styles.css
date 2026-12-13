@@ -2100,40 +2100,65 @@ main {
 .custom-banner {
   width: 100%;
   margin-block: 5.5rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 4rem;
-  padding: 4.5rem;
-  border-radius: 0.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 4.5vw, 4.5rem);
+  border-radius: 0.5rem;
   background: var(--foreground);
   color: var(--background);
 }
-.custom-banner p:first-child {
+.custom-banner > div:first-child {
+  flex: 0 1 38rem;
+}
+.custom-banner > div:first-child > p:first-child {
+  margin: 0 0 0.9rem;
   color: var(--brand-marigold);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
+  text-align: center;
 }
 .custom-banner h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 3.8rem;
+  font-size: clamp(3rem, 5vw, 4.7rem);
   font-weight: 500;
-  line-height: 0.95;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-align: center;
 }
 .custom-banner h2 em {
   color: var(--brand-marigold);
 }
+.custom-banner > div:last-child {
+  flex: 0 1 26rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: clamp(1rem, 2vw, 1.75rem);
+  border-left: 1px solid color-mix(in oklch, var(--background) 24%, transparent);
+  text-align: center;
+}
 .custom-banner > div:last-child p {
-  max-width: 29rem;
-  margin: 0 0 1.5rem;
+  max-width: 26rem;
+  margin: 0 0 1.4rem;
   color: color-mix(in oklch, var(--background) 78%, transparent);
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: normal;
   line-height: 1.7;
+  text-align: center;
 }
 .custom-banner .primary-button {
   background: var(--brand-marigold);
   color: var(--foreground);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.custom-banner .primary-button:hover {
+  background: color-mix(in oklch, var(--brand-marigold) 88%, white);
+  transform: translateY(-1px);
 }
 .packages-section {
   scroll-margin-top: 6rem;
@@ -4809,13 +4834,23 @@ main {
     margin-top: 0.35rem;
   }
   .custom-banner {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
     gap: 2rem;
     margin-block: 3.5rem;
     padding: 2.2rem;
   }
+  .custom-banner > div:first-child,
+  .custom-banner > div:last-child {
+    width: 100%;
+    flex-basis: auto;
+  }
+  .custom-banner > div:last-child {
+    padding-left: 0;
+    border-left: 0;
+  }
   .custom-banner h2 {
-    font-size: 3rem;
+    font-size: clamp(2.8rem, 11vw, 3.5rem);
   }
   .packages-section {
     padding-block: 3.5rem;
