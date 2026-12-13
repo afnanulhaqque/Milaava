@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, Plus, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { supabase } from "@/lib/supabase";
-import { countConfirmedGuests, listEvents, type EventPage } from "@/lib/events";
+import { countConfirmedGuests, listEvents, publishEvent, type EventPage } from "@/lib/events";
 
 export const Route = createFileRoute("/events/")({
   head: () => ({ meta: [{ title: "My Events | Milaava" }] }),
@@ -13,6 +13,7 @@ export const Route = createFileRoute("/events/")({
 function EventsPage() {
   const [events, setEvents] = useState<EventPage[]>([]);
   const [error, setError] = useState("");
+  const [publishingSlug, setPublishingSlug] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -31,6 +32,21 @@ function EventsPage() {
       active = false;
     };
   }, []);
+
+  async function publishDraft(slug: string) {
+    setError("");
+    setPublishingSlug(slug);
+    try {
+      const published = await publishEvent(slug);
+      setEvents((current) => current.map((event) => (event.slug === slug ? published : event)));
+    } catch (publishError) {
+      setError(
+        publishError instanceof Error ? publishError.message : "The event could not be published.",
+      );
+    } finally {
+      setPublishingSlug("");
+    }
+  }
 
   return (
     <StoreLayout>
@@ -84,7 +100,10 @@ function EventsPage() {
                   </span>
                 </div>
                 <div className="event-list-info">
-                  <span>{event.category}</span>
+                  <span className="event-list-category">
+                    {event.category}
+                    {event.status === "draft" && <span className="event-status-badge">Draft</span>}
+                  </span>
                   <h2>{event.title}</h2>
                   <p>
                     {event.venue} · {new Date(event.start).toLocaleDateString()}
@@ -94,9 +113,21 @@ function EventsPage() {
                   <Users />
                   {countConfirmedGuests(event)} attending
                 </div>
-                <Link to="/events/$slug" params={{ slug: event.slug }} className="outline-button">
-                  View event <ArrowRight />
-                </Link>
+                {event.status === "draft" ? (
+                  <button
+                    type="button"
+                    className="primary-button"
+                    onClick={() => void publishDraft(event.slug)}
+                    disabled={publishingSlug === event.slug}
+                  >
+                    {publishingSlug === event.slug ? "Publishing..." : "Publish event"}
+                    <ArrowRight />
+                  </button>
+                ) : (
+                  <Link to="/events/$slug" params={{ slug: event.slug }} className="outline-button">
+                    View event <ArrowRight />
+                  </Link>
+                )}
                 {event.rsvps.length > 0 && (
                   <details className="event-rsvp-summary">
                     <summary>Manage responses ({event.rsvps.length})</summary>

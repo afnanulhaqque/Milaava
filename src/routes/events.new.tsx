@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { ArrowRight, CalendarDays, ImagePlus, Plus, Trash2 } from "lucide-react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { eventCategories } from "@/data/event-categories";
-import { createEvent } from "@/lib/events";
+import { createEvent, type EventFunction } from "@/lib/events";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/events/new")({
@@ -11,26 +11,92 @@ export const Route = createFileRoute("/events/new")({
   component: CreateEventPage,
 });
 
+type FunctionRow = { id: string };
+
 function CreateEventPage() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [category, setCategory] = useState(eventCategories[0]?.name ?? "");
   const [eventType, setEventType] = useState(eventCategories[0]?.events[0] ?? "");
+  const [functionRows, setFunctionRows] = useState<FunctionRow[]>([]);
+  const [coverPreview, setCoverPreview] = useState("");
+  const [saving, setSaving] = useState(false);
   const options = eventCategories.find((item) => item.name === category)?.events ?? [];
+
+  useEffect(
+    () => () => {
+      if (coverPreview.startsWith("blob:")) URL.revokeObjectURL(coverPreview);
+    },
+    [coverPreview],
+  );
+
+  function chooseCover(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    setCoverPreview(file ? URL.createObjectURL(file) : "");
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    const form = new FormData(event.currentTarget);
+    setSaving(true);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const title = String(form.get("title") ?? "").trim();
     const start = String(form.get("start") ?? "");
     const end = String(form.get("end") ?? "");
-    if (new Date(end) <= new Date(start)) {
+    const submitter = event.nativeEvent instanceof SubmitEvent ? event.nativeEvent.submitter : null;
+    const status =
+      submitter instanceof HTMLButtonElement && submitter.value === "draft" ? "draft" : "published";
+    const eventStart = new Date(start);
+    const eventEnd = new Date(end);
+    if (
+      Number.isNaN(eventStart.getTime()) ||
+      Number.isNaN(eventEnd.getTime()) ||
+      eventEnd <= eventStart
+    ) {
       setError("Choose an end time after the event start.");
+      setSaving(false);
       return;
     }
 
+    const functions: EventFunction[] = [];
+    for (const row of functionRows) {
+      const functionTitle = String(form.get(`functionTitle-${row.id}`) ?? "").trim();
+      const functionStart = String(form.get(`functionStart-${row.id}`) ?? "");
+      const functionEnd = String(form.get(`functionEnd-${row.id}`) ?? "");
+      const venue = String(form.get(`functionVenue-${row.id}`) ?? "").trim();
+      if (!functionTitle && !functionStart && !functionEnd && !venue) continue;
+      if (!functionTitle || !functionStart || !functionEnd) {
+        setError("Add a name, start time, and end time for each event function.");
+        setSaving(false);
+        return;
+      }
+      const functionStartDate = new Date(functionStart);
+      const functionEndDate = new Date(functionEnd);
+      if (
+        Number.isNaN(functionStartDate.getTime()) ||
+        Number.isNaN(functionEndDate.getTime()) ||
+        functionEndDate <= functionStartDate
+      ) {
+        setError(`Choose an end time after the start for ${functionTitle}.`);
+        setSaving(false);
+        return;
+      }
+      functions.push({
+        id: crypto.randomUUID(),
+        title: functionTitle,
+        start: new Date(functionStart).toISOString(),
+        end: new Date(functionEnd).toISOString(),
+        venue,
+      });
+    }
+
     try {
+      const pollOptions = ["pollOne", "pollTwo", "pollThree"]
+        .map((name) => String(form.get(name) ?? "").trim())
+        .filter(Boolean)
+        .map((label) => ({ id: crypto.randomUUID(), label, votes: 0 }));
+      const coverImage = form.get("coverImage");
       const created = await createEvent({
         title,
         category: `${category} · ${eventType}`,
@@ -39,11 +105,23 @@ function CreateEventPage() {
         venue: String(form.get("venue") ?? "").trim(),
         address: String(form.get("address") ?? "").trim(),
         description: String(form.get("description") ?? "").trim(),
+        mapUrl: String(form.get("mapUrl") ?? "").trim(),
         capacity: Number(form.get("capacity")),
+        visibility: form.get("visibility") === "public" ? "public" : "unlisted",
+        status,
+        functions,
+        coverImage: coverImage instanceof File && coverImage.size > 0 ? coverImage : null,
+        pollOptions,
       });
-      void navigate({ to: "/events/$slug", params: { slug: created.slug } });
+      if (status === "draft") {
+        void navigate({ to: "/events" });
+      } else {
+        void navigate({ to: "/events/$slug", params: { slug: created.slug } });
+      }
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "Your event could not be saved.");
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -69,7 +147,7 @@ function CreateEventPage() {
           </div>
           <label>
             Event title
-            <input name="title" placeholder="Ayesha & Hamza's Mehndi" maxLength={100} required />
+            <input name="title" placeholder="Ali & Ayesha's Wedding" maxLength={100} required />
           </label>
           <div className="form-two">
             <label>
@@ -118,10 +196,21 @@ function CreateEventPage() {
               <input name="capacity" type="number" min="1" max="2000" defaultValue="100" required />
             </label>
           </div>
-          <label>
-            Address
-            <input name="address" placeholder="Street, city" required />
-          </label>
+          <div className="form-two">
+            <label>
+              Address
+              <input name="address" placeholder="Street, city" required />
+            </label>
+            <label>
+              Google Maps link
+              <input
+                name="mapUrl"
+                type="url"
+                placeholder="https://maps.google.com/..."
+                maxLength={2000}
+              />
+            </label>
+          </div>
           <label>
             A note for your guests
             <textarea
@@ -130,6 +219,106 @@ function CreateEventPage() {
               maxLength={1000}
             />
           </label>
+          <label>
+            Cover image
+            <input
+              name="coverImage"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={chooseCover}
+            />
+            <span className="event-form-hint">JPG, PNG, or WebP, up to 1.5 MB.</span>
+          </label>
+          {coverPreview && (
+            <img className="event-cover-preview" src={coverPreview} alt="Selected event cover" />
+          )}
+          <label>
+            Who can view this event?
+            <select name="visibility" defaultValue="unlisted">
+              <option value="unlisted">Anyone with the invitation link</option>
+              <option value="public">Public event</option>
+            </select>
+            <span className="event-form-hint">
+              Public events are open to anyone who finds the link. Private invite-only access is not
+              available yet.
+            </span>
+          </label>
+          <div className="event-form-section">
+            <div className="event-form-heading">
+              <span>02</span>
+              <div>
+                <h2>Event schedule</h2>
+                <p>Add each function that belongs to this celebration.</p>
+              </div>
+            </div>
+            {functionRows.map((row, index) => (
+              <div className="event-function-row" key={row.id}>
+                <div className="event-function-heading">
+                  <strong>Function {index + 1}</strong>
+                  <button
+                    className="event-remove-function"
+                    type="button"
+                    onClick={() =>
+                      setFunctionRows((rows) => rows.filter((item) => item.id !== row.id))
+                    }
+                    aria-label={`Remove function ${index + 1}`}
+                  >
+                    <Trash2 /> Remove
+                  </button>
+                </div>
+                <label>
+                  Function name
+                  <input name={`functionTitle-${row.id}`} placeholder="Mehndi" maxLength={100} />
+                </label>
+                <div className="form-two">
+                  <label>
+                    Starts
+                    <input name={`functionStart-${row.id}`} type="datetime-local" />
+                  </label>
+                  <label>
+                    Ends
+                    <input name={`functionEnd-${row.id}`} type="datetime-local" />
+                  </label>
+                </div>
+                <label>
+                  Function venue (optional)
+                  <input name={`functionVenue-${row.id}`} placeholder="Venue, or leave blank" />
+                </label>
+              </div>
+            ))}
+            {functionRows.length < 8 && (
+              <button
+                className="outline-button event-add-function"
+                type="button"
+                onClick={() => setFunctionRows((rows) => [...rows, { id: crypto.randomUUID() }])}
+              >
+                <Plus /> Add a function
+              </button>
+            )}
+          </div>
+          <div className="event-form-section">
+            <div className="event-form-heading">
+              <span>03</span>
+              <div>
+                <h2>Let family choose a date</h2>
+                <p>Add up to three options for a quick date poll.</p>
+              </div>
+            </div>
+            <div className="form-three">
+              <label>
+                Option one
+                <input name="pollOne" type="datetime-local" />
+              </label>
+              <label>
+                Option two
+                <input name="pollTwo" type="datetime-local" />
+              </label>
+              <label>
+                Option three
+                <input name="pollThree" type="datetime-local" />
+              </label>
+            </div>
+          </div>
           {error && (
             <div className="event-load-error">
               <p className="event-error" role="alert">
@@ -142,9 +331,26 @@ function CreateEventPage() {
               )}
             </div>
           )}
-          <button type="submit" className="primary-button">
-            Create event page <ArrowRight />
-          </button>
+          <div className="event-form-actions">
+            <button
+              type="submit"
+              className="outline-button"
+              name="status"
+              value="draft"
+              disabled={saving}
+            >
+              Save as draft
+            </button>
+            <button
+              type="submit"
+              className="primary-button"
+              name="status"
+              value="published"
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Publish event"} <ArrowRight />
+            </button>
+          </div>
           {!supabase && (
             <p className="event-storage-note">
               This preview saves data in this browser only. Configure Supabase to share events

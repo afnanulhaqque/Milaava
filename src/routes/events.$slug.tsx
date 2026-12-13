@@ -2,16 +2,33 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
+  BarChart3,
   CalendarDays,
   Check,
   Clock3,
   Copy,
+  Gift,
+  ImagePlus,
+  ListChecks,
   MapPin,
+  ShoppingBag,
+  Utensils,
   Users,
 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import { StoreLayout } from "@/components/Storefront";
-import { countConfirmedGuests, getEvent, submitRsvp, type EventPage } from "@/lib/events";
+import {
+  addEventPhoto,
+  addEventTask,
+  countConfirmedGuests,
+  getEvent,
+  submitPollVote,
+  submitRsvp,
+  toggleEventTask,
+  type EventPage,
+  type EventTask,
+} from "@/lib/events";
 import { createGoogleMapsUrl } from "@/lib/invitation";
 
 export const Route = createFileRoute("/events/$slug")({
@@ -27,8 +44,12 @@ function EventPageView() {
   const [rsvpError, setRsvpError] = useState("");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
+  const [coordinationError, setCoordinationError] = useState("");
+  const [pollVoted, setPollVoted] = useState(false);
+  const [eventUrl, setEventUrl] = useState("");
 
   useEffect(() => {
+    setEventUrl(window.location.href);
     let active = true;
     void getEvent(slug)
       .then((savedEvent) => {
@@ -72,6 +93,71 @@ function EventPageView() {
     }
   }
 
+  async function voteOnDate(eventForm: FormEvent<HTMLFormElement>) {
+    eventForm.preventDefault();
+    setCoordinationError("");
+    const optionId = String(new FormData(eventForm.currentTarget).get("pollOption") ?? "");
+    if (!optionId) return;
+    try {
+      setEvent(await submitPollVote(slug, optionId));
+      setPollVoted(true);
+    } catch (error) {
+      setCoordinationError(
+        error instanceof Error ? error.message : "Your date vote could not be saved.",
+      );
+    }
+  }
+
+  async function addPhoto(eventForm: FormEvent<HTMLFormElement>) {
+    eventForm.preventDefault();
+    setCoordinationError("");
+    const formElement = eventForm.currentTarget;
+    const form = new FormData(formElement);
+    try {
+      setEvent(
+        await addEventPhoto(slug, {
+          url: String(form.get("photoUrl") ?? "").trim(),
+          caption: String(form.get("photoCaption") ?? "").trim(),
+        }),
+      );
+      formElement.reset();
+    } catch (error) {
+      setCoordinationError(
+        error instanceof Error ? error.message : "The photo could not be added.",
+      );
+    }
+  }
+
+  async function addTask(eventForm: FormEvent<HTMLFormElement>) {
+    eventForm.preventDefault();
+    setCoordinationError("");
+    const formElement = eventForm.currentTarget;
+    const form = new FormData(formElement);
+    try {
+      setEvent(
+        await addEventTask(slug, {
+          title: String(form.get("taskTitle") ?? "").trim(),
+          category: String(form.get("taskCategory") ?? "Other") as EventTask["category"],
+          assignee: String(form.get("taskAssignee") ?? "").trim(),
+        }),
+      );
+      formElement.reset();
+    } catch (error) {
+      setCoordinationError(error instanceof Error ? error.message : "The task could not be added.");
+    }
+  }
+
+  async function completeTask(taskId: string) {
+    setCoordinationError("");
+    try {
+      setEvent(await toggleEventTask(slug, taskId));
+    } catch (error) {
+      setCoordinationError(
+        error instanceof Error ? error.message : "The task could not be updated.",
+      );
+    }
+  }
+
   if (loadError || !event) {
     return (
       <StoreLayout>
@@ -96,6 +182,9 @@ function EventPageView() {
     <StoreLayout>
       <section className="public-event-page">
         <div className="public-event-hero">
+          {event.coverImageUrl && (
+            <img className="public-event-cover" src={event.coverImageUrl} alt="" />
+          )}
           <div className="public-event-hero-inner page-width">
             <Link to="/events" className="event-back-link">
               <ArrowLeft /> My events
@@ -152,7 +241,7 @@ function EventPageView() {
                   {event.address}
                 </p>
                 <a
-                  href={createGoogleMapsUrl(event.venue, event.address)}
+                  href={event.mapUrl || createGoogleMapsUrl(event.venue, event.address)}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -160,6 +249,39 @@ function EventPageView() {
                 </a>
               </div>
             </div>
+            {event.functions.length > 0 && (
+              <div className="event-schedule">
+                <p className="page-kicker">EVENT SCHEDULE</p>
+                <h3>Celebrate with us</h3>
+                <ol>
+                  {event.functions.map((eventFunction) => (
+                    <li key={eventFunction.id}>
+                      <div>
+                        <strong>{eventFunction.title}</strong>
+                        <span>
+                          {new Date(eventFunction.start).toLocaleDateString(undefined, {
+                            weekday: "long",
+                            month: "long",
+                            day: "numeric",
+                          })}
+                          {" · "}
+                          {new Date(eventFunction.start).toLocaleTimeString([], {
+                            hour: "numeric",
+                            minute: "2-digit",
+                          })}
+                          {" – "}
+                          {new Date(eventFunction.end).toLocaleTimeString([], {
+                            hour: "numeric",
+                            minute: "2-digit",
+                          })}
+                        </span>
+                        {eventFunction.venue && <span>{eventFunction.venue}</span>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
             <div className="event-detail-row">
               <span>
                 <Users />
@@ -171,6 +293,15 @@ function EventPageView() {
                 </p>
               </div>
             </div>
+            {eventUrl && (
+              <div className="event-qr-card">
+                <QRCodeSVG value={eventUrl} size={132} level="M" marginSize={1} />
+                <div>
+                  <strong>Scan to open this event</strong>
+                  <p>Share the invitation digitally or print the code for family and guests.</p>
+                </div>
+              </div>
+            )}
           </div>
           <div className="event-rsvp-card">
             {submitted ? (
@@ -231,6 +362,149 @@ function EventPageView() {
             </p>
           </div>
         </div>
+        <section className="event-coordination page-width">
+          <div className="event-section-heading">
+            <p className="page-kicker">ONE PLACE FOR EVERYONE</p>
+            <h2>Plan together, without the group-chat chaos.</h2>
+            <p>Vote on a date, share memories, and make sure every detail has an owner.</p>
+          </div>
+          {coordinationError && (
+            <p className="event-error" role="alert">
+              {coordinationError}
+            </p>
+          )}
+          <div className="event-coordination-grid">
+            <article className="event-coordination-card">
+              <div className="event-card-heading">
+                <span>
+                  <BarChart3 />
+                </span>
+                <div>
+                  <p>DATE POLL</p>
+                  <h3>Which day works best?</h3>
+                </div>
+              </div>
+              {event.pollOptions.length > 0 ? (
+                <form onSubmit={voteOnDate}>
+                  {event.pollOptions.map((option) => (
+                    <label className="event-poll-option" key={option.id}>
+                      <input type="radio" name="pollOption" value={option.id} required />
+                      <span>
+                        {new Date(option.label).toLocaleDateString(undefined, {
+                          weekday: "short",
+                          month: "short",
+                          day: "numeric",
+                          hour: "numeric",
+                          minute: "2-digit",
+                        })}
+                      </span>
+                      <strong>{option.votes} votes</strong>
+                    </label>
+                  ))}
+                  <button type="submit" className="outline-button">
+                    {pollVoted ? <Check /> : <BarChart3 />}
+                    {pollVoted ? "Vote saved" : "Vote for this date"}
+                  </button>
+                </form>
+              ) : (
+                <p className="event-empty-copy">The host has not added date options yet.</p>
+              )}
+            </article>
+
+            <article className="event-coordination-card">
+              <div className="event-card-heading">
+                <span>
+                  <ImagePlus />
+                </span>
+                <div>
+                  <p>MEMORIES</p>
+                  <h3>Shared photo album</h3>
+                </div>
+              </div>
+              {event.photos.length > 0 && (
+                <div className="event-photo-grid">
+                  {event.photos.map((photo) => (
+                    <figure key={photo.id}>
+                      <img src={photo.url} alt={photo.caption || "Event memory"} />
+                      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+              <form onSubmit={addPhoto} className="event-inline-form">
+                <input
+                  name="photoUrl"
+                  type="url"
+                  placeholder="Photo URL"
+                  aria-label="Photo URL"
+                  required
+                />
+                <input
+                  name="photoCaption"
+                  placeholder="Caption (optional)"
+                  aria-label="Photo caption"
+                  maxLength={120}
+                />
+                <button type="submit" className="outline-button">
+                  <ImagePlus /> Add photo
+                </button>
+              </form>
+            </article>
+
+            <article className="event-coordination-card event-task-card">
+              <div className="event-card-heading">
+                <span>
+                  <ListChecks />
+                </span>
+                <div>
+                  <p>COORDINATION</p>
+                  <h3>Family task board</h3>
+                </div>
+              </div>
+              <form onSubmit={addTask} className="event-task-form">
+                <input name="taskTitle" placeholder="What needs doing?" required maxLength={120} />
+                <select name="taskCategory" aria-label="Task category">
+                  <option>Food</option>
+                  <option>Gifts</option>
+                  <option>Purchases</option>
+                  <option>Other</option>
+                </select>
+                <input name="taskAssignee" placeholder="Assigned to" required maxLength={100} />
+                <button type="submit" className="outline-button">
+                  <ListChecks /> Add task
+                </button>
+              </form>
+              {event.tasks.length > 0 ? (
+                <ul className="event-task-list">
+                  {event.tasks.map((task) => (
+                    <li key={task.id} className={task.completed ? "is-complete" : ""}>
+                      <button
+                        type="button"
+                        onClick={() => void completeTask(task.id)}
+                        aria-label={`${task.completed ? "Reopen" : "Complete"} ${task.title}`}
+                      >
+                        {task.completed && <Check />}
+                      </button>
+                      <div>
+                        <strong>{task.title}</strong>
+                        <span>
+                          {task.category === "Food" && <Utensils />}
+                          {task.category === "Gifts" && <Gift />}
+                          {task.category === "Purchases" && <ShoppingBag />}
+                          {task.category} · {task.assignee}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="event-empty-copy">
+                  Add the first item for food, gifts, or purchases.
+                </p>
+              )}
+            </article>
+          </div>
+        </section>
       </section>
     </StoreLayout>
   );

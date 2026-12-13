@@ -9,6 +9,39 @@ export type EventRsvp = {
   createdAt: string;
 };
 
+export type EventPollOption = {
+  id: string;
+  label: string;
+  votes: number;
+};
+
+export type EventPhoto = {
+  id: string;
+  url: string;
+  caption: string;
+  addedAt: string;
+};
+
+export type EventTask = {
+  id: string;
+  title: string;
+  category: "Food" | "Gifts" | "Purchases" | "Other";
+  assignee: string;
+  completed: boolean;
+  createdAt: string;
+};
+
+export type EventFunction = {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  venue: string;
+};
+
+export type EventStatus = "draft" | "published";
+export type EventVisibility = "public" | "unlisted";
+
 export type EventPage = {
   id: string;
   slug: string;
@@ -19,13 +52,48 @@ export type EventPage = {
   venue: string;
   address: string;
   description: string;
+  mapUrl: string;
+  coverImageUrl: string;
   capacity: number;
+  status: EventStatus;
+  visibility: EventVisibility;
+  functions: EventFunction[];
   createdAt: string;
   rsvps: EventRsvp[];
   confirmedGuests?: number;
+  pollOptions: EventPollOption[];
+  photos: EventPhoto[];
+  tasks: EventTask[];
 };
 
-export type NewEvent = Omit<EventPage, "id" | "slug" | "createdAt" | "rsvps">;
+export type NewEvent = Omit<
+  EventPage,
+  | "id"
+  | "slug"
+  | "createdAt"
+  | "rsvps"
+  | "pollOptions"
+  | "photos"
+  | "tasks"
+  | "mapUrl"
+  | "coverImageUrl"
+  | "status"
+  | "visibility"
+  | "functions"
+> &
+  Partial<
+    Pick<
+      EventPage,
+      | "pollOptions"
+      | "photos"
+      | "tasks"
+      | "mapUrl"
+      | "coverImageUrl"
+      | "status"
+      | "visibility"
+      | "functions"
+    >
+  > & { coverImage?: File | null };
 
 const EVENTS_STORAGE_KEY = "mim-events";
 
@@ -39,8 +107,16 @@ type EventRow = {
   venue: string;
   address: string;
   description: string;
+  map_url?: string;
+  cover_image_url?: string;
   capacity: number;
   created_at: string;
+  status?: EventStatus;
+  visibility?: EventVisibility;
+  functions?: EventFunction[];
+  poll_options?: EventPollOption[];
+  photos?: EventPhoto[];
+  tasks?: EventTask[];
   event_rsvps?: Array<{
     id: string;
     guest_name: string;
@@ -62,7 +138,12 @@ function mapEventRow(row: EventRow): EventPage {
     venue: row.venue,
     address: row.address,
     description: row.description,
+    mapUrl: row.map_url ?? "",
+    coverImageUrl: row.cover_image_url ?? "",
     capacity: row.capacity,
+    status: row.status ?? "published",
+    visibility: row.visibility ?? "public",
+    functions: row.functions ?? [],
     createdAt: row.created_at,
     rsvps: (row.event_rsvps ?? []).map((rsvp) => ({
       id: rsvp.id,
@@ -72,6 +153,9 @@ function mapEventRow(row: EventRow): EventPage {
       message: rsvp.message,
       createdAt: rsvp.created_at,
     })),
+    pollOptions: row.poll_options ?? [],
+    photos: row.photos ?? [],
+    tasks: row.tasks ?? [],
   };
 }
 
@@ -87,7 +171,17 @@ function readStoredEvents(): EventPage[] {
       "Saved events could not be read. Clear the browser's event data and try again.",
     );
   }
-  return events as EventPage[];
+  return (events as EventPage[]).map((event) => ({
+    ...event,
+    mapUrl: event.mapUrl ?? "",
+    coverImageUrl: event.coverImageUrl ?? "",
+    status: event.status ?? "published",
+    visibility: event.visibility ?? "public",
+    functions: event.functions ?? [],
+    pollOptions: event.pollOptions ?? [],
+    photos: event.photos ?? [],
+    tasks: event.tasks ?? [],
+  }));
 }
 
 function writeStoredEvents(events: EventPage[]) {
@@ -126,7 +220,7 @@ export async function listEvents(): Promise<EventPage[]> {
     const { data, error } = await supabase
       .from("events")
       .select(
-        "id,slug,category,title,starts_at,ends_at,venue,address,description,capacity,created_at,event_rsvps(id,guest_name,attending,party_size,message,created_at)",
+        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,status,visibility,functions,created_at,poll_options,photos,tasks,event_rsvps(id,guest_name,attending,party_size,message,created_at)",
       )
       .eq("owner_id", user.id)
       .order("created_at", { ascending: false });
@@ -142,13 +236,58 @@ export async function getEvent(slug: string): Promise<EventPage | null> {
     const { data, error } = await supabase.rpc("get_event_page", { event_slug: slug });
     if (error) throw error;
     if (!data) return null;
-    return { ...(data as Omit<EventPage, "rsvps">), rsvps: [] };
+    return {
+      ...(data as Omit<EventPage, "rsvps">),
+      rsvps: [],
+      pollOptions:
+        (data as { pollOptions?: EventPollOption[]; poll_options?: EventPollOption[] })
+          .pollOptions ??
+        (data as { poll_options?: EventPollOption[] }).poll_options ??
+        [],
+      photos: (data as { photos?: EventPhoto[] }).photos ?? [],
+      tasks: (data as { tasks?: EventTask[] }).tasks ?? [],
+    };
   }
 
-  return readStoredEvents().find((event) => event.slug === slug) ?? null;
+  return (
+    readStoredEvents().find((event) => event.slug === slug && event.status === "published") ?? null
+  );
 }
 
 export async function createEvent(input: NewEvent): Promise<EventPage> {
+  const status = input.status ?? "published";
+  const visibility = input.visibility ?? "public";
+  const functions = input.functions ?? [];
+  let coverImageUrl = input.coverImageUrl ?? "";
+  const mapUrl = input.mapUrl?.trim() ?? "";
+  const { coverImage, ...eventInput } = input;
+
+  if (mapUrl) {
+    let parsedMapUrl: URL;
+    try {
+      parsedMapUrl = new URL(mapUrl);
+    } catch {
+      throw new Error("Enter a valid Google Maps link.");
+    }
+    const isGoogleMapsLink =
+      parsedMapUrl.hostname === "maps.google.com" ||
+      parsedMapUrl.hostname === "maps.app.goo.gl" ||
+      (["google.com", "www.google.com"].includes(parsedMapUrl.hostname) &&
+        parsedMapUrl.pathname.startsWith("/maps"));
+    if (parsedMapUrl.protocol !== "https:" || !isGoogleMapsLink) {
+      throw new Error("Use a secure Google Maps link.");
+    }
+  }
+
+  if (coverImage) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(coverImage.type)) {
+      throw new Error("Choose a JPG, PNG, or WebP image for the event cover.");
+    }
+    if (coverImage.size > 1_500_000) {
+      throw new Error("The event cover image must be 1.5 MB or smaller.");
+    }
+  }
+
   if (supabase) {
     const {
       data: { user },
@@ -160,6 +299,20 @@ export async function createEvent(input: NewEvent): Promise<EventPage> {
     const { data: existing, error: existingError } = await supabase.from("events").select("slug");
     if (existingError) throw existingError;
     const slug = createSlug(input.title, existing);
+    if (coverImage) {
+      const extension = coverImage.type === "image/jpeg" ? "jpg" : coverImage.type.split("/")[1];
+      const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await supabase.storage
+        .from("event-covers")
+        .upload(path, coverImage, {
+          cacheControl: "3600",
+          contentType: coverImage.type,
+          upsert: false,
+        });
+      if (uploadError) throw uploadError;
+      coverImageUrl = supabase.storage.from("event-covers").getPublicUrl(path).data.publicUrl;
+    }
+
     const { data, error } = await supabase
       .from("events")
       .insert({
@@ -172,10 +325,18 @@ export async function createEvent(input: NewEvent): Promise<EventPage> {
         venue: input.venue,
         address: input.address,
         description: input.description,
+        map_url: mapUrl,
+        cover_image_url: coverImageUrl,
         capacity: input.capacity,
+        status,
+        visibility,
+        functions,
+        poll_options: input.pollOptions ?? [],
+        photos: input.photos ?? [],
+        tasks: input.tasks ?? [],
       })
       .select(
-        "id,slug,category,title,starts_at,ends_at,venue,address,description,capacity,created_at",
+        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,status,visibility,functions,created_at,poll_options,photos,tasks",
       )
       .single();
     if (error) throw error;
@@ -184,14 +345,74 @@ export async function createEvent(input: NewEvent): Promise<EventPage> {
 
   const events = readStoredEvents();
   const event: EventPage = {
-    ...input,
+    ...eventInput,
     id: crypto.randomUUID(),
     slug: createSlug(input.title, events),
+    mapUrl,
+    coverImageUrl,
+    status,
+    visibility,
+    functions,
     createdAt: new Date().toISOString(),
     rsvps: [],
+    pollOptions: input.pollOptions ?? [],
+    photos: input.photos ?? [],
+    tasks: input.tasks ?? [],
   };
+  if (coverImage) {
+    event.coverImageUrl = await readImageAsDataUrl(coverImage);
+  }
   writeStoredEvents([...events, event]);
   return event;
+}
+
+function readImageAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      if (typeof reader.result !== "string") {
+        reject(new Error("The event cover image could not be read."));
+        return;
+      }
+      resolve(reader.result);
+    });
+    reader.addEventListener("error", () =>
+      reject(reader.error ?? new Error("The event cover image could not be read.")),
+    );
+    reader.readAsDataURL(file);
+  });
+}
+
+export async function publishEvent(slug: string): Promise<EventPage> {
+  if (supabase) {
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+    if (userError) throw userError;
+    if (!user) throw new Error("Sign in before publishing an event.");
+
+    const { data, error } = await supabase
+      .from("events")
+      .update({ status: "published" })
+      .eq("slug", slug)
+      .eq("owner_id", user.id)
+      .select(
+        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,status,visibility,functions,created_at,poll_options,photos,tasks",
+      )
+      .single();
+    if (error) throw error;
+    return mapEventRow(data as EventRow);
+  }
+
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((event) => event.slug === slug);
+  const event = events[eventIndex];
+  if (!event) throw new Error("This event could not be found.");
+  const updated = { ...event, status: "published" as const };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
 }
 
 export async function submitRsvp(
@@ -241,4 +462,141 @@ export function countConfirmedGuests(event: EventPage) {
   return event.rsvps
     .filter((rsvp) => rsvp.attending)
     .reduce((total, rsvp) => total + rsvp.partySize, 0);
+}
+
+export async function submitPollVote(slug: string, optionId: string): Promise<EventPage> {
+  if (supabase) {
+    const { error } = await supabase.rpc("submit_event_poll_vote", {
+      p_slug: slug,
+      p_option_id: optionId,
+    });
+    if (error) throw error;
+    const updated = await getEvent(slug);
+    if (!updated) throw new Error("This event could not be found.");
+    return updated;
+  }
+
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((event) => event.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+  const option = event.pollOptions.find((item) => item.id === optionId);
+  if (!option) throw new Error("This date option could not be found.");
+
+  const updated = {
+    ...event,
+    pollOptions: event.pollOptions.map((item) =>
+      item.id === optionId ? { ...item, votes: item.votes + 1 } : item,
+    ),
+  };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function addEventPhoto(
+  slug: string,
+  input: Omit<EventPhoto, "id" | "addedAt">,
+): Promise<EventPage> {
+  if (!input.url.trim()) throw new Error("Enter a photo URL.");
+  if (input.caption.length > 120) {
+    throw new Error("The photo caption must be 120 characters or fewer.");
+  }
+
+  if (supabase) {
+    const { error } = await supabase.rpc("add_event_photo", {
+      p_slug: slug,
+      p_url: input.url,
+      p_caption: input.caption,
+    });
+    if (error) throw error;
+    const updated = await getEvent(slug);
+    if (!updated) throw new Error("This event could not be found.");
+    return updated;
+  }
+
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((event) => event.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+  const updated = {
+    ...event,
+    photos: [
+      ...event.photos,
+      { ...input, id: crypto.randomUUID(), addedAt: new Date().toISOString() },
+    ],
+  };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function addEventTask(
+  slug: string,
+  input: Omit<EventTask, "id" | "completed" | "createdAt">,
+): Promise<EventPage> {
+  if (!input.title.trim()) throw new Error("Enter a task title.");
+  if (!input.assignee.trim()) throw new Error("Enter a task owner.");
+
+  if (supabase) {
+    const { error } = await supabase.rpc("add_event_task", {
+      p_slug: slug,
+      p_title: input.title,
+      p_category: input.category,
+      p_assignee: input.assignee,
+    });
+    if (error) throw error;
+    const updated = await getEvent(slug);
+    if (!updated) throw new Error("This event could not be found.");
+    return updated;
+  }
+
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((event) => event.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+  const updated = {
+    ...event,
+    tasks: [
+      ...event.tasks,
+      {
+        ...input,
+        id: crypto.randomUUID(),
+        completed: false,
+        createdAt: new Date().toISOString(),
+      },
+    ],
+  };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
+}
+
+export async function toggleEventTask(slug: string, taskId: string): Promise<EventPage> {
+  if (supabase) {
+    const { error } = await supabase.rpc("toggle_event_task", {
+      p_slug: slug,
+      p_task_id: taskId,
+    });
+    if (error) throw error;
+    const updated = await getEvent(slug);
+    if (!updated) throw new Error("This event could not be found.");
+    return updated;
+  }
+
+  const events = readStoredEvents();
+  const eventIndex = events.findIndex((event) => event.slug === slug);
+  const event = events[eventIndex];
+  if (!event || eventIndex < 0) throw new Error("This event could not be found.");
+  const task = event.tasks.find((item) => item.id === taskId);
+  if (!task) throw new Error("This task could not be found.");
+  const updated = {
+    ...event,
+    tasks: event.tasks.map((item) =>
+      item.id === taskId ? { ...item, completed: !item.completed } : item,
+    ),
+  };
+  events[eventIndex] = updated;
+  writeStoredEvents(events);
+  return updated;
 }

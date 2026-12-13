@@ -1,5 +1,16 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { countConfirmedGuests, createEvent, getEvent, listEvents, submitRsvp } from "@/lib/events";
+import {
+  addEventPhoto,
+  addEventTask,
+  countConfirmedGuests,
+  createEvent,
+  getEvent,
+  listEvents,
+  publishEvent,
+  submitPollVote,
+  submitRsvp,
+  toggleEventTask,
+} from "@/lib/events";
 
 describe("event pages", () => {
   beforeEach(() => {
@@ -16,11 +27,47 @@ describe("event pages", () => {
       address: "Lahore",
       description: "",
       capacity: 100,
+      mapUrl: "https://maps.google.com/?q=lahore",
+      visibility: "unlisted",
+      functions: [
+        {
+          id: "mehndi",
+          title: "Mehndi",
+          start: "2027-10-22T18:00:00.000Z",
+          end: "2027-10-22T23:00:00.000Z",
+          venue: "The Garden Courtyard",
+        },
+      ],
     });
 
     expect(event.slug).toMatch(/^ayesha-hamza-s-mehndi/);
+    expect(event.mapUrl).toBe("https://maps.google.com/?q=lahore");
+    expect(event.visibility).toBe("unlisted");
+    expect(event.functions).toHaveLength(1);
     expect(await getEvent(event.slug)).toEqual(event);
     expect(await listEvents()).toEqual([event]);
+  });
+
+  it("keeps drafts off the public event page until they are published", async () => {
+    const draft = await createEvent({
+      category: "Wedding · Walima",
+      title: "Ayesha and Ali's Walima",
+      start: "2027-10-22T18:00",
+      end: "2027-10-22T23:00",
+      venue: "Garden",
+      address: "Lahore",
+      description: "",
+      capacity: 100,
+      status: "draft",
+    });
+
+    expect(draft.status).toBe("draft");
+    expect(await getEvent(draft.slug)).toBeNull();
+    expect(await listEvents()).toContainEqual(draft);
+
+    const published = await publishEvent(draft.slug);
+    expect(published.status).toBe("published");
+    expect(await getEvent(draft.slug)).toEqual(published);
   });
 
   it("counts confirmed seats and prevents RSVPs beyond the event capacity", async () => {
@@ -50,5 +97,45 @@ describe("event pages", () => {
         message: "",
       }),
     ).rejects.toThrow("There are not enough places left");
+  });
+
+  it("coordinates a date poll, photos, and shared tasks", async () => {
+    const event = await createEvent({
+      category: "Family · Reunion",
+      title: "Khan family reunion",
+      start: "2027-10-22T18:00",
+      end: "2027-10-22T23:00",
+      venue: "Garden",
+      address: "Lahore",
+      description: "",
+      capacity: 100,
+      pollOptions: [
+        { id: crypto.randomUUID(), label: "2027-10-22T18:00", votes: 0 },
+        { id: crypto.randomUUID(), label: "2027-10-29T18:00", votes: 0 },
+      ],
+    });
+
+    const firstOption = event.pollOptions[0];
+    if (!firstOption) throw new Error("Expected a date option.");
+    const voted = await submitPollVote(event.slug, firstOption.id);
+    expect(voted.pollOptions[0]?.votes).toBe(1);
+
+    const withPhoto = await addEventPhoto(event.slug, {
+      url: "https://example.com/family.jpg",
+      caption: "Last reunion",
+    });
+    expect(withPhoto.photos).toHaveLength(1);
+
+    const withTask = await addEventTask(event.slug, {
+      title: "Order biryani",
+      category: "Food",
+      assignee: "Amina",
+    });
+    const firstTask = withTask.tasks[0];
+    if (!firstTask) throw new Error("Expected a task.");
+    expect(firstTask.completed).toBe(false);
+
+    const completed = await toggleEventTask(event.slug, firstTask.id);
+    expect(completed.tasks[0]?.completed).toBe(true);
   });
 });
