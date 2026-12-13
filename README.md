@@ -14,17 +14,7 @@ Main Categories and Subcategories:
 9. Parties - Bridal Shower, Farewell, Theme Party
 10. Other - Custom Occasions
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://moments-in-motion-invites.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c30f5c79-5850-40dd-af1c-50ea5b3a3f71).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+**Live app**: https://milaava.vercel.app/
 
 ## Technology stack
 
