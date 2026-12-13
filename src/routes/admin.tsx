@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Bell,
   BarChart3,
@@ -34,6 +34,7 @@ import {
   type OrderStatus,
 } from "@/data/orders";
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
+import { useAccount } from "@/lib/account";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin Dashboard" }] }),
@@ -41,6 +42,8 @@ export const Route = createFileRoute("/admin")({
 });
 
 export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: string }) {
+  const navigate = useNavigate();
+  const { account, loading: accountLoading } = useAccount();
   const [activeModule, setActiveModule] = useState(initialModule);
   const [order, setOrder] = useState<CheckoutOrder | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -53,6 +56,36 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     setPreviewUrl(storedOrder?.preview?.url ?? "");
     setFinalFilesUrl(storedOrder?.finalFilesUrl ?? "");
   }, []);
+
+  useEffect(() => {
+    if (!accountLoading && !account) {
+      void navigate({ to: "/login" });
+    }
+  }, [account, accountLoading, navigate]);
+
+  if (accountLoading) {
+    return (
+      <StoreLayout>
+        <section className="page-width" aria-busy="true">
+          <p>Checking administrator access...</p>
+        </section>
+      </StoreLayout>
+    );
+  }
+
+  if (!account) return null;
+  if (account.role !== "admin") {
+    return (
+      <StoreLayout>
+        <section className="page-width event-not-found">
+          <p className="page-kicker">ACCESS RESTRICTED</p>
+          <h1>Administrator access required</h1>
+          <p>Your account does not have permission to manage the Milaava workspace.</p>
+          <Link to="/account" className="primary-button">Go to my account</Link>
+        </section>
+      </StoreLayout>
+    );
+  }
 
   function saveOrderUpdate(update: Partial<CheckoutOrder>) {
     if (!order) return;

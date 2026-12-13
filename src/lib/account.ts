@@ -5,6 +5,7 @@ export type AccountProfile = {
   name: string;
   email: string;
   phone?: string;
+  role?: "customer" | "viewer" | "editor" | "admin";
 };
 
 type AccountState = {
@@ -38,6 +39,7 @@ export function clearFallbackAccount() {
 function accountFromUser(user: {
   email?: string;
   user_metadata?: Record<string, unknown>;
+  app_metadata?: Record<string, unknown>;
 }): AccountProfile | null {
   if (!user.email) return null;
 
@@ -45,6 +47,12 @@ function accountFromUser(user: {
     name: String(user.user_metadata?.full_name ?? user.email.split("@")[0]),
     email: user.email,
     phone: typeof user.user_metadata?.phone === "string" ? user.user_metadata.phone : "",
+    role:
+      user.app_metadata?.role === "admin" ||
+      user.app_metadata?.role === "editor" ||
+      user.app_metadata?.role === "viewer"
+        ? (user.app_metadata.role as "admin" | "editor" | "viewer")
+        : "customer",
   };
 }
 
@@ -63,8 +71,19 @@ export function useAccount() {
       const { data, error } = await supabase.auth.getSession();
       if (!mounted) return;
       if (error) throw error;
+      let account = data.session?.user ? accountFromUser(data.session.user) : null;
+      if (account && data.session?.user) {
+        const { data: profile } = await supabase
+          .from("user_profiles")
+          .select("role")
+          .eq("user_id", data.session.user.id)
+          .maybeSingle();
+        if (profile?.role === "admin" || profile?.role === "editor" || profile?.role === "viewer") {
+          account = { ...account, role: profile.role };
+        }
+      }
       setState({
-        account: data.session?.user ? accountFromUser(data.session.user) : null,
+        account,
         loading: false,
       });
     };

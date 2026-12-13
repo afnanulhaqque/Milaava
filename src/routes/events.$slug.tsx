@@ -30,6 +30,7 @@ import {
   type EventTask,
 } from "@/lib/events";
 import { createGoogleMapsUrl } from "@/lib/invitation";
+import { localeCode, useLocale } from "@/lib/localization";
 
 export const Route = createFileRoute("/events/$slug")({
   head: () => ({ meta: [{ title: "Event | Milaava" }] }),
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/events/$slug")({
 
 function EventPageView() {
   const { slug } = Route.useParams();
+  const { locale } = useLocale();
   const [event, setEvent] = useState<EventPage | null>(null);
   const [loadError, setLoadError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -53,7 +55,35 @@ function EventPageView() {
     let active = true;
     void getEvent(slug)
       .then((savedEvent) => {
-        if (active) setEvent(savedEvent);
+        if (active) {
+          setEvent(savedEvent);
+          if (savedEvent) {
+            document.title = `${savedEvent.title} | Milaava`;
+            const setMeta = (name: string, content: string) => {
+              let element = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+              if (!element) {
+                element = document.createElement("meta");
+                element.name = name;
+                document.head.appendChild(element);
+              }
+              element.content = content;
+            };
+            const setPropertyMeta = (property: string, content: string) => {
+              let element = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+              if (!element) {
+                element = document.createElement("meta");
+                element.setAttribute("property", property);
+                document.head.appendChild(element);
+              }
+              element.content = content;
+            };
+            setMeta("description", savedEvent.description || `Celebrate ${savedEvent.title} with Milaava.`);
+            setMeta("robots", savedEvent.visibility === "public" ? "index,follow" : "noindex,nofollow");
+            setPropertyMeta("og:title", savedEvent.title);
+            setPropertyMeta("og:description", savedEvent.description || "View this Milaava event invitation.");
+            setPropertyMeta("og:url", window.location.href);
+          }
+        }
       })
       .catch((error: unknown) => {
         if (active) {
@@ -183,7 +213,13 @@ function EventPageView() {
       <section className="public-event-page">
         <div className="public-event-hero">
           {event.coverImageUrl && (
-            <img className="public-event-cover" src={event.coverImageUrl} alt="" />
+            <img
+              className="public-event-cover"
+              src={event.coverImageUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
           )}
           <div className="public-event-hero-inner page-width">
             <Link to="/events" className="event-back-link">
@@ -193,7 +229,7 @@ function EventPageView() {
             <h1>{event.title}</h1>
             <p className="public-event-date">
               <CalendarDays />{" "}
-              {start.toLocaleDateString(undefined, {
+              {start.toLocaleDateString(localeCode(locale), {
                 weekday: "long",
                 month: "long",
                 day: "numeric",
@@ -224,8 +260,8 @@ function EventPageView() {
               <div>
                 <strong>When</strong>
                 <p>
-                  {start.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} –{" "}
-                  {end.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+                  {start.toLocaleTimeString(localeCode(locale), { hour: "numeric", minute: "2-digit" })} –{" "}
+                  {end.toLocaleTimeString(localeCode(locale), { hour: "numeric", minute: "2-digit" })}
                 </p>
               </div>
             </div>
@@ -259,18 +295,18 @@ function EventPageView() {
                       <div>
                         <strong>{eventFunction.title}</strong>
                         <span>
-                          {new Date(eventFunction.start).toLocaleDateString(undefined, {
+                          {new Date(eventFunction.start).toLocaleDateString(localeCode(locale), {
                             weekday: "long",
                             month: "long",
                             day: "numeric",
                           })}
                           {" · "}
-                          {new Date(eventFunction.start).toLocaleTimeString([], {
+                          {new Date(eventFunction.start).toLocaleTimeString(localeCode(locale), {
                             hour: "numeric",
                             minute: "2-digit",
                           })}
                           {" – "}
-                          {new Date(eventFunction.end).toLocaleTimeString([], {
+                          {new Date(eventFunction.end).toLocaleTimeString(localeCode(locale), {
                             hour: "numeric",
                             minute: "2-digit",
                           })}
@@ -390,7 +426,7 @@ function EventPageView() {
                     <label className="event-poll-option" key={option.id}>
                       <input type="radio" name="pollOption" value={option.id} required />
                       <span>
-                        {new Date(option.label).toLocaleDateString(undefined, {
+                        {new Date(option.label).toLocaleDateString(localeCode(locale), {
                           weekday: "short",
                           month: "short",
                           day: "numeric",

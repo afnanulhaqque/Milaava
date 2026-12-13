@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { Heart, Languages, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { useLocale } from "@/lib/localization";
 
 function InstagramIcon() {
   return (
@@ -48,31 +49,42 @@ export function Brand({ light = false }: { light?: boolean }) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { locale, toggleLocale, t } = useLocale();
   return (
     <header className="store-header">
       <div className="store-header-inner">
         <Brand />
         <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
-          <Link to="/shop">Shop</Link>
-          <Link to="/packages">Packages</Link>
-          <Link to="/customize">Customize</Link>
-          <Link to="/account">My Account</Link>
+          <Link to="/shop">{t.shop}</Link>
+          <Link to="/packages">{t.packages}</Link>
+          <Link to="/customize">{t.customize}</Link>
+          <Link to="/account">{t.account}</Link>
         </nav>
         <div className="header-tools">
-          <Link to="/shop" className="icon-link" aria-label="Search">
+          <button
+            type="button"
+            className="icon-link locale-toggle"
+            onClick={toggleLocale}
+            aria-label={`${t.switchLanguage}: ${locale === "en" ? "English" : "Urdu"}`}
+            title={locale === "en" ? "اردو" : "English"}
+          >
+            <Languages />
+            <span>{locale === "en" ? "EN" : "UR"}</span>
+          </button>
+          <Link to="/shop" className="icon-link" aria-label={t.search}>
             <Search />
           </Link>
-          <Link to="/wishlist" className="icon-link" aria-label="Wishlist">
+          <Link to="/wishlist" className="icon-link" aria-label={t.wishlist}>
             <Heart />
           </Link>
-          <Link to="/cart" className="icon-link" aria-label="Shopping cart">
+          <Link to="/cart" className="icon-link" aria-label={t.cart}>
             <ShoppingBag />
           </Link>
           <button
             type="button"
             className="menu-button"
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label={t.switchLanguage === "زبان تبدیل کریں" ? "مینو کھولیں یا بند کریں" : "Toggle menu"}
           >
             <Menu />
           </button>
@@ -83,14 +95,13 @@ export function Header() {
 }
 
 export function Footer() {
+  const { t } = useLocale();
   return (
     <footer className="store-footer">
       <div className="footer-grid page-width">
         <div>
           <Brand light />
-          <p className="footer-about">
-            Beautiful digital invitations that bring everyone together.
-          </p>
+          <p className="footer-about">{t.footerAbout}</p>
           <div className="footer-social" aria-label="Social media">
             <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
               <InstagramIcon />
@@ -104,26 +115,26 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <h3>Explore</h3>
-          <Link to="/shop">Shop</Link>
-          <Link to="/packages">Packages</Link>
-          <Link to="/customize">Customization</Link>
-          <Link to="/track-order">Track Order</Link>
+          <h3>{t.explore}</h3>
+          <Link to="/shop">{t.shop}</Link>
+          <Link to="/packages">{t.packages}</Link>
+          <Link to="/customize">{t.customization}</Link>
+          <Link to="/track-order">{t.trackOrder}</Link>
         </div>
         <div>
-          <h3>About</h3>
-          <Link to="/about">Our Story</Link>
-          <Link to="/faq">FAQs</Link>
-          <Link to="/contact">Contact Us</Link>
-          <Link to="/terms">Terms &amp; Conditions</Link>
+          <h3>{t.about}</h3>
+          <Link to="/about">{t.ourStory}</Link>
+          <Link to="/faq">{t.faqs}</Link>
+          <Link to="/contact">{t.contactUs}</Link>
+          <Link to="/terms">{t.terms}</Link>
         </div>
         <div id="contact">
-          <h3>Contact</h3>
+          <h3>{t.contact}</h3>
           <a href="https://wa.me/923001234567" target="_blank" rel="noreferrer">
-            WhatsApp Support
+            {t.whatsapp}
           </a>
-          <a href="mailto:hello@milaava.pk">Email us</a>
-          <p>Mon–Sat, 10am–6pm</p>
+          <a href="mailto:hello@milaava.pk">{t.emailUs}</a>
+          <p>{t.openingHours}</p>
         </div>
       </div>
       <div className="footer-bottom page-width">

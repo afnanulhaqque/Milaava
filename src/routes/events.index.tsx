@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { supabase } from "@/lib/supabase";
 import { countConfirmedGuests, listEvents, publishEvent, type EventPage } from "@/lib/events";
+import { localeCode, useLocale } from "@/lib/localization";
 
 export const Route = createFileRoute("/events/")({
   head: () => ({ meta: [{ title: "My Events | Milaava" }] }),
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/events/")({
 });
 
 function EventsPage() {
+  const { locale } = useLocale();
   const [events, setEvents] = useState<EventPage[]>([]);
   const [error, setError] = useState("");
   const [publishingSlug, setPublishingSlug] = useState("");
@@ -93,7 +95,7 @@ function EventsPage() {
                 <div className="event-list-date">
                   <CalendarDays />
                   <span>
-                    {new Date(event.start).toLocaleDateString(undefined, {
+                    {new Date(event.start).toLocaleDateString(localeCode(locale), {
                       month: "short",
                       day: "numeric",
                     })}
@@ -106,7 +108,7 @@ function EventsPage() {
                   </span>
                   <h2>{event.title}</h2>
                   <p>
-                    {event.venue} · {new Date(event.start).toLocaleDateString()}
+                    {event.venue} · {new Date(event.start).toLocaleDateString(localeCode(locale))}
                   </p>
                 </div>
                 <div className="event-list-guests">

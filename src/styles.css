@@ -9,6 +9,25 @@
 @source "../src";
 @import "tw-animate-css";
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 1000;
+  background: #fff;
+  color: #172a21;
+  border: 2px solid #172a21;
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+html[dir="rtl"] body {
+  font-family: "Noto Nastaliq Urdu", "DM Sans", sans-serif;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
