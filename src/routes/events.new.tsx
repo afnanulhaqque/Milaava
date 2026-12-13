@@ -3,11 +3,19 @@ import { ArrowRight, CalendarDays, ImagePlus, Plus, Trash2 } from "lucide-react"
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { eventCategories } from "@/data/event-categories";
+import { eventPackages, getEventPackage, type EventPackageSlug } from "@/data/event-packages";
 import { createEvent, type EventFunction } from "@/lib/events";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/events/new")({
   head: () => ({ meta: [{ title: "Create an Event | Milaava" }] }),
+  validateSearch: (search: Record<string, unknown>) => ({
+    package:
+      typeof search.package === "string" &&
+      eventPackages.some((item) => item.slug === search.package)
+        ? (search.package as EventPackageSlug)
+        : undefined,
+  }),
   component: CreateEventPage,
 });
 
@@ -15,13 +23,18 @@ type FunctionRow = { id: string };
 
 function CreateEventPage() {
   const navigate = useNavigate();
+  const { package: requestedPackage } = Route.useSearch();
   const [error, setError] = useState("");
   const [category, setCategory] = useState(eventCategories[0]?.name ?? "");
   const [eventType, setEventType] = useState(eventCategories[0]?.events[0] ?? "");
   const [functionRows, setFunctionRows] = useState<FunctionRow[]>([]);
   const [coverPreview, setCoverPreview] = useState("");
+  const [packageSlug, setPackageSlug] = useState<EventPackageSlug>(
+    requestedPackage ?? "family-celebration",
+  );
   const [saving, setSaving] = useState(false);
   const options = eventCategories.find((item) => item.name === category)?.events ?? [];
+  const selectedPackage = getEventPackage(packageSlug);
 
   useEffect(
     () => () => {
@@ -55,6 +68,14 @@ function CreateEventPage() {
       eventEnd <= eventStart
     ) {
       setError("Choose an end time after the event start.");
+      setSaving(false);
+      return;
+    }
+    const capacity = Number(form.get("capacity"));
+    if (capacity > selectedPackage.guestLimit) {
+      setError(
+        `${selectedPackage.name} supports up to ${selectedPackage.guestLimit.toLocaleString("en-IN")} guests.`,
+      );
       setSaving(false);
       return;
     }
@@ -106,7 +127,12 @@ function CreateEventPage() {
         address: String(form.get("address") ?? "").trim(),
         description: String(form.get("description") ?? "").trim(),
         mapUrl: String(form.get("mapUrl") ?? "").trim(),
-        capacity: Number(form.get("capacity")),
+        capacity,
+        packageSlug,
+        packagePriceCents: selectedPackage.price * 100,
+        packageActiveUntil: new Date(
+          Date.now() + selectedPackage.activeDays * 24 * 60 * 60 * 1000,
+        ).toISOString(),
         visibility: form.get("visibility") === "public" ? "public" : "unlisted",
         status,
         functions,
@@ -145,6 +171,35 @@ function CreateEventPage() {
               <p>Tell guests what they need to know.</p>
             </div>
           </div>
+          <fieldset className="event-package-selector">
+            <legend>Choose a one-time package</legend>
+            <div className="event-package-options">
+              {eventPackages.map((item) => (
+                <label className={packageSlug === item.slug ? "selected" : ""} key={item.slug}>
+                  <input
+                    type="radio"
+                    name="package"
+                    value={item.slug}
+                    checked={packageSlug === item.slug}
+                    onChange={() => setPackageSlug(item.slug)}
+                  />
+                  <span>
+                    {item.featured && <small>Recommended</small>}
+                    <strong>{item.name}</strong>
+                    <b>PKR {item.price.toLocaleString("en-IN")}</b>
+                    <em>
+                      Up to {item.guestLimit.toLocaleString("en-IN")} guests · {item.activeDays}{" "}
+                      days
+                    </em>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <p>
+              This is a one-time payment for one event. Your package remains active for{" "}
+              {selectedPackage.activeDays} days.
+            </p>
+          </fieldset>
           <label>
             Event title
             <input name="title" placeholder="Ali & Ayesha's Wedding" maxLength={100} required />
@@ -193,7 +248,14 @@ function CreateEventPage() {
             </label>
             <label>
               Guest capacity
-              <input name="capacity" type="number" min="1" max="2000" defaultValue="100" required />
+              <input
+                name="capacity"
+                type="number"
+                min="1"
+                max={selectedPackage.guestLimit}
+                defaultValue={Math.min(100, selectedPackage.guestLimit)}
+                required
+              />
             </label>
           </div>
           <div className="form-two">

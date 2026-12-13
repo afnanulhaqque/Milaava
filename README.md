@@ -70,10 +70,21 @@ never in source control or browser variables.
 
 ### Event pages and RSVPs
 
-Apply `supabase/migrations/20261213000000_event_pages.sql` to the Supabase
-project after setting the frontend's `VITE_SUPABASE_URL` and
+Apply the SQL migrations in `supabase/migrations` in filename order to the
+Supabase project after setting the frontend's `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY`. Signed-in customers can create events and review their
 RSVP list; guests can open public event links and submit responses without an
 account. RSVP capacity is checked in a database transaction. If Supabase is not
 configured, event setup and RSVPs run as a browser-local preview and links will
 not work on other devices.
+
+The core platform migration adds account profiles, categories, normalized event
+functions, packages and purchase history, invitations, guests and RSVPs,
+co-organizers, polls, albums and media, group orders, QR tokens, check-ins,
+notifications, and activity history. It is additive: existing event-page columns
+and RPCs remain in place. In particular, the current app continues to use the
+legacy `events.functions` JSON data and `event_rsvps` table; the new
+`event_functions`, `guests`, and `rsvps` tables are separate and are not
+automatically synchronized with those legacy fields. Payment writes and
+guest-facing access to the new normalized tables are intentionally not exposed
+to browser clients yet.

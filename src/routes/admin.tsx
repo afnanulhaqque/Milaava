@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { StoreLayout } from "@/components/Storefront";
+import { eventPackages } from "@/data/event-packages";
 import {
   getRevisionLimit,
   getRevisionsUsed,
@@ -403,22 +404,17 @@ function CardDesignsModule() {
 }
 
 function PackagesModule() {
-  const packages = [
-    ["Basic", "PKR 2,499", "1 revision", "Digital delivery"],
-    ["Premium", "PKR 4,999", "2 revisions", "Design + digital delivery"],
-    ["Luxury", "PKR 8,499", "3 revisions", "Print-ready + priority support"],
-  ];
   return (
     <section className="package-admin-grid">
-      {packages.map(([name, price, revisions, features]) => (
-        <article className="admin-panel" key={name}>
+      {eventPackages.map((item) => (
+        <article className="admin-panel" key={item.slug}>
           <div className="package-admin-icon">
             <Package />
           </div>
-          <h2>{name}</h2>
-          <strong className="package-price">{price}</strong>
-          <p>{revisions}</p>
-          <p>{features}</p>
+          <h2>{item.name}</h2>
+          <strong className="package-price">PKR {item.price.toLocaleString("en-IN")}</strong>
+          <p>Up to {item.guestLimit.toLocaleString("en-IN")} guests</p>
+          <p>Active for {item.activeDays} days</p>
           <button type="button" className="outline-button">
             Edit package
           </button>

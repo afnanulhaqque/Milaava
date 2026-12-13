@@ -2260,6 +2260,11 @@ main {
 .package-card > a {
   width: 100%;
 }
+.package-page .section-title > div > p:last-child {
+  max-width: 40rem;
+  margin: 0.75rem auto 0;
+  color: var(--muted-foreground);
+}
 .extras-panel {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
@@ -6025,6 +6030,72 @@ main {
   margin-top: 0.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
+}
+.event-package-selector {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.event-package-selector legend {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.event-package-options {
+  display: grid;
+  gap: 0.65rem;
+}
+.event-package-options label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+.event-package-options label.selected {
+  border-color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 6%, var(--card));
+}
+.event-package-options input {
+  width: auto;
+  min-height: auto;
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+}
+.event-package-options label > span {
+  display: grid;
+  gap: 0.2rem;
+}
+.event-package-options small {
+  color: var(--brand-leaf);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.event-package-options strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+.event-package-options b {
+  color: var(--primary);
+  font-size: 0.78rem;
+}
+.event-package-options em {
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 500;
+}
+.event-package-selector > p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  line-height: 1.5;
 }
 .form-three {
   display: grid;

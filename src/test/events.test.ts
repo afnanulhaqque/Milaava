@@ -27,6 +27,9 @@ describe("event pages", () => {
       address: "Lahore",
       description: "",
       capacity: 100,
+      packageSlug: "essential-event",
+      packagePriceCents: 99900,
+      packageActiveUntil: "2027-11-21T18:00:00.000Z",
       mapUrl: "https://maps.google.com/?q=lahore",
       visibility: "unlisted",
       functions: [
@@ -58,6 +61,9 @@ describe("event pages", () => {
       address: "Lahore",
       description: "",
       capacity: 100,
+      packageSlug: "family-celebration",
+      packagePriceCents: 249900,
+      packageActiveUntil: "2028-01-20T18:00:00.000Z",
       status: "draft",
     });
 
@@ -80,6 +86,9 @@ describe("event pages", () => {
       address: "Lahore",
       description: "",
       capacity: 2,
+      packageSlug: "essential-event",
+      packagePriceCents: 99900,
+      packageActiveUntil: "2027-11-21T18:00:00.000Z",
     });
     const updated = await submitRsvp(event.slug, {
       guestName: "Amina",
@@ -109,6 +118,9 @@ describe("event pages", () => {
       address: "Lahore",
       description: "",
       capacity: 100,
+      packageSlug: "family-celebration",
+      packagePriceCents: 249900,
+      packageActiveUntil: "2028-01-20T18:00:00.000Z",
       pollOptions: [
         { id: crypto.randomUUID(), label: "2027-10-22T18:00", votes: 0 },
         { id: crypto.randomUUID(), label: "2027-10-29T18:00", votes: 0 },
@@ -137,5 +149,23 @@ describe("event pages", () => {
 
     const completed = await toggleEventTask(event.slug, firstTask.id);
     expect(completed.tasks[0]?.completed).toBe(true);
+  });
+
+  it("rejects guest counts above the selected package limit", async () => {
+    await expect(
+      createEvent({
+        category: "Wedding · Mehndi",
+        title: "A large Mehndi",
+        start: "2027-10-22T18:00",
+        end: "2027-10-22T23:00",
+        venue: "Garden",
+        address: "Lahore",
+        description: "",
+        capacity: 501,
+        packageSlug: "family-celebration",
+        packagePriceCents: 249900,
+        packageActiveUntil: "2028-01-20T18:00:00.000Z",
+      }),
+    ).rejects.toThrow("supports up to 500 guests");
   });
 });

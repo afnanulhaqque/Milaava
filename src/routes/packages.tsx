@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { StoreLayout } from "@/components/Storefront";
-import { packageOfferings } from "@/data/packages";
+import { eventPackages } from "@/data/event-packages";
 
 export const Route = createFileRoute("/packages")({
   head: () => ({ meta: [{ title: "Packages | Milaava" }] }),
@@ -15,22 +15,23 @@ function PackagesPage() {
         <div className="page-width">
           <div className="section-title centered">
             <div>
-              <p>SIMPLE, FLEXIBLE PRICING</p>
-              <h1>Choose your package</h1>
+              <p>ONE-TIME EVENT PRICING</p>
+              <h1>Choose your celebration package</h1>
+              <p>Pay once for the event. Your package stays active for the full listed period.</p>
             </div>
           </div>
           <div className="package-grid">
-            {packageOfferings.map((item) => (
+            {eventPackages.map((item) => (
               <article
                 className={`package-card${item.featured ? " featured" : ""}`}
                 key={item.name}
               >
-                {item.featured && <span className="package-ribbon">Most popular</span>}
+                {item.featured && <span className="package-ribbon">Recommended</span>}
                 <div className="package-heading">
                   <p>{item.description}</p>
                   <h2>{item.name}</h2>
                   <div className="package-price">
-                    <span>Rs.</span>
+                    <span>PKR</span>
                     <strong>{item.price.toLocaleString("en-IN")}</strong>
                   </div>
                 </div>
@@ -43,10 +44,11 @@ function PackagesPage() {
                   ))}
                 </ul>
                 <Link
-                  to="/customize"
+                  to="/events/new"
+                  search={{ package: item.slug }}
                   className={item.featured ? "primary-button" : "outline-button"}
                 >
-                  Choose {item.name}
+                  Create with {item.name}
                 </Link>
               </article>
             ))}

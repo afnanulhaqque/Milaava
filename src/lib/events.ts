@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { getEventPackage, type EventPackageSlug } from "@/data/event-packages";
 
 export type EventRsvp = {
   id: string;
@@ -55,6 +56,9 @@ export type EventPage = {
   mapUrl: string;
   coverImageUrl: string;
   capacity: number;
+  packageSlug: EventPackageSlug;
+  packagePriceCents: number;
+  packageActiveUntil: string;
   status: EventStatus;
   visibility: EventVisibility;
   functions: EventFunction[];
@@ -110,6 +114,9 @@ type EventRow = {
   map_url?: string;
   cover_image_url?: string;
   capacity: number;
+  package_slug: EventPackageSlug;
+  package_price_cents: number;
+  package_active_until: string;
   created_at: string;
   status?: EventStatus;
   visibility?: EventVisibility;
@@ -141,6 +148,9 @@ function mapEventRow(row: EventRow): EventPage {
     mapUrl: row.map_url ?? "",
     coverImageUrl: row.cover_image_url ?? "",
     capacity: row.capacity,
+    packageSlug: row.package_slug,
+    packagePriceCents: row.package_price_cents,
+    packageActiveUntil: row.package_active_until,
     status: row.status ?? "published",
     visibility: row.visibility ?? "public",
     functions: row.functions ?? [],
@@ -177,6 +187,11 @@ function readStoredEvents(): EventPage[] {
     coverImageUrl: event.coverImageUrl ?? "",
     status: event.status ?? "published",
     visibility: event.visibility ?? "public",
+    packageSlug: event.packageSlug ?? "essential-event",
+    packagePriceCents: event.packagePriceCents ?? 99900,
+    packageActiveUntil:
+      event.packageActiveUntil ??
+      new Date(new Date(event.createdAt).getTime() + 30 * 24 * 60 * 60 * 1000).toISOString(),
     functions: event.functions ?? [],
     pollOptions: event.pollOptions ?? [],
     photos: event.photos ?? [],
@@ -220,7 +235,7 @@ export async function listEvents(): Promise<EventPage[]> {
     const { data, error } = await supabase
       .from("events")
       .select(
-        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,status,visibility,functions,created_at,poll_options,photos,tasks,event_rsvps(id,guest_name,attending,party_size,message,created_at)",
+        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,package_slug,package_price_cents,package_active_until,status,visibility,functions,created_at,poll_options,photos,tasks,event_rsvps(id,guest_name,attending,party_size,message,created_at)",
       )
       .eq("owner_id", user.id)
       .order("created_at", { ascending: false });
@@ -255,6 +270,15 @@ export async function getEvent(slug: string): Promise<EventPage | null> {
 }
 
 export async function createEvent(input: NewEvent): Promise<EventPage> {
+  const eventPackage = getEventPackage(input.packageSlug);
+  if (input.capacity > eventPackage.guestLimit) {
+    throw new Error(
+      `${eventPackage.name} supports up to ${eventPackage.guestLimit.toLocaleString("en-IN")} guests.`,
+    );
+  }
+  if (input.packagePriceCents !== eventPackage.price * 100) {
+    throw new Error("The selected package price could not be verified.");
+  }
   const status = input.status ?? "published";
   const visibility = input.visibility ?? "public";
   const functions = input.functions ?? [];
@@ -328,6 +352,9 @@ export async function createEvent(input: NewEvent): Promise<EventPage> {
         map_url: mapUrl,
         cover_image_url: coverImageUrl,
         capacity: input.capacity,
+        package_slug: input.packageSlug,
+        package_price_cents: input.packagePriceCents,
+        package_active_until: input.packageActiveUntil,
         status,
         visibility,
         functions,
@@ -336,7 +363,7 @@ export async function createEvent(input: NewEvent): Promise<EventPage> {
         tasks: input.tasks ?? [],
       })
       .select(
-        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,status,visibility,functions,created_at,poll_options,photos,tasks",
+        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,package_slug,package_price_cents,package_active_until,status,visibility,functions,created_at,poll_options,photos,tasks",
       )
       .single();
     if (error) throw error;
@@ -398,7 +425,7 @@ export async function publishEvent(slug: string): Promise<EventPage> {
       .eq("slug", slug)
       .eq("owner_id", user.id)
       .select(
-        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,status,visibility,functions,created_at,poll_options,photos,tasks",
+        "id,slug,category,title,starts_at,ends_at,venue,address,description,map_url,cover_image_url,capacity,package_slug,package_price_cents,package_active_until,status,visibility,functions,created_at,poll_options,photos,tasks",
       )
       .single();
     if (error) throw error;
