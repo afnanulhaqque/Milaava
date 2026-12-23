@@ -6823,3 +6823,159 @@ main {
     padding: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   Global Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .page-width,
+  .site-header-inner {
+    width: min(100% - 2rem, 100%);
+  }
+
+  .site-nav {
+    gap: 1.25rem;
+  }
+
+  .intro-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 3.5rem 3rem;
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(2.6rem, 6vw, 3.75rem);
+  }
+
+  .studio-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .payment-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .event-create-page,
+  .public-event-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .form-three,
+  .event-coordination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .page-width,
+  .site-header-inner {
+    width: min(100% - 1.5rem, 100%);
+  }
+
+  .site-header-inner {
+    min-height: 4.25rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-block: 0.65rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    justify-content: flex-start;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+  }
+
+  .intro-section {
+    padding-block: 2.5rem 2.25rem;
+    gap: 1.5rem;
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+    line-height: 1.05;
+  }
+
+  .intro-description {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .section-heading h2 {
+    font-size: 2rem;
+  }
+
+  .studio-section {
+    padding-block: 0.5rem 3.5rem;
+  }
+
+  .form-grid,
+  .form-three,
+  .event-coordination-grid,
+  .payment-summary,
+  .invite-detail-list {
+    grid-template-columns: 1fr;
+  }
+
+  .field-span-two {
+    grid-column: span 1;
+  }
+
+  .editor-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .editor-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .invite-cover {
+    height: 13.5rem;
+  }
+
+  .invite-names {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+  }
+
+  .payment-page {
+    padding-block: 2.5rem;
+  }
+
+  .payment-instructions .primary-button {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+}
