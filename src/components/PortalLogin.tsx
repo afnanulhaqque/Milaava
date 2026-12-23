@@ -108,7 +108,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [pendingVerificationEmail, setPendingVerificationEmail] = useState("");
   const navigate = useNavigate();
   const { account, loading: checkingSession } = useAccount();
 
@@ -176,8 +175,8 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
         if (result.error) throw result.error;
 
         if (mode === "signup" && !result.data.session) {
-          setPendingVerificationEmail(email);
-          setMessage("Check your email to confirm your account.");
+          setMessage("Account created. Please sign in now.");
+          setMode("login");
           return;
         }
 
@@ -229,26 +228,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
       if (error) throw error;
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not start Google sign-in.");
-      setLoading(false);
-    }
-  }
-
-  async function handleResendVerification() {
-    if (!pendingVerificationEmail) return;
-    setLoading(true);
-    setMessage("");
-    try {
-      const client = getSupabaseClient();
-      const { error } = await client.auth.resend({
-        type: "signup",
-        email: pendingVerificationEmail,
-        options: { emailRedirectTo: `${window.location.origin}${config.loginRoute}` },
-      });
-      if (error) throw error;
-      setMessage("Verification email resent. Please check your inbox.");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not resend verification email.");
-    } finally {
       setLoading(false);
     }
   }
@@ -406,17 +385,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
               <p className="auth-message" role="alert">
                 {message}
               </p>
-            )}
-
-            {pendingVerificationEmail && (
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={handleResendVerification}
-                disabled={loading}
-              >
-                Resend verification email
-              </button>
             )}
 
             <button type="submit" className="primary-button" disabled={loading || checkingSession}>
