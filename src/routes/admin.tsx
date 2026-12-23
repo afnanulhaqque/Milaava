@@ -75,7 +75,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
 
   useEffect(() => {
     if (!accountLoading && !account) {
-      void navigate({ to: "/admin/login" });
+      void navigate({ to: "/login" });
     }
   }, [account, accountLoading, navigate]);
 
@@ -170,7 +170,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
       } else {
         clearFallbackAccount();
       }
-      await navigate({ to: "/admin/login" });
+      await navigate({ to: "/login" });
     } catch (error) {
       console.error("Could not sign out.", error);
     }

@@ -201,13 +201,14 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
                     : "/account";
         await navigate({ to: target });
       } else {
+        const isAdminEmail = email.trim().toLowerCase() === "admin@milaava.pk";
         writeFallbackAccount({
-          name: name || email.split("@")[0] || portal,
-          email,
-          role: config.fallbackRole,
-          platformRole: config.fallbackPlatformRole,
+          name: isAdminEmail ? "Milaava Studio Admin" : name || email.split("@")[0] || "Customer",
+          email: email.trim(),
+          role: isAdminEmail ? "admin" : "customer",
+          platformRole: isAdminEmail ? "platform_admin" : "customer",
         });
-        await navigate({ to: config.targetRoute });
+        await navigate({ to: isAdminEmail ? "/admin" : "/account" });
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "We could not complete that request.");
@@ -439,30 +440,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
               </button>
             )}
           </form>
-
-          <div className="mt-5 border-t pt-4">
-            <p className="mb-2 text-center text-xs font-medium uppercase tracking-wider opacity-60">
-              Switch Login Portal
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-              <Link
-                to="/login"
-                className={`rounded-full border px-3 py-1 transition ${
-                  portal === "customer" ? "border-black bg-black text-white" : "hover:bg-neutral-100"
-                }`}
-              >
-                Customer Login
-              </Link>
-              <Link
-                to="/admin/login"
-                className={`rounded-full border px-3 py-1 transition ${
-                  portal === "admin" ? "border-black bg-black text-white" : "hover:bg-neutral-100"
-                }`}
-              >
-                Admin Login
-              </Link>
-            </div>
-          </div>
 
           {portal === "customer" && (
             <p className="auth-order-link">
