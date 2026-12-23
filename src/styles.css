@@ -327,16 +327,17 @@ html[dir="rtl"] .footer-bottom {
   text-decoration: none;
 }
 
-.brand-mark {
-  display: grid;
-  width: 2rem;
-  aspect-ratio: 1;
-  place-items: center;
-  color: var(--primary);
+.brand-logo {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
-.brand-mark svg {
-  width: 1.45rem;
+.brand-logo-only .brand-logo {
+  width: 3.35rem;
+  height: 3.35rem;
 }
 
 .brand-name {
@@ -1565,8 +1566,7 @@ main {
 .brand-lockup.brand-light {
   color: var(--background);
 }
-.brand-light .brand-name span,
-.brand-light .brand-mark {
+.brand-light .brand-name span {
   color: var(--brand-marigold);
 }
 .hero {

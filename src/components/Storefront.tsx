@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Globe2, Heart, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { Globe2, Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { LocalizedTree, useLocale } from "@/lib/localization";
 
@@ -29,25 +29,25 @@ function PinterestIcon() {
   );
 }
 
-export function Brand({ light = false }: { light?: boolean }) {
+export function Brand({ light = false, logoOnly = false }: { light?: boolean; logoOnly?: boolean }) {
   const { locale } = useLocale();
   return (
     <Link
       to="/"
-      className={`brand-lockup${light ? " brand-light" : ""}`}
+      className={`brand-lockup${light ? " brand-light" : ""}${logoOnly ? " brand-logo-only" : ""}`}
       aria-label={locale === "ur" ? "ملاوا، مرکزی صفحہ" : "Milaava home"}
     >
-      <span className="brand-mark">
-        <Sparkles />
-      </span>
-      <span className="brand-name">
-        {locale === "ur" ? "ملاوا" : "Milaava"}
-        {light && (
-          <span className="brand-tagline">
-            {locale === "ur" ? "سب کو ایک جگہ لائیں" : "Bring Everyone Together"}
-          </span>
-        )}
-      </span>
+      <img src="/logo.png" alt="" className="brand-logo" width={52} height={52} />
+      {!logoOnly && (
+        <span className="brand-name">
+          {locale === "ur" ? "ملاوا" : "Milaava"}
+          {light && (
+            <span className="brand-tagline">
+              {locale === "ur" ? "سب کو ایک جگہ لائیں" : "Bring Everyone Together"}
+            </span>
+          )}
+        </span>
+      )}
     </Link>
   );
 }
@@ -58,7 +58,7 @@ export function Header() {
   return (
     <header className="store-header">
       <div className="store-header-inner">
-        <Brand />
+        <Brand logoOnly />
         <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
           <Link to="/shop">{t.shop}</Link>
           <Link to="/packages">{t.packages}</Link>
