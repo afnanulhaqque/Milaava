@@ -1,3 +1,7 @@
+-- Ensure public.user_profiles has an email column
+alter table public.user_profiles
+  add column if not exists email text not null default '';
+
 -- Automatically sync new Supabase Auth signups into public.users, public.user_profiles, and public.platform_roles
 create or replace function public.handle_new_auth_user()
 returns trigger
@@ -10,13 +14,15 @@ begin
   values (new.id, new.email)
   on conflict (id) do nothing;
 
-  insert into public.user_profiles (user_id, display_name, role)
+  insert into public.user_profiles (user_id, email, display_name, role)
   values (
     new.id,
+    coalesce(new.email, ''),
     coalesce(new.raw_user_meta_data->>'full_name', ''),
     'customer'
   )
-  on conflict (user_id) do nothing;
+  on conflict (user_id) do update
+    set email = excluded.email;
 
   insert into public.platform_roles (user_id, role)
   values (new.id, 'guest')
@@ -38,10 +44,11 @@ select id, email
 from auth.users
 on conflict (id) do nothing;
 
-insert into public.user_profiles (user_id, display_name, role)
-select id, coalesce(raw_user_meta_data->>'full_name', ''), 'customer'
+insert into public.user_profiles (user_id, email, display_name, role)
+select id, coalesce(email, ''), coalesce(raw_user_meta_data->>'full_name', ''), 'customer'
 from auth.users
-on conflict (user_id) do nothing;
+on conflict (user_id) do update
+  set email = excluded.email;
 
 insert into public.platform_roles (user_id, role)
 select id, 'guest'
