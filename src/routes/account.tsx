@@ -84,6 +84,23 @@ function _LegacyAccountPage({ initialSection = "Overview" }: { initialSection?: 
                     : initialSection;
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => readList("mim-wishlist"));
   const [latestOrder, setLatestOrder] = useState<CheckoutOrder | null>(() => readOrder());
+
+  useEffect(() => {
+    const syncLiveState = () => {
+      setLatestOrder(readOrder());
+      setWishlistIds(readList("mim-wishlist"));
+    };
+    window.addEventListener("storage", syncLiveState);
+    window.addEventListener("focus", syncLiveState);
+    document.addEventListener("visibilitychange", syncLiveState);
+    const interval = window.setInterval(syncLiveState, 2000);
+    return () => {
+      window.removeEventListener("storage", syncLiveState);
+      window.removeEventListener("focus", syncLiveState);
+      document.removeEventListener("visibilitychange", syncLiveState);
+      window.clearInterval(interval);
+    };
+  }, []);
   const [revisionNote, setRevisionNote] = useState("");
   const [approvalMessage, setApprovalMessage] = useState("");
   const wishlistItems = products.filter((item) => wishlistIds.includes(item.id));

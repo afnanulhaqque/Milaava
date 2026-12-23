@@ -54,10 +54,23 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const storedOrder = readOrder();
-    setOrder(storedOrder);
-    setPreviewUrl(storedOrder?.preview?.url ?? "");
-    setFinalFilesUrl(storedOrder?.finalFilesUrl ?? "");
+    const syncOrder = () => {
+      const storedOrder = readOrder();
+      setOrder(storedOrder);
+      setPreviewUrl((prev) => prev || storedOrder?.preview?.url || "");
+      setFinalFilesUrl((prev) => prev || storedOrder?.finalFilesUrl || "");
+    };
+    syncOrder();
+    window.addEventListener("storage", syncOrder);
+    window.addEventListener("focus", syncOrder);
+    document.addEventListener("visibilitychange", syncOrder);
+    const interval = window.setInterval(syncOrder, 2000);
+    return () => {
+      window.removeEventListener("storage", syncOrder);
+      window.removeEventListener("focus", syncOrder);
+      document.removeEventListener("visibilitychange", syncOrder);
+      window.clearInterval(interval);
+    };
   }, []);
 
   useEffect(() => {
