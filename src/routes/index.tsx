@@ -89,7 +89,7 @@ function HomePage() {
         </div>
         <div className="hero-art">
           <div className="hero-card hero-card-back">
-            <img src="/images/hero-invite-main.jpg" alt="" />
+            <img src="/images/showcase-blush-minimalist.jpg" alt="" />
           </div>
           <div className="hero-card hero-card-main">
             <img src="/images/hero-invite-main.jpg" alt="Elegant wedding invitation card" />
