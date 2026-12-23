@@ -83,13 +83,21 @@ function _LegacyAccountPage({ initialSection = "Overview" }: { initialSection?: 
                     ? "Support"
                     : initialSection;
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => readList("mim-wishlist"));
-  const [latestOrder, setLatestOrder] = useState<CheckoutOrder | null>(() => readOrder());
+  const getCustomerOrder = (): CheckoutOrder | null => {
+    const order = readOrder();
+    if (!order || !account?.email) return null;
+    return order.customer.email.trim().toLowerCase() === account.email.trim().toLowerCase()
+      ? order
+      : null;
+  };
+  const [latestOrder, setLatestOrder] = useState<CheckoutOrder | null>(() => getCustomerOrder());
 
   useEffect(() => {
     const syncLiveState = () => {
-      setLatestOrder(readOrder());
+      setLatestOrder(getCustomerOrder());
       setWishlistIds(readList("mim-wishlist"));
     };
+    syncLiveState();
     window.addEventListener("storage", syncLiveState);
     window.addEventListener("focus", syncLiveState);
     document.addEventListener("visibilitychange", syncLiveState);
@@ -100,7 +108,7 @@ function _LegacyAccountPage({ initialSection = "Overview" }: { initialSection?: 
       document.removeEventListener("visibilitychange", syncLiveState);
       window.clearInterval(interval);
     };
-  }, []);
+  }, [account?.email]);
   const [revisionNote, setRevisionNote] = useState("");
   const [approvalMessage, setApprovalMessage] = useState("");
   const wishlistItems = products.filter((item) => wishlistIds.includes(item.id));
