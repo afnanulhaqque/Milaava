@@ -34,7 +34,8 @@ import {
   type OrderStatus,
 } from "@/data/orders";
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
-import { useAccount } from "@/lib/account";
+import { clearFallbackAccount, useAccount } from "@/lib/account";
+import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { AnalyticsDashboard } from "@/components/AnalyticsDashboard";
 
 export const Route = createFileRoute("/admin")({
@@ -60,7 +61,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
 
   useEffect(() => {
     if (!accountLoading && !account) {
-      void navigate({ to: "/login" });
+      void navigate({ to: "/admin/login" });
     }
   }, [account, accountLoading, navigate]);
 
@@ -82,7 +83,10 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
           <p className="page-kicker">ACCESS RESTRICTED</p>
           <h1>Administrator access required</h1>
           <p>Your account does not have permission to manage the Milaava workspace.</p>
-          <Link to="/account" className="primary-button">Go to my account</Link>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link to="/admin/login" className="primary-button">Admin login</Link>
+            <Link to="/account" className="outline-button">Go to my account</Link>
+          </div>
         </section>
       </StoreLayout>
     );
@@ -144,6 +148,28 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
   const revisionsUsed = order ? getRevisionsUsed(order) : 0;
   const revisionLimit = order ? getRevisionLimit(order) : 0;
 
+  async function logout() {
+    try {
+      if (supabase) {
+        const { error } = await getSupabaseClient().auth.signOut();
+        if (error) throw error;
+      } else {
+        clearFallbackAccount();
+      }
+      await navigate({ to: "/admin/login" });
+    } catch (error) {
+      console.error("Could not sign out.", error);
+    }
+  }
+
+  const adminInitials =
+    account.name
+      ?.split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "SA";
+
   const modules = [
     { label: "Dashboard", icon: LayoutDashboard },
     { label: "Categories", icon: FolderTree },
@@ -182,6 +208,11 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
               </button>
             ))}
           </nav>
+          <div className="mt-4 space-y-2 border-t pt-3">
+            <button type="button" className="dashboard-login w-full" onClick={() => void logout()}>
+              Sign out
+            </button>
+          </div>
         </aside>
         <div className="admin-content">
           <header className="admin-topbar">
@@ -198,7 +229,9 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
                 <Bell />
                 <span />
               </button>
-              <div className="admin-avatar">SA</div>
+              <div className="admin-avatar" title={account.name || account.email}>
+                {adminInitials}
+              </div>
             </div>
           </header>
 

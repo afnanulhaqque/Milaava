@@ -50,9 +50,11 @@ import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminRevisionsRouteImport } from './routes/admin.revisions'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 import { Route as EventsNewRouteImport } from './routes/events.new'
+import { Route as OrganizerLoginRouteImport } from './routes/organizer_.login'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ShopAllCardsRouteImport } from './routes/shop.all-cards'
 import { Route as ShopBirthdayRouteImport } from './routes/shop.birthday'
@@ -272,6 +274,11 @@ const AdminRevisionsRoute = AdminRevisionsRouteImport.update({
   path: '/revisions',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsIndexRoute = EventsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -286,6 +293,11 @@ const EventsNewRoute = EventsNewRouteImport.update({
   id: '/new',
   path: '/new',
   getParentRoute: () => EventsRoute,
+} as any)
+const OrganizerLoginRoute = OrganizerLoginRouteImport.update({
+  id: '/organizer_/login',
+  path: '/organizer/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProductIdRoute = ProductIdRouteImport.update({
   id: '/product/$id',
@@ -395,8 +407,10 @@ export interface FileRoutesByFullPath {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
+  '/admin/login': typeof AdminLoginRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
+  '/organizer/login': typeof OrganizerLoginRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
   '/shop/birthday': typeof ShopBirthdayRoute
@@ -453,8 +467,10 @@ export interface FileRoutesByTo {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
+  '/admin/login': typeof AdminLoginRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
+  '/organizer/login': typeof OrganizerLoginRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
   '/shop/birthday': typeof ShopBirthdayRoute
@@ -513,8 +529,10 @@ export interface FileRoutesById {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
+  '/admin_/login': typeof AdminLoginRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
+  '/organizer_/login': typeof OrganizerLoginRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
   '/shop/birthday': typeof ShopBirthdayRoute
@@ -574,8 +592,10 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
+    | '/admin/login'
     | '/events/$slug'
     | '/events/new'
+    | '/organizer/login'
     | '/product/$id'
     | '/shop/all-cards'
     | '/shop/birthday'
@@ -632,8 +652,10 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
+    | '/admin/login'
     | '/events/$slug'
     | '/events/new'
+    | '/organizer/login'
     | '/product/$id'
     | '/shop/all-cards'
     | '/shop/birthday'
@@ -691,8 +713,10 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
+    | '/admin_/login'
     | '/events/$slug'
     | '/events/new'
+    | '/organizer_/login'
     | '/product/$id'
     | '/shop/all-cards'
     | '/shop/birthday'
@@ -733,6 +757,8 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TrackOrderRoute: typeof TrackOrderRoute
   WishlistRoute: typeof WishlistRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  OrganizerLoginRoute: typeof OrganizerLoginRoute
   ProductIdRoute: typeof ProductIdRouteWithChildren
 }
 
@@ -1025,6 +1051,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRevisionsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events/': {
       id: '/events/'
       path: '/'
@@ -1045,6 +1078,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/events/new'
       preLoaderRoute: typeof EventsNewRouteImport
       parentRoute: typeof EventsRoute
+    }
+    '/organizer_/login': {
+      id: '/organizer_/login'
+      path: '/organizer/login'
+      fullPath: '/organizer/login'
+      preLoaderRoute: typeof OrganizerLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/product/$id': {
       id: '/product/$id'
@@ -1274,6 +1314,8 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   TrackOrderRoute: TrackOrderRoute,
   WishlistRoute: WishlistRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  OrganizerLoginRoute: OrganizerLoginRoute,
   ProductIdRoute: ProductIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
