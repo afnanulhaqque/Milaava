@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Naming Ceremony Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Raleway:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 40%, #fffdf8 0%, #faf3e7 60%, #f1e6d4 100%);
+      color: #3e3a33;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 122px 76px 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(127, 148, 119, 0.1);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(127, 148, 119, 0.16);
+      box-shadow: 0 0 0 1px rgba(127, 148, 119, 0.48);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 3.8px;
+      text-transform: uppercase;
+      color: #657b5d;
+      margin-bottom: 8px;
+      padding: 2px 8px;
+    }
+
+    .parents-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 500;
+      color: #655d53;
+      margin-bottom: 4px;
+      padding: 2px 10px;
+    }
+
+    .invite-line {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #9e7a35;
+      margin-bottom: 10px;
+    }
+
+    .ceremony-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: #3e3a33;
+      margin-bottom: 6px;
+      padding: 2px 10px;
+    }
+
+    .baby-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 62px;
+      line-height: 1.08;
+      font-weight: 400;
+      color: #556b4d;
+      margin-bottom: 6px;
+      padding: 2px 14px;
+    }
+
+    .divider-gap {
+      height: 26px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .details-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #9e7a35;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #3e3a33;
+      line-height: 1.3;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #655d53;
+      padding: 1px 8px;
+    }
+
+    .rsvp-box {
+      margin-top: 14px;
+      padding: 8px 22px;
+      border-top: 1px solid rgba(198, 159, 84, 0.42);
+      border-bottom: 1px solid rgba(198, 159, 84, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: #657b5d;
+    }
+
+    .rsvp-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15.5px;
+      color: #3e3a33;
+      padding: 1px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldOrnament" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8ce92" />
+          <stop offset="50%" stop-color="#c69f54" />
+          <stop offset="100%" stop-color="#9e7a35" />
+        </linearGradient>
+
+        <linearGradient id="sageLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b4c4ac" />
+          <stop offset="60%" stop-color="#7f9477" />
+          <stop offset="100%" stop-color="#5a6e53" />
+        </linearGradient>
+
+        <linearGradient id="cradleWood" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e5d2b8" />
+          <stop offset="55%" stop-color="#cbb291" />
+          <stop offset="100%" stop-color="#a88c6a" />
+        </linearGradient>
+
+        <g id="tinyStar">
+          <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#d8b979" />
+        </g>
+      </defs>
+
+      <!-- Subtle Ornamental Borders -->
+      <rect x="24" y="24" width="552" height="812" rx="10" stroke="url(#goldOrnament)" stroke-width="1.5" stroke-opacity="0.82" />
+      <rect x="33" y="33" width="534" height="794" rx="6" stroke="#7f9477" stroke-width="0.9" stroke-opacity="0.55" />
+      <path d="M42,72 L42,42 L72,42 M528,42 L558,42 L558,72 M42,788 L42,818 L72,818 M528,818 L558,818 L558,788" stroke="url(#goldOrnament)" stroke-width="1.6" />
+
+      <!-- Top-Center Star & Botanical Crest -->
+      <g transform="translate(300, 76)">
+        <path d="M-95,6 C-60,6 -42,-10 -18,-2" stroke="url(#goldOrnament)" stroke-width="1" opacity="0.85" />
+        <path d="M95,6 C60,6 42,-10 18,-2" stroke="url(#goldOrnament)" stroke-width="1" opacity="0.85" />
+        <path d="M-34,-2 C-42,-10 -52,-9 -56,-2 C-50,4 -41,4 -34,-2 Z" fill="url(#sageLeaf)" opacity="0.85" />
+        <path d="M34,-2 C42,-10 52,-9 56,-2 C50,4 41,4 34,-2 Z" fill="url(#sageLeaf)" opacity="0.85" />
+        <use href="#tinyStar" transform="translate(0, -2) scale(1.4)" />
+        <circle cx="-102" cy="6" r="1.8" fill="#c69f54" />
+        <circle cx="102" cy="6" r="1.8" fill="#c69f54" />
+      </g>
+
+      <!-- Delicate Botanical Branches (Top-Left & Top-Right) -->
+      <g transform="translate(64, 70)">
+        <path d="M-20,56 C-6,26 14,6 48,-12" stroke="#6d8165" stroke-width="1.4" fill="none" />
+        <path d="M-10,24 C-26,14 -26,-6 -10,-12 C-2,0 -2,14 -10,24 Z" fill="url(#sageLeaf)" />
+        <path d="M18,-2 C24,-20 42,-24 50,-10 C38,0 26,2 18,-2 Z" fill="url(#sageLeaf)" />
+        <path d="M10,14 C24,14 32,26 20,34 C10,30 6,22 10,14 Z" fill="url(#sageLeaf)" opacity="0.82" />
+        <circle cx="52" cy="-14" r="2.5" fill="#dfc07c" />
+        <circle cx="-16" cy="52" r="2.2" fill="#dfc07c" />
+      </g>
+
+      <g transform="translate(536, 70) scale(-1, 1)">
+        <path d="M-20,56 C-6,26 14,6 48,-12" stroke="#6d8165" stroke-width="1.4" fill="none" />
+        <path d="M-10,24 C-26,14 -26,-6 -10,-12 C-2,0 -2,14 -10,24 Z" fill="url(#sageLeaf)" />
+        <path d="M18,-2 C24,-20 42,-24 50,-10 C38,0 26,2 18,-2 Z" fill="url(#sageLeaf)" />
+        <path d="M10,14 C24,14 32,26 20,34 C10,30 6,22 10,14 Z" fill="url(#sageLeaf)" opacity="0.82" />
+        <circle cx="52" cy="-14" r="2.5" fill="#dfc07c" />
+        <circle cx="-16" cy="52" r="2.2" fill="#dfc07c" />
+      </g>
+
+      <!-- Tiny Twinkling Stars -->
+      <use href="#tinyStar" transform="translate(178, 88) scale(0.85)" />
+      <use href="#tinyStar" transform="translate(422, 88) scale(0.85)" />
+      <use href="#tinyStar" transform="translate(132, 682) scale(0.9)" />
+      <use href="#tinyStar" transform="translate(468, 682) scale(0.9)" />
+
+      <!-- Mid-Content Botanical & Star Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 382)">
+        <line x1="-135" y1="0" x2="-24" y2="0" stroke="url(#goldOrnament)" stroke-width="0.9" opacity="0.75" />
+        <line x1="24" y1="0" x2="135" y2="0" stroke="url(#goldOrnament)" stroke-width="0.9" opacity="0.75" />
+        <path d="M-20,0 C-13,-5 -6,-5 -3,0 C-6,5 -13,5 -20,0 Z" fill="url(#sageLeaf)" />
+        <path d="M20,0 C13,-5 6,-5 3,0 C6,5 13,5 20,0 Z" fill="url(#sageLeaf)" />
+        <use href="#tinyStar" transform="translate(0, 0) scale(0.9)" />
+      </g>
+
+      <!-- Decorative Baby Cradle Illustration (Bottom Center) -->
+      <g transform="translate(300, 742)">
+        <!-- Soft Ivory Canopy Arch & Drape -->
+        <path d="M-64,0 C-64,-52 64,-52 64,0" stroke="url(#goldOrnament)" stroke-width="1.6" fill="none" />
+        <path d="M-62,-2 C-58,-44 58,-44 62,-2 Z" fill="#fffdf8" fill-opacity="0.75" stroke="#e6d7c1" stroke-width="0.9" />
+        <!-- Hanging Tiny Gold Star Mobile -->
+        <line x1="0" y1="-39" x2="0" y2="-18" stroke="url(#goldOrnament)" stroke-width="0.9" />
+        <use href="#tinyStar" transform="translate(0, -14) scale(0.95)" />
+
+        <!-- Cradle Basket Body -->
+        <path d="M-68,-4 L68,-4 C64,34 40,46 0,46 C-40,46 -64,34 -68,-4 Z" fill="url(#cradleWood)" stroke="#9e8260" stroke-width="1" />
+        <!-- Woven / Ornamental Trim -->
+        <line x1="-66" y1="6" x2="66" y2="6" stroke="url(#goldOrnament)" stroke-width="1.2" />
+        <path d="M-56,18 Q0,26 56,18" stroke="#fffdf8" stroke-opacity="0.65" stroke-width="1" fill="none" />
+        <!-- Soft Ivory Bedding Edge -->
+        <path d="M-62,-4 C-40,-10 40,-10 62,-4 Z" fill="#fffdf8" stroke="#e6d7c1" stroke-width="0.8" />
+
+        <!-- Cradle Posts & Rockers -->
+        <line x1="-44" y1="40" x2="-48" y2="54" stroke="#9e8260" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="44" y1="40" x2="48" y2="54" stroke="#9e8260" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M-74,48 C-38,62 38,62 74,48" stroke="#9e8260" stroke-width="3" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Bottom Botanical Branches Flanking Cradle -->
+      <g transform="translate(110, 774)">
+        <path d="M-24,18 C-4,6 16,-4 44,-8" stroke="#6d8165" stroke-width="1.3" fill="none" />
+        <path d="M-6,8 C-18,-4 -14,-18 0,-18 C6,-8 4,2 -6,8 Z" fill="url(#sageLeaf)" />
+        <path d="M18,-2 C24,-14 38,-14 42,-2 C32,4 24,4 18,-2 Z" fill="url(#sageLeaf)" />
+        <circle cx="48" cy="-8" r="2.2" fill="#dfc07c" />
+      </g>
+      <g transform="translate(490, 774) scale(-1, 1)">
+        <path d="M-24,18 C-4,6 16,-4 44,-8" stroke="#6d8165" stroke-width="1.3" fill="none" />
+        <path d="M-6,8 C-18,-4 -14,-18 0,-18 C6,-8 4,2 -6,8 Z" fill="url(#sageLeaf)" />
+        <path d="M18,-2 C24,-14 38,-14 42,-2 C32,4 24,4 18,-2 Z" fill="url(#sageLeaf)" />
+        <circle cx="48" cy="-8" r="2.2" fill="#dfc07c" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Subtitle">
+        With Gratitude &amp; Joy
+      </div>
+
+      <div class="parents-names" contenteditable="true" spellcheck="false" data-placeholder="Parents' Names">
+        Ananya &amp; Rohan Sharma
+      </div>
+
+      <div class="invite-line">Invite You To The</div>
+
+      <div class="ceremony-title" contenteditable="true" spellcheck="false" data-placeholder="Naming Ceremony">
+        Baby Naming Ceremony
+      </div>
+
+      <div class="baby-name" contenteditable="true" spellcheck="false" data-placeholder="Baby's Name">
+        Baby Aarav
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="details-block">
+        <div class="detail-row">
+          <span class="detail-label">Date &amp; Time</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date & Time">
+            Sunday, October 17, 2027 · 11:00 AM
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Venue</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Venue Name">
+            The Heritage Pavilion
+          </div>
+          <div class="detail-sub" contenteditable="true" spellcheck="false" data-placeholder="Address">
+            180 Gardenia Avenue · Oakridge
+          </div>
+        </div>
+      </div>
+
+      <div class="rsvp-box">
+        <span class="rsvp-label">R.S.V.P.</span>
+        <div class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">
+          Kindly reply by October 3rd · +1 (555) 619-4820
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

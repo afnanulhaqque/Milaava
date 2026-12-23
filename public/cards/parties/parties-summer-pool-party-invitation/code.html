@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Summer Pool Party Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: linear-gradient(180deg, #FFFDF5 0%, #E8FAFC 42%, #CFF4FA 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #0B3954;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 72px 54px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(6, 182, 212, 0.12);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.55);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(11, 57, 84, 0.36);
+      font-style: italic;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFD43B;
+      color: #0B3954;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 0 rgba(255, 107, 107, 0.25);
+    }
+
+    .party-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.06;
+      color: #0B3954;
+      margin-bottom: 8px;
+      padding: 2px 10px;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #FF5C5C;
+      margin-bottom: 14px;
+    }
+
+    .host-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0891B2;
+      margin-bottom: 224px;
+    }
+
+    .host-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0B3954;
+      padding: 1px 6px;
+    }
+
+    .info-card {
+      width: 100%;
+      max-width: 462px;
+      padding: 18px 24px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #22D3EE;
+      box-shadow: 0 12px 28px rgba(8, 145, 178, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .date-time-row {
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed rgba(6, 182, 212, 0.35);
+    }
+
+    .v-sep {
+      width: 2px;
+      height: 28px;
+      border-radius: 2px;
+      background: #FFD43B;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .detail-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #059669;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #0B3954;
+      padding: 1px 6px;
+    }
+
+    .location-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #0B3954;
+      max-width: 380px;
+      padding: 1px 6px;
+    }
+
+    .dress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FFF3BF;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0B3954;
+    }
+
+    .rsvp-block {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #FF5C5C;
+    }
+
+    .rsvp-value {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0B3954;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="poolWater" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#22D3EE" />
+          <stop offset="55%" stop-color="#06B6D4" />
+          <stop offset="100%" stop-color="#0891B2" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFD43B" stop-opacity="0.95" />
+          <stop offset="60%" stop-color="#FFD43B" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#FFFDF5" stop-opacity="0" />
+        </radialGradient>
+        <!-- Palm Frond -->
+        <g id="palm-leaf">
+          <path d="M0 0 Q42 -28 92 -18" stroke="#059669" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M18 -10 C22 -26 36 -34 42 -20" fill="#10B981" />
+          <path d="M36 -16 C42 -34 58 -40 62 -22" fill="#34D399" />
+          <path d="M56 -20 C64 -36 78 -38 80 -21" fill="#10B981" />
+          <path d="M22 -10 C28 4 42 8 44 -14" fill="#059669" />
+          <path d="M44 -16 C50 -2 66 2 66 -18" fill="#10B981" />
+          <path d="M64 -19 C72 -6 84 -4 84 -19" fill="#059669" />
+        </g>
+      </defs>
+
+      <!-- Cheerful Outer Border -->
+      <rect x="16" y="16" width="568" height="828" rx="22" stroke="#22D3EE" stroke-width="2.5" opacity="0.65" />
+
+      <!-- Radiant Sunshine Top-Right -->
+      <g transform="translate(515, 76)">
+        <circle cx="0" cy="0" r="68" fill="url(#sunGlow)" />
+        <circle cx="0" cy="0" r="28" fill="#FFD43B" />
+        <g stroke="#FCC419" stroke-width="3" stroke-linecap="round">
+          <line x1="-42" y1="0" x2="-52" y2="0" />
+          <line x1="0" y1="42" x2="0" y2="52" />
+          <line x1="-30" y1="30" x2="-38" y2="38" />
+          <line x1="30" y1="30" x2="38" y2="38" />
+          <line x1="-30" y1="-30" x2="-38" y2="-38" />
+        </g>
+      </g>
+
+      <!-- Tropical Palm Leaves Top-Left & Top-Right -->
+      <use href="#palm-leaf" transform="translate(10, 48) rotate(20) scale(1.2)" />
+      <use href="#palm-leaf" transform="translate(16, 118) rotate(-8) scale(1.0)" />
+      <use href="#palm-leaf" transform="translate(590, 148) scale(-1.05, 1.05) rotate(12)" />
+
+      <!-- Bottom Corner Tropical Leaves & Citrus Slices -->
+      <use href="#palm-leaf" transform="translate(12, 815) rotate(-25) scale(1.15)" />
+      <use href="#palm-leaf" transform="translate(588, 815) scale(-1.15, 1.15) rotate(-25)" />
+
+      <!-- TURQUOISE SWIMMING POOL ILLUSTRATION -->
+      <g transform="translate(300, 412)">
+        <!-- Pool Coping / Deck Rim -->
+        <rect x="-218" y="-76" width="436" height="152" rx="34" fill="#FFFDF5" stroke="#BAE6FD" stroke-width="2" />
+        <!-- Turquoise Pool Water -->
+        <rect x="-204" y="-62" width="408" height="124" rx="24" fill="url(#poolWater)" />
+
+        <!-- Shimmering Water Ripples -->
+        <g stroke="#A5F3FC" stroke-width="2" stroke-linecap="round" opacity="0.55">
+          <path d="M-165 -36 Q-145 -44 -125 -36 T-85 -36" />
+          <path d="M45 -42 Q65 -50 85 -42 T125 -42" />
+          <path d="M-40 38 Q-20 30 0 38 T40 38" />
+          <path d="M90 30 Q110 22 130 30 T170 30" />
+          <path d="M-175 28 Q-155 20 -135 28" />
+        </g>
+
+        <!-- Chrome Pool Ladder on Left Edge -->
+        <g transform="translate(-192, -16)" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round">
+          <path d="M0 -18 C-14 -18 -14 0 0 0" fill="none" />
+          <path d="M0 18 C-14 18 -14 36 0 36" fill="none" />
+          <line x1="2" y1="-8" x2="2" y2="26" stroke="#CBD5E1" stroke-width="2" />
+        </g>
+
+        <!-- Coral & White Striped Inflatable Ring Float -->
+        <g transform="translate(-74, 4) rotate(-10)">
+          <!-- Float Shadow in Water -->
+          <ellipse cx="4" cy="8" rx="44" ry="32" fill="#0E7490" opacity="0.28" />
+          <!-- Outer Ring -->
+          <ellipse cx="0" cy="0" rx="42" ry="30" fill="#FF6B6B" stroke="#FFFDF5" stroke-width="2" />
+          <!-- White Stripes -->
+          <path d="M-28 -19 L-12 -8 L-18 -27 Z" fill="#FFFDF5" opacity="0.9" />
+          <path d="M28 -19 L12 -8 L18 -27 Z" fill="#FFFDF5" opacity="0.9" />
+          <path d="M-28 19 L-12 8 L-18 27 Z" fill="#FFFDF5" opacity="0.9" />
+          <path d="M28 19 L12 8 L18 27 Z" fill="#FFFDF5" opacity="0.9" />
+          <!-- Inner Hole -->
+          <ellipse cx="0" cy="0" rx="17" ry="11" fill="#06B6D4" stroke="#FFFDF5" stroke-width="1.5" />
+        </g>
+
+        <!-- Sunny Yellow Inflatable Float / Lounge Cushion -->
+        <g transform="translate(86, -6) rotate(12)">
+          <ellipse cx="4" cy="8" rx="52" ry="24" fill="#0E7490" opacity="0.25" />
+          <rect x="-50" y="-20" width="100" height="40" rx="18" fill="#FFD43B" stroke="#FFFDF5" stroke-width="2" />
+          <line x1="-32" y1="-12" x2="32" y2="-12" stroke="#FCC419" stroke-width="2" stroke-linecap="round" />
+          <line x1="-32" y1="0" x2="32" y2="0" stroke="#FCC419" stroke-width="2" stroke-linecap="round" />
+          <line x1="-32" y1="12" x2="32" y2="12" stroke="#FCC419" stroke-width="2" stroke-linecap="round" />
+          <!-- Pillow Headrest -->
+          <rect x="26" y="-14" width="16" height="28" rx="8" fill="#FFF3BF" stroke="#FCC419" stroke-width="1.5" />
+        </g>
+
+        <!-- Colorful Beach Ball -->
+        <g transform="translate(6, 26)">
+          <circle cx="2" cy="4" r="16" fill="#0E7490" opacity="0.22" />
+          <circle cx="0" cy="0" r="16" fill="#FFFDF5" stroke="#0B3954" stroke-width="1.2" />
+          <path d="M0 -16 A16 16 0 0 1 14 8 L0 0 Z" fill="#FF6B6B" />
+          <path d="M0 -16 A16 16 0 0 0 -14 8 L0 0 Z" fill="#FFD43B" />
+          <circle cx="0" cy="0" r="3.5" fill="#06B6D4" />
+        </g>
+
+        <!-- Refreshing Water Splashes -->
+        <g fill="#E0F7FA" stroke="#22D3EE" stroke-width="1">
+          <circle cx="-132" cy="-26" r="4" />
+          <circle cx="-142" cy="-16" r="2.5" />
+          <circle cx="152" cy="22" r="4" />
+          <circle cx="164" cy="12" r="2.5" />
+        </g>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Summer Splash">
+        Sun · Swim · Good Vibes
+      </div>
+
+      <h1 class="party-title" contenteditable="true" spellcheck="false" data-placeholder="Splash & Chill Pool Party">
+        Splash &amp; Chill Pool Party
+      </h1>
+
+      <div class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Dive in for sunshine, music & poolside drinks!">
+        Dive in for sunshine, music &amp; poolside drinks!
+      </div>
+
+      <div class="host-row">
+        <span>Hosted by</span>
+        <span class="host-name" contenteditable="true" spellcheck="false" data-placeholder="Chloe & Liam Rivera">
+          Chloe &amp; Liam Rivera
+        </span>
+      </div>
+
+      <div class="info-card">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, July 18, 2026">
+              Saturday, July 18, 2026
+            </span>
+          </div>
+          <div class="v-sep"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="1:00 PM – 6:00 PM">
+              1:00 PM – 6:00 PM
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Location</span>
+          <span class="location-value" contenteditable="true" spellcheck="false" data-placeholder="The Rivera Backyard Oasis · 94 Palm Breeze Way">
+            The Rivera Backyard Oasis · 94 Palm Breeze Way
+          </span>
+        </div>
+
+        <div class="dress-pill">
+          <span>Dress Code:</span>
+          <span contenteditable="true" spellcheck="false" data-placeholder="Swimwear, Shades & Flip-Flops">
+            Swimwear, Shades &amp; Flip-Flops
+          </span>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Text Chloe by July 10 · (305) 555-0199">
+          Text Chloe by July 10 · (305) 555-0199
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

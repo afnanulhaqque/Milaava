@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=600, initial-scale=1.0" />
+<title>College Graduation Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: #FAF6EE;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 54px 48px;
+    color: #3B1620;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 5px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    position: relative;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(200, 157, 84, 0.14);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 1.5px rgba(200, 157, 84, 0.85);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(59, 22, 32, 0.35);
+    font-style: italic;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .top-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 34px;
+  }
+
+  .college-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5E1D2B;
+    max-width: 340px;
+    padding: 3px 6px;
+  }
+
+  .class-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #FAF6EE;
+    background: #5E1D2B;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #C89D54;
+  }
+
+  .editorial-kicker {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 500;
+    color: #8C682C;
+    margin-bottom: 10px;
+    padding: 2px 6px;
+  }
+
+  .graduate-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #44121D;
+    max-width: 440px;
+    margin-bottom: 16px;
+    padding: 2px 6px;
+  }
+
+  .qualification-wrap {
+    display: inline-block;
+    border-left: 3px solid #C89D54;
+    padding: 4px 0 4px 16px;
+    margin-bottom: 30px;
+    max-width: 430px;
+  }
+
+  .qualification {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: #5E1D2B;
+    padding: 2px 6px;
+  }
+
+  .editorial-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #5D4248;
+    max-width: 390px;
+    margin-bottom: 28px;
+    padding: 2px 6px;
+  }
+
+  .details-grid {
+    width: 100%;
+    background: rgba(237, 226, 208, 0.58);
+    border: 1px solid rgba(200, 157, 84, 0.55);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+    margin-bottom: 18px;
+  }
+
+  .detail-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .detail-cell.full {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(94, 29, 43, 0.14);
+    padding-top: 12px;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9B7432;
+  }
+
+  .detail-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #44121D;
+    line-height: 1.3;
+    padding: 1px 4px;
+  }
+
+  .detail-value.venue-val {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #44121D;
+  }
+
+  .rsvp-bar {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #FAF6EE;
+    background: #5E1D2B;
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 1px solid #C89D54;
+    display: inline-block;
+  }
+
+  .rsvp-bar[contenteditable="true"]:focus {
+    color: #44121D;
+  }
+
+  .bottom-spacer {
+    flex: 1;
+    min-height: 120px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <!-- Modern Editorial Academic & Geometric SVG Layer -->
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="burgundyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#782738" />
+          <stop offset="100%" stop-color="#44121D" />
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E3BF7A" />
+          <stop offset="50%" stop-color="#C89D54" />
+          <stop offset="100%" stop-color="#9B7432" />
+        </linearGradient>
+      </defs>
+
+      <!-- Abstract Beige & Burgundy Architectural Shapes -->
+      <!-- Large soft beige arch top-right -->
+      <path d="M 380 0 L 600 0 L 600 320 C 510 320 420 260 390 165 C 372 108 380 48 380 0 Z" fill="#EDE2D0" opacity="0.72" />
+      <!-- Bottom-left burgundy geometric block -->
+      <path d="M 0 680 L 210 680 C 265 680 310 725 310 780 L 310 860 L 0 860 Z" fill="url(#burgundyGrad)" />
+      <!-- Bottom-right soft beige geometric block -->
+      <rect x="290" y="720" width="310" height="140" fill="#EDE2D0" opacity="0.82" />
+
+      <!-- Outer Contemporary Gold & Burgundy Hairline Frame -->
+      <rect x="22" y="22" width="556" height="816" stroke="url(#goldGrad)" stroke-width="1.4" />
+      <rect x="30" y="30" width="540" height="800" stroke="#5E1D2B" stroke-opacity="0.22" stroke-width="0.9" />
+
+      <!-- Contemporary Geometric Ornaments (Top-Right Intersecting Arcs & Diamonds) -->
+      <circle cx="515" cy="145" r="78" stroke="url(#goldGrad)" stroke-width="1.2" stroke-opacity="0.55" />
+      <circle cx="515" cy="145" r="56" stroke="#5E1D2B" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="4 6" />
+      <line x1="420" y1="228" x2="570" y2="228" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.6" />
+      <rect x="462" y="222" width="11" height="11" transform="rotate(45 462 222)" fill="#C89D54" />
+      <rect x="525" y="72" width="8" height="8" transform="rotate(45 525 72)" stroke="#5E1D2B" stroke-width="1.2" />
+
+      <!-- Subtle Editorial Dot Grid (Right Edge) -->
+      <g fill="#C89D54" opacity="0.55">
+        <circle cx="536" cy="360" r="2" /><circle cx="548" cy="360" r="2" /><circle cx="560" cy="360" r="2" />
+        <circle cx="536" cy="372" r="2" /><circle cx="548" cy="372" r="2" /><circle cx="560" cy="372" r="2" />
+        <circle cx="536" cy="384" r="2" /><circle cx="548" cy="384" r="2" /><circle cx="560" cy="384" r="2" />
+      </g>
+
+      <!-- ELEGANT GRADUATION CAP (Bottom-Left on Burgundy Block) -->
+      <g transform="translate(154, 766) rotate(-7)">
+        <!-- Cap Crown -->
+        <path d="M -32 4 L -32 26 C -16 35 16 35 32 26 L 32 4 Z" fill="#320B14" stroke="url(#goldGrad)" stroke-width="1.5" />
+        <!-- Mortarboard Top -->
+        <polygon points="0,-24 62,-1 0,21 -62,-1" fill="#5E1D2B" stroke="url(#goldGrad)" stroke-width="1.8" />
+        <polygon points="0,-18 49,-1 0,15 -49,-1" fill="none" stroke="#DFB974" stroke-opacity="0.45" stroke-width="0.9" />
+        <!-- Gold Button & Tassel -->
+        <circle cx="0" cy="-2" r="3.8" fill="url(#goldGrad)" />
+        <path d="M 0 -2 L 38 7 L 39 30" stroke="#DFB974" stroke-width="2" stroke-linecap="round" fill="none" />
+        <path d="M 35 30 L 43 30 L 45 44 L 33 44 Z" fill="url(#goldGrad)" />
+      </g>
+
+      <!-- MODERN DIPLOMA & ABSTRACT ACADEMIC SHAPES (Bottom-Right) -->
+      <g transform="translate(440, 774)">
+        <!-- Abstract Gold Arch & Geometric Circle behind Diploma -->
+        <path d="M -72 48 L -72 -18 C -72 -52 72 -52 72 -18 L 72 48" stroke="url(#goldGrad)" stroke-width="1.3" stroke-opacity="0.7" fill="none" />
+        <circle cx="48" cy="-24" r="22" fill="#C89D54" opacity="0.22" />
+
+        <!-- Rolled Diploma Scroll -->
+        <g transform="translate(-8, 6) rotate(-10)">
+          <rect x="-66" y="-14" width="132" height="28" rx="4" fill="#FAF6EE" stroke="#5E1D2B" stroke-width="1.5" />
+          <ellipse cx="-66" cy="0" rx="6" ry="14" fill="#DFCEB4" stroke="#5E1D2B" stroke-width="1.5" />
+          <ellipse cx="-66" cy="0" rx="2.5" ry="7" fill="#9B7432" opacity="0.6" />
+          <ellipse cx="66" cy="0" rx="6" ry="14" fill="#FAF6EE" stroke="#5E1D2B" stroke-width="1.5" />
+          <!-- Burgundy & Gold Ribbon -->
+          <rect x="-11" y="-15" width="22" height="30" fill="url(#burgundyGrad)" stroke="url(#goldGrad)" stroke-width="1.2" />
+          <path d="M -5 15 L -14 34 L -3 29 L 5 35 L 6 15 Z" fill="#5E1D2B" stroke="url(#goldGrad)" stroke-width="1" />
+          <circle cx="0" cy="0" r="5" fill="url(#goldGrad)" />
+        </g>
+
+        <!-- Minimalist Gold Star Accent -->
+        <path d="M 78 -14 L 80.5 -7 L 87.5 -4.5 L 80.5 -2 L 78 5 L 75.5 -2 L 68.5 -4.5 L 75.5 -7 Z" fill="url(#goldGrad)" />
+      </g>
+    </svg>
+
+    <!-- Editorial Content -->
+    <div class="content">
+      <div class="top-bar">
+        <div class="college-name" contenteditable="true" spellcheck="false" data-placeholder="COLLEGE NAME">St. Jude’s College of Arts</div>
+        <div class="class-tag" contenteditable="true" spellcheck="false" data-placeholder="CLASS YEAR">Class of 2026</div>
+      </div>
+
+      <div class="editorial-kicker" contenteditable="true" spellcheck="false" data-placeholder="Editorial Lead">You are warmly invited to celebrate</div>
+
+      <h1 class="graduate-name" contenteditable="true" spellcheck="false" data-placeholder="Graduate's Name">Elena<br />Vance</h1>
+
+      <div class="qualification-wrap">
+        <div class="qualification" contenteditable="true" spellcheck="false" data-placeholder="Qualification">Associate Degree in Visual Communication &amp; Design</div>
+      </div>
+
+      <div class="editorial-note" contenteditable="true" spellcheck="false" data-placeholder="Ceremony Note">Join family, faculty, and friends as we honor this milestone achievement and toast to the next chapter.</div>
+
+      <div class="details-grid">
+        <div class="detail-cell">
+          <span class="detail-label">Date</span>
+          <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date">Saturday, June 13, 2026</span>
+        </div>
+        <div class="detail-cell">
+          <span class="detail-label">Time</span>
+          <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Time">4:00 PM – 6:30 PM</span>
+        </div>
+        <div class="detail-cell full">
+          <span class="detail-label">Venue</span>
+          <span class="detail-value venue-val" contenteditable="true" spellcheck="false" data-placeholder="Venue">The Grand Atrium · 88 College Way, Brookside</span>
+        </div>
+      </div>
+
+      <div class="rsvp-bar" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">RSVP by June 1 · elena.grad@email.com · (555) 712-4098</div>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </div>
+</body>
+</html>

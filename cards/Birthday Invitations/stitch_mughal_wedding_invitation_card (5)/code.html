@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21st Birthday Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: radial-gradient(circle at 50% 24%, #1E1C1A 0%, #111012 58%, #09090B 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 54px 62px 50px;
+    color: #FAF6EE;
+    font-family: 'Raleway', sans-serif;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 4px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    min-width: 24px;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(229, 198, 135, 0.12);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(229, 198, 135, 0.18);
+    box-shadow: 0 0 0 1.5px rgba(229, 198, 135, 0.58);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(250, 246, 238, 0.35);
+    font-style: italic;
+  }
+
+  .milestone-heading {
+    margin-top: 12px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #E5C687;
+    padding: 2px 10px;
+  }
+
+  .oversized-21 {
+    margin-top: 8px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 168px;
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    background: linear-gradient(145deg, #FFF5DC 0%, #E7C882 28%, #AC843A 52%, #F8E5B8 74%, #C9A254 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+    padding: 0 18px;
+  }
+
+  .celebrant-name {
+    margin-top: 22px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1.08;
+    color: #FAF6EE;
+    letter-spacing: 0.015em;
+    max-width: 430px;
+    padding: 2px 12px;
+  }
+
+  .celebration-note {
+    margin-top: 12px;
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 17.5px;
+    line-height: 1.44;
+    color: #D8CEBC;
+    max-width: 375px;
+    padding: 2px 8px;
+  }
+
+  .champagne-rule {
+    margin: 20px 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 240px;
+  }
+
+  .champagne-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D9B672, transparent);
+  }
+
+  .details-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FAF6EE;
+    color: #141416;
+    padding: 22px 26px;
+    border: 1.5px solid #D9B672;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .details-card [contenteditable="true"]:hover {
+    background-color: rgba(172, 132, 58, 0.12);
+  }
+
+  .details-card [contenteditable="true"]:focus {
+    background-color: rgba(172, 132, 58, 0.2);
+    box-shadow: 0 0 0 1.5px rgba(172, 132, 58, 0.55);
+  }
+
+  .details-card [contenteditable="true"]:empty::before {
+    color: rgba(20, 20, 22, 0.35);
+  }
+
+  .date-time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .vert-sep {
+    width: 1px;
+    height: 36px;
+    background: rgba(172, 132, 58, 0.42);
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .detail-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #8F6D2E;
+  }
+
+  .detail-value {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #141416;
+    line-height: 1.25;
+    padding: 1px 6px;
+  }
+
+  .horiz-sep {
+    width: 100%;
+    height: 1px;
+    background: rgba(172, 132, 58, 0.32);
+  }
+
+  .venue-value {
+    font-family: 'Raleway', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #2A2621;
+    line-height: 1.48;
+    max-width: 340px;
+    padding: 1px 6px;
+  }
+
+  .rsvp-block {
+    margin-top: auto;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rsvp-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #E5C687;
+  }
+
+  .rsvp-text {
+    font-family: 'Raleway', sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #E5DDD0;
+    line-height: 1.5;
+    max-width: 350px;
+    padding: 2px 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="champagneFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F6E3BA"/>
+          <stop offset="50%" stop-color="#C9A45C"/>
+          <stop offset="100%" stop-color="#F0D79E"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Sophisticated Decorative Champagne Borders -->
+      <rect x="20" y="20" width="560" height="820" stroke="url(#champagneFoil)" stroke-width="1.4"/>
+      <rect x="30" y="30" width="540" height="800" stroke="#C9A45C" stroke-width="0.65" stroke-opacity="0.55"/>
+
+      <!-- Stepped Art-Deco Corner Ornaments -->
+      <!-- Top Left -->
+      <path d="M20 62 H44 V44 H62 V20" stroke="#E5C687" stroke-width="1.2"/>
+      <circle cx="37" cy="37" r="2.2" fill="#E5C687"/>
+      <!-- Top Right -->
+      <path d="M580 62 H556 V44 H538 V20" stroke="#E5C687" stroke-width="1.2"/>
+      <circle cx="563" cy="37" r="2.2" fill="#E5C687"/>
+      <!-- Bottom Left -->
+      <path d="M20 798 H44 V816 H62 V840" stroke="#E5C687" stroke-width="1.2"/>
+      <circle cx="37" cy="823" r="2.2" fill="#E5C687"/>
+      <!-- Bottom Right -->
+      <path d="M580 798 H556 V816 H538 V840" stroke="#E5C687" stroke-width="1.2"/>
+      <circle cx="563" cy="823" r="2.2" fill="#E5C687"/>
+
+      <!-- Subtle Editorial Arch & Halo Behind 21 -->
+      <path d="M168 258 V170 C168 100 226 56 300 56 C374 56 432 100 432 170 V258"
+            stroke="#C9A45C" stroke-width="0.8" stroke-opacity="0.48" fill="none"/>
+      <circle cx="300" cy="172" r="96" stroke="#E5C687" stroke-width="0.65" stroke-dasharray="3 5" stroke-opacity="0.45"/>
+
+      <!-- Delicate Effervescent Champagne Sparkles -->
+      <g>
+        <!-- 4-Point Sparkle Bursts -->
+        <path d="M126 112 L129 121 L138 124 L129 127 L126 136 L123 127 L114 124 L123 121 Z" fill="#F6E3BA"/>
+        <path d="M474 112 L477 121 L486 124 L477 127 L474 136 L471 127 L462 124 L471 121 Z" fill="#F6E3BA"/>
+        <path d="M98 220 L100 226 L106 228 L100 230 L98 236 L96 230 L90 228 L96 226 Z" fill="#C9A45C" opacity="0.8"/>
+        <path d="M502 220 L504 226 L510 228 L504 230 L502 236 L500 230 L494 228 L500 226 Z" fill="#C9A45C" opacity="0.8"/>
+        <path d="M84 744 L86.5 751 L93.5 753.5 L86.5 756 L84 763 L81.5 756 L74.5 753.5 L81.5 751 Z" fill="#E5C687" opacity="0.85"/>
+        <path d="M516 744 L518.5 751 L525.5 753.5 L518.5 756 L516 763 L513.5 756 L506.5 753.5 L513.5 751 Z" fill="#E5C687" opacity="0.85"/>
+
+        <!-- Rising Champagne Bubble Glints -->
+        <circle cx="152" cy="166" r="2.2" fill="#F6E3BA" opacity="0.65"/>
+        <circle cx="144" cy="144" r="1.4" fill="#E5C687" opacity="0.55"/>
+        <circle cx="448" cy="166" r="2.2" fill="#F6E3BA" opacity="0.65"/>
+        <circle cx="456" cy="144" r="1.4" fill="#E5C687" opacity="0.55"/>
+        <circle cx="118" cy="768" r="1.8" fill="#E5C687" opacity="0.55"/>
+        <circle cx="482" cy="768" r="1.8" fill="#E5C687" opacity="0.55"/>
+        <circle cx="300" cy="798" r="2.4" fill="#E5C687"/>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="milestone-heading" contenteditable="true" spellcheck="false" data-placeholder="Twenty-First Birthday">Twenty-First Birthday</div>
+
+      <div class="oversized-21" contenteditable="true" spellcheck="false" data-placeholder="21">21</div>
+
+      <h1 class="celebrant-name" contenteditable="true" spellcheck="false" data-placeholder="Victoria Sterling">Victoria Sterling</h1>
+
+      <p class="celebration-note" contenteditable="true" spellcheck="false" data-placeholder="Champagne toasts, candlelight, and dancing in honor of turning twenty-one.">
+        Champagne toasts, candlelight, and dancing in honor of turning twenty-one.
+      </p>
+
+      <div class="champagne-rule" aria-hidden="true">
+        <span class="champagne-line"></span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 0.5 L8.6 5.4 L13.5 7 L8.6 8.6 L7 13.5 L5.4 8.6 L0.5 7 L5.4 5.4 Z" fill="#E5C687"/>
+        </svg>
+        <span class="champagne-line"></span>
+      </div>
+
+      <div class="details-card">
+        <div class="date-time-grid">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, Dec 12, 2026">Saturday, Dec 12, 2026</span>
+          </div>
+          <div class="vert-sep" aria-hidden="true"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="8:30 PM – Late">8:30 PM – Late</span>
+          </div>
+        </div>
+
+        <div class="horiz-sep" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <span class="venue-value" contenteditable="true" spellcheck="false" data-placeholder="The Gilded Conservatory&#10;768 Fifth Avenue, New York">The Gilded Conservatory<br>768 Fifth Avenue, New York</span>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="Kindly RSVP by December 1st to rsvp@victoria21.com or (555) 640-2121">Kindly RSVP by December 1st to rsvp@victoria21.com or (555) 640-2121</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

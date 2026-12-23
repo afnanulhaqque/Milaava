@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Festive Celebration Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: #661829;
+      overflow: hidden;
+      color: #4A1420;
+    }
+
+    .ivory-panel {
+      position: absolute;
+      inset: 16px;
+      background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FBF5E8 68%, #F4E8D2 100%);
+      border-radius: 14px;
+      border: 1.5px solid #D9B87A;
+      pointer-events: none;
+    }
+
+    .svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 132px 68px 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #B45638;
+      margin-bottom: 6px;
+    }
+
+    .host-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-style: italic;
+      font-weight: 600;
+      color: #661829;
+    }
+
+    .title-block {
+      margin: 4px 0;
+    }
+
+    .script-accent {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: #C25E3E;
+      line-height: 1.05;
+      margin-bottom: 2px;
+    }
+
+    .occasion-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: 0.01em;
+      color: #521220;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      font-style: italic;
+      color: #6E4D45;
+      margin-top: 8px;
+      max-width: 370px;
+      margin-inline: auto;
+      line-height: 1.35;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 240px;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C8A25E, transparent);
+    }
+
+    .details-box {
+      width: 100%;
+      max-width: 416px;
+      background: rgba(255, 252, 245, 0.72);
+      border: 1.25px solid rgba(200, 162, 94, 0.65);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: 0 6px 22px rgba(102, 24, 41, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(200, 162, 94, 0.42);
+    }
+
+    .detail-col {
+      flex: 1;
+    }
+
+    .v-sep {
+      width: 1px;
+      height: 36px;
+      background: rgba(200, 162, 94, 0.5);
+    }
+
+    .field-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #B45638;
+      margin-bottom: 4px;
+    }
+
+    .field-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19.5px;
+      font-weight: 700;
+      color: #4E101E;
+      line-height: 1.22;
+    }
+
+    .venue-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-style: italic;
+      color: #6B4D45;
+      margin-top: 2px;
+    }
+
+    .rsvp-block {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(217, 184, 122, 0.24), rgba(194, 94, 62, 0.14), rgba(217, 184, 122, 0.24));
+      border: 1px solid rgba(200, 162, 94, 0.65);
+    }
+
+    .rsvp-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #661829;
+    }
+
+    .rsvp-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #4E101E;
+      margin-top: 1px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(217, 184, 122, 0.22);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 0 0 1.5px #C25E3E;
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="ivory-panel"></div>
+
+    <!-- Decorative Lights, Floral Arrangements, Ornamental Patterns & Subtle Sparkles -->
+    <svg class="svg-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE7A8" stop-opacity="0.72" />
+          <stop offset="55%" stop-color="#D9B87A" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#D9B87A" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="goldStroke" x1="0" y1="0" x2="600" y2="860" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#EBD3A3" />
+          <stop offset="50%" stop-color="#B89352" />
+          <stop offset="100%" stop-color="#E5C88E" />
+        </linearGradient>
+      </defs>
+
+      <!-- Ornamental Inner Arch & Corner Filigree -->
+      <rect x="26" y="26" width="548" height="808" rx="10" stroke="url(#goldStroke)" stroke-width="1.2" stroke-opacity="0.75" />
+      <path d="M40 818 L40 132 C40 72 88 40 156 40 L444 40 C512 40 560 72 560 132 L560 818 C560 822 556 826 552 826 L48 826 C44 826 40 822 40 818 Z"
+            stroke="#C8A25E" stroke-width="1" stroke-opacity="0.55" />
+
+      <!-- Ornamental Corner Medallions -->
+      <g stroke="#C8A25E" stroke-width="1" stroke-opacity="0.55">
+        <circle cx="48" cy="816" r="14" />
+        <circle cx="48" cy="816" r="7" />
+        <circle cx="552" cy="816" r="14" />
+        <circle cx="552" cy="816" r="7" />
+      </g>
+
+      <!-- Decorative String Lights & Hanging Festive Lanterns (Top Arch) -->
+      <path d="M36 58 Q168 106 300 72 Q432 106 564 58" stroke="#B89352" stroke-width="1.3" fill="none" />
+      <path d="M36 48 Q168 86 300 58 Q432 86 564 48" stroke="#D9B87A" stroke-width="0.9" stroke-dasharray="3 4" fill="none" />
+
+      <!-- Warm Fairy Bulbs -->
+      <g>
+        <circle cx="96" cy="76" r="11" fill="url(#lanternGlow)" />
+        <circle cx="96" cy="76" r="3.5" fill="#F8DF9C" stroke="#B89352" stroke-width="0.8" />
+
+        <circle cx="232" cy="82" r="11" fill="url(#lanternGlow)" />
+        <circle cx="232" cy="82" r="3.5" fill="#F8DF9C" stroke="#B89352" stroke-width="0.8" />
+
+        <circle cx="368" cy="82" r="11" fill="url(#lanternGlow)" />
+        <circle cx="368" cy="82" r="3.5" fill="#F8DF9C" stroke="#B89352" stroke-width="0.8" />
+
+        <circle cx="504" cy="76" r="11" fill="url(#lanternGlow)" />
+        <circle cx="504" cy="76" r="3.5" fill="#F8DF9C" stroke="#B89352" stroke-width="0.8" />
+      </g>
+
+      <!-- Hanging Brass/Gold Lanterns (3 Balanced Drops) -->
+      <!-- Left Lantern -->
+      <g transform="translate(164, 84)">
+        <line x1="0" y1="0" x2="0" y2="16" stroke="#B89352" stroke-width="1.2" />
+        <circle cx="0" cy="30" r="22" fill="url(#lanternGlow)" />
+        <path d="M-8 18 L8 18 L11 26 L7 40 L-7 40 L-11 26 Z" fill="#FFF7DF" stroke="#B89352" stroke-width="1.3" />
+        <path d="M-5 18 Q0 12 5 18" stroke="#B89352" stroke-width="1.2" fill="none" />
+        <ellipse cx="0" cy="30" rx="3" ry="5" fill="#F2B84B" />
+      </g>
+
+      <!-- Center Lantern -->
+      <g transform="translate(300, 68)">
+        <line x1="0" y1="0" x2="0" y2="18" stroke="#B89352" stroke-width="1.3" />
+        <circle cx="0" cy="34" r="26" fill="url(#lanternGlow)" />
+        <path d="M-10 20 L10 20 L14 30 L9 46 L-9 46 L-14 30 Z" fill="#FFF7DF" stroke="#B89352" stroke-width="1.4" />
+        <path d="M-6 20 Q0 13 6 20" stroke="#B89352" stroke-width="1.3" fill="none" />
+        <ellipse cx="0" cy="34" rx="3.5" ry="6" fill="#F2B84B" />
+      </g>
+
+      <!-- Right Lantern -->
+      <g transform="translate(436, 84)">
+        <line x1="0" y1="0" x2="0" y2="16" stroke="#B89352" stroke-width="1.2" />
+        <circle cx="0" cy="30" r="22" fill="url(#lanternGlow)" />
+        <path d="M-8 18 L8 18 L11 26 L7 40 L-7 40 L-11 26 Z" fill="#FFF7DF" stroke="#B89352" stroke-width="1.3" />
+        <path d="M-5 18 Q0 12 5 18" stroke="#B89352" stroke-width="1.2" fill="none" />
+        <ellipse cx="0" cy="30" rx="3" ry="5" fill="#F2B84B" />
+      </g>
+
+      <!-- ELEGANT FLORAL ARRANGEMENTS (Burgundy, Terracotta, Champagne Gold & Ivory) -->
+      <!-- Top Left Floral Cluster -->
+      <g transform="translate(52, 54)">
+        <path d="M0 78 Q12 36 52 8" stroke="#B89352" stroke-width="1.4" fill="none" />
+        <path d="M8 52 Q-10 42 -4 26 Q12 34 8 52 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <path d="M28 24 Q24 4 42 2 Q46 18 28 24 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <!-- Burgundy Bloom -->
+        <circle cx="14" cy="24" r="14" fill="#661829" />
+        <circle cx="10" cy="20" r="8" fill="#842439" />
+        <circle cx="14" cy="24" r="3.5" fill="#EBD3A3" />
+        <!-- Terracotta Blossom -->
+        <circle cx="38" cy="40" r="10" fill="#C25E3E" />
+        <circle cx="38" cy="40" r="3" fill="#FFF7DF" />
+        <!-- Ivory Bud -->
+        <circle cx="12" cy="52" r="7" fill="#FFFDF8" stroke="#C8A25E" stroke-width="1" />
+      </g>
+
+      <!-- Top Right Floral Cluster -->
+      <g transform="translate(548, 54) scale(-1, 1)">
+        <path d="M0 78 Q12 36 52 8" stroke="#B89352" stroke-width="1.4" fill="none" />
+        <path d="M8 52 Q-10 42 -4 26 Q12 34 8 52 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <path d="M28 24 Q24 4 42 2 Q46 18 28 24 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <circle cx="14" cy="24" r="14" fill="#661829" />
+        <circle cx="10" cy="20" r="8" fill="#842439" />
+        <circle cx="14" cy="24" r="3.5" fill="#EBD3A3" />
+        <circle cx="38" cy="40" r="10" fill="#C25E3E" />
+        <circle cx="38" cy="40" r="3" fill="#FFF7DF" />
+        <circle cx="12" cy="52" r="7" fill="#FFFDF8" stroke="#C8A25E" stroke-width="1" />
+      </g>
+
+      <!-- Bottom Left Floral & Candle Arrangement -->
+      <g transform="translate(46, 782)">
+        <path d="M0 -64 Q18 -20 76 12" stroke="#B89352" stroke-width="1.5" fill="none" />
+        <path d="M12 -38 Q-8 -48 -2 -64 Q14 -54 12 -38 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <path d="M44 -8 Q48 -28 66 -22 Q60 -6 44 -8 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <circle cx="22" cy="-18" r="15" fill="#661829" />
+        <circle cx="18" cy="-22" r="8.5" fill="#842439" />
+        <circle cx="22" cy="-18" r="3.5" fill="#EBD3A3" />
+        <circle cx="52" cy="-2" r="11" fill="#C25E3E" />
+        <circle cx="52" cy="-2" r="3" fill="#FFF7DF" />
+      </g>
+
+      <!-- Bottom Right Floral Arrangement -->
+      <g transform="translate(554, 782) scale(-1, 1)">
+        <path d="M0 -64 Q18 -20 76 12" stroke="#B89352" stroke-width="1.5" fill="none" />
+        <path d="M12 -38 Q-8 -48 -2 -64 Q14 -54 12 -38 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <path d="M44 -8 Q48 -28 66 -22 Q60 -6 44 -8 Z" fill="#D9B87A" fill-opacity="0.65" />
+        <circle cx="22" cy="-18" r="15" fill="#661829" />
+        <circle cx="18" cy="-22" r="8.5" fill="#842439" />
+        <circle cx="22" cy="-18" r="3.5" fill="#EBD3A3" />
+        <circle cx="52" cy="-2" r="11" fill="#C25E3E" />
+        <circle cx="52" cy="-2" r="3" fill="#FFF7DF" />
+      </g>
+
+      <!-- Festive Glowing Candles Emblem (Bottom Center) -->
+      <g transform="translate(300, 796)">
+        <circle cx="-18" cy="-14" r="14" fill="url(#lanternGlow)" />
+        <circle cx="0" cy="-20" r="18" fill="url(#lanternGlow)" />
+        <circle cx="18" cy="-14" r="14" fill="url(#lanternGlow)" />
+
+        <rect x="-22" y="-4" width="8" height="20" rx="2" fill="#FFFDF8" stroke="#B89352" stroke-width="1" />
+        <rect x="-5" y="-10" width="10" height="26" rx="2" fill="#FFFDF8" stroke="#B89352" stroke-width="1" />
+        <rect x="14" y="-4" width="8" height="20" rx="2" fill="#FFFDF8" stroke="#B89352" stroke-width="1" />
+
+        <ellipse cx="-18" cy="-10" rx="2.2" ry="4.2" fill="#E2A43B" />
+        <ellipse cx="0" cy="-17" rx="2.6" ry="5" fill="#E2A43B" />
+        <ellipse cx="18" cy="-10" rx="2.2" ry="4.2" fill="#E2A43B" />
+
+        <path d="M-36 16 Q0 22 36 16" stroke="#B89352" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+
+      <!-- Subtle Champagne Gold Sparkles -->
+      <g fill="#D9B87A">
+        <path d="M96 246 L98 252 L104 254 L98 256 L96 262 L94 256 L88 254 L94 252 Z" />
+        <path d="M506 264 L508 270 L514 272 L508 274 L506 280 L504 274 L498 272 L504 270 Z" />
+        <path d="M84 590 L86 595 L91 597 L86 599 L84 604 L82 599 L77 597 L82 595 Z" />
+        <path d="M518 612 L520 617 L525 619 L520 621 L518 626 L516 621 L511 619 L516 617 Z" />
+        <circle cx="122" cy="422" r="2" fill-opacity="0.7" />
+        <circle cx="482" cy="446" r="2" fill-opacity="0.7" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div>
+        <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="CELEBRATING TOGETHER">CELEBRATING TOGETHER</div>
+        <div class="host-line" contenteditable="true" spellcheck="false" data-placeholder="Hosted by The Patel &amp; Alvarez Families">Hosted by The Patel &amp; Alvarez Families</div>
+      </div>
+
+      <div class="title-block">
+        <div class="script-accent" contenteditable="true" spellcheck="false" data-placeholder="Joyful">Joyful</div>
+        <h1 class="occasion-title" contenteditable="true" spellcheck="false" data-placeholder="Festival of Lights &amp; Harvest">Festival of Lights &amp; Harvest</h1>
+        <p class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="An evening of warmth, music, festive cuisine &amp; shared traditions">An evening of warmth, music, festive cuisine &amp; shared traditions</p>
+      </div>
+
+      <div class="ornament-divider">
+        <span class="ornament-line"></span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 1 L12.5 7.5 L19 10 L12.5 12.5 L10 19 L7.5 12.5 L1 10 L7.5 7.5 Z" fill="#C8A25E" fill-opacity="0.8" />
+          <circle cx="10" cy="10" r="2.2" fill="#661829" />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+
+      <div class="details-box">
+        <div class="date-time-row">
+          <div class="detail-col">
+            <div class="field-label">DATE</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, Nov 7">Saturday, Nov 7</div>
+          </div>
+          <div class="v-sep"></div>
+          <div class="detail-col">
+            <div class="field-label">TIME</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="6:30 PM – 11:00 PM">6:30 PM – 11:00 PM</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">VENUE</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="The Grand Courtyard Pavilion">The Grand Courtyard Pavilion</div>
+          <div class="venue-sub" contenteditable="true" spellcheck="false" data-placeholder="145 Heritage Row, Midtown">145 Heritage Row, Midtown</div>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <div class="rsvp-label">RSVP</div>
+        <div class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Kindly reply by Oct 28 to celebrate@courtyardevents.com">Kindly reply by Oct 28 to celebrate@courtyardevents.com</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

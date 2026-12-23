@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Nikkah Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory-light: #fcfaf4;
+      --ivory-mid: #f7f3e8;
+      --ivory-edge: #efe8d8;
+      --sage-dark: #4f6651;
+      --sage-mid: #748c76;
+      --sage-soft: #b6c5b7;
+      --gold-light: #dec380;
+      --gold-champagne: #b99749;
+      --gold-deep: #94742d;
+      --ink-primary: #273028;
+      --ink-muted: #525e53;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .nikkah-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 72% 62% at 50% 48%,
+        var(--ivory-light) 0%,
+        var(--ivory-mid) 62%,
+        var(--ivory-edge) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    /* Subtle cotton-paper grain */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(79, 102, 81, 0.55) 0.55px, transparent 0.55px);
+      background-size: 7px 7px;
+      z-index: 1;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Peaceful minimalist content inside the mosque arch */
+    .arch-content {
+      position: relative;
+      z-index: 3;
+      width: 380px;
+      height: 620px;
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 46px 24px 34px;
+    }
+
+    /* Bismillah Arabic Calligraphy */
+    .bismillah-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bismillah-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--gold-deep);
+      direction: rtl;
+    }
+
+    .bismillah-translation {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+
+    /* Family Names & Invitation Line */
+    .families-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .family-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 16.5px;
+      line-height: 1.38;
+      letter-spacing: 0.025em;
+      color: var(--ink-primary);
+    }
+
+    .invite-line {
+      margin-top: 4px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 300px;
+    }
+
+    /* Couple Names */
+    .couple-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 2px 0;
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 44px;
+      line-height: 1.1;
+      letter-spacing: 0.035em;
+      color: var(--sage-dark);
+    }
+
+    .ampersand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 2px 0;
+    }
+
+    .amp-line {
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    .amp-glyph {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 21px;
+      color: var(--gold-deep);
+    }
+
+    /* Minimalist Geometric & Botanical Divider */
+    .geo-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Ceremony Details */
+    .details-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--sage-mid);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 17.5px;
+      line-height: 1.32;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 16.5px;
+      max-width: 290px;
+    }
+
+    .blessing-footer {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    /* Editable placeholders — seamless at rest, gentle sage/gold guide on hover/focus */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(116, 140, 118, 0.08);
+      box-shadow: inset 0 -1px 0 rgba(185, 151, 73, 0.45);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(116, 140, 118, 0.12);
+      box-shadow: 0 0 0 1px rgba(185, 151, 73, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(82, 94, 83, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="nikkah-card" aria-label="Islamic Nikkah Invitation Card">
+    <div class="paper-grain"></div>
+
+    <!-- Graceful Mosque Arch, Delicate Geometric Patterns & Subtle Floral Ornaments -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <!-- Champagne Gold Gradient -->
+        <linearGradient id="champagne-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#DFC583" />
+          <stop offset="45%" stop-color="#B99749" />
+          <stop offset="100%" stop-color="#9A7830" />
+        </linearGradient>
+
+        <!-- Delicate Islamic 8-Pointed Geometric Star Pattern (Khatam) -->
+        <pattern id="islamic-geo" width="48" height="48" patternUnits="userSpaceOnUse">
+          <rect
+            x="12"
+            y="12"
+            width="24"
+            height="24"
+            stroke="#748C76"
+            stroke-opacity="0.16"
+            stroke-width="0.7"
+          />
+          <rect
+            x="12"
+            y="12"
+            width="24"
+            height="24"
+            transform="rotate(45 24 24)"
+            stroke="#B99749"
+            stroke-opacity="0.18"
+            stroke-width="0.7"
+          />
+          <circle cx="24" cy="24" r="2.2" fill="#748C76" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="1.4" fill="#B99749" fill-opacity="0.18" />
+          <circle cx="48" cy="0" r="1.4" fill="#B99749" fill-opacity="0.18" />
+          <circle cx="0" cy="48" r="1.4" fill="#B99749" fill-opacity="0.18" />
+          <circle cx="48" cy="48" r="1.4" fill="#B99749" fill-opacity="0.18" />
+        </pattern>
+
+        <!-- Subtle Botanical Sage & Gold Floral Sprig -->
+        <g id="botanical-sprig">
+          <path
+            d="M 0 0 C 14 -10 28 -14 44 -26"
+            stroke="#748C76"
+            stroke-width="1.1"
+            stroke-linecap="round"
+            stroke-opacity="0.75"
+          />
+          <!-- Sage leaves -->
+          <path
+            d="M 10 -6 C 8 -14 14 -18 19 -13 C 17 -8 13 -6 10 -6 Z"
+            fill="#748C76"
+            fill-opacity="0.45"
+          />
+          <path
+            d="M 15 -8 C 22 -6 25 -1 19 2 C 15 0 14 -4 15 -8 Z"
+            fill="#748C76"
+            fill-opacity="0.35"
+          />
+          <path
+            d="M 26 -15 C 24 -23 30 -27 35 -22 C 33 -17 29 -15 26 -15 Z"
+            fill="#748C76"
+            fill-opacity="0.45"
+          />
+          <path
+            d="M 31 -18 C 38 -16 40 -11 35 -8 C 31 -10 30 -14 31 -18 Z"
+            fill="#748C76"
+            fill-opacity="0.35"
+          />
+          <!-- Champagne gold jasmine buds -->
+          <circle cx="46" cy="-27" r="2.3" fill="url(#champagne-gold)" />
+          <circle cx="21" cy="-20" r="1.5" fill="url(#champagne-gold)" fill-opacity="0.85" />
+        </g>
+
+        <!-- Corner Geometric Accent -->
+        <g id="corner-ornament">
+          <path
+            d="M 28 56 L 28 28 L 56 28"
+            stroke="url(#champagne-gold)"
+            stroke-width="1.5"
+          />
+          <rect
+            x="33"
+            y="33"
+            width="12"
+            height="12"
+            stroke="#748C76"
+            stroke-width="0.9"
+            stroke-opacity="0.7"
+          />
+          <rect
+            x="33"
+            y="33"
+            width="12"
+            height="12"
+            transform="rotate(45 39 39)"
+            stroke="url(#champagne-gold)"
+            stroke-width="0.9"
+          />
+          <circle cx="39" cy="39" r="1.8" fill="#748C76" />
+        </g>
+      </defs>
+
+      <!-- 1. OUTER MINIMALIST BORDER & SUBTLE GEOMETRIC FRAME -->
+      <!-- Subtle geometric lattice band around outer margin -->
+      <rect
+        x="24"
+        y="24"
+        width="552"
+        height="812"
+        fill="url(#islamic-geo)"
+        opacity="0.65"
+      />
+      <!-- Calm ivory inner panel so center remains serene and legible -->
+      <rect
+        x="52"
+        y="52"
+        width="496"
+        height="756"
+        rx="2"
+        fill="#FAF7F0"
+        fill-opacity="0.92"
+      />
+
+      <!-- Outer Champagne Gold Border -->
+      <rect
+        x="24"
+        y="24"
+        width="552"
+        height="812"
+        stroke="url(#champagne-gold)"
+        stroke-width="1.4"
+      />
+      <!-- Inner Sage Green Hairline -->
+      <rect
+        x="52"
+        y="52"
+        width="496"
+        height="756"
+        stroke="#748C76"
+        stroke-opacity="0.45"
+        stroke-width="0.9"
+      />
+
+      <!-- Four Symmetrical Corner Ornaments -->
+      <use href="#corner-ornament" x="0" y="0" />
+      <use href="#corner-ornament" x="0" y="0" transform="translate(600, 0) scale(-1, 1)" />
+      <use href="#corner-ornament" x="0" y="0" transform="translate(0, 860) scale(1, -1)" />
+      <use href="#corner-ornament" x="0" y="0" transform="translate(600, 860) scale(-1, -1)" />
+
+      <!-- 2. GRACEFUL POINTED MOSQUE ARCH (MIHRAB) -->
+      <!-- Outer Champagne Gold Arch -->
+      <path
+        d="M 104 764
+           L 104 276
+           C 104 196, 178 134, 300 84
+           C 422 134, 496 196, 496 276
+           L 496 764
+           Z"
+        fill="#FCFBF6"
+        fill-opacity="0.7"
+        stroke="url(#champagne-gold)"
+        stroke-width="1.7"
+      />
+
+      <!-- Inner Sage Green Delicate Arch -->
+      <path
+        d="M 114 754
+           L 114 280
+           C 114 206, 184 146, 300 98
+           C 416 146, 486 206, 486 280
+           L 486 754
+           Z"
+        stroke="#748C76"
+        stroke-opacity="0.55"
+        stroke-width="0.95"
+      />
+
+      <!-- Arch Apex Crescent & 8-Pointed Star Finial -->
+      <g transform="translate(300, 74)">
+        <rect
+          x="-5"
+          y="-5"
+          width="10"
+          height="10"
+          stroke="url(#champagne-gold)"
+          stroke-width="1"
+        />
+        <rect
+          x="-5"
+          y="-5"
+          width="10"
+          height="10"
+          transform="rotate(45)"
+          stroke="#748C76"
+          stroke-width="0.9"
+        />
+        <circle cx="0" cy="0" r="1.8" fill="url(#champagne-gold)" />
+      </g>
+
+      <!-- Subtle Floral Sprigs Framing the Arch Shoulders -->
+      <use href="#botanical-sprig" transform="translate(122, 166) rotate(-18)" />
+      <use href="#botanical-sprig" transform="translate(478, 166) scale(-1, 1) rotate(-18)" />
+
+      <!-- Subtle Floral Sprigs at Lower Arch Corners -->
+      <use href="#botanical-sprig" transform="translate(122, 744) scale(0.85, -0.85) rotate(-8)" />
+      <use href="#botanical-sprig" transform="translate(478, 744) scale(-0.85, -0.85) rotate(-8)" />
+
+      <!-- Bottom Threshold Geometric Diamond -->
+      <g transform="translate(300, 754)">
+        <line x1="-42" y1="0" x2="-12" y2="0" stroke="url(#champagne-gold)" stroke-width="0.9" />
+        <line x1="12" y1="0" x2="42" y2="0" stroke="url(#champagne-gold)" stroke-width="0.9" />
+        <path d="M 0 -5 L 5 0 L 0 5 L -5 0 Z" fill="#748C76" fill-opacity="0.7" />
+      </g>
+    </svg>
+
+    <!-- PEACEFUL SYMMETRICAL CONTENT INSIDE THE MOSQUE ARCH -->
+    <section class="arch-content">
+      <!-- Bismillah Arabic Calligraphy & Translation -->
+      <div class="bismillah-block">
+        <p class="bismillah-arabic" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="bismillah-translation">In the name of Allah, the Most Gracious, the Most Merciful</p>
+      </div>
+
+      <!-- Family Names -->
+      <div class="families-block">
+        <div
+          class="family-names"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Bride's Family Names"
+          aria-label="Bride's Family Names"
+        >Mr. Tariq &amp; Mrs. Fatima Siddiqui</div>
+        <div
+          class="family-names"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Groom's Family Names"
+          aria-label="Groom's Family Names"
+        >together with Mr. Yusuf &amp; Mrs. Amina Khan</div>
+        <p class="invite-line">
+          joyfully request the honour of your presence and prayers at the Nikkah ceremony of
+        </p>
+      </div>
+
+      <!-- Bride & Groom Names -->
+      <div class="couple-section">
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Bride's Name"
+          aria-label="Bride's Name"
+        >Zara</div>
+
+        <div class="ampersand-row" aria-hidden="true">
+          <span class="amp-line"></span>
+          <span class="amp-glyph">&amp;</span>
+          <span class="amp-line"></span>
+        </div>
+
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Groom's Name"
+          aria-label="Groom's Name"
+        >Zayd</div>
+      </div>
+
+      <!-- Minimalist Geometric & Gold Divider -->
+      <div class="geo-divider" aria-hidden="true">
+        <svg width="180" height="16" viewBox="0 0 180 16" fill="none">
+          <line x1="12" y1="8" x2="72" y2="8" stroke="#748C76" stroke-opacity="0.5" stroke-width="0.9" />
+          <line x1="108" y1="8" x2="168" y2="8" stroke="#748C76" stroke-opacity="0.5" stroke-width="0.9" />
+          <rect x="85" y="3" width="10" height="10" stroke="#B99749" stroke-width="1" />
+          <rect x="85" y="3" width="10" height="10" transform="rotate(45 90 8)" stroke="#748C76" stroke-width="0.85" />
+          <circle cx="90" cy="8" r="1.6" fill="#B99749" />
+        </svg>
+      </div>
+
+      <!-- Ceremony Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Ceremony Date"
+            aria-label="Ceremony Date"
+          >Friday, 20th November 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Ceremony Time"
+            aria-label="Ceremony Time"
+          >3:30 PM · Nikkah &amp; Dinner</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Ceremony Venue"
+            aria-label="Ceremony Venue"
+          >The Courtyard Pavilion, Rosewood Gardens</div>
+        </div>
+      </div>
+
+      <!-- Peaceful Closing Note -->
+      <p class="blessing-footer">May Allah bless their union with barakah, love, and peace</p>
+    </section>
+  </main>
+</body>
+</html>

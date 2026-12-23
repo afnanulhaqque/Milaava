@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exquisite Floral Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory: #fffdf9;
+      --ivory-warm: #faf3e8;
+      --ivory-edge: #f3e7d6;
+      --blush-petal: #f7cfd2;
+      --dusty-rose: #b86c74;
+      --dusty-rose-deep: #8d4850;
+      --gold-light: #e8cf8e;
+      --gold-champagne: #c39d4c;
+      --gold-bronze: #99762c;
+      --ink-primary: #372225;
+      --ink-muted: #6e5054;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .floral-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 72% 62% at 50% 48%,
+        var(--ivory) 0%,
+        var(--ivory-warm) 65%,
+        var(--ivory-edge) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .cotton-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(141, 72, 80, 0.45) 0.55px, transparent 0.55px);
+      background-size: 7px 7px;
+      z-index: 1;
+    }
+
+    .floral-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Typography framed cleanly by the organic floral wreath */
+    .card-content {
+      position: relative;
+      z-index: 3;
+      width: 376px;
+      height: 590px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .top-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .calligraphic-lead {
+      font-family: 'Alex Brush', cursive;
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--dusty-rose-deep);
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+      max-width: 280px;
+    }
+
+    /* Bride & Groom Names */
+    .couple-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 4px 0;
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 50px;
+      line-height: 1.06;
+      letter-spacing: 0.035em;
+      color: var(--ink-primary);
+    }
+
+    .and-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 2px 0;
+    }
+
+    .and-line {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    .and-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--dusty-rose);
+    }
+
+    /* Gold Foil Botanical Divider */
+    .gold-divider {
+      width: 170px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Wedding Date, Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bronze);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 295px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dusty-rose-deep);
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(184, 108, 116, 0.08);
+      box-shadow: inset 0 -1px 0 rgba(195, 157, 76, 0.5);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(184, 108, 116, 0.12);
+      box-shadow: 0 0 0 1px rgba(195, 157, 76, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(110, 80, 84, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="floral-card" aria-label="Exquisite Floral Wedding Invitation">
+    <div class="cotton-grain"></div>
+
+    <!-- Lush Hand-Painted Style Peonies, Roses, Botanical Branches & Gold Foil Framing -->
+    <svg
+      class="floral-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="foil-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EAD396" />
+          <stop offset="48%" stop-color="#C39D4C" />
+          <stop offset="100%" stop-color="#99762C" />
+        </linearGradient>
+
+        <!-- Watercolor Petal Gradients -->
+        <radialGradient id="peony-blush" cx="42%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#FFF7F7" />
+          <stop offset="55%" stop-color="#F7CFD3" />
+          <stop offset="100%" stop-color="#E2A4AC" />
+        </radialGradient>
+
+        <radialGradient id="rose-dusty" cx="40%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#F5C7CA" />
+          <stop offset="52%" stop-color="#CF868E" />
+          <stop offset="100%" stop-color="#9E565E" />
+        </radialGradient>
+
+        <radialGradient id="rose-ivory" cx="42%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="65%" stop-color="#FAF0E4" />
+          <stop offset="100%" stop-color="#E6D2BE" />
+        </radialGradient>
+
+        <!-- Lush Hand-Painted Peony Bloom -->
+        <g id="lush-peony">
+          <!-- Outer ruffled petals -->
+          <path d="M 0 -32 C 18 -34 32 -20 30 -2 C 34 16 18 32 0 30 C -18 32 -34 16 -30 -2 C -32 -20 -18 -34 0 -32 Z" fill="url(#peony-blush)" opacity="0.92" />
+          <path d="M -22 -14 C -12 -28 14 -28 22 -12 C 28 4 20 24 2 24 C -16 24 -28 6 -22 -14 Z" fill="#FBE0E2" opacity="0.88" />
+          <!-- Inner cupped petals -->
+          <path d="M -14 -8 C -6 -18 10 -16 15 -4 C 18 8 8 18 -4 16 C -14 14 -19 2 -14 -8 Z" fill="#EEB2B8" opacity="0.85" />
+          <path d="M -8 -4 C -3 -11 7 -10 9 -2 C 10 5 4 10 -3 8 C -8 7 -11 1 -8 -4 Z" fill="#D58B93" opacity="0.85" />
+          <!-- Golden peony stamen center -->
+          <circle cx="0" cy="0" r="4.5" fill="#EAD396" />
+          <circle cx="-2" cy="-1.5" r="1.2" fill="#99762C" />
+          <circle cx="2" cy="1" r="1.2" fill="#99762C" />
+          <circle cx="1" cy="-2" r="1" fill="#99762C" />
+        </g>
+
+        <!-- Dusty Rose Bloom -->
+        <g id="dusty-rose">
+          <circle cx="0" cy="0" r="22" fill="url(#rose-dusty)" opacity="0.95" />
+          <path d="M -15 -7 C -9 -16 8 -16 14 -6 C 18 3 12 14 1 15 C -10 15 -18 6 -15 -7 Z" fill="#DF9BA2" opacity="0.85" />
+          <path d="M -9 -5 C -3 -11 6 -10 9 -3 C 10 4 5 10 -2 9 C -8 8 -12 1 -9 -5 Z" fill="#B86C74" opacity="0.9" />
+          <path d="M -4 -2 C -1 -5 4 -4 4 0 C 4 4 -1 5 -4 2" stroke="#FAF3E8" stroke-opacity="0.75" stroke-width="1" fill="none" />
+        </g>
+
+        <!-- Ivory Garden Rose -->
+        <g id="ivory-rose">
+          <circle cx="0" cy="0" r="18" fill="url(#rose-ivory)" stroke="#DFCBB5" stroke-width="0.6" />
+          <path d="M -11 -5 C -6 -12 6 -12 11 -4 C 13 3 8 11 -1 11 C -9 10 -14 3 -11 -5 Z" fill="#FDF8F2" stroke="#D5BC9F" stroke-width="0.6" />
+          <path d="M -5 -2 C -1 -6 5 -5 5 0 C 5 4 -1 5 -4 2" stroke="#C39D4C" stroke-width="0.85" fill="none" />
+        </g>
+
+        <!-- Botanical Branch with Sage & Gold Foil Leaves -->
+        <g id="botanical-branch">
+          <path d="M 0 0 C 28 -16 58 -24 94 -34" stroke="#7A8C78" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M 24 -12 C 22 -28 34 -38 44 -26 C 38 -16 30 -12 24 -12 Z" fill="#A9B9A6" fill-opacity="0.75" />
+          <path d="M 42 -18 C 56 -16 64 -4 52 4 C 42 0 40 -10 42 -18 Z" fill="#BCCBB9" fill-opacity="0.7" />
+          <path d="M 64 -26 C 64 -40 76 -46 84 -36 C 78 -26 70 -24 64 -26 Z" fill="url(#foil-gold)" fill-opacity="0.55" />
+          <path d="M 78 -30 C 90 -28 96 -18 86 -12 C 78 -16 76 -24 78 -30 Z" fill="#A9B9A6" fill-opacity="0.65" />
+          <!-- Gold foil berries -->
+          <circle cx="96" cy="-35" r="2.4" fill="url(#foil-gold)" />
+          <circle cx="56" cy="-28" r="2" fill="url(#foil-gold)" />
+        </g>
+      </defs>
+
+      <!-- 1. ELEGANT GOLD FOIL GEOMETRIC / OCTAGONAL FRAME -->
+      <path
+        d="M 104 68 L 496 68 L 532 104 L 532 756 L 496 792 L 104 792 L 68 756 L 68 104 Z"
+        fill="#FFFDF9"
+        fill-opacity="0.78"
+        stroke="url(#foil-gold)"
+        stroke-width="1.4"
+      />
+      <path
+        d="M 110 76 L 490 76 L 524 110 L 524 750 L 490 784 L 110 784 L 76 750 L 76 110 Z"
+        stroke="url(#foil-gold)"
+        stroke-opacity="0.5"
+        stroke-width="0.85"
+      />
+
+      <!-- 2. ORGANIC FLORAL ARRANGEMENTS FRAMING THE INVITATION TEXT -->
+      <!-- Upper-Left Lush Peony & Rose Cluster -->
+      <use href="#botanical-branch" transform="translate(88, 128) rotate(-8)" />
+      <use href="#botanical-branch" transform="translate(76, 150) rotate(68) scale(0.9)" />
+      <use href="#lush-peony" transform="translate(96, 114)" />
+      <use href="#dusty-rose" transform="translate(136, 90) scale(0.9)" />
+      <use href="#ivory-rose" transform="translate(78, 152) scale(0.9)" />
+
+      <!-- Upper-Right Complementary Floral Sprig -->
+      <use href="#botanical-branch" transform="translate(512, 116) scale(-0.9, 0.9) rotate(-14)" />
+      <use href="#dusty-rose" transform="translate(502, 102) scale(0.85)" />
+      <use href="#ivory-rose" transform="translate(466, 84) scale(0.85)" />
+
+      <!-- Lower-Right Lush Peony & Rose Cluster -->
+      <use href="#botanical-branch" transform="translate(512, 732) scale(-1, -1) rotate(-8)" />
+      <use href="#botanical-branch" transform="translate(524, 710) scale(-0.9, -0.9) rotate(68)" />
+      <use href="#lush-peony" transform="translate(504, 746)" />
+      <use href="#dusty-rose" transform="translate(464, 770) scale(0.9)" />
+      <use href="#ivory-rose" transform="translate(522, 708) scale(0.9)" />
+
+      <!-- Lower-Left Complementary Floral Sprig -->
+      <use href="#botanical-branch" transform="translate(88, 744) scale(0.9, -0.9) rotate(-14)" />
+      <use href="#dusty-rose" transform="translate(98, 758) scale(0.85)" />
+      <use href="#ivory-rose" transform="translate(134, 776) scale(0.85)" />
+    </svg>
+
+    <!-- SOPHISTICATED SERIF & CALLIGRAPHIC TYPOGRAPHY -->
+    <section class="card-content">
+      <div class="top-intro">
+        <p class="calligraphic-lead">Together with their families</p>
+        <p class="invite-prose">
+          joyfully invite you to celebrate the wedding of
+        </p>
+      </div>
+
+      <!-- Bride & Groom Names -->
+      <div class="couple-section">
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Bride's Name"
+          aria-label="Bride's Name"
+        >Claire</div>
+
+        <div class="and-row" aria-hidden="true">
+          <span class="and-line"></span>
+          <span class="and-script">&amp;</span>
+          <span class="and-line"></span>
+        </div>
+
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Groom's Name"
+          aria-label="Groom's Name"
+        >Sebastian</div>
+      </div>
+
+      <!-- Gold Foil Divider -->
+      <div class="gold-divider" aria-hidden="true">
+        <svg width="170" height="14" viewBox="0 0 170 14" fill="none">
+          <line x1="10" y1="7" x2="72" y2="7" stroke="#C39D4C" stroke-opacity="0.55" stroke-width="0.9" />
+          <line x1="98" y1="7" x2="160" y2="7" stroke="#C39D4C" stroke-opacity="0.55" stroke-width="0.9" />
+          <path d="M 85 2 L 90 7 L 85 12 L 80 7 Z" fill="#C39D4C" />
+        </svg>
+      </div>
+
+      <!-- Wedding Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Wedding Date"
+            aria-label="Wedding Date"
+          >Saturday, 12th September 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Wedding Time"
+            aria-label="Wedding Time"
+          >4:30 PM · Garden Ceremony &amp; Reception</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Wedding Venue"
+            aria-label="Wedding Venue"
+          >Villa del Balbianello, Lake Como</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 1st August · rsvp@claireandsebastian.com</div>
+    </section>
+  </main>
+</body>
+</html>

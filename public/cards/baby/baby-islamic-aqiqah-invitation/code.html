@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Aqiqah Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Raleway:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 38%, #fffdf8 0%, #faf3e7 60%, #f1e6d4 100%);
+      color: #3a3832;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 132px 76px 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(125, 146, 117, 0.1);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(125, 146, 117, 0.16);
+      box-shadow: 0 0 0 1px rgba(125, 146, 117, 0.48);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #5c7154;
+      margin-bottom: 4px;
+      padding: 1px 10px;
+      direction: rtl;
+    }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 8.8px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9e7a35;
+      margin-bottom: 10px;
+      padding: 2px 8px;
+    }
+
+    .parents-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 500;
+      color: #625b50;
+      margin-bottom: 4px;
+      padding: 1px 10px;
+    }
+
+    .invite-lead {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: #7d9275;
+      margin-bottom: 8px;
+    }
+
+    .ceremony-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #3a3832;
+      margin-bottom: 4px;
+      padding: 2px 10px;
+    }
+
+    .baby-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 58px;
+      line-height: 1.08;
+      font-weight: 400;
+      color: #53694b;
+      margin-bottom: 6px;
+      padding: 2px 14px;
+    }
+
+    .divider-gap {
+      height: 24px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .details-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #9e7a35;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18.5px;
+      font-weight: 600;
+      color: #3a3832;
+      line-height: 1.3;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: #625b50;
+      padding: 1px 8px;
+    }
+
+    .rsvp-box {
+      margin-top: 13px;
+      padding: 8px 22px;
+      border-top: 1px solid rgba(198, 159, 84, 0.42);
+      border-bottom: 1px solid rgba(198, 159, 84, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: #5c7154;
+    }
+
+    .rsvp-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15.5px;
+      color: #3a3832;
+      padding: 1px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8ce92" />
+          <stop offset="50%" stop-color="#c69f54" />
+          <stop offset="100%" stop-color="#9e7a35" />
+        </linearGradient>
+
+        <linearGradient id="sageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b3c3aa" />
+          <stop offset="60%" stop-color="#7d9275" />
+          <stop offset="100%" stop-color="#586c51" />
+        </linearGradient>
+
+        <linearGradient id="beigeWood" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e5d2b8" />
+          <stop offset="55%" stop-color="#cbb291" />
+          <stop offset="100%" stop-color="#a88c6a" />
+        </linearGradient>
+
+        <!-- 8-pointed Islamic Geometric Star -->
+        <g id="islamicStar">
+          <rect x="-8" y="-8" width="16" height="16" stroke="url(#goldGrad)" stroke-width="0.9" fill="none" />
+          <rect x="-8" y="-8" width="16" height="16" stroke="url(#goldGrad)" stroke-width="0.9" fill="none" transform="rotate(45)" />
+          <circle cx="0" cy="0" r="2.2" fill="#c69f54" />
+        </g>
+
+        <g id="hangingStar">
+          <path d="M0,-6 L1.5,-1.5 L6,0 L1.5,1.5 L0,6 L-1.5,1.5 L-6,0 L-1.5,-1.5 Z" fill="#d8b979" />
+        </g>
+      </defs>
+
+      <!-- Outer & Inner Ornamental Borders -->
+      <rect x="24" y="24" width="552" height="812" rx="10" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.82" />
+      <rect x="33" y="33" width="534" height="794" rx="6" stroke="#7d9275" stroke-width="0.9" stroke-opacity="0.55" />
+
+      <!-- Pointed Islamic Arch Inner Frame -->
+      <path d="M52,808 L52,186 C52,110 175,68 300,48 C425,68 548,110 548,186 L548,808 Z" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.6" fill="none" />
+
+      <!-- Corner Islamic 8-Pointed Geometric Ornaments -->
+      <use href="#islamicStar" transform="translate(54, 54)" />
+      <use href="#islamicStar" transform="translate(546, 54)" />
+      <use href="#islamicStar" transform="translate(54, 806)" />
+      <use href="#islamicStar" transform="translate(546, 806)" />
+
+      <!-- Delicate Crescent Moon & Hanging Stars (Top Center) -->
+      <g transform="translate(300, 48)">
+        <!-- Center Crescent Moon -->
+        <line x1="0" y1="0" x2="0" y2="20" stroke="url(#goldGrad)" stroke-width="1" />
+        <path d="M6,20 A16,16 0 1,0 18,42 A13,13 0 1,1 6,20 Z" fill="url(#goldGrad)" />
+        <!-- Hanging Stars on Left & Right -->
+        <line x1="-88" y1="22" x2="-88" y2="62" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8" />
+        <use href="#hangingStar" transform="translate(-88, 66) scale(1.05)" />
+        <line x1="-54" y1="14" x2="-54" y2="46" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8" />
+        <use href="#hangingStar" transform="translate(-54, 50) scale(0.8)" />
+
+        <line x1="88" y1="22" x2="88" y2="62" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8" />
+        <use href="#hangingStar" transform="translate(88, 66) scale(1.05)" />
+        <line x1="54" y1="14" x2="54" y2="46" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8" />
+        <use href="#hangingStar" transform="translate(54, 50) scale(0.8)" />
+      </g>
+
+      <!-- Mid-Content Islamic Star & Sage Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 405)">
+        <line x1="-135" y1="0" x2="-24" y2="0" stroke="url(#goldGrad)" stroke-width="0.9" opacity="0.75" />
+        <line x1="24" y1="0" x2="135" y2="0" stroke="url(#goldGrad)" stroke-width="0.9" opacity="0.75" />
+        <path d="M-20,0 C-13,-5 -6,-5 -3,0 C-6,5 -13,5 -20,0 Z" fill="url(#sageGrad)" />
+        <path d="M20,0 C13,-5 6,-5 3,0 C6,5 13,5 20,0 Z" fill="url(#sageGrad)" />
+        <use href="#islamicStar" transform="translate(0, 0) scale(0.7)" />
+      </g>
+
+      <!-- Soft Baby Bassinet & Botanical Illustration (Bottom Center) -->
+      <g transform="translate(300, 742)">
+        <!-- Soft Ivory Canopy & Crescent Mobile -->
+        <path d="M-58,0 C-58,-48 58,-48 58,0" stroke="url(#goldGrad)" stroke-width="1.4" fill="none" />
+        <path d="M-56,-2 C-52,-40 52,-40 56,-2 Z" fill="#fffdf8" fill-opacity="0.78" stroke="#e6d7c1" stroke-width="0.9" />
+        <line x1="0" y1="-36" x2="0" y2="-16" stroke="url(#goldGrad)" stroke-width="0.9" />
+        <use href="#hangingStar" transform="translate(0, -12) scale(0.95)" />
+
+        <!-- Woven Bassinet Body -->
+        <path d="M-64,-4 L64,-4 C60,32 38,44 0,44 C-38,44 -60,32 -64,-4 Z" fill="url(#beigeWood)" stroke="#9e8260" stroke-width="1" />
+        <line x1="-62" y1="6" x2="62" y2="6" stroke="url(#goldGrad)" stroke-width="1.2" />
+        <path d="M-52,18 Q0,25 52,18" stroke="#fffdf8" stroke-opacity="0.65" stroke-width="1" fill="none" />
+        <path d="M-58,-4 C-38,-10 38,-10 58,-4 Z" fill="#fffdf8" stroke="#e6d7c1" stroke-width="0.8" />
+
+        <!-- Rockers -->
+        <line x1="-42" y1="38" x2="-46" y2="50" stroke="#9e8260" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="42" y1="38" x2="46" y2="50" stroke="#9e8260" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M-70,45 C-36,58 36,58 70,45" stroke="#9e8260" stroke-width="2.8" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Gentle Sage Botanical Sprigs Flanking Bassinet -->
+      <g transform="translate(115, 770)">
+        <path d="M-20,16 C-2,6 16,-4 42,-8" stroke="#6b8064" stroke-width="1.3" fill="none" />
+        <path d="M-4,8 C-16,-4 -12,-18 2,-18 C8,-8 6,2 -4,8 Z" fill="url(#sageGrad)" />
+        <path d="M18,-2 C24,-14 38,-14 42,-2 C32,4 24,4 18,-2 Z" fill="url(#sageGrad)" />
+        <circle cx="46" cy="-8" r="2.2" fill="#dfc07c" />
+      </g>
+      <g transform="translate(485, 770) scale(-1, 1)">
+        <path d="M-20,16 C-2,6 16,-4 42,-8" stroke="#6b8064" stroke-width="1.3" fill="none" />
+        <path d="M-4,8 C-16,-4 -12,-18 2,-18 C8,-8 6,2 -4,8 Z" fill="url(#sageGrad)" />
+        <path d="M18,-2 C24,-14 38,-14 42,-2 C32,4 24,4 18,-2 Z" fill="url(#sageGrad)" />
+        <circle cx="46" cy="-8" r="2.2" fill="#dfc07c" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="bismillah" contenteditable="true" spellcheck="false" data-placeholder="Bismillah">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </div>
+
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Blessing">
+        In The Name of Allah, The Most Merciful
+      </div>
+
+      <div class="parents-names" contenteditable="true" spellcheck="false" data-placeholder="Parents' Names">
+        Zaid &amp; Amina Rahman
+      </div>
+
+      <div class="invite-lead">Cordially Invite You To The</div>
+
+      <div class="ceremony-title" contenteditable="true" spellcheck="false" data-placeholder="Aqiqah Celebration">
+        Aqiqah Celebration
+      </div>
+
+      <div class="baby-name" contenteditable="true" spellcheck="false" data-placeholder="Baby's Name">
+        Baby Yusuf
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="details-block">
+        <div class="detail-row">
+          <span class="detail-label">Date &amp; Time</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date & Time">
+            Saturday, November 14, 2027 · 1:00 PM
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Venue</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Venue Name">
+            Al-Noor Community Banquet Hall
+          </div>
+          <div class="detail-sub" contenteditable="true" spellcheck="false" data-placeholder="Address">
+            412 Crescent Way · Oakridge
+          </div>
+        </div>
+      </div>
+
+      <div class="rsvp-box">
+        <span class="rsvp-label">R.S.V.P.</span>
+        <div class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">
+          Kindly reply by November 1st · +1 (555) 842-3190
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

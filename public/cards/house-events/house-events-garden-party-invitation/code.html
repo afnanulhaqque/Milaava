@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Garden Party Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #FAF6ED 68%, #F4EDE0 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #2F3B2E;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 132px 76px 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(154, 176, 150, 0.14);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 253, 249, 0.92);
+      box-shadow: 0 0 0 1.5px rgba(126, 148, 123, 0.48);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(47, 59, 46, 0.36);
+      font-style: italic;
+    }
+
+    .header-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #7E947B;
+      margin-bottom: 12px;
+    }
+
+    .party-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 54px;
+      font-weight: 400;
+      line-height: 1.06;
+      color: #445542;
+      margin-bottom: 6px;
+      padding: 2px 12px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 500;
+      color: #937BA8;
+      margin-bottom: 18px;
+    }
+
+    .host-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .host-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-style: italic;
+      color: #6B7B69;
+      margin-bottom: 2px;
+    }
+
+    .host-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #2F3B2E;
+      padding: 2px 10px;
+    }
+
+    .details-panel {
+      width: 100%;
+      max-width: 396px;
+      padding: 18px 20px;
+      border-top: 1px solid rgba(126, 148, 123, 0.45);
+      border-bottom: 1px solid rgba(126, 148, 123, 0.45);
+      background: rgba(255, 253, 249, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .detail-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #937BA8;
+      margin-bottom: 3px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      color: #2F3B2E;
+      padding: 1px 6px;
+    }
+
+    .petal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #D88E99;
+      flex-shrink: 0;
+    }
+
+    .venue-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #2F3B2E;
+      max-width: 340px;
+      padding: 1px 6px;
+    }
+
+    .dress-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 600;
+      color: #5D735A;
+      padding: 1px 6px;
+    }
+
+    .rsvp-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rsvp-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #B46E7B;
+    }
+
+    .rsvp-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #52614F;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Blooming Blush Rose Symbol -->
+        <g id="blush-rose">
+          <circle cx="0" cy="0" r="20" fill="#F3CDD3" />
+          <path d="M-16 -6 C-18 -18 0 -22 8 -14 C18 -12 20 6 10 14 C2 20 -14 16 -16 4 Z" fill="#EBB5BD" />
+          <path d="M-10 -4 C-12 -12 2 -14 7 -8 C12 -6 12 6 5 10 C-2 13 -10 8 -10 -4 Z" fill="#E19AA5" />
+          <path d="M-5 -2 C-6 -7 3 -8 5 -3 C7 2 2 7 -3 5 C-6 3 -6 -1 -5 -2 Z" fill="#CE7A87" />
+          <path d="M-2 -1 C0 -4 3 -2 2 1 C1 3 -2 2 -2 -1 Z" fill="#B4626F" />
+        </g>
+        <!-- Smaller Rose Bud -->
+        <g id="rose-bud">
+          <circle cx="0" cy="0" r="11" fill="#F3CDD3" />
+          <circle cx="-1" cy="1" r="7" fill="#E19AA5" />
+          <circle cx="0" cy="0" r="3.5" fill="#CE7A87" />
+        </g>
+        <!-- Lavender Sprig -->
+        <g id="lavender-sprig">
+          <path d="M0 0 L0 -46" stroke="#7E947B" stroke-width="1.3" stroke-linecap="round" />
+          <ellipse cx="-4" cy="-20" rx="3.2" ry="4.5" transform="rotate(-25 -4 -20)" fill="#B8A4C9" />
+          <ellipse cx="4" cy="-22" rx="3.2" ry="4.5" transform="rotate(25 4 -22)" fill="#CBBCE0" />
+          <ellipse cx="-4" cy="-30" rx="3" ry="4.2" transform="rotate(-25 -4 -30)" fill="#937BA8" />
+          <ellipse cx="4" cy="-32" rx="3" ry="4.2" transform="rotate(25 4 -32)" fill="#B8A4C9" />
+          <ellipse cx="-3" cy="-40" rx="2.6" ry="3.8" transform="rotate(-20 -3 -40)" fill="#CBBCE0" />
+          <ellipse cx="3" cy="-41" rx="2.6" ry="3.8" transform="rotate(20 3 -41)" fill="#937BA8" />
+          <ellipse cx="0" cy="-47" rx="2.8" ry="4" fill="#B8A4C9" />
+        </g>
+        <!-- Butterfly Symbol -->
+        <g id="butterfly">
+          <!-- Upper Wings -->
+          <path d="M0 0 C-14 -16 -24 -10 -18 2 C-12 10 -4 6 0 2 Z" fill="#F3CDD3" stroke="#CE7A87" stroke-width="0.9" />
+          <path d="M0 0 C14 -16 24 -10 18 2 C12 10 4 6 0 2 Z" fill="#F3CDD3" stroke="#CE7A87" stroke-width="0.9" />
+          <!-- Lower Wings -->
+          <path d="M0 2 C-10 4 -14 14 -6 16 C-2 17 0 10 0 4 Z" fill="#CBBCE0" stroke="#937BA8" stroke-width="0.8" />
+          <path d="M0 2 C10 4 14 14 6 16 C2 17 0 10 0 4 Z" fill="#CBBCE0" stroke="#937BA8" stroke-width="0.8" />
+          <!-- Wing Accent Dots -->
+          <circle cx="-11" cy="-4" r="2.2" fill="#B8A4C9" opacity="0.7" />
+          <circle cx="11" cy="-4" r="2.2" fill="#B8A4C9" opacity="0.7" />
+          <!-- Body & Antennae -->
+          <ellipse cx="0" cy="4" rx="1.5" ry="7" fill="#5D735A" />
+          <path d="M-0.5 -2 Q-4 -8 -7 -9" stroke="#5D735A" stroke-width="0.8" stroke-linecap="round" />
+          <path d="M0.5 -2 Q4 -8 7 -9" stroke="#5D735A" stroke-width="0.8" stroke-linecap="round" />
+        </g>
+      </defs>
+
+      <!-- Ornamental Floral Framing -->
+      <rect x="20" y="20" width="560" height="820" rx="16" stroke="#9AB096" stroke-width="1.4" opacity="0.75" />
+      <path d="M44 820 L44 130 C44 68 120 42 300 42 C480 42 556 68 556 130 L556 820 Z" stroke="#B8A4C9" stroke-width="1.2" opacity="0.65" />
+      <path d="M52 812 L52 134 C52 76 124 50 300 50 C476 50 548 76 548 134 L548 812 Z" stroke="#EBB5BD" stroke-width="1" stroke-dasharray="4 4" opacity="0.75" />
+
+      <!-- TOP BOTANICAL ARCH CLUSTER -->
+      <g>
+        <!-- Sage Leaves Arch -->
+        <g fill="#7E947B" opacity="0.85">
+          <ellipse cx="122" cy="72" rx="16" ry="7" transform="rotate(-24 122 72)" />
+          <ellipse cx="162" cy="54" rx="15" ry="6.5" transform="rotate(-14 162 54)" fill="#9AB096" />
+          <ellipse cx="210" cy="44" rx="14" ry="6" transform="rotate(-6 210 44)" />
+          <ellipse cx="390" cy="44" rx="14" ry="6" transform="rotate(6 390 44)" />
+          <ellipse cx="438" cy="54" rx="15" ry="6.5" transform="rotate(14 438 54)" fill="#9AB096" />
+          <ellipse cx="478" cy="72" rx="16" ry="7" transform="rotate(24 478 72)" />
+
+          <ellipse cx="78" cy="108" rx="14" ry="6" transform="rotate(-48 78 108)" fill="#9AB096" />
+          <ellipse cx="522" cy="108" rx="14" ry="6" transform="rotate(48 522 108)" fill="#9AB096" />
+        </g>
+
+        <!-- Lavender Sprigs -->
+        <use href="#lavender-sprig" transform="translate(184, 60) rotate(-42)" />
+        <use href="#lavender-sprig" transform="translate(416, 60) rotate(42)" />
+        <use href="#lavender-sprig" transform="translate(96, 128) rotate(-65)" />
+        <use href="#lavender-sprig" transform="translate(504, 128) rotate(65)" />
+
+        <!-- Blooming Blush Roses -->
+        <use href="#blush-rose" transform="translate(128, 68) scale(0.95)" />
+        <use href="#rose-bud" transform="translate(94, 92)" />
+        <use href="#rose-bud" transform="translate(166, 54) scale(0.85)" />
+
+        <use href="#blush-rose" transform="translate(300, 46) scale(1.05)" />
+        <use href="#rose-bud" transform="translate(268, 48) scale(0.85)" />
+        <use href="#rose-bud" transform="translate(332, 48) scale(0.85)" />
+
+        <use href="#blush-rose" transform="translate(472, 68) scale(0.95)" />
+        <use href="#rose-bud" transform="translate(506, 92)" />
+        <use href="#rose-bud" transform="translate(434, 54) scale(0.85)" />
+
+        <!-- Delicate Baby's Breath Dots -->
+        <g fill="#FFFDF9" stroke="#D88E99" stroke-width="0.6">
+          <circle cx="228" cy="48" r="2.8" />
+          <circle cx="242" cy="56" r="2.2" />
+          <circle cx="358" cy="56" r="2.2" />
+          <circle cx="372" cy="48" r="2.8" />
+        </g>
+      </g>
+
+      <!-- BOTTOM LUSH BOTANICAL CLUSTER -->
+      <g>
+        <!-- Left & Right Corner Leaves -->
+        <g fill="#7E947B" opacity="0.88">
+          <ellipse cx="64" cy="762" rx="16" ry="7" transform="rotate(35 64 762)" />
+          <ellipse cx="94" cy="798" rx="18" ry="7.5" transform="rotate(18 94 798)" fill="#9AB096" />
+          <ellipse cx="148" cy="816" rx="15" ry="6.5" transform="rotate(8 148 816)" />
+          <ellipse cx="192" cy="822" rx="13" ry="5.5" transform="rotate(-4 192 822)" fill="#9AB096" />
+
+          <ellipse cx="536" cy="762" rx="16" ry="7" transform="rotate(-35 536 762)" />
+          <ellipse cx="506" cy="798" rx="18" ry="7.5" transform="rotate(-18 506 798)" fill="#9AB096" />
+          <ellipse cx="452" cy="816" rx="15" ry="6.5" transform="rotate(-8 452 816)" />
+          <ellipse cx="408" cy="822" rx="13" ry="5.5" transform="rotate(4 408 822)" fill="#9AB096" />
+        </g>
+
+        <!-- Lavender Sprigs -->
+        <use href="#lavender-sprig" transform="translate(132, 816) rotate(42)" />
+        <use href="#lavender-sprig" transform="translate(52, 742) rotate(12)" />
+        <use href="#lavender-sprig" transform="translate(468, 816) rotate(-42)" />
+        <use href="#lavender-sprig" transform="translate(548, 742) rotate(-12)" />
+
+        <!-- Blooming Blush Roses -->
+        <use href="#blush-rose" transform="translate(72, 796) scale(1.05)" />
+        <use href="#rose-bud" transform="translate(116, 810)" />
+        <use href="#rose-bud" transform="translate(56, 756) scale(0.9)" />
+
+        <use href="#blush-rose" transform="translate(528, 796) scale(1.05)" />
+        <use href="#rose-bud" transform="translate(484, 810)" />
+        <use href="#rose-bud" transform="translate(544, 756) scale(0.9)" />
+
+        <!-- Center Bottom Small Floral Flourish -->
+        <use href="#rose-bud" transform="translate(300, 818) scale(0.95)" />
+        <ellipse cx="282" cy="818" rx="8" ry="3.5" fill="#9AB096" />
+        <ellipse cx="318" cy="818" rx="8" ry="3.5" fill="#9AB096" />
+      </g>
+
+      <!-- Fluttering Butterflies -->
+      <use href="#butterfly" transform="translate(486, 178) rotate(-18) scale(0.95)" />
+      <use href="#butterfly" transform="translate(106, 668) rotate(22) scale(0.88)" />
+      <use href="#butterfly" transform="translate(136, 198) rotate(14) scale(0.65)" opacity="0.82" />
+    </svg>
+
+    <div class="content">
+      <div class="header-group">
+        <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="An Afternoon in Bloom">
+          An Afternoon in Bloom
+        </div>
+
+        <h1 class="party-title" contenteditable="true" spellcheck="false" data-placeholder="Summer Garden Party">
+          Summer Garden Party
+        </h1>
+
+        <div class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Champagne, botanical tea & sunlit conversation">
+          Champagne, botanical tea &amp; sunlit conversation
+        </div>
+
+        <div class="host-block">
+          <div class="host-lead" contenteditable="true" spellcheck="false" data-placeholder="Cordially hosted by">
+            Cordially hosted by
+          </div>
+          <div class="host-name" contenteditable="true" spellcheck="false" data-placeholder="Claire & Thomas Beaumont">
+            Claire &amp; Thomas Beaumont
+          </div>
+        </div>
+      </div>
+
+      <div class="details-panel">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Sunday, June 14, 2026">
+              Sunday, June 14, 2026
+            </span>
+          </div>
+          <div class="petal-dot"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="3:00 PM – 7:00 PM">
+              3:00 PM – 7:00 PM
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Garden Venue</span>
+          <span class="venue-value" contenteditable="true" spellcheck="false" data-placeholder="The Conservatory Lawn · 88 Rosemead Estate">
+            The Conservatory Lawn · 88 Rosemead Estate
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Dress Code</span>
+          <span class="dress-value" contenteditable="true" spellcheck="false" data-placeholder="Garden Chic · Soft Pastels & Linen">
+            Garden Chic · Soft Pastels &amp; Linen
+          </span>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Kindly reply by June 1 · claire@beaumontgardens.com">
+          Kindly reply by June 1 · claire@beaumontgardens.com
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

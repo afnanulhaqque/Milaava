@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=600, initial-scale=1.0" />
+<title>New Home Celebration Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(180deg, #FCF9F3 0%, #F7F1E6 58%, #EFE5D4 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 52px 58px 48px;
+    color: #4A4138;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 5px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    position: relative;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(201, 173, 118, 0.14);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 1.5px rgba(201, 173, 118, 0.75);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(74, 65, 56, 0.35);
+    font-style: italic;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .top-spacer {
+    height: 86px;
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #9D814D;
+    padding: 2px 10px;
+    margin-bottom: 12px;
+  }
+
+  .celebration-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 39px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #3F372F;
+    letter-spacing: -0.01em;
+    padding: 2px 12px;
+    margin-bottom: 10px;
+  }
+
+  .lead-phrase {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 400;
+    color: #7B6F63;
+    padding: 2px 10px;
+    margin-bottom: 12px;
+  }
+
+  .homeowners-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #5E544A;
+    line-height: 1.12;
+    padding: 3px 14px;
+    margin-bottom: 20px;
+  }
+
+  .gold-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 240px;
+    margin-bottom: 20px;
+  }
+
+  .gold-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C9AD76, transparent);
+  }
+
+  .details-panel {
+    width: 396px;
+    border-top: 1px solid rgba(201, 173, 118, 0.55);
+    border-bottom: 1px solid rgba(201, 173, 118, 0.55);
+    background: rgba(255, 253, 249, 0.55);
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+
+  .date-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .detail-date {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4A4138;
+    padding: 2px 6px;
+  }
+
+  .gold-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #C9AD76;
+    flex-shrink: 0;
+  }
+
+  .detail-time {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #9D814D;
+    padding: 2px 6px;
+  }
+
+  .detail-address {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #5E544A;
+    padding: 2px 10px;
+  }
+
+  .rsvp-line {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5E544A;
+    background: rgba(237, 227, 210, 0.72);
+    border: 1px solid rgba(201, 173, 118, 0.55);
+    border-radius: 999px;
+    padding: 7px 20px;
+  }
+
+  .bottom-spacer {
+    flex: 1;
+    min-height: 185px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <!-- Minimalist Modern Architectural House, Botanical Elements, Door Details & Champagne Gold Ornaments -->
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="champagne" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#DEC798" />
+          <stop offset="50%" stop-color="#C9AD76" />
+          <stop offset="100%" stop-color="#9D814D" />
+        </linearGradient>
+      </defs>
+
+      <!-- Editorial Champagne Gold & Taupe Borders -->
+      <rect x="24" y="24" width="552" height="812" stroke="url(#champagne)" stroke-width="1.2" />
+      <rect x="33" y="33" width="534" height="794" stroke="#7B6F63" stroke-opacity="0.22" stroke-width="0.75" />
+
+      <!-- Subtle Gold Corner Ornaments -->
+      <g stroke="url(#champagne)" stroke-width="1.2" fill="none">
+        <path d="M 33 56 L 33 33 L 56 33" />
+        <path d="M 544 33 L 567 33 L 567 56" />
+        <path d="M 33 804 L 33 827 L 56 827" />
+        <path d="M 544 827 L 567 827 L 567 804" />
+        <circle cx="42" cy="42" r="2" fill="#C9AD76" stroke="none" />
+        <circle cx="558" cy="42" r="2" fill="#C9AD76" stroke="none" />
+        <circle cx="42" cy="818" r="2" fill="#C9AD76" stroke="none" />
+        <circle cx="558" cy="818" r="2" fill="#C9AD76" stroke="none" />
+      </g>
+
+      <!-- TOP SUBTLE BOTANICAL & GOLD ARCH MOTIF -->
+      <g transform="translate(300, 74)">
+        <!-- Delicate Botanical Sprigs -->
+        <g stroke="#7B6F63" stroke-width="1" fill="none" opacity="0.7">
+          <path d="M -22 8 Q -50 6 -66 -10" />
+          <ellipse cx="-36" cy="5" rx="5.5" ry="2.2" transform="rotate(-18 -36 5)" fill="#C9AD76" fill-opacity="0.28" />
+          <ellipse cx="-50" cy="0" rx="5.5" ry="2.2" transform="rotate(-12 -50 0)" fill="#C9AD76" fill-opacity="0.28" />
+          <ellipse cx="-62" cy="-7" rx="5" ry="2" transform="rotate(-5 -62 -7)" fill="#C9AD76" fill-opacity="0.28" />
+        </g>
+        <g transform="scale(-1, 1)" stroke="#7B6F63" stroke-width="1" fill="none" opacity="0.7">
+          <path d="M -22 8 Q -50 6 -66 -10" />
+          <ellipse cx="-36" cy="5" rx="5.5" ry="2.2" transform="rotate(-18 -36 5)" fill="#C9AD76" fill-opacity="0.28" />
+          <ellipse cx="-50" cy="0" rx="5.5" ry="2.2" transform="rotate(-12 -50 0)" fill="#C9AD76" fill-opacity="0.28" />
+          <ellipse cx="-62" cy="-7" rx="5" ry="2" transform="rotate(-5 -62 -7)" fill="#C9AD76" fill-opacity="0.28" />
+        </g>
+        <!-- Minimalist Gold Arch Emblem -->
+        <path d="M -10 12 L -10 -2 C -10 -10 10 -10 10 -2 L 10 12 Z" stroke="url(#champagne)" stroke-width="1.3" fill="#FCF9F3" />
+        <circle cx="0" cy="-1" r="2.2" fill="#C9AD76" />
+      </g>
+
+      <!-- BOTTOM MINIMALIST ARCHITECTURAL MODERN HOUSE ILLUSTRATION -->
+      <g transform="translate(300, 742)">
+        <!-- Ground Horizon Line -->
+        <line x1="-215" y1="36" x2="215" y2="36" stroke="#7B6F63" stroke-width="1" stroke-opacity="0.55" />
+        <line x1="-180" y1="42" x2="180" y2="42" stroke="url(#champagne)" stroke-width="0.8" stroke-opacity="0.45" />
+
+        <!-- Upper Cantilevered Second-Story Volume (Warm Beige & Ivory) -->
+        <rect x="-118" y="-76" width="160" height="52" fill="#EDE3D2" stroke="#5E544A" stroke-width="1.2" />
+        <!-- Flat Roof Overhang -->
+        <rect x="-128" y="-82" width="180" height="6" fill="#7B6F63" />
+        <!-- Clerestory Glass Windows -->
+        <rect x="-102" y="-64" width="62" height="28" fill="#FCF9F3" stroke="#5E544A" stroke-width="1" />
+        <line x1="-71" y1="-64" x2="-71" y2="-36" stroke="#C9AD76" stroke-width="1" />
+        <rect x="-26" y="-64" width="52" height="28" fill="#FCF9F3" stroke="#5E544A" stroke-width="1" />
+        <line x1="0" y1="-64" x2="0" y2="-36" stroke="#C9AD76" stroke-width="1" />
+
+        <!-- Right Tall Architectural Tower / Entry Volume -->
+        <rect x="42" y="-92" width="88" height="128" fill="#FAF6EE" stroke="#5E544A" stroke-width="1.2" />
+        <rect x="36" y="-97" width="100" height="5" fill="#5E544A" />
+
+        <!-- Lower Ground-Floor Living Volume -->
+        <rect x="-108" y="-24" width="150" height="60" fill="#FAF6EE" stroke="#5E544A" stroke-width="1.2" />
+        <!-- Floor-to-Ceiling Glass Sliding Panels -->
+        <rect x="-92" y="-14" width="118" height="50" fill="#F5EFE4" stroke="#5E544A" stroke-width="1" />
+        <line x1="-53" y1="-14" x2="-53" y2="36" stroke="#7B6F63" stroke-width="1" />
+        <line x1="-14" y1="-14" x2="-14" y2="36" stroke="#7B6F63" stroke-width="1" />
+        <!-- Subtle Interior Warmth Glow Lines -->
+        <line x1="-84" y1="-4" x2="-62" y2="-4" stroke="#C9AD76" stroke-width="0.9" opacity="0.65" />
+        <line x1="-44" y1="6" x2="-22" y2="6" stroke="#C9AD76" stroke-width="0.9" opacity="0.65" />
+
+        <!-- ELEGANT MODERN FRONT DOOR DETAILS (Right Volume) -->
+        <g transform="translate(86, 6)">
+          <!-- Tall Architectural Door Frame -->
+          <rect x="-18" y="-36" width="36" height="66" fill="#DDD0BA" stroke="#5E544A" stroke-width="1.1" />
+          <!-- Taupe Pivot Door -->
+          <rect x="-14" y="-32" width="28" height="62" fill="#7B6F63" stroke="#4A4138" stroke-width="1" />
+          <!-- Vertical Architectural Wood Slats -->
+          <line x1="-5" y1="-32" x2="-5" y2="30" stroke="#FAF6EE" stroke-opacity="0.28" stroke-width="0.8" />
+          <line x1="4" y1="-32" x2="4" y2="30" stroke="#FAF6EE" stroke-opacity="0.28" stroke-width="0.8" />
+          <!-- Champagne Gold Long Door Pull -->
+          <line x1="9" y1="-12" x2="9" y2="12" stroke="url(#champagne)" stroke-width="2" stroke-linecap="round" />
+          <!-- Transom Window Above Door -->
+          <rect x="-14" y="-52" width="28" height="12" fill="#EDE3D2" stroke="#5E544A" stroke-width="1" />
+          <!-- Minimalist Porch Steps -->
+          <rect x="-24" y="30" width="48" height="6" fill="#EDE3D2" stroke="#5E544A" stroke-width="0.9" />
+        </g>
+
+        <!-- DELICATE BOTANICAL ELEMENTS FLANKING THE HOUSE -->
+        <!-- Left Olive/Ornamental Tree -->
+        <g transform="translate(-148, 36)">
+          <path d="M 0 0 L 0 -54" stroke="#5E544A" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M 0 -28 Q -14 -40 -22 -52" stroke="#5E544A" stroke-width="1" fill="none" />
+          <path d="M 0 -36 Q 12 -46 18 -58" stroke="#5E544A" stroke-width="1" fill="none" />
+          <ellipse cx="-14" cy="-46" rx="8" ry="3.5" transform="rotate(-32 -14 -46)" fill="#C9AD76" fill-opacity="0.35" stroke="#7B6F63" stroke-width="0.7" />
+          <ellipse cx="0" cy="-60" rx="9" ry="4" transform="rotate(-12 0 -60)" fill="#C9AD76" fill-opacity="0.35" stroke="#7B6F63" stroke-width="0.7" />
+          <ellipse cx="14" cy="-52" rx="8" ry="3.5" transform="rotate(28 14 -52)" fill="#C9AD76" fill-opacity="0.35" stroke="#7B6F63" stroke-width="0.7" />
+          <ellipse cx="-22" cy="-56" rx="6.5" ry="3" transform="rotate(-45 -22 -56)" fill="#EDE3D2" stroke="#7B6F63" stroke-width="0.7" />
+        </g>
+
+        <!-- Right Minimalist Botanical Grasses & Planter -->
+        <g transform="translate(154, 36)">
+          <rect x="-12" y="-14" width="24" height="14" rx="1.5" fill="#EDE3D2" stroke="#5E544A" stroke-width="1" />
+          <path d="M -4 -14 Q -10 -32 -14 -42" stroke="#7B6F63" stroke-width="1.1" fill="none" stroke-linecap="round" />
+          <path d="M 0 -14 Q 0 -36 2 -48" stroke="#7B6F63" stroke-width="1.1" fill="none" stroke-linecap="round" />
+          <path d="M 4 -14 Q 10 -30 15 -40" stroke="#7B6F63" stroke-width="1.1" fill="none" stroke-linecap="round" />
+          <circle cx="2" cy="-48" r="2" fill="#C9AD76" />
+          <circle cx="-14" cy="-42" r="1.8" fill="#C9AD76" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Clean Editorial Content -->
+    <div class="content">
+      <div class="top-spacer"></div>
+
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="INVITATION TAGLINE">Our Next Chapter</div>
+
+      <h1 class="celebration-title" contenteditable="true" spellcheck="false" data-placeholder="Celebration Title">New Home Celebration</h1>
+
+      <div class="lead-phrase" contenteditable="true" spellcheck="false" data-placeholder="Introductory Phrase">Please join us for cocktails &amp; light fare as we celebrate the new home of</div>
+
+      <div class="homeowners-names" contenteditable="true" spellcheck="false" data-placeholder="Homeowners' Names">Claire &amp; Nathan Mercer</div>
+
+      <div class="gold-divider">
+        <span class="gold-line"></span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <rect x="5" y="0.5" width="6.3" height="6.3" transform="rotate(45 5 0.5)" stroke="#C9AD76" stroke-width="1" />
+        </svg>
+        <span class="gold-line"></span>
+      </div>
+
+      <div class="details-panel">
+        <div class="date-time-row">
+          <span class="detail-date" contenteditable="true" spellcheck="false" data-placeholder="Date">Saturday, July 11, 2026</span>
+          <span class="gold-dot"></span>
+          <span class="detail-time" contenteditable="true" spellcheck="false" data-placeholder="Time">5:00 PM – 8:30 PM</span>
+        </div>
+        <div class="detail-address" contenteditable="true" spellcheck="false" data-placeholder="Address">1840 Oakcrest Terrace<br />Seattle, Washington 98109</div>
+      </div>
+
+      <div class="rsvp-line" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">RSVP by July 1 · claire.mercer@email.com</div>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </div>
+</body>
+</html>

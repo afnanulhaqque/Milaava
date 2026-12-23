@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=600, initial-scale=1.0" />
+<title>University Graduation Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(175deg, #FBF8F1 0%, #F6F1E5 55%, #F2EBDC 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 56px 46px;
+    color: #13223B;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .ambient-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(185, 147, 76, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(19, 34, 59, 0.05) 0%, transparent 48%);
+    z-index: 0;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 4px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    position: relative;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(185, 147, 76, 0.10);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 0 0 1.5px rgba(185, 147, 76, 0.75);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(19, 34, 59, 0.35);
+    font-style: italic;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .crest-spacer {
+    height: 146px;
+    flex-shrink: 0;
+  }
+
+  .university-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #1B3156;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #9A7738;
+    padding: 2px 10px;
+    margin-bottom: 18px;
+  }
+
+  .invite-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 500;
+    color: #46546C;
+    line-height: 1.35;
+    padding: 2px 12px;
+    margin-bottom: 12px;
+  }
+
+  .graduate-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.08;
+    color: #13223B;
+    letter-spacing: 0.01em;
+    padding: 3px 14px;
+    margin-bottom: 10px;
+  }
+
+  .degree-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #8F6D2F;
+    max-width: 430px;
+    padding: 2px 12px;
+    margin-bottom: 20px;
+  }
+
+  .gold-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 280px;
+    margin-bottom: 22px;
+  }
+
+  .gold-rule-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B9934C, transparent);
+  }
+
+  .details-panel {
+    width: 410px;
+    padding: 18px 26px;
+    border-top: 1px solid rgba(185, 147, 76, 0.45);
+    border-bottom: 1px solid rgba(185, 147, 76, 0.45);
+    background: rgba(255, 253, 248, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .date-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .detail-date {
+    font-family: 'Cinzel', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #13223B;
+    padding: 2px 6px;
+  }
+
+  .diamond-sep {
+    width: 5px;
+    height: 5px;
+    background: #B9934C;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .detail-time {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #8F6D2F;
+    padding: 2px 6px;
+  }
+
+  .detail-venue {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #2A3B59;
+    padding: 2px 10px;
+  }
+
+  .rsvp-line {
+    font-family: 'Cinzel', serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #46546C;
+    padding: 3px 12px;
+  }
+
+  .bottom-spacer {
+    flex: 1;
+    min-height: 130px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="ambient-glow"></div>
+
+    <!-- Formal Academic Crest, Cap, Diploma & Antique Gold Borders -->
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D7B774" />
+          <stop offset="50%" stop-color="#B9934C" />
+          <stop offset="100%" stop-color="#8C692B" />
+        </linearGradient>
+        <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1E365E" />
+          <stop offset="100%" stop-color="#112039" />
+        </linearGradient>
+        <linearGradient id="scrollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FCF9F2" />
+          <stop offset="100%" stop-color="#EAE0CC" />
+        </linearGradient>
+      </defs>
+
+      <!-- Outer Navy & Antique Gold Frames -->
+      <rect x="24" y="24" width="552" height="812" stroke="url(#navyGrad)" stroke-width="2" />
+      <rect x="31" y="31" width="538" height="798" stroke="url(#goldGrad)" stroke-width="1.25" />
+      <rect x="37" y="37" width="526" height="786" stroke="#B9934C" stroke-opacity="0.4" stroke-width="0.75" />
+
+      <!-- Corner Gold Filigree Ornaments -->
+      <!-- Top Left -->
+      <g transform="translate(31, 31)" stroke="url(#goldGrad)" stroke-width="1.3" fill="none">
+        <path d="M 6 34 L 6 6 L 34 6" />
+        <path d="M 6 20 Q 16 18 20 6" />
+        <circle cx="12" cy="12" r="2.2" fill="#B9934C" stroke="none" />
+      </g>
+      <!-- Top Right -->
+      <g transform="translate(569, 31) scale(-1, 1)" stroke="url(#goldGrad)" stroke-width="1.3" fill="none">
+        <path d="M 6 34 L 6 6 L 34 6" />
+        <path d="M 6 20 Q 16 18 20 6" />
+        <circle cx="12" cy="12" r="2.2" fill="#B9934C" stroke="none" />
+      </g>
+      <!-- Bottom Left -->
+      <g transform="translate(31, 829) scale(1, -1)" stroke="url(#goldGrad)" stroke-width="1.3" fill="none">
+        <path d="M 6 34 L 6 6 L 34 6" />
+        <path d="M 6 20 Q 16 18 20 6" />
+        <circle cx="12" cy="12" r="2.2" fill="#B9934C" stroke="none" />
+      </g>
+      <!-- Bottom Right -->
+      <g transform="translate(569, 829) scale(-1, -1)" stroke="url(#goldGrad)" stroke-width="1.3" fill="none">
+        <path d="M 6 34 L 6 6 L 34 6" />
+        <path d="M 6 20 Q 16 18 20 6" />
+        <circle cx="12" cy="12" r="2.2" fill="#B9934C" stroke="none" />
+      </g>
+
+      <!-- TOP ACADEMIC CREST -->
+      <g transform="translate(300, 114)">
+        <!-- Left Laurel Wreath -->
+        <g stroke="url(#goldGrad)" stroke-width="1.2" fill="none">
+          <path d="M -22 34 Q -52 16 -46 -26" />
+          <ellipse cx="-42" cy="18" rx="6" ry="2.8" transform="rotate(-35 -42 18)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-49" cy="4" rx="6" ry="2.8" transform="rotate(-15 -49 4)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-50" cy="-11" rx="6" ry="2.8" transform="rotate(8 -50 -11)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-45" cy="-24" rx="5.5" ry="2.5" transform="rotate(28 -45 -24)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-32" cy="26" rx="5.5" ry="2.5" transform="rotate(-50 -32 26)" fill="#B9934C" fill-opacity="0.32" />
+        </g>
+        <!-- Right Laurel Wreath -->
+        <g transform="scale(-1, 1)" stroke="url(#goldGrad)" stroke-width="1.2" fill="none">
+          <path d="M -22 34 Q -52 16 -46 -26" />
+          <ellipse cx="-42" cy="18" rx="6" ry="2.8" transform="rotate(-35 -42 18)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-49" cy="4" rx="6" ry="2.8" transform="rotate(-15 -49 4)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-50" cy="-11" rx="6" ry="2.8" transform="rotate(8 -50 -11)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-45" cy="-24" rx="5.5" ry="2.5" transform="rotate(28 -45 -24)" fill="#B9934C" fill-opacity="0.32" />
+          <ellipse cx="-32" cy="26" rx="5.5" ry="2.5" transform="rotate(-50 -32 26)" fill="#B9934C" fill-opacity="0.32" />
+        </g>
+
+        <!-- Heraldic Shield -->
+        <path d="M -28 -30 L 28 -30 L 28 4 C 28 24 0 38 0 38 C 0 38 -28 24 -28 4 Z" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="2" />
+        <path d="M -22 -24 L 22 -24 L 22 3 C 22 19 0 31 0 31 C 0 31 -22 19 -22 3 Z" stroke="#D7B774" stroke-opacity="0.55" stroke-width="0.9" fill="none" />
+
+        <!-- Open Book inside Shield -->
+        <path d="M -14 -4 Q -7 -8 0 -3 Q 7 -8 14 -4 L 14 10 Q 7 6 0 11 Q -7 6 -14 10 Z" fill="#FAF7F0" stroke="#B9934C" stroke-width="1" />
+        <line x1="0" y1="-3" x2="0" y2="11" stroke="#B9934C" stroke-width="1" />
+
+        <!-- Three Small Stars above Book -->
+        <circle cx="0" cy="-15" r="2" fill="#D7B774" />
+        <circle cx="-10" cy="-13" r="1.4" fill="#D7B774" />
+        <circle cx="10" cy="-13" r="1.4" fill="#D7B774" />
+
+        <!-- Top Crest Crown / Star -->
+        <path d="M 0 -46 L 2.5 -39 L 9.5 -39 L 4 -35 L 6 -28 L 0 -32 L -6 -28 L -4 -35 L -9.5 -39 L -2.5 -39 Z" fill="url(#goldGrad)" />
+      </g>
+
+      <!-- BOTTOM GRADUATION CAP & DIPLOMA ILLUSTRATION -->
+      <g transform="translate(300, 738)">
+        <!-- Subtle Gold Backdrop Halo -->
+        <ellipse cx="0" cy="0" rx="145" ry="38" fill="#B9934C" opacity="0.08" />
+
+        <!-- Horizontal Accent Lines -->
+        <line x1="-185" y1="6" x2="-98" y2="6" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.65" />
+        <line x1="98" y1="6" x2="185" y2="6" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.65" />
+
+        <!-- Rolled Diploma Scroll (Positioned slightly right & angled) -->
+        <g transform="translate(26, 6) rotate(-8)">
+          <!-- Scroll Body -->
+          <rect x="-56" y="-12" width="112" height="24" rx="4" fill="url(#scrollGrad)" stroke="#B9934C" stroke-width="1.2" />
+          <!-- Left Scroll End -->
+          <ellipse cx="-56" cy="0" rx="5.5" ry="12" fill="#E6DAC2" stroke="#B9934C" stroke-width="1.2" />
+          <ellipse cx="-56" cy="0" rx="2.5" ry="6" fill="#C9B794" />
+          <!-- Right Scroll End -->
+          <ellipse cx="56" cy="0" rx="5.5" ry="12" fill="#FBF8F1" stroke="#B9934C" stroke-width="1.2" />
+          <!-- Navy & Gold Ribbon Band -->
+          <rect x="-10" y="-12.8" width="20" height="25.6" fill="url(#navyGrad)" stroke="#B9934C" stroke-width="1" />
+          <line x1="-6" y1="-12.5" x2="-6" y2="12.5" stroke="#D7B774" stroke-width="0.9" />
+          <line x1="6" y1="-12.5" x2="6" y2="12.5" stroke="#D7B774" stroke-width="0.9" />
+          <!-- Ribbon Tails -->
+          <path d="M -4 12.5 L -11 27 L -2 23 L 4 28 L 5 12.5 Z" fill="#13223B" stroke="#B9934C" stroke-width="0.8" />
+        </g>
+
+        <!-- Graduation Mortarboard Cap (Positioned slightly left & overlapping) -->
+        <g transform="translate(-32, -8) rotate(-6)">
+          <!-- Cap Skull/Base -->
+          <path d="M -28 2 L -28 22 C -14 30 14 30 28 22 L 28 2 Z" fill="url(#navyGrad)" stroke="#B9934C" stroke-width="1.2" />
+          <!-- Mortarboard Diamond Top -->
+          <polygon points="0,-24 54,-2 0,18 -54,-2" fill="#1B3156" stroke="url(#goldGrad)" stroke-width="1.6" />
+          <!-- Inner Gold Trim -->
+          <polygon points="0,-19 44,-2 0,13 -44,-2" fill="none" stroke="#D7B774" stroke-opacity="0.45" stroke-width="0.75" />
+          <!-- Center Button -->
+          <circle cx="0" cy="-3" r="3.5" fill="url(#goldGrad)" />
+          <!-- Gold Tassel -->
+          <path d="M 0 -3 L 34 6 L 34 26" stroke="#D7B774" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M 31 26 L 37 26 L 39 39 L 29 39 Z" fill="url(#goldGrad)" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Editable Formal Content -->
+    <div class="content">
+      <div class="crest-spacer"></div>
+
+      <div class="university-name" contenteditable="true" spellcheck="false" data-placeholder="UNIVERSITY NAME">Westminster University</div>
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="CLASS &amp; COMMENCEMENT">Class of 2026 · Commencement Ceremony</div>
+
+      <div class="invite-lead" contenteditable="true" spellcheck="false" data-placeholder="Invitation Phrase">With pride and gratitude, you are cordially invited to celebrate the graduation of</div>
+
+      <h1 class="graduate-name" contenteditable="true" spellcheck="false" data-placeholder="Graduate's Full Name">Alexander James Sterling</h1>
+
+      <div class="degree-title" contenteditable="true" spellcheck="false" data-placeholder="Degree Title">Bachelor of Science in Computer Science<br />Magna Cum Laude</div>
+
+      <div class="gold-rule">
+        <span class="gold-rule-line"></span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="7" y="1" width="8.4" height="8.4" transform="rotate(45 7 1)" stroke="#B9934C" stroke-width="1.2" fill="#FAF7F0" />
+          <circle cx="7" cy="7" r="1.8" fill="#13223B" />
+        </svg>
+        <span class="gold-rule-line"></span>
+      </div>
+
+      <div class="details-panel">
+        <div class="date-time-row">
+          <span class="detail-date" contenteditable="true" spellcheck="false" data-placeholder="Graduation Date">Saturday, May 23, 2026</span>
+          <span class="diamond-sep"></span>
+          <span class="detail-time" contenteditable="true" spellcheck="false" data-placeholder="Ceremony Time">10:00 AM</span>
+        </div>
+        <div class="detail-venue" contenteditable="true" spellcheck="false" data-placeholder="Ceremony Venue">Memorial Hall Auditorium<br />45 Quincy Street, Cambridge</div>
+      </div>
+
+      <div class="rsvp-line" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">Kindly RSVP by May 10 · sterling.grad@email.com · (555) 482-1930</div>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </div>
+</body>
+</html>

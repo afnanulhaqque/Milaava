@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Themed Party Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Space Grotesk', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: radial-gradient(circle at 50% 18%, #1A2352 0%, #0C1026 52%, #070917 100%);
+      overflow: hidden;
+      color: #F4F7FC;
+    }
+
+    .svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 214px 48px 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .theme-kicker {
+      display: inline-block;
+      background: linear-gradient(90deg, #FF2A85, #FF6D1F);
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(232, 236, 242, 0.75);
+      box-shadow: 0 4px 18px rgba(255, 42, 133, 0.35);
+    }
+
+    .title-section {
+      margin-top: 4px;
+    }
+
+    .party-theme {
+      font-family: 'Syne', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9E2F0 52%, #9AA8BE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #1E5BFF);
+    }
+
+    .host-line {
+      margin-top: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A8B8D8;
+    }
+
+    .details-panel {
+      width: 100%;
+      max-width: 456px;
+      background: rgba(13, 18, 43, 0.84);
+      border: 2px solid rgba(212, 220, 234, 0.55);
+      border-radius: 20px;
+      padding: 18px 22px;
+      backdrop-filter: blur(8px);
+      box-shadow: 6px 6px 0 #1E5BFF, -4px -4px 0 rgba(255, 42, 133, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .date-time-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 220, 234, 0.22);
+    }
+
+    .v-sep {
+      width: 1.5px;
+      height: 36px;
+      background: linear-gradient(180deg, #FF2A85, #FF6D1F);
+    }
+
+    .field-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #FF6D1F;
+      margin-bottom: 3px;
+    }
+
+    .field-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .venue-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #B8C6DF;
+      margin-top: 3px;
+    }
+
+    .dress-bar {
+      background: rgba(30, 91, 255, 0.22);
+      border: 1.5px solid #1E5BFF;
+      border-radius: 12px;
+      padding: 9px 14px;
+    }
+
+    .dress-bar .field-label {
+      color: #70B5FF;
+      margin-bottom: 2px;
+    }
+
+    .dress-bar .field-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #F4F7FC;
+    }
+
+    .rsvp-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #E8ECF2 0%, #B4BFCF 100%);
+      color: #090C1C;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 22px rgba(30, 91, 255, 0.45);
+    }
+
+    .rsvp-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #FF2A85;
+    }
+
+    .rsvp-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #090C1C;
+      margin-top: 1px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(30, 91, 255, 0.28);
+      box-shadow: 0 0 0 2px #FF2A85;
+    }
+
+    .rsvp-pill [contenteditable="true"]:hover,
+    .rsvp-pill [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .party-theme[contenteditable="true"]:focus {
+      -webkit-text-fill-color: #FFFFFF;
+      background: none;
+      background-color: rgba(30, 91, 255, 0.25);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Retro Disco Ball, Abstract Geometric Patterns & Bold Graphic Elements -->
+    <svg class="svg-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="discoGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E8ECF2" stop-opacity="0.48" />
+          <stop offset="45%" stop-color="#1E5BFF" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#1E5BFF" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="silverSphere" cx="38%" cy="34%" r="65%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="35%" stop-color="#D7DFEC" />
+          <stop offset="72%" stop-color="#7B889E" />
+          <stop offset="100%" stop-color="#3E485B" />
+        </radialGradient>
+        <linearGradient id="electricRibbon" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1E5BFF" />
+          <stop offset="50%" stop-color="#FF2A85" />
+          <stop offset="100%" stop-color="#FF6D1F" />
+        </linearGradient>
+        <clipPath id="ballClip">
+          <circle cx="300" cy="116" r="66" />
+        </clipPath>
+      </defs>
+
+      <!-- Abstract Geometric Corner & Background Graphics -->
+      <!-- Top-Left Electric Blue Quarter Circle & Stripes -->
+      <path d="M0 0 L170 0 A170 170 0 0 1 0 170 Z" fill="#1E5BFF" fill-opacity="0.88" />
+      <path d="M0 0 L118 0 A118 118 0 0 1 0 118 Z" fill="#0C1026" />
+      <circle cx="52" cy="52" r="20" fill="#FF6D1F" />
+
+      <!-- Top-Right Magenta Geometric Arch & Grid -->
+      <path d="M600 0 L430 0 A170 170 0 0 0 600 170 Z" fill="#FF2A85" fill-opacity="0.86" />
+      <path d="M600 0 L492 0 A108 108 0 0 0 600 108 Z" fill="#0C1026" />
+      <rect x="524" y="28" width="44" height="44" rx="8" stroke="#E8ECF2" stroke-width="2.5" transform="rotate(15 546 50)" />
+
+      <!-- Mid-Left Orange Zigzag & Silver Triangle -->
+      <path d="M18 330 L42 350 L18 370 L42 390 L18 410" stroke="#FF6D1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <polygon points="14,530 62,556 26,596" fill="#FF2A85" fill-opacity="0.8" />
+      <polygon points="24,544 54,560 32,584" stroke="#E8ECF2" stroke-width="2" fill="none" />
+
+      <!-- Mid-Right Electric Blue Ring & Orange Semi-Circle -->
+      <circle cx="566" cy="364" r="28" stroke="#1E5BFF" stroke-width="6" />
+      <circle cx="566" cy="364" r="10" fill="#E8ECF2" />
+      <path d="M600 500 A48 48 0 0 0 600 596 Z" fill="#FF6D1F" />
+
+      <!-- Bottom Geometric Graphics -->
+      <path d="M0 710 L120 860 L0 860 Z" fill="#FF6D1F" fill-opacity="0.9" />
+      <path d="M0 770 L76 860 L0 860 Z" fill="#E8ECF2" fill-opacity="0.92" />
+
+      <path d="M600 690 L470 860 L600 860 Z" fill="#1E5BFF" fill-opacity="0.9" />
+      <path d="M600 755 L520 860 L600 860 Z" fill="#FF2A85" fill-opacity="0.92" />
+
+      <!-- Subtle Geometric Checkered Strip (Bottom Center) -->
+      <g transform="translate(228, 834)" opacity="0.75">
+        <rect x="0" y="0" width="12" height="12" fill="#E8ECF2" />
+        <rect x="24" y="0" width="12" height="12" fill="#E8ECF2" />
+        <rect x="48" y="0" width="12" height="12" fill="#E8ECF2" />
+        <rect x="72" y="0" width="12" height="12" fill="#E8ECF2" />
+        <rect x="96" y="0" width="12" height="12" fill="#E8ECF2" />
+        <rect x="120" y="0" width="12" height="12" fill="#E8ECF2" />
+        <rect x="12" y="12" width="12" height="12" fill="#FF2A85" />
+        <rect x="36" y="12" width="12" height="12" fill="#1E5BFF" />
+        <rect x="60" y="12" width="12" height="12" fill="#FF6D1F" />
+        <rect x="84" y="12" width="12" height="12" fill="#FF2A85" />
+        <rect x="108" y="12" width="12" height="12" fill="#1E5BFF" />
+        <rect x="132" y="12" width="12" height="12" fill="#FF6D1F" />
+      </g>
+
+      <!-- Outer Graphic Border -->
+      <rect x="16" y="16" width="568" height="828" rx="22" stroke="url(#electricRibbon)" stroke-width="2.5" stroke-opacity="0.8" />
+
+      <!-- RETRO DISCO BALL & LIGHT RAYS (Top Center) -->
+      <circle cx="300" cy="116" r="118" fill="url(#discoGlow)" />
+      <!-- Light Beams -->
+      <polygon points="300,116 140,210 175,240" fill="#1E5BFF" fill-opacity="0.14" />
+      <polygon points="300,116 460,210 425,240" fill="#FF2A85" fill-opacity="0.14" />
+      <polygon points="300,116 250,248 350,248" fill="#E8ECF2" fill-opacity="0.1" />
+
+      <!-- Hanging Chain -->
+      <line x1="300" y1="0" x2="300" y2="50" stroke="#D7DFEC" stroke-width="3" />
+      <circle cx="300" cy="48" r="5" fill="#E8ECF2" />
+
+      <!-- Disco Ball Sphere -->
+      <circle cx="300" cy="116" r="66" fill="url(#silverSphere)" stroke="#FFFFFF" stroke-width="1.5" />
+      <g clip-path="url(#ballClip)">
+        <!-- Latitude & Longitude Mirror Grid -->
+        <ellipse cx="300" cy="116" rx="66" ry="14" stroke="#364154" stroke-width="1.4" />
+        <ellipse cx="300" cy="116" rx="66" ry="34" stroke="#364154" stroke-width="1.4" />
+        <ellipse cx="300" cy="116" rx="66" ry="52" stroke="#364154" stroke-width="1.4" />
+        <ellipse cx="300" cy="116" rx="18" ry="66" stroke="#364154" stroke-width="1.4" />
+        <ellipse cx="300" cy="116" rx="40" ry="66" stroke="#364154" stroke-width="1.4" />
+        <line x1="300" y1="50" x2="300" y2="182" stroke="#364154" stroke-width="1.4" />
+        <line x1="234" y1="116" x2="366" y2="116" stroke="#364154" stroke-width="1.4" />
+
+        <!-- Reflective Colorful & Bright Silver Mirror Tiles -->
+        <rect x="266" y="78" width="14" height="12" fill="#FFFFFF" fill-opacity="0.92" />
+        <rect x="284" y="92" width="14" height="12" fill="#FFFFFF" fill-opacity="0.95" />
+        <rect x="302" y="78" width="14" height="12" fill="#70B5FF" fill-opacity="0.85" />
+        <rect x="252" y="106" width="14" height="12" fill="#FF2A85" fill-opacity="0.72" />
+        <rect x="318" y="104" width="14" height="12" fill="#FF6D1F" fill-opacity="0.75" />
+        <rect x="286" y="122" width="14" height="12" fill="#FFFFFF" fill-opacity="0.78" />
+        <rect x="304" y="138" width="14" height="12" fill="#1E5BFF" fill-opacity="0.78" />
+        <rect x="268" y="138" width="14" height="12" fill="#E8ECF2" fill-opacity="0.7" />
+      </g>
+
+      <!-- Disco Sparkle Star Flares -->
+      <g fill="#FFFFFF">
+        <path d="M222 76 L225 86 L235 89 L225 92 L222 102 L219 92 L209 89 L219 86 Z" />
+        <path d="M376 138 L378 146 L386 148 L378 150 L376 158 L374 150 L366 148 L374 146 Z" fill="#FF6D1F" />
+        <path d="M362 56 L364 62 L370 64 L364 66 L362 72 L360 66 L354 64 L360 62 Z" fill="#FF2A85" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div>
+        <div class="theme-kicker" contenteditable="true" spellcheck="false" data-placeholder="70S STUDIO • RETRO GROOVE">70S STUDIO • RETRO GROOVE</div>
+      </div>
+
+      <div class="title-section">
+        <h1 class="party-theme" contenteditable="true" spellcheck="false" data-placeholder="DISCO FEVER NIGHT">DISCO FEVER NIGHT</h1>
+        <div class="host-line" contenteditable="true" spellcheck="false" data-placeholder="Hosted by Jordan &amp; Kai">Hosted by Jordan &amp; Kai</div>
+      </div>
+
+      <div class="details-panel">
+        <div class="date-time-grid">
+          <div>
+            <div class="field-label">DATE</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, Sept 19">Saturday, Sept 19</div>
+          </div>
+          <div class="v-sep"></div>
+          <div>
+            <div class="field-label">TIME</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="9:00 PM – 2:00 AM">9:00 PM – 2:00 AM</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">VENUE</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="The Silver Mirror Lounge">The Silver Mirror Lounge</div>
+          <div class="venue-sub" contenteditable="true" spellcheck="false" data-placeholder="312 Neon Ave, Downtown">312 Neon Ave, Downtown</div>
+        </div>
+
+        <div class="dress-bar">
+          <div class="field-label">DRESS CODE</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Sequins, Metallics &amp; Funky Shades">Sequins, Metallics &amp; Funky Shades</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="rsvp-pill">
+          <span class="rsvp-label">RSVP</span>
+          <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="RSVP by Sept 10 at groove@silvermirror.co">RSVP by Sept 10 at groove@silvermirror.co</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

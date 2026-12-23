@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Children's Birthday Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(180deg, #D9F1FF 0%, #EAF7FF 42%, #FFF9EB 82%, #FFEFE3 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 56px 36px;
+    color: #2E3A59;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    min-width: 24px;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(255, 191, 160, 0.22);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 229, 143, 0.35);
+    box-shadow: 0 0 0 2px rgba(255, 138, 174, 0.55);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(46, 58, 89, 0.35);
+    font-style: italic;
+  }
+
+  .party-eyebrow {
+    margin-top: 96px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FF6B9A;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 5px 18px;
+    border-radius: 999px;
+    border: 2px solid #FFD1DF;
+  }
+
+  .child-name {
+    margin-top: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #2A4365;
+    text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9);
+    padding: 2px 12px;
+  }
+
+  .age-pill {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #FF8FB3 0%, #FFB088 55%, #FFD670 100%);
+    color: #FFFFFF;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 7px 26px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(255, 143, 179, 0.32);
+    border: 3px solid #FFFFFF;
+    text-shadow: 0 1px 2px rgba(130, 55, 75, 0.25);
+  }
+
+  .party-title {
+    margin-top: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #4A5B82;
+    max-width: 390px;
+    line-height: 1.25;
+    padding: 2px 10px;
+  }
+
+  .details-card {
+    margin-top: 18px;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 253, 248, 0.92);
+    border-radius: 24px;
+    border: 2.5px solid #FFE29A;
+    box-shadow: 0 10px 26px rgba(91, 180, 229, 0.14);
+    padding: 18px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .date-time-row {
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dashed-vert {
+    width: 2px;
+    height: 42px;
+    border-left: 2px dashed #FFD1DF;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .detail-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4BA3D9;
+  }
+
+  .detail-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #2A4365;
+    line-height: 1.25;
+    padding: 1px 6px;
+  }
+
+  .venue-divider {
+    width: 100%;
+    height: 2px;
+    border-top: 2px dashed #FFE29A;
+  }
+
+  .venue-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #3B4C70;
+    line-height: 1.35;
+    max-width: 340px;
+    padding: 1px 6px;
+  }
+
+  .rsvp-pill {
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid #BFE5FA;
+    border-radius: 16px;
+    padding: 8px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    max-width: 390px;
+  }
+
+  .rsvp-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FF7B54;
+  }
+
+  .rsvp-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #36476A;
+    line-height: 1.35;
+    padding: 1px 6px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Pastel Rainbow Arch at Top -->
+      <g opacity="0.9">
+        <path d="M90 155 A210 140 0 0 1 510 155" stroke="#FF9EC4" stroke-width="14" stroke-linecap="round"/>
+        <path d="M104 155 A196 128 0 0 1 496 155" stroke="#FFC09F" stroke-width="14" stroke-linecap="round"/>
+        <path d="M118 155 A182 116 0 0 1 482 155" stroke="#FFE58F" stroke-width="14" stroke-linecap="round"/>
+        <path d="M132 155 A168 104 0 0 1 468 155" stroke="#B6E6BD" stroke-width="14" stroke-linecap="round"/>
+        <path d="M146 155 A154 92 0 0 1 454 155" stroke="#A2D9FF" stroke-width="14" stroke-linecap="round"/>
+      </g>
+
+      <!-- Fluffy White Clouds -->
+      <g fill="#FFFFFF">
+        <!-- Left Cloud -->
+        <circle cx="88" cy="158" r="24"/>
+        <circle cx="114" cy="148" r="28"/>
+        <circle cx="142" cy="158" r="22"/>
+        <rect x="78" y="156" width="76" height="24" rx="12"/>
+        <!-- Right Cloud -->
+        <circle cx="458" cy="158" r="22"/>
+        <circle cx="486" cy="148" r="28"/>
+        <circle cx="512" cy="158" r="24"/>
+        <rect x="448" y="156" width="76" height="24" rx="12"/>
+      </g>
+
+      <!-- Festive Bunting Flags -->
+      <path d="M0 32 Q110 72 220 26" stroke="#8FB8DE" stroke-width="2" fill="none"/>
+      <polygon points="24,41 44,47 30,66" fill="#FF9EC4"/>
+      <polygon points="64,51 86,54 74,75" fill="#FFE58F"/>
+      <polygon points="108,54 130,52 120,74" fill="#A2D9FF"/>
+      <polygon points="152,48 174,42 167,65" fill="#FFC09F"/>
+
+      <path d="M380 26 Q490 72 600 32" stroke="#8FB8DE" stroke-width="2" fill="none"/>
+      <polygon points="426,42 448,48 433,65" fill="#B6E6BD"/>
+      <polygon points="470,52 492,54 480,74" fill="#FF9EC4"/>
+      <polygon points="514,54 536,51 526,75" fill="#FFE58F"/>
+      <polygon points="556,47 576,41 570,66" fill="#A2D9FF"/>
+
+      <!-- Floating Colorful Balloons (Left) -->
+      <g>
+        <path d="M48 258 Q42 300 54 335" stroke="#9BB6CC" stroke-width="1.5" fill="none"/>
+        <ellipse cx="48" cy="232" rx="22" ry="27" fill="#FF9EC4"/>
+        <ellipse cx="41" cy="222" rx="5" ry="9" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 41 222)"/>
+        <polygon points="48,259 44,264 52,264" fill="#FF9EC4"/>
+
+        <path d="M84 292 Q78 332 88 362" stroke="#9BB6CC" stroke-width="1.5" fill="none"/>
+        <ellipse cx="84" cy="268" rx="19" ry="24" fill="#FFE58F"/>
+        <ellipse cx="78" cy="259" rx="4.5" ry="8" fill="#FFFFFF" opacity="0.5" transform="rotate(-18 78 259)"/>
+        <polygon points="84,292 80,297 88,297" fill="#FFE58F"/>
+      </g>
+
+      <!-- Floating Colorful Balloons (Right) -->
+      <g>
+        <path d="M552 258 Q558 300 546 335" stroke="#9BB6CC" stroke-width="1.5" fill="none"/>
+        <ellipse cx="552" cy="232" rx="22" ry="27" fill="#9ED8FF"/>
+        <ellipse cx="545" cy="222" rx="5" ry="9" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 545 222)"/>
+        <polygon points="552,259 548,264 556,264" fill="#9ED8FF"/>
+
+        <path d="M516 292 Q522 332 512 362" stroke="#9BB6CC" stroke-width="1.5" fill="none"/>
+        <ellipse cx="516" cy="268" rx="19" ry="24" fill="#FFC09F"/>
+        <ellipse cx="510" cy="259" rx="4.5" ry="8" fill="#FFFFFF" opacity="0.5" transform="rotate(-18 510 259)"/>
+        <polygon points="516,292 512,297 520,297" fill="#FFC09F"/>
+      </g>
+
+      <!-- Cheerful Stars & Confetti -->
+      <g>
+        <!-- Stars -->
+        <path d="M168 175 L172 183 L181 184 L174 190 L176 199 L168 195 L160 199 L162 190 L155 184 L164 183 Z" fill="#FFD166"/>
+        <path d="M432 175 L436 183 L445 184 L438 190 L440 199 L432 195 L424 199 L426 190 L419 184 L428 183 Z" fill="#FF9EC4"/>
+        <path d="M58 430 L61 436 L68 437 L63 442 L64 449 L58 445 L52 449 L53 442 L48 437 L55 436 Z" fill="#FFE58F"/>
+        <path d="M542 430 L545 436 L552 437 L547 442 L548 449 L542 445 L536 449 L537 442 L532 437 L539 436 Z" fill="#B6E6BD"/>
+        <path d="M298 632 L301 638 L308 639 L303 644 L304 651 L298 647 L292 651 L293 644 L288 639 L295 638 Z" fill="#FFD166"/>
+
+        <!-- Confetti Dots & Ribbons -->
+        <circle cx="110" cy="395" r="4.5" fill="#FF9EC4"/>
+        <circle cx="495" cy="390" r="4.5" fill="#A2D9FF"/>
+        <circle cx="72" cy="545" r="5" fill="#B6E6BD"/>
+        <circle cx="528" cy="540" r="5" fill="#FFE58F"/>
+        <circle cx="155" cy="645" r="4" fill="#FFC09F"/>
+        <circle cx="445" cy="645" r="4" fill="#D4BFFF"/>
+        <rect x="44" y="485" width="12" height="5" rx="2.5" fill="#FFC09F" transform="rotate(28 44 485)"/>
+        <rect x="544" y="485" width="12" height="5" rx="2.5" fill="#FF9EC4" transform="rotate(-24 544 485)"/>
+        <rect x="210" y="655" width="11" height="5" rx="2.5" fill="#A2D9FF" transform="rotate(-18 210 655)"/>
+        <rect x="382" y="655" width="11" height="5" rx="2.5" fill="#FFE58F" transform="rotate(22 382 655)"/>
+      </g>
+
+      <!-- Soft Ground Hill at Bottom -->
+      <path d="M0 785 Q300 735 600 785 V860 H0 Z" fill="#D6F0C8"/>
+      <path d="M0 806 Q300 762 600 806 V860 H0 Z" fill="#C4E6B4"/>
+
+      <!-- Cute Bear Cub (Left) -->
+      <g transform="translate(116, 745)">
+        <!-- Ears -->
+        <circle cx="-26" cy="-36" r="13" fill="#C88D5E"/>
+        <circle cx="-26" cy="-36" r="7" fill="#F4C2A1"/>
+        <circle cx="26" cy="-36" r="13" fill="#C88D5E"/>
+        <circle cx="26" cy="-36" r="7" fill="#F4C2A1"/>
+        <!-- Body -->
+        <ellipse cx="0" cy="24" rx="28" ry="30" fill="#D69A6B"/>
+        <ellipse cx="0" cy="26" rx="16" ry="20" fill="#F7D7BC"/>
+        <!-- Arms -->
+        <ellipse cx="-26" cy="18" rx="10" ry="16" fill="#C88D5E" transform="rotate(24 -26 18)"/>
+        <ellipse cx="26" cy="18" rx="10" ry="16" fill="#C88D5E" transform="rotate(-24 26 18)"/>
+        <!-- Head -->
+        <ellipse cx="0" cy="-14" rx="32" ry="28" fill="#D69A6B"/>
+        <ellipse cx="0" cy="-6" rx="14" ry="11" fill="#F7D7BC"/>
+        <!-- Eyes, Nose, Smile -->
+        <circle cx="-11" cy="-18" r="3.2" fill="#2E3A59"/>
+        <circle cx="11" cy="-18" r="3.2" fill="#2E3A59"/>
+        <circle cx="-18" cy="-11" r="4.5" fill="#FF9EC4" opacity="0.55"/>
+        <circle cx="18" cy="-11" r="4.5" fill="#FF9EC4" opacity="0.55"/>
+        <ellipse cx="0" cy="-9" rx="4.5" ry="3.2" fill="#5C3A28"/>
+        <path d="M-5 -3 Q0 2 5 -3" stroke="#5C3A28" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Party Hat -->
+        <polygon points="0,-68 -16,-36 16,-36" fill="#FF9EC4"/>
+        <path d="M-10,-48 L10,-48" stroke="#FFE58F" stroke-width="4"/>
+        <circle cx="0" cy="-70" r="5" fill="#FFE58F"/>
+      </g>
+
+      <!-- Cute Two-Tier Birthday Cake (Center) -->
+      <g transform="translate(300, 748)">
+        <!-- Cake Stand -->
+        <rect x="-56" y="42" width="112" height="8" rx="4" fill="#FFFFFF"/>
+        <rect x="-14" y="50" width="28" height="14" rx="3" fill="#EEF4FA"/>
+        <ellipse cx="0" cy="65" rx="34" ry="6" fill="#FFFFFF"/>
+        <!-- Bottom Tier -->
+        <rect x="-46" y="8" width="92" height="34" rx="8" fill="#FFD1DF"/>
+        <path d="M-46 16 Q-34 26 -23 16 Q-11 26 0 16 Q11 26 23 16 Q34 26 46 16 V8 H-46 Z" fill="#FFFFFF"/>
+        <!-- Top Tier -->
+        <rect x="-32" y="-22" width="64" height="30" rx="8" fill="#FFE58F"/>
+        <path d="M-32 -14 Q-21 -5 -10 -14 Q0 -5 10 -14 Q21 -5 32 -14 V-22 H-32 Z" fill="#FFFFFF"/>
+        <!-- Sprinkles -->
+        <circle cx="-18" cy="28" r="2.2" fill="#FF75A0"/>
+        <circle cx="0" cy="31" r="2.2" fill="#5BB4E5"/>
+        <circle cx="18" cy="27" r="2.2" fill="#FFE58F"/>
+        <circle cx="-12" cy="-4" r="2" fill="#FF9EC4"/>
+        <circle cx="12" cy="-2" r="2" fill="#5BB4E5"/>
+        <!-- Candles -->
+        <rect x="-16" y="-40" width="5" height="18" rx="2" fill="#A2D9FF"/>
+        <rect x="-2.5" y="-44" width="5" height="22" rx="2" fill="#FF9EC4"/>
+        <rect x="11" y="-40" width="5" height="18" rx="2" fill="#B6E6BD"/>
+        <!-- Flames -->
+        <path d="M-13.5 -52 C-16 -46 -11 -42 -13.5 -42 C-16 -42 -11 -46 -13.5 -52 Z" fill="#FFB703"/>
+        <ellipse cx="-13.5" cy="-46" rx="3" ry="5" fill="#FFD166"/>
+        <ellipse cx="0" cy="-50" rx="3.2" ry="5.5" fill="#FFD166"/>
+        <ellipse cx="13.5" cy="-46" rx="3" ry="5" fill="#FFD166"/>
+      </g>
+
+      <!-- Cute Floppy-Eared Bunny (Right) -->
+      <g transform="translate(484, 748)">
+        <!-- Bunny Ears -->
+        <ellipse cx="-12" cy="-52" rx="8" ry="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" transform="rotate(-10 -12 -52)"/>
+        <ellipse cx="-12" cy="-52" rx="4" ry="15" fill="#FFD1DF" transform="rotate(-10 -12 -52)"/>
+        <ellipse cx="12" cy="-52" rx="8" ry="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" transform="rotate(10 12 -52)"/>
+        <ellipse cx="12" cy="-52" rx="4" ry="15" fill="#FFD1DF" transform="rotate(10 12 -52)"/>
+        <!-- Body -->
+        <ellipse cx="0" cy="22" rx="24" ry="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <ellipse cx="0" cy="24" rx="14" ry="18" fill="#FFF0F5"/>
+        <!-- Head -->
+        <ellipse cx="0" cy="-14" rx="28" ry="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <!-- Eyes, Nose, Smile -->
+        <circle cx="-10" cy="-17" r="3" fill="#2E3A59"/>
+        <circle cx="10" cy="-17" r="3" fill="#2E3A59"/>
+        <circle cx="-16" cy="-10" r="4.2" fill="#FF9EC4" opacity="0.55"/>
+        <circle cx="16" cy="-10" r="4.2" fill="#FF9EC4" opacity="0.55"/>
+        <ellipse cx="0" cy="-10" rx="3.8" ry="2.6" fill="#FF8FB3"/>
+        <path d="M-4 -4 Q0 0 4 -4" stroke="#5C6B8A" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <!-- Tiny Bowtie -->
+        <polygon points="0,4 -10,-1 -10,9" fill="#A2D9FF"/>
+        <polygon points="0,4 10,-1 10,9" fill="#A2D9FF"/>
+        <circle cx="0" cy="4" r="3" fill="#5BB4E5"/>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="party-eyebrow" contenteditable="true" spellcheck="false" data-placeholder="You're Invited!">You're Invited!</div>
+
+      <h1 class="child-name" contenteditable="true" spellcheck="false" data-placeholder="Leo's">Leo's</h1>
+
+      <div class="age-pill" contenteditable="true" spellcheck="false" data-placeholder="5th Birthday">5th Birthday</div>
+
+      <div class="party-title" contenteditable="true" spellcheck="false" data-placeholder="Sunshine &amp; Sprinkles Celebration">Sunshine &amp; Sprinkles Celebration</div>
+
+      <div class="details-card">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, May 16, 2026">Saturday, May 16, 2026</span>
+          </div>
+          <div class="dashed-vert" aria-hidden="true"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="2:00 PM – 5:00 PM">2:00 PM – 5:00 PM</span>
+          </div>
+        </div>
+
+        <div class="venue-divider" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <span class="venue-value" contenteditable="true" spellcheck="false" data-placeholder="Sunny Meadow Park Pavilion&#10;145 Blossom Lane, Oakridge">Sunny Meadow Park Pavilion<br>145 Blossom Lane, Oakridge</span>
+        </div>
+      </div>
+
+      <div class="rsvp-pill">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="Kindly RSVP to Maya by May 8th at (555) 742-1930">Kindly RSVP to Maya by May 8th at (555) 742-1930</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

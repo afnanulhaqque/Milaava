@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milad Gathering Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory-light: #fcfaf2;
+      --ivory-mid: #f6f0e2;
+      --ivory-edge: #ece2ce;
+      --emerald-deep: #0d3b29;
+      --emerald-mid: #17543c;
+      --emerald-soft: #437662;
+      --gold-light: #dcc17e;
+      --gold-muted: #b08f43;
+      --gold-deep: #876926;
+      --ink-primary: #142a20;
+      --ink-muted: #455e52;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .milad-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 72% 62% at 50% 48%,
+        var(--ivory-light) 0%,
+        var(--ivory-mid) 65%,
+        var(--ivory-edge) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Peaceful, beautifully balanced portrait content */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 392px;
+      height: 580px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 24px 22px 28px;
+    }
+
+    .milad-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .arabic-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--gold-deep);
+      direction: rtl;
+    }
+
+    .milad-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--emerald-deep);
+      margin-top: 2px;
+    }
+
+    .milad-sub {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-top: 2px;
+    }
+
+    /* Host Family & Invitation Prose */
+    .host-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+      max-width: 315px;
+    }
+
+    .host-family {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: 0.025em;
+      color: var(--emerald-mid);
+    }
+
+    /* Arabesque Gold Divider */
+    .arabesque-divider {
+      width: 190px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Date, Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--emerald-mid);
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(23, 84, 60, 0.07);
+      box-shadow: inset 0 -1px 0 rgba(176, 143, 67, 0.5);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(23, 84, 60, 0.11);
+      box-shadow: 0 0 0 1px rgba(176, 143, 67, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(69, 94, 82, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="milad-card" aria-label="Milad Gathering Invitation">
+    <!-- Islamic Ornamental Patterns, Floral Arabesque Borders & Delicate Mosque Silhouette -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="muted-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#DCC17E" />
+          <stop offset="48%" stop-color="#B08F43" />
+          <stop offset="100%" stop-color="#876926" />
+        </linearGradient>
+
+        <!-- Graceful Islamic Geometric Pattern -->
+        <pattern id="milad-geo" width="44" height="44" patternUnits="userSpaceOnUse">
+          <rect x="11" y="11" width="22" height="22" stroke="#0D3B29" stroke-opacity="0.15" stroke-width="0.65" />
+          <rect
+            x="11"
+            y="11"
+            width="22"
+            height="22"
+            transform="rotate(45 22 22)"
+            stroke="#B08F43"
+            stroke-opacity="0.24"
+            stroke-width="0.65"
+          />
+          <circle cx="22" cy="22" r="2" fill="#0D3B29" fill-opacity="0.16" />
+        </pattern>
+
+        <!-- Floral Arabesque Corner Scroll -->
+        <g id="arabesque-scroll">
+          <path
+            d="M 0 0 C 18 -14 38 -12 56 -28 C 68 -38 82 -34 92 -28"
+            stroke="url(#muted-gold)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 16 -9 C 16 -20 26 -24 32 -16 C 28 -10 21 -8 16 -9 Z"
+            fill="#17543C"
+            fill-opacity="0.45"
+          />
+          <path
+            d="M 38 -16 C 46 -14 50 -6 42 -2 C 36 -5 35 -11 38 -16 Z"
+            fill="#437662"
+            fill-opacity="0.45"
+          />
+          <path
+            d="M 62 -30 C 62 -40 72 -42 76 -34 C 72 -28 66 -28 62 -30 Z"
+            fill="url(#muted-gold)"
+            fill-opacity="0.7"
+          />
+          <circle cx="94" cy="-27" r="2.2" fill="#17543C" fill-opacity="0.7" />
+        </g>
+
+        <!-- Corner Geometric Accent -->
+        <g id="milad-corner">
+          <path d="M 24 54 L 24 24 L 54 24" stroke="url(#muted-gold)" stroke-width="1.6" />
+          <rect x="30" y="30" width="12" height="12" stroke="#0D3B29" stroke-opacity="0.5" stroke-width="0.9" />
+          <rect
+            x="30"
+            y="30"
+            width="12"
+            height="12"
+            transform="rotate(45 36 36)"
+            stroke="url(#muted-gold)"
+            stroke-width="0.9"
+          />
+        </g>
+      </defs>
+
+      <!-- 1. ISLAMIC GEOMETRIC PATTERN OUTER BORDER -->
+      <rect x="24" y="24" width="552" height="812" fill="url(#milad-geo)" opacity="0.65" />
+      <rect x="24" y="24" width="552" height="812" stroke="url(#muted-gold)" stroke-width="1.5" />
+      <rect x="46" y="46" width="508" height="768" fill="#FCFAF2" fill-opacity="0.95" stroke="#0D3B29" stroke-opacity="0.4" stroke-width="1" />
+
+      <use href="#milad-corner" x="0" y="0" />
+      <use href="#milad-corner" x="0" y="0" transform="translate(600, 0) scale(-1, 1)" />
+      <use href="#milad-corner" x="0" y="0" transform="translate(0, 860) scale(1, -1)" />
+      <use href="#milad-corner" x="0" y="0" transform="translate(600, 860) scale(-1, -1)" />
+
+      <!-- 2. GRACEFUL ARCHED SANCTUARY -->
+      <path
+        d="M 84 780
+           L 84 218
+           C 84 136, 174 92, 300 62
+           C 426 92, 516 136, 516 218
+           L 516 780
+           Z"
+        fill="#FCFAF2"
+        stroke="url(#muted-gold)"
+        stroke-width="1.5"
+      />
+      <path
+        d="M 93 772
+           L 93 222
+           C 93 144, 180 102, 300 74
+           C 420 102, 507 144, 507 222
+           L 507 772
+           Z"
+        stroke="#17543C"
+        stroke-opacity="0.38"
+        stroke-width="0.9"
+      />
+
+      <!-- 3. FLORAL ARABESQUE BORDERS -->
+      <use href="#arabesque-scroll" transform="translate(100, 152) rotate(-14)" />
+      <use href="#arabesque-scroll" transform="translate(500, 152) scale(-1, 1) rotate(-14)" />
+      <use href="#arabesque-scroll" transform="translate(100, 760) scale(0.85, -0.85) rotate(-6)" />
+      <use href="#arabesque-scroll" transform="translate(500, 760) scale(-0.85, -0.85) rotate(-6)" />
+
+      <!-- Arch Apex Finial -->
+      <g transform="translate(300, 74)">
+        <path d="M 0 -10 L 4 0 L 0 10 L -4 0 Z" fill="url(#muted-gold)" />
+        <circle cx="0" cy="-13" r="1.8" fill="#17543C" />
+      </g>
+
+      <!-- 4. DELICATE MOSQUE SILHOUETTE ALONG LOWER THRESHOLD -->
+      <g stroke="#17543C" stroke-opacity="0.45" stroke-width="1" fill="#0D3B29" fill-opacity="0.06">
+        <path
+          d="M 136 772
+             L 196 772
+             L 200 726 L 204 772
+             L 246 772
+             C 246 738, 300 720, 300 720
+             C 300 720, 354 738, 354 772
+             L 396 772
+             L 400 726 L 404 772
+             L 464 772"
+        />
+        <line x1="300" y1="710" x2="300" y2="720" stroke="url(#muted-gold)" stroke-width="1.2" />
+        <circle cx="300" cy="708" r="1.8" fill="url(#muted-gold)" stroke="none" />
+      </g>
+    </svg>
+
+    <!-- PEACEFUL, RESPECTFUL TYPOGRAPHY -->
+    <section class="card-content">
+      <div class="milad-header">
+        <p class="arabic-bismillah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h1
+          class="milad-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Milad Gathering Title"
+          aria-label="Milad Gathering Title"
+        >Milad-un-Nabi Gathering</h1>
+        <span class="milad-sub">Mehfil-e-Milad Invitation</span>
+      </div>
+
+      <!-- Host Family -->
+      <div class="host-section">
+        <p class="invite-prose">
+          With peace and reverence,
+        </p>
+        <div
+          class="host-family"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Host Family Name"
+          aria-label="Host Family Name"
+        >The Qureshi Family</div>
+        <p class="invite-prose">
+          warmly invite you and your loved ones to join us in remembrance, Naat, and Durood Sharif
+        </p>
+      </div>
+
+      <!-- Arabesque Divider -->
+      <div class="arabesque-divider" aria-hidden="true">
+        <svg width="190" height="16" viewBox="0 0 190 16" fill="none">
+          <line x1="10" y1="8" x2="76" y2="8" stroke="#17543C" stroke-opacity="0.45" stroke-width="0.9" />
+          <line x1="114" y1="8" x2="180" y2="8" stroke="#17543C" stroke-opacity="0.45" stroke-width="0.9" />
+          <rect x="90" y="3" width="10" height="10" stroke="#B08F43" stroke-width="1" />
+          <rect x="90" y="3" width="10" height="10" transform="rotate(45 95 8)" stroke="#17543C" stroke-width="0.85" />
+        </svg>
+      </div>
+
+      <!-- Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Gathering Date"
+            aria-label="Gathering Date"
+          >Friday, 28th August 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Gathering Time"
+            aria-label="Gathering Time"
+          >4:00 PM · Naat, Durood &amp; Dinner</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Venue"
+            aria-label="Venue"
+          >The Emerald Courtyard, Gulberg</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 20th August · +92 300 2345678</div>
+    </section>
+  </main>
+</body>
+</html>

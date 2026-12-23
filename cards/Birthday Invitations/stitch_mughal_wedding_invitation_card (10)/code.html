@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartoon Birthday Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(180deg, #C7F1F9 0%, #E6FAFD 48%, #FFF7DB 84%, #FFEBD6 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 52px 34px;
+    color: #2B3054;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    min-width: 24px;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(255, 196, 221, 0.28);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 232, 133, 0.42);
+    box-shadow: 0 0 0 2px rgba(255, 77, 141, 0.6);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(43, 48, 84, 0.35);
+    font-style: italic;
+  }
+
+  .eyebrow-pill {
+    margin-top: 46px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: #14B8C4;
+    padding: 6px 22px;
+    border-radius: 999px;
+    border: 2.5px solid #2B3054;
+    box-shadow: 0 4px 0 #2B3054;
+  }
+
+  .child-name {
+    margin-top: 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.03;
+    color: #2B3054;
+    text-shadow: 0 4px 0 #FFFFFF;
+    padding: 2px 14px;
+  }
+
+  .age-badge {
+    margin-top: 10px;
+    display: inline-block;
+    background: linear-gradient(135deg, #FF4D8D 0%, #FF7B3B 100%);
+    color: #FFFFFF;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 7px 28px;
+    border-radius: 18px;
+    border: 3px solid #2B3054;
+    box-shadow: 0 5px 0 #2B3054;
+    transform: rotate(-1.5deg);
+  }
+
+  .party-note {
+    margin-top: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #3D4470;
+    max-width: 390px;
+    line-height: 1.38;
+    padding: 2px 8px;
+  }
+
+  .details-card {
+    margin-top: 18px;
+    width: 100%;
+    max-width: 422px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    border: 3px solid #2B3054;
+    box-shadow: 0 6px 0 #2B3054;
+    padding: 18px 22px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .date-time-row {
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vert-sep {
+    width: 2px;
+    height: 40px;
+    background: #E2E8F0;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .detail-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FF4D8D;
+  }
+
+  .detail-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    color: #2B3054;
+    line-height: 1.25;
+    padding: 1px 6px;
+  }
+
+  .horiz-sep {
+    width: 100%;
+    height: 2px;
+    background: #F1F5F9;
+  }
+
+  .venue-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #3D4470;
+    line-height: 1.35;
+    max-width: 340px;
+    padding: 1px 6px;
+  }
+
+  .rsvp-pill {
+    margin-top: 14px;
+    background: #FFF4B8;
+    border: 2.5px solid #2B3054;
+    box-shadow: 0 4px 0 #2B3054;
+    border-radius: 16px;
+    padding: 7px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    max-width: 396px;
+  }
+
+  .rsvp-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FF7B3B;
+  }
+
+  .rsvp-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #2B3054;
+    line-height: 1.35;
+    padding: 1px 6px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Cheerful Smiling Cartoon Sun (Top Left) -->
+      <g transform="translate(80, 74)">
+        <g stroke="#FFB703" stroke-width="4" stroke-linecap="round">
+          <line x1="0" y1="-40" x2="0" y2="-48"/>
+          <line x1="0" y1="40" x2="0" y2="48"/>
+          <line x1="-40" y1="0" x2="-48" y2="0"/>
+          <line x1="40" y1="0" x2="48" y2="0"/>
+          <line x1="-28" y1="-28" x2="-34" y2="-34"/>
+          <line x1="28" y1="-28" x2="34" y2="-34"/>
+          <line x1="-28" y1="28" x2="-34" y2="34"/>
+          <line x1="28" y1="28" x2="34" y2="34"/>
+        </g>
+        <circle cx="0" cy="0" r="28" fill="#FFE066" stroke="#2B3054" stroke-width="2.5"/>
+        <circle cx="-9" cy="-4" r="2.8" fill="#2B3054"/>
+        <circle cx="9" cy="-4" r="2.8" fill="#2B3054"/>
+        <circle cx="-14" cy="2" r="3.8" fill="#FF9EC4" opacity="0.65"/>
+        <circle cx="14" cy="2" r="3.8" fill="#FF9EC4" opacity="0.65"/>
+        <path d="M-7 5 Q0 11 7 5" stroke="#2B3054" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      </g>
+
+      <!-- Fluffy Cartoon Clouds -->
+      <g fill="#FFFFFF" stroke="#2B3054" stroke-width="2.2">
+        <path d="M430 84 C430 70 446 62 458 68 C466 56 488 56 496 68 C510 64 524 74 522 88 C532 92 532 108 518 108 H436 C422 108 420 90 430 84 Z"/>
+      </g>
+
+      <!-- Festive Cartoon Bunting Flags -->
+      <path d="M150 22 Q300 62 450 22" stroke="#2B3054" stroke-width="2.2" fill="none"/>
+      <polygon points="184,31 206,36 192,56" fill="#FF4D8D" stroke="#2B3054" stroke-width="2"/>
+      <polygon points="234,40 256,43 244,64" fill="#FFE066" stroke="#2B3054" stroke-width="2"/>
+      <polygon points="288,44 312,44 300,66" fill="#14B8C4" stroke="#2B3054" stroke-width="2"/>
+      <polygon points="344,43 366,40 356,64" fill="#DFC8FF" stroke="#2B3054" stroke-width="2"/>
+      <polygon points="394,36 416,31 408,56" fill="#FF7B3B" stroke="#2B3054" stroke-width="2"/>
+
+      <!-- Floating Cartoon Balloons (Left & Right) -->
+      <g>
+        <path d="M52 248 Q46 292 58 326" stroke="#2B3054" stroke-width="1.8" fill="none"/>
+        <ellipse cx="52" cy="222" rx="22" ry="27" fill="#FF4D8D" stroke="#2B3054" stroke-width="2.5"/>
+        <ellipse cx="44" cy="212" rx="5" ry="9" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 44 212)"/>
+
+        <path d="M548 248 Q554 292 542 326" stroke="#2B3054" stroke-width="1.8" fill="none"/>
+        <ellipse cx="548" cy="222" rx="22" ry="27" fill="#14B8C4" stroke="#2B3054" stroke-width="2.5"/>
+        <ellipse cx="540" cy="212" rx="5" ry="9" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 540 212)"/>
+      </g>
+
+      <!-- Cheerful Stars & Confetti -->
+      <g>
+        <path d="M88 158 L92 166 L101 167 L94 173 L96 182 L88 178 L80 182 L82 173 L75 167 L84 166 Z" fill="#FFE066" stroke="#2B3054" stroke-width="1.8"/>
+        <path d="M512 158 L516 166 L525 167 L518 173 L520 182 L512 178 L504 182 L506 173 L499 167 L508 166 Z" fill="#FFC4DD" stroke="#2B3054" stroke-width="1.8"/>
+        <path d="M54 445 L57 451 L64 452 L59 457 L60 464 L54 460 L48 464 L49 457 L44 452 L51 451 Z" fill="#14B8C4" stroke="#2B3054" stroke-width="1.6"/>
+        <path d="M546 445 L549 451 L556 452 L551 457 L552 464 L546 460 L540 464 L541 457 L536 452 L543 451 Z" fill="#FF7B3B" stroke="#2B3054" stroke-width="1.6"/>
+
+        <circle cx="48" cy="365" r="4.5" fill="#FF7B3B"/>
+        <circle cx="552" cy="365" r="4.5" fill="#DFC8FF"/>
+        <circle cx="64" cy="545" r="5" fill="#FFE066"/>
+        <circle cx="536" cy="545" r="5" fill="#FF4D8D"/>
+      </g>
+
+      <!-- Rolling Pastel Cartoon Hills -->
+      <path d="M0 778 Q160 725 320 772 T600 765 V860 H0 Z" fill="#9CE8A6" stroke="#2B3054" stroke-width="2.5"/>
+      <path d="M0 806 Q300 762 600 806 V860 H0 Z" fill="#7CD88B" stroke="#2B3054" stroke-width="2.5"/>
+
+      <!-- Original Whimsical Character 1: Pip the Happy Puff-Creature (Bottom Left) -->
+      <g transform="translate(122, 746)">
+        <!-- Little Horns -->
+        <path d="M-18 -34 C-24 -48 -14 -52 -10 -38 Z" fill="#FFE066" stroke="#2B3054" stroke-width="2.2"/>
+        <path d="M18 -34 C24 -48 14 -52 10 -38 Z" fill="#FFE066" stroke="#2B3054" stroke-width="2.2"/>
+        <!-- Arms -->
+        <ellipse cx="-38" cy="8" rx="14" ry="8" fill="#B59DFF" stroke="#2B3054" stroke-width="2.5" transform="rotate(-24 -38 8)"/>
+        <ellipse cx="38" cy="4" rx="14" ry="8" fill="#B59DFF" stroke="#2B3054" stroke-width="2.5" transform="rotate(28 38 4)"/>
+        <!-- Feet -->
+        <ellipse cx="-16" cy="44" rx="11" ry="8" fill="#9E82FA" stroke="#2B3054" stroke-width="2.5"/>
+        <ellipse cx="16" cy="44" rx="11" ry="8" fill="#9E82FA" stroke="#2B3054" stroke-width="2.5"/>
+        <!-- Round Fluffy Body -->
+        <ellipse cx="0" cy="4" rx="38" ry="40" fill="#CBB8FF" stroke="#2B3054" stroke-width="2.8"/>
+        <ellipse cx="0" cy="18" rx="22" ry="18" fill="#EFE8FF"/>
+        <!-- Big Cartoon Eyes -->
+        <circle cx="-12" cy="-8" r="6" fill="#2B3054"/>
+        <circle cx="-10" cy="-10" r="2.2" fill="#FFFFFF"/>
+        <circle cx="12" cy="-8" r="6" fill="#2B3054"/>
+        <circle cx="14" cy="-10" r="2.2" fill="#FFFFFF"/>
+        <!-- Rosy Cheeks & Big Smile -->
+        <circle cx="-21" cy="2" r="4.8" fill="#FF9EC4" opacity="0.7"/>
+        <circle cx="21" cy="2" r="4.8" fill="#FF9EC4" opacity="0.7"/>
+        <path d="M-8 4 Q0 14 8 4 Z" fill="#FF4D8D" stroke="#2B3054" stroke-width="2"/>
+        <!-- Tiny Polka-Dot Party Hat -->
+        <polygon points="0,-64 -14,-36 14,-36" fill="#14B8C4" stroke="#2B3054" stroke-width="2.2"/>
+        <circle cx="-2" cy="-45" r="2.5" fill="#FFE066"/>
+        <circle cx="4" cy="-50" r="2" fill="#FF4D8D"/>
+        <circle cx="0" cy="-66" r="5" fill="#FFE066" stroke="#2B3054" stroke-width="2"/>
+      </g>
+
+      <!-- Original Whimsical Character 2: Zuzu the Cheerful Star-Critter (Bottom Right) -->
+      <g transform="translate(476, 748)">
+        <!-- Fluffy Striped Tail -->
+        <path d="M28 24 Q62 12 68 -14 Q46 -12 24 8 Z" fill="#FF9F68" stroke="#2B3054" stroke-width="2.5"/>
+        <!-- Big Pointed Ears -->
+        <polygon points="-24,-22 -36,-54 -8,-34" fill="#FF9F68" stroke="#2B3054" stroke-width="2.5"/>
+        <polygon points="-22,-27 -30,-46 -13,-34" fill="#FFC4DD"/>
+        <polygon points="24,-22 36,-54 8,-34" fill="#FF9F68" stroke="#2B3054" stroke-width="2.5"/>
+        <polygon points="22,-27 30,-46 13,-34" fill="#FFC4DD"/>
+        <!-- Feet -->
+        <ellipse cx="-14" cy="42" rx="10" ry="7" fill="#FF7B3B" stroke="#2B3054" stroke-width="2.5"/>
+        <ellipse cx="14" cy="42" rx="10" ry="7" fill="#FF7B3B" stroke="#2B3054" stroke-width="2.5"/>
+        <!-- Body -->
+        <ellipse cx="0" cy="18" rx="26" ry="26" fill="#FF9F68" stroke="#2B3054" stroke-width="2.5"/>
+        <ellipse cx="0" cy="22" rx="15" ry="16" fill="#FFF3D6"/>
+        <!-- Head -->
+        <ellipse cx="0" cy="-14" rx="30" ry="24" fill="#FF9F68" stroke="#2B3054" stroke-width="2.8"/>
+        <ellipse cx="0" cy="-8" rx="18" ry="12" fill="#FFF3D6"/>
+        <!-- Eyes & Nose -->
+        <circle cx="-11" cy="-18" r="4.5" fill="#2B3054"/>
+        <circle cx="-9.5" cy="-19.5" r="1.6" fill="#FFFFFF"/>
+        <circle cx="11" cy="-18" r="4.5" fill="#2B3054"/>
+        <circle cx="12.5" cy="-19.5" r="1.6" fill="#FFFFFF"/>
+        <ellipse cx="0" cy="-11" rx="4.2" ry="3" fill="#2B3054"/>
+        <path d="M-6 -5 Q0 1 6 -5" stroke="#2B3054" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <!-- Turquoise Bowtie -->
+        <polygon points="0,4 -11,-2 -11,10" fill="#14B8C4" stroke="#2B3054" stroke-width="2"/>
+        <polygon points="0,4 11,-2 11,10" fill="#14B8C4" stroke="#2B3054" stroke-width="2"/>
+        <circle cx="0" cy="4" r="3.5" fill="#FFE066" stroke="#2B3054" stroke-width="1.8"/>
+      </g>
+
+      <!-- Cute Mini Cartoon Cake Between Characters (Bottom Center) -->
+      <g transform="translate(300, 766)">
+        <rect x="-32" y="18" width="64" height="7" rx="3.5" fill="#FFFFFF" stroke="#2B3054" stroke-width="2.2"/>
+        <rect x="-24" y="-6" width="48" height="24" rx="6" fill="#FFC4DD" stroke="#2B3054" stroke-width="2.4"/>
+        <path d="M-24 2 Q-16 10 -8 2 Q0 10 8 2 Q16 10 24 2 V-6 H-24 Z" fill="#FFFFFF" stroke="#2B3054" stroke-width="1.8"/>
+        <rect x="-2.5" y="-22" width="5" height="16" rx="2" fill="#14B8C4" stroke="#2B3054" stroke-width="1.8"/>
+        <ellipse cx="0" cy="-27" rx="3.5" ry="5.5" fill="#FFE066" stroke="#FF7B3B" stroke-width="1.2"/>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow-pill" contenteditable="true" spellcheck="false" data-placeholder="Hooray! It's Party Time!">Hooray! It's Party Time!</div>
+
+      <h1 class="child-name" contenteditable="true" spellcheck="false" data-placeholder="Milo's">Milo's</h1>
+
+      <div class="age-badge" contenteditable="true" spellcheck="false" data-placeholder="Turning 6!">Turning 6!</div>
+
+      <p class="party-note" contenteditable="true" spellcheck="false" data-placeholder="Join us for games, giggles, magic tricks, and birthday cake!">
+        Join us for games, giggles, magic tricks, and birthday cake!
+      </p>
+
+      <div class="details-card">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, July 18, 2026">Saturday, July 18, 2026</span>
+          </div>
+          <div class="vert-sep" aria-hidden="true"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="1:30 PM – 4:30 PM">1:30 PM – 4:30 PM</span>
+          </div>
+        </div>
+
+        <div class="horiz-sep" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <span class="venue-value" contenteditable="true" spellcheck="false" data-placeholder="Wonderland Play Studio&#10;825 Rainbow Blvd, Sunnyvale">Wonderland Play Studio<br>825 Rainbow Blvd, Sunnyvale</span>
+        </div>
+      </div>
+
+      <div class="rsvp-pill">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP to Sam by July 10th at (555) 812-3940">RSVP to Sam by July 10th at (555) 812-3940</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

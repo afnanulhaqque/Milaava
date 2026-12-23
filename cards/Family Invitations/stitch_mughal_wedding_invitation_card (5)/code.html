@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Family Occasion Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Raleway:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Raleway", sans-serif;
+      color: #44352b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: linear-gradient(175deg, #faf6ee 0%, #f3eadb 54%, #ebe0cd 100%);
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px rgba(200, 168, 110, 0.42);
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 114px 70px 118px;
+      text-align: center;
+    }
+
+    .arch-panel {
+      width: 100%;
+      padding: 38px 32px 32px;
+      background: rgba(255, 253, 249, 0.86);
+      backdrop-filter: blur(4px);
+      border-radius: 220px 220px 16px 16px;
+      border: 1.4px solid rgba(200, 168, 110, 0.56);
+      box-shadow:
+        0 14px 34px rgba(92, 73, 60, 0.08),
+        inset 0 0 0 6px rgba(250, 246, 238, 0.82),
+        inset 0 0 0 7px rgba(122, 99, 83, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(200, 168, 110, 0.12);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 2px rgba(163, 132, 76, 0.42);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(122, 99, 83, 0.48);
+      font-style: italic;
+    }
+
+    .script-eyebrow {
+      font-family: "Great Vibes", cursive;
+      font-size: 31px;
+      font-weight: 400;
+      color: #a3844c;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      padding: 2px 12px;
+    }
+
+    .family-name {
+      font-family: "Raleway", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #7a6353;
+      margin-bottom: 10px;
+      padding: 2px 10px;
+    }
+
+    .occasion-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.04;
+      color: #44352b;
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+      padding: 2px 10px;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 220px;
+      margin-bottom: 16px;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c8a86e, transparent);
+    }
+
+    .invite-note {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18.5px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.46;
+      color: #6b5648;
+      max-width: 356px;
+      margin-bottom: 22px;
+      padding: 3px 8px;
+    }
+
+    .details-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(239, 229, 212, 0.54);
+      border: 1px solid rgba(200, 168, 110, 0.45);
+      margin-bottom: 20px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #a3844c;
+    }
+
+    .detail-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #44352b;
+      line-height: 1.22;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b5648;
+      line-height: 1.38;
+      padding: 1px 8px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gold-diamond {
+      width: 5px;
+      height: 5px;
+      background: #c8a86e;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .rsvp-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      max-width: 356px;
+    }
+
+    .rsvp-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #7a6353;
+    }
+
+    .rsvp-text {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: #5c493c;
+      padding: 2px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Elegant Botanical Artwork, Delicate Ornamental Borders & Subtle Floral Elements -->
+    <svg
+      class="art-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="warmGlow" cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.92" />
+          <stop offset="65%" stop-color="#F5EBDC" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="ivoryPetal" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="65%" stop-color="#F8F0E2" />
+          <stop offset="100%" stop-color="#DFCEB4" />
+        </radialGradient>
+        <radialGradient id="goldPetal" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFF9EC" />
+          <stop offset="60%" stop-color="#EBD7B1" />
+          <stop offset="100%" stop-color="#C8A86E" />
+        </radialGradient>
+      </defs>
+
+      <!-- Warm champagne ivory ambient wash -->
+      <rect width="600" height="860" fill="url(#warmGlow)" />
+
+      <!-- Delicate Ornamental Borders -->
+      <rect
+        x="18"
+        y="18"
+        width="564"
+        height="824"
+        rx="10"
+        stroke="#C8A86E"
+        stroke-width="1.3"
+        stroke-opacity="0.72"
+      />
+      <rect
+        x="26"
+        y="26"
+        width="548"
+        height="808"
+        rx="6"
+        stroke="#7A6353"
+        stroke-width="0.9"
+        stroke-opacity="0.38"
+      />
+      <rect
+        x="33"
+        y="33"
+        width="534"
+        height="794"
+        rx="4"
+        stroke="#C8A86E"
+        stroke-width="0.8"
+        stroke-dasharray="4 4"
+        stroke-opacity="0.6"
+      />
+
+      <!-- Ornamental Corner Filigree -->
+      <g stroke="#B39258" stroke-width="1.15" fill="none" opacity="0.85">
+        <path d="M 26 76 C 26 44, 44 26, 76 26" />
+        <path d="M 35 60 C 39 42, 42 39, 60 35" />
+        <polygon points="42,38 46,42 42,46 38,42" fill="#C8A86E" stroke="none" />
+
+        <path d="M 574 76 C 574 44, 556 26, 524 26" />
+        <path d="M 565 60 C 561 42, 558 39, 540 35" />
+        <polygon points="558,38 562,42 558,46 554,42" fill="#C8A86E" stroke="none" />
+
+        <path d="M 26 784 C 26 816, 44 834, 76 834" />
+        <path d="M 35 800 C 39 818, 42 821, 60 825" />
+        <polygon points="42,814 46,818 42,822 38,818" fill="#C8A86E" stroke="none" />
+
+        <path d="M 574 784 C 574 816, 556 834, 524 834" />
+        <path d="M 565 800 C 561 818, 558 821, 540 825" />
+        <polygon points="558,814 562,818 558,822 554,818" fill="#C8A86E" stroke="none" />
+      </g>
+
+      <!-- Top-Center Botanical Crest -->
+      <g transform="translate(300, 74)">
+        <path d="M -96 0 C -58 -16, -24 -22, 0 -22 C 24 -22, 58 -16, 96 0" stroke="#C8A86E" stroke-width="1.2" fill="none" />
+        <ellipse cx="0" cy="-4" rx="26" ry="18" fill="#FAF6EE" stroke="#C8A86E" stroke-width="1.3" />
+        <g transform="translate(0, -4) scale(0.75)">
+          <circle cx="0" cy="-8" r="6" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.8" />
+          <circle cx="8" cy="-2" r="6" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.8" />
+          <circle cx="5" cy="7" r="6" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.8" />
+          <circle cx="-5" cy="7" r="6" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.8" />
+          <circle cx="-8" cy="-2" r="6" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.8" />
+          <circle cx="0" cy="0" r="3.5" fill="#C8A86E" />
+        </g>
+        <ellipse cx="-16" cy="-2" rx="6" ry="2.5" transform="rotate(-18 -16 -2)" fill="#C8A86E" fill-opacity="0.7" />
+        <ellipse cx="16" cy="-2" rx="6" ry="2.5" transform="rotate(18 16 -2)" fill="#C8A86E" fill-opacity="0.7" />
+      </g>
+
+      <!-- TOP-LEFT BOTANICAL ARTWORK & SUBTLE FLORALS -->
+      <g>
+        <path d="M 30 124 C 54 94, 88 66, 136 44" stroke="#7A6353" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 48 100 C 44 128, 52 152, 68 172" stroke="#7A6353" stroke-width="1.3" stroke-linecap="round" />
+
+        <!-- Fine botanical leaves in muted brown & soft gold -->
+        <ellipse cx="44" cy="130" rx="13" ry="5.2" transform="rotate(44 44 130)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <ellipse cx="76" cy="112" rx="14" ry="5.6" transform="rotate(-18 76 112)" fill="#E2C994" fill-opacity="0.75" stroke="#A3844C" stroke-width="0.8" />
+        <ellipse cx="112" cy="56" rx="13" ry="5.2" transform="rotate(-28 112 56)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <ellipse cx="64" cy="66" rx="12" ry="4.8" transform="rotate(24 64 66)" fill="#E2C994" fill-opacity="0.75" stroke="#A3844C" stroke-width="0.8" />
+        <ellipse cx="62" cy="158" rx="11" ry="4.4" transform="rotate(28 62 158)" fill="#C8A86E" fill-opacity="0.6" />
+
+        <!-- Subtle ivory & gold florals -->
+        <g transform="translate(76, 84) scale(1.12)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="0" cy="0" r="4" fill="#C8A86E" />
+        </g>
+        <g transform="translate(122, 62) scale(0.75)">
+          <circle cx="0" cy="-8" r="7" fill="url(#goldPetal)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="0" cy="0" r="3.6" fill="#7A6353" />
+        </g>
+        <circle cx="146" cy="48" r="2.4" fill="#C8A86E" />
+        <circle cx="42" cy="172" r="2.2" fill="#C8A86E" />
+      </g>
+
+      <!-- TOP-RIGHT BOTANICAL ARTWORK & SUBTLE FLORALS -->
+      <g>
+        <path d="M 570 124 C 546 94, 512 66, 464 44" stroke="#7A6353" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 552 100 C 556 128, 548 152, 532 172" stroke="#7A6353" stroke-width="1.3" stroke-linecap="round" />
+
+        <ellipse cx="556" cy="130" rx="13" ry="5.2" transform="rotate(-44 556 130)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <ellipse cx="524" cy="112" rx="14" ry="5.6" transform="rotate(18 524 112)" fill="#E2C994" fill-opacity="0.75" stroke="#A3844C" stroke-width="0.8" />
+        <ellipse cx="488" cy="56" rx="13" ry="5.2" transform="rotate(28 488 56)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <ellipse cx="536" cy="66" rx="12" ry="4.8" transform="rotate(-24 536 66)" fill="#E2C994" fill-opacity="0.75" stroke="#A3844C" stroke-width="0.8" />
+        <ellipse cx="538" cy="158" rx="11" ry="4.4" transform="rotate(-28 538 158)" fill="#C8A86E" fill-opacity="0.6" />
+
+        <g transform="translate(524, 84) scale(1.12)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="0" cy="0" r="4" fill="#C8A86E" />
+        </g>
+        <g transform="translate(478, 62) scale(0.75)">
+          <circle cx="0" cy="-8" r="7" fill="url(#goldPetal)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="0" cy="0" r="3.6" fill="#7A6353" />
+        </g>
+        <circle cx="454" cy="48" r="2.4" fill="#C8A86E" />
+        <circle cx="558" cy="172" r="2.2" fill="#C8A86E" />
+      </g>
+
+      <!-- BOTTOM-LEFT BOTANICAL SPRAY -->
+      <g>
+        <path d="M 32 736 C 56 772, 92 798, 148 818" stroke="#7A6353" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 56 768 C 52 738, 60 712, 76 696" stroke="#7A6353" stroke-width="1.3" stroke-linecap="round" />
+        <ellipse cx="48" cy="730" rx="14" ry="5.6" transform="rotate(-48 48 730)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <ellipse cx="90" cy="754" rx="15" ry="5.8" transform="rotate(24 90 754)" fill="#E2C994" fill-opacity="0.75" stroke="#A3844C" stroke-width="0.8" />
+        <ellipse cx="124" cy="804" rx="14" ry="5.5" transform="rotate(14 124 804)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <g transform="translate(76, 776) scale(1.16)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="0" cy="0" r="4" fill="#C8A86E" />
+        </g>
+        <g transform="translate(128, 792) scale(0.8)">
+          <circle cx="0" cy="-8" r="7" fill="url(#goldPetal)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="0" cy="0" r="3.6" fill="#7A6353" />
+        </g>
+      </g>
+
+      <!-- BOTTOM-RIGHT BOTANICAL SPRAY -->
+      <g>
+        <path d="M 568 736 C 544 772, 508 798, 452 818" stroke="#7A6353" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 544 768 C 548 738, 540 712, 524 696" stroke="#7A6353" stroke-width="1.3" stroke-linecap="round" />
+        <ellipse cx="552" cy="730" rx="14" ry="5.6" transform="rotate(48 552 730)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <ellipse cx="510" cy="754" rx="15" ry="5.8" transform="rotate(-24 510 754)" fill="#E2C994" fill-opacity="0.75" stroke="#A3844C" stroke-width="0.8" />
+        <ellipse cx="476" cy="804" rx="14" ry="5.5" transform="rotate(-14 476 804)" fill="#D6C2A3" stroke="#7A6353" stroke-width="0.9" />
+        <g transform="translate(524, 776) scale(1.16)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryPetal)" stroke="#C8A86E" stroke-width="0.7" />
+          <circle cx="0" cy="0" r="4" fill="#C8A86E" />
+        </g>
+        <g transform="translate(472, 792) scale(0.8)">
+          <circle cx="0" cy="-8" r="7" fill="url(#goldPetal)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#goldPetal)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#goldPetal)" />
+          <circle cx="0" cy="0" r="3.6" fill="#7A6353" />
+        </g>
+      </g>
+
+      <!-- Bottom-Center Ornamental Flourish -->
+      <g transform="translate(300, 794)" stroke="#C8A86E" stroke-width="1.2" fill="none">
+        <path d="M -88 0 C -46 14, -18 14, 0 0 C 18 14, 46 14, 88 0" />
+        <polygon points="0,-4 4,0 0,4 -4,0" fill="#C8A86E" stroke="none" />
+        <circle cx="-46" cy="7" r="2" fill="#7A6353" stroke="none" />
+        <circle cx="46" cy="7" r="2" fill="#7A6353" stroke="none" />
+      </g>
+    </svg>
+
+    <!-- Editable Invitation Content -->
+    <main class="content-layer">
+      <div class="arch-panel">
+        <div
+          class="script-eyebrow"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="With Joy & Gratitude"
+        >With Joy &amp; Gratitude</div>
+
+        <div
+          class="family-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Family Name"
+        >The Kensington Family</div>
+
+        <h1
+          class="occasion-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Occasion Title"
+        >A Special Family Celebration</h1>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z"
+              fill="#C8A86E"
+            />
+          </svg>
+          <span class="ornament-line"></span>
+        </div>
+
+        <p
+          class="invite-note"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Invitation message"
+        >Cordially invites you to share in an unforgettable gathering of family, warmth, and timeless memories.</p>
+
+        <div class="details-box">
+          <div class="detail-group">
+            <span class="detail-label">Date &amp; Time</span>
+            <div class="date-time-row">
+              <span
+                class="detail-main"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Date"
+              >Saturday, September 19, 2026</span>
+              <span class="gold-diamond" aria-hidden="true"></span>
+              <span
+                class="detail-main"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Time"
+              >4:00 PM</span>
+            </div>
+          </div>
+
+          <div class="detail-group">
+            <span class="detail-label">Venue</span>
+            <div
+              class="detail-main"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Name"
+            >The Champagne Conservatory</div>
+            <div
+              class="detail-sub"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Address"
+            >500 Manor Estate Drive, Crestview</div>
+          </div>
+        </div>
+
+        <div class="rsvp-block">
+          <span class="rsvp-label">R.S.V.P.</span>
+          <div
+            class="rsvp-text"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="RSVP details"
+          >Kindly RSVP by September 5 to (555) 612-8490 or events@kensingtonfamily.com</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

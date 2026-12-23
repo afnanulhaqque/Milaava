@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Anniversary Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --burgundy-deep: #2b060f;
+      --burgundy-rich: #4c0e1d;
+      --burgundy-rose: #6e182c;
+      --ivory-warm: #fcf8ef;
+      --ivory-soft: #f5ecdc;
+      --gold-light: #e5ca87;
+      --gold-champagne: #c19b4a;
+      --gold-bronze: #947228;
+      --ink-primary: #2d1419;
+      --ink-muted: #66444b;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .anniversary-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 72% 62% at 50% 48%,
+        var(--burgundy-rich) 0%,
+        var(--burgundy-deep) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Timeless portrait content inside the warm ivory frame */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 410px;
+      height: 646px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 26px 24px;
+    }
+
+    /* Anniversary Number Emblem */
+    .milestone-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .anniversary-number {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 46px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--burgundy-rich);
+    }
+
+    .milestone-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-bronze);
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+      max-width: 300px;
+    }
+
+    /* Couple's Names */
+    .couple-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 2px 0;
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      color: var(--ink-primary);
+    }
+
+    .and-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 3px 0;
+    }
+
+    .and-line {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    .and-glyph {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 21px;
+      color: var(--gold-bronze);
+    }
+
+    /* Golden Branch Divider */
+    .branch-divider {
+      width: 190px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Date, Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bronze);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy-rich);
+      padding-top: 2px;
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 64px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(76, 14, 29, 0.06);
+      box-shadow: inset 0 -1px 0 rgba(193, 155, 74, 0.5);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(76, 14, 29, 0.1);
+      box-shadow: 0 0 0 1px rgba(193, 155, 74, 0.7);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(102, 68, 75, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="anniversary-card" aria-label="Wedding Anniversary Invitation Card">
+    <!-- Burgundy Velvet Frame, Warm Ivory Panel, Intertwined Floral Branches & Delicate Roses -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="champagne-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EAD294" />
+          <stop offset="48%" stop-color="#C19B4A" />
+          <stop offset="100%" stop-color="#947228" />
+        </linearGradient>
+
+        <radialGradient id="ivory-panel-grad" cx="50%" cy="48%" r="60%">
+          <stop offset="0%" stop-color="#FCF8EF" />
+          <stop offset="70%" stop-color="#F7EFE0" />
+          <stop offset="100%" stop-color="#EFE3CE" />
+        </radialGradient>
+
+        <!-- Intertwined Floral Branch with Delicate Burgundy & Ivory Roses -->
+        <g id="intertwined-branch">
+          <!-- Intertwining golden & burgundy branches -->
+          <path
+            d="M -110 8 C -72 -10 -34 12 0 -4 C 34 -18 72 6 110 -8"
+            stroke="url(#champagne-gold)"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M -104 -6 C -64 12 -28 -12 0 4 C 28 18 64 -8 104 8"
+            stroke="#6E182C"
+            stroke-opacity="0.55"
+            stroke-width="1.05"
+            stroke-linecap="round"
+          />
+          <!-- Golden & muted leaves along branch -->
+          <path d="M -68 2 C -74 -8 -66 -16 -58 -8 C -60 -1 -64 2 -68 2 Z" fill="url(#champagne-gold)" fill-opacity="0.65" />
+          <path d="M -34 -2 C -28 -12 -18 -10 -20 -1 C -25 2 -30 1 -34 -2 Z" fill="#8C6A23" fill-opacity="0.4" />
+          <path d="M 34 2 C 28 12 18 10 20 1 C 25 -2 30 -1 34 2 Z" fill="#8C6A23" fill-opacity="0.4" />
+          <path d="M 68 -2 C 74 8 66 16 58 8 C 60 1 64 -2 68 -2 Z" fill="url(#champagne-gold)" fill-opacity="0.65" />
+
+          <!-- Center Delicate Burgundy Rose -->
+          <circle cx="0" cy="0" r="14" fill="#6E182C" stroke="url(#champagne-gold)" stroke-width="0.9" />
+          <path
+            d="M -9 -5 C -5 -11 6 -11 9 -4 C 12 3 7 10 -1 9 C -7 9 -12 2 -9 -5 Z"
+            fill="#8E243C"
+            stroke="#E5CA87"
+            stroke-width="0.6"
+          />
+          <path
+            d="M -4 -2 C -1 -6 4 -5 4 0 C 4 4 -1 5 -4 2"
+            stroke="#F5ECDC"
+            stroke-opacity="0.8"
+            stroke-width="0.85"
+            fill="none"
+          />
+
+          <!-- Flanking Delicate Ivory Roses -->
+          <g transform="translate(-44, 0)">
+            <circle cx="0" cy="0" r="9.5" fill="#FCF8EF" stroke="#C19B4A" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="5.5" fill="#F2E6D2" stroke="#947228" stroke-width="0.65" />
+            <circle cx="0" cy="0" r="2" fill="#6E182C" />
+          </g>
+          <g transform="translate(44, 0)">
+            <circle cx="0" cy="0" r="9.5" fill="#FCF8EF" stroke="#C19B4A" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="5.5" fill="#F2E6D2" stroke="#947228" stroke-width="0.65" />
+            <circle cx="0" cy="0" r="2" fill="#6E182C" />
+          </g>
+
+          <!-- Subtle golden buds -->
+          <circle cx="-84" cy="-2" r="2.6" fill="url(#champagne-gold)" />
+          <circle cx="84" cy="-2" r="2.6" fill="url(#champagne-gold)" />
+        </g>
+
+        <!-- Corner Decorative Frame Filigree -->
+        <g id="corner-filigree">
+          <path d="M 48 92 L 48 48 L 92 48" stroke="url(#champagne-gold)" stroke-width="1.5" />
+          <path d="M 56 80 L 56 56 L 80 56" stroke="#6E182C" stroke-opacity="0.4" stroke-width="0.9" />
+          <circle cx="56" cy="56" r="2.5" fill="url(#champagne-gold)" />
+        </g>
+      </defs>
+
+      <!-- 1. OUTER BURGUNDY MAT BORDER WITH GOLD HAIRLINE -->
+      <rect
+        x="20"
+        y="20"
+        width="560"
+        height="820"
+        stroke="url(#champagne-gold)"
+        stroke-width="1.4"
+      />
+      <rect
+        x="28"
+        y="28"
+        width="544"
+        height="804"
+        stroke="url(#champagne-gold)"
+        stroke-opacity="0.45"
+        stroke-width="0.8"
+      />
+
+      <!-- 2. WARM IVORY CENTRAL SANCTUARY -->
+      <rect
+        x="48"
+        y="48"
+        width="504"
+        height="764"
+        fill="url(#ivory-panel-grad)"
+        stroke="url(#champagne-gold)"
+        stroke-width="1.5"
+      />
+
+      <!-- Inner Decorative Frame with Notched Corners -->
+      <path
+        d="M 88 68
+           L 512 68
+           C 512 80, 520 88, 532 88
+           L 532 772
+           C 520 772, 512 780, 512 792
+           L 88 792
+           C 88 780, 80 772, 68 772
+           L 68 88
+           C 80 88, 88 80, 88 68
+           Z"
+        stroke="url(#champagne-gold)"
+        stroke-opacity="0.72"
+        stroke-width="1"
+      />
+
+      <!-- Four Corner Filigrees -->
+      <use href="#corner-filigree" x="0" y="0" />
+      <use href="#corner-filigree" x="0" y="0" transform="translate(600, 0) scale(-1, 1)" />
+      <use href="#corner-filigree" x="0" y="0" transform="translate(0, 860) scale(1, -1)" />
+      <use href="#corner-filigree" x="0" y="0" transform="translate(600, 860) scale(-1, -1)" />
+
+      <!-- 3. INTERTWINED FLORAL BRANCHES & DELICATE ROSES (TOP & BOTTOM) -->
+      <use href="#intertwined-branch" x="300" y="102" />
+      <use href="#intertwined-branch" x="300" y="758" transform="translate(0, 1516) scale(1, -1)" />
+    </svg>
+
+    <!-- TIMELESS, REFINED TYPOGRAPHY -->
+    <section class="card-content">
+      <!-- Anniversary Number -->
+      <div class="milestone-block">
+        <div
+          class="anniversary-number"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="25th"
+          aria-label="Anniversary Number"
+        >25th</div>
+        <p class="milestone-label">Wedding Anniversary</p>
+      </div>
+
+      <p class="invite-prose">
+        Together with their family, please join us in celebrating the enduring love and marriage of
+      </p>
+
+      <!-- Couple's Names -->
+      <div class="couple-section">
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Partner 1 Name"
+          aria-label="Partner 1 Name"
+        >Vikram</div>
+
+        <div class="and-row" aria-hidden="true">
+          <span class="and-line"></span>
+          <span class="and-glyph">&amp;</span>
+          <span class="and-line"></span>
+        </div>
+
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Partner 2 Name"
+          aria-label="Partner 2 Name"
+        >Meenakshi</div>
+      </div>
+
+      <!-- Subtle Golden Branch Divider -->
+      <div class="branch-divider" aria-hidden="true">
+        <svg width="190" height="16" viewBox="0 0 190 16" fill="none">
+          <line x1="10" y1="8" x2="76" y2="8" stroke="#C19B4A" stroke-opacity="0.6" stroke-width="0.9" />
+          <line x1="114" y1="8" x2="180" y2="8" stroke="#C19B4A" stroke-opacity="0.6" stroke-width="0.9" />
+          <path d="M 95 2 L 101 8 L 95 14 L 89 8 Z" fill="#6E182C" />
+          <circle cx="82" cy="8" r="1.8" fill="#C19B4A" />
+          <circle cx="108" cy="8" r="1.8" fill="#C19B4A" />
+        </svg>
+      </div>
+
+      <!-- Celebration Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Celebration Date"
+            aria-label="Celebration Date"
+          >Saturday, 14th November 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Celebration Time"
+            aria-label="Celebration Time"
+          >7:00 PM · Cocktail Hour &amp; Dinner</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Celebration Venue"
+            aria-label="Celebration Venue"
+          >The Heritage Conservatory, New Delhi</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 1st November · +91 98111 45678</div>
+    </section>
+  </main>
+</body>
+</html>

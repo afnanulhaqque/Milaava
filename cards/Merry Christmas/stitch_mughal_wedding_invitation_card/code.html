@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Christmas Party Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: linear-gradient(180deg, #0D5C3C 0%, #0F6B46 55%, #09452D 100%);
+      overflow: hidden;
+      color: #163024;
+    }
+
+    .snow-panel {
+      position: absolute;
+      inset: 18px;
+      background: radial-gradient(circle at 50% 30%, #FFFFFF 0%, #F7FAF8 70%, #EEF4F0 100%);
+      border-radius: 24px;
+      border: 2.5px solid #E6B84C;
+      box-shadow: 0 14px 36px rgba(5, 34, 22, 0.35);
+      pointer-events: none;
+    }
+
+    .svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 120px 54px 128px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      background: #D62828;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      border-radius: 999px;
+      border: 2px solid #F7D77E;
+      box-shadow: 0 4px 12px rgba(214, 40, 40, 0.28);
+    }
+
+    .hero-block {
+      margin-top: 2px;
+    }
+
+    .main-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.04;
+      color: #0F6B46;
+      letter-spacing: -0.01em;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .host-line {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #D62828;
+      margin-top: 10px;
+    }
+
+    .details-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border: 2px solid #E6B84C;
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 22px rgba(15, 107, 70, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-time-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed rgba(15, 107, 70, 0.22);
+    }
+
+    .v-sep {
+      width: 1.5px;
+      height: 34px;
+      background: rgba(214, 40, 40, 0.28);
+    }
+
+    .field-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #D62828;
+      margin-bottom: 3px;
+    }
+
+    .field-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #0E4D33;
+      line-height: 1.2;
+    }
+
+    .venue-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4D6B5B;
+      margin-top: 2px;
+    }
+
+    .dress-pill {
+      background: #F0F8F4;
+      border: 1.5px solid rgba(15, 107, 70, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+    }
+
+    .dress-pill .field-label {
+      color: #0F6B46;
+      margin-bottom: 2px;
+    }
+
+    .dress-pill .field-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #163024;
+    }
+
+    .rsvp-banner {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 9px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F7D77E 0%, #E0AC3A 100%);
+      color: #163024;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(199, 148, 42, 0.35);
+    }
+
+    .rsvp-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8A1717;
+    }
+
+    .rsvp-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #163024;
+      margin-top: 1px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(230, 184, 76, 0.22);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 0 2px #D62828;
+    }
+
+    .eyebrow-pill[contenteditable="true"]:hover,
+    .eyebrow-pill[contenteditable="true"]:focus {
+      background-color: #B91E1E;
+      box-shadow: 0 0 0 2px #F7D77E;
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="snow-panel"></div>
+
+    <!-- Fairy Lights, Baubles, Candy Canes, Holly Leaves, Ribbons & Gift Boxes -->
+    <svg class="svg-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="fairyGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE89E" stop-opacity="0.88" />
+          <stop offset="60%" stop-color="#E6B84C" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#E6B84C" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Sparkling Fairy Lights String (Top) -->
+      <path d="M24 44 Q150 96 300 58 Q450 96 576 44" stroke="#0F6B46" stroke-width="2" fill="none" />
+      <g>
+        <circle cx="88" cy="66" r="14" fill="url(#fairyGlow)" />
+        <circle cx="88" cy="66" r="5" fill="#F7D77E" stroke="#C7942A" stroke-width="1" />
+
+        <circle cx="192" cy="74" r="14" fill="url(#fairyGlow)" />
+        <circle cx="192" cy="74" r="5" fill="#FF6B6B" stroke="#D62828" stroke-width="1" />
+
+        <circle cx="300" cy="58" r="16" fill="url(#fairyGlow)" />
+        <circle cx="300" cy="58" r="5.5" fill="#F7D77E" stroke="#C7942A" stroke-width="1" />
+
+        <circle cx="408" cy="74" r="14" fill="url(#fairyGlow)" />
+        <circle cx="408" cy="74" r="5" fill="#34B37E" stroke="#0F6B46" stroke-width="1" />
+
+        <circle cx="512" cy="66" r="14" fill="url(#fairyGlow)" />
+        <circle cx="512" cy="66" r="5" fill="#F7D77E" stroke="#C7942A" stroke-width="1" />
+      </g>
+
+      <!-- Hanging Christmas Baubles (Top Left & Top Right) -->
+      <g>
+        <!-- Left Red & Gold Baubles -->
+        <line x1="66" y1="58" x2="66" y2="92" stroke="#C7942A" stroke-width="1.5" />
+        <rect x="61" y="90" width="10" height="5" rx="1.5" fill="#E6B84C" />
+        <circle cx="66" cy="112" r="17" fill="#D62828" />
+        <path d="M53 108 Q66 116 79 108" stroke="#F7D77E" stroke-width="2" fill="none" />
+        <circle cx="60" cy="105" r="4" fill="#FF8585" fill-opacity="0.55" />
+
+        <line x1="124" y1="72" x2="124" y2="110" stroke="#C7942A" stroke-width="1.3" />
+        <rect x="120" y="109" width="8" height="4" rx="1" fill="#E6B84C" />
+        <circle cx="124" cy="126" r="13" fill="#E6B84C" />
+        <circle cx="119" cy="121" r="3.5" fill="#FFFFFF" fill-opacity="0.65" />
+
+        <!-- Right Green & Red Baubles -->
+        <line x1="534" y1="58" x2="534" y2="92" stroke="#C7942A" stroke-width="1.5" />
+        <rect x="529" y="90" width="10" height="5" rx="1.5" fill="#E6B84C" />
+        <circle cx="534" cy="112" r="17" fill="#0F6B46" />
+        <path d="M521 112 Q534 120 547 112" stroke="#F7D77E" stroke-width="2" fill="none" />
+        <circle cx="528" cy="105" r="4" fill="#52C493" fill-opacity="0.5" />
+
+        <line x1="476" y1="72" x2="476" y2="110" stroke="#C7942A" stroke-width="1.3" />
+        <rect x="472" y="109" width="8" height="4" rx="1" fill="#E6B84C" />
+        <circle cx="476" cy="126" r="13" fill="#D62828" />
+        <circle cx="471" cy="121" r="3.5" fill="#FF8585" fill-opacity="0.55" />
+      </g>
+
+      <!-- Holly Leaves & Berries (Upper Corners) -->
+      <g transform="translate(32, 30)">
+        <path d="M0 16 Q16 0 34 10 Q24 26 6 30 Z" fill="#0F6B46" />
+        <path d="M12 28 Q32 22 42 38 Q22 46 8 36 Z" fill="#168A5B" />
+        <circle cx="10" cy="28" r="4.5" fill="#D62828" />
+        <circle cx="17" cy="33" r="4" fill="#B91E1E" />
+        <circle cx="8" cy="35" r="3.8" fill="#D62828" />
+      </g>
+      <g transform="translate(568, 30) scale(-1, 1)">
+        <path d="M0 16 Q16 0 34 10 Q24 26 6 30 Z" fill="#0F6B46" />
+        <path d="M12 28 Q32 22 42 38 Q22 46 8 36 Z" fill="#168A5B" />
+        <circle cx="10" cy="28" r="4.5" fill="#D62828" />
+        <circle cx="17" cy="33" r="4" fill="#B91E1E" />
+        <circle cx="8" cy="35" r="3.8" fill="#D62828" />
+      </g>
+
+      <!-- Crossed Candy Canes (Mid-Top Left & Right Accents) -->
+      <g transform="translate(64, 240) rotate(-18)">
+        <path d="M0 32 L0 -6 A11 11 0 0 1 22 -6" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none" />
+        <path d="M0 32 L0 -6 A11 11 0 0 1 22 -6" stroke="#D62828" stroke-width="9" stroke-dasharray="7 7" stroke-linecap="round" fill="none" />
+        <path d="M0 32 L0 -6 A11 11 0 0 1 22 -6" stroke="#0F6B46" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round" fill="none" />
+      </g>
+      <g transform="translate(536, 240) scale(-1, 1) rotate(-18)">
+        <path d="M0 32 L0 -6 A11 11 0 0 1 22 -6" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none" />
+        <path d="M0 32 L0 -6 A11 11 0 0 1 22 -6" stroke="#D62828" stroke-width="9" stroke-dasharray="7 7" stroke-linecap="round" fill="none" />
+        <path d="M0 32 L0 -6 A11 11 0 0 1 22 -6" stroke="#0F6B46" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Decorative Flowing Ribbons (Bottom) -->
+      <path d="M40 778 Q170 742 300 778 Q430 812 560 774" stroke="#E6B84C" stroke-width="3" fill="none" stroke-opacity="0.7" />
+      <path d="M40 792 Q170 758 300 792 Q430 824 560 788" stroke="#D62828" stroke-width="2" fill="none" stroke-opacity="0.55" />
+
+      <!-- FESTIVE GIFT BOXES (Bottom Left & Bottom Right) -->
+      <!-- Left Gift Stack -->
+      <g transform="translate(94, 772)">
+        <!-- Red Box -->
+        <rect x="-38" y="-12" width="54" height="44" rx="5" fill="#D62828" stroke="#8A1717" stroke-width="1.5" />
+        <rect x="-41" y="-18" width="60" height="10" rx="3" fill="#E63946" stroke="#8A1717" stroke-width="1.5" />
+        <rect x="-15" y="-18" width="8" height="50" fill="#F7D77E" />
+        <path d="M-11 -18 C-22 -30 -32 -20 -15 -18 C-22 -30 0 -30 -11 -18 Z" fill="#F7D77E" stroke="#C7942A" stroke-width="1" />
+        <!-- Small Gold Box Beside It -->
+        <rect x="20" y="6" width="34" height="26" rx="4" fill="#E6B84C" stroke="#C7942A" stroke-width="1.5" />
+        <rect x="33" y="6" width="7" height="26" fill="#0F6B46" />
+        <circle cx="36.5" cy="4" r="4.5" fill="#D62828" />
+      </g>
+
+      <!-- Right Gift Stack -->
+      <g transform="translate(506, 772)">
+        <!-- Emerald Green Box -->
+        <rect x="-16" y="-14" width="54" height="46" rx="5" fill="#0F6B46" stroke="#083B26" stroke-width="1.5" />
+        <rect x="-19" y="-20" width="60" height="10" rx="3" fill="#168A5B" stroke="#083B26" stroke-width="1.5" />
+        <rect x="7" y="-20" width="8" height="52" fill="#D62828" />
+        <path d="M11 -20 C0 -32 -10 -22 7 -20 C0 -32 22 -32 11 -20 Z" fill="#D62828" stroke="#8A1717" stroke-width="1" />
+        <!-- Small Snowy White Box -->
+        <rect x="-54" y="6" width="34" height="26" rx="4" fill="#FFFFFF" stroke="#0F6B46" stroke-width="1.5" />
+        <rect x="-40" y="6" width="7" height="26" fill="#D62828" />
+        <circle cx="-36.5" cy="4" r="4.5" fill="#E6B84C" />
+      </g>
+
+      <!-- Gold Sparkles -->
+      <g fill="#E6B84C">
+        <path d="M214 106 L216 112 L222 114 L216 116 L214 122 L212 116 L206 114 L212 112 Z" />
+        <path d="M386 106 L388 112 L394 114 L388 116 L386 122 L384 116 L378 114 L384 112 Z" />
+        <path d="M56 540 L58 546 L64 548 L58 550 L56 556 L54 550 L48 548 L54 546 Z" />
+        <path d="M544 540 L546 546 L552 548 L546 550 L544 556 L542 550 L536 548 L542 546 Z" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div>
+        <div class="eyebrow-pill" contenteditable="true" spellcheck="false" data-placeholder="HOLIDAY CELEBRATION">HOLIDAY CELEBRATION</div>
+      </div>
+
+      <div class="hero-block">
+        <h1 class="main-heading" contenteditable="true" spellcheck="false" data-placeholder="You're Invited to a Christmas Party!">You're Invited to a Christmas Party!</h1>
+        <div class="host-line" contenteditable="true" spellcheck="false" data-placeholder="Hosted by Hannah &amp; Cole Bennett">Hosted by Hannah &amp; Cole Bennett</div>
+      </div>
+
+      <div class="details-card">
+        <div class="date-time-row">
+          <div>
+            <div class="field-label">DATE</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, Dec 19">Saturday, Dec 19</div>
+          </div>
+          <div class="v-sep"></div>
+          <div>
+            <div class="field-label">TIME</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="7:00 PM – Midnight">7:00 PM – Midnight</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">VENUE</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="The Wintergreen Loft">The Wintergreen Loft</div>
+          <div class="venue-sub" contenteditable="true" spellcheck="false" data-placeholder="410 Garland Street, Suite 2B">410 Garland Street, Suite 2B</div>
+        </div>
+
+        <div class="dress-pill">
+          <div class="field-label">DRESS CODE</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Festive Sweaters &amp; Holiday Sparkle">Festive Sweaters &amp; Holiday Sparkle</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="rsvp-banner">
+          <span class="rsvp-label">RSVP</span>
+          <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Text Hannah at (312) 555-0176 by Dec 10">Text Hannah at (312) 555-0176 by Dec 10</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

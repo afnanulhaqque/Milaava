@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Reunion Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Quicksand", sans-serif;
+      color: #364234;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #faf7f0 0%, #f5efe3 52%, #efe4d4 100%);
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px rgba(143, 163, 138, 0.28);
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 122px 68px 186px;
+      text-align: center;
+    }
+
+    .inner-panel {
+      width: 100%;
+      padding: 30px 30px 26px;
+      background: rgba(255, 253, 248, 0.84);
+      backdrop-filter: blur(4px);
+      border-radius: 220px 220px 28px 28px;
+      border: 1.5px solid rgba(143, 163, 138, 0.36);
+      box-shadow:
+        0 10px 30px rgba(74, 94, 70, 0.08),
+        inset 0 0 0 6px rgba(250, 247, 240, 0.72),
+        inset 0 0 0 7px rgba(232, 166, 142, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(143, 163, 138, 0.1);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 2px rgba(107, 130, 102, 0.38);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(94, 107, 90, 0.5);
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: "Quicksand", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #6b8266;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .surname {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.04;
+      color: #364234;
+      letter-spacing: 0.01em;
+      padding: 2px 10px;
+    }
+
+    .reunion-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 50px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: #c97b63;
+      margin-top: 2px;
+      margin-bottom: 10px;
+      padding: 2px 12px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 210px;
+      margin: 2px 0 14px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(143, 163, 138, 0.65), transparent);
+    }
+
+    .invite-note {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17.5px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #546250;
+      max-width: 340px;
+      margin-bottom: 18px;
+      padding: 3px 8px;
+    }
+
+    .details-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(240, 230, 214, 0.45);
+      border: 1px solid rgba(143, 163, 138, 0.25);
+      margin-bottom: 15px;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7d9178;
+    }
+
+    .detail-primary {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #364234;
+      line-height: 1.2;
+      padding: 1px 8px;
+    }
+
+    .detail-secondary {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #5c6a58;
+      line-height: 1.3;
+      padding: 1px 8px;
+    }
+
+    .detail-split {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dot-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #d9957e;
+      flex-shrink: 0;
+    }
+
+    .rsvp-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      max-width: 350px;
+    }
+
+    .rsvp-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c97b63;
+    }
+
+    .rsvp-text {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #4f5d4b;
+      padding: 2px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Illustrated Garden, Tree Branches, Blooming Flowers & Decorative Elements -->
+    <svg
+      class="art-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="28%" r="55%">
+          <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.95" />
+          <stop offset="65%" stop-color="#FCE4D8" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#FAF7F0" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#C9D6C3" />
+          <stop offset="100%" stop-color="#A8BBA1" />
+        </linearGradient>
+        <linearGradient id="hillMid" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#9EB297" />
+          <stop offset="100%" stop-color="#7B9374" />
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#859C7E" />
+          <stop offset="100%" stop-color="#61785A" />
+        </linearGradient>
+        <linearGradient id="pathGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F5EBDC" />
+          <stop offset="100%" stop-color="#E2D2BC" />
+        </linearGradient>
+        <radialGradient id="peachBloom" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFF5EF" />
+          <stop offset="55%" stop-color="#F5C7B2" />
+          <stop offset="100%" stop-color="#E49E86" />
+        </radialGradient>
+        <radialGradient id="ivoryBloom" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="65%" stop-color="#FAF3E6" />
+          <stop offset="100%" stop-color="#E8DAC3" />
+        </radialGradient>
+        <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.95" />
+          <stop offset="55%" stop-color="#FCE0B6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#FCE0B6" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Warm sunlit sky wash -->
+      <rect width="600" height="860" fill="url(#sunGlow)" />
+
+      <!-- Outer delicate ivory/sage frame -->
+      <rect
+        x="16"
+        y="16"
+        width="568"
+        height="828"
+        rx="12"
+        stroke="#8FA38A"
+        stroke-opacity="0.32"
+        stroke-width="1.2"
+      />
+      <rect
+        x="23"
+        y="23"
+        width="554"
+        height="814"
+        rx="9"
+        stroke="#D8B394"
+        stroke-opacity="0.35"
+        stroke-width="1"
+        stroke-dasharray="4 4"
+      />
+
+      <!-- Hanging garden string lights / welcoming garland at top -->
+      <path
+        d="M -10 54 Q 150 110 300 72 Q 450 110 610 54"
+        stroke="#8C7B65"
+        stroke-width="1.2"
+        stroke-opacity="0.55"
+        fill="none"
+      />
+      <!-- Soft glowing bulbs along garland -->
+      <g>
+        <circle cx="88" cy="79" r="14" fill="url(#lanternGlow)" />
+        <circle cx="88" cy="79" r="4" fill="#FFF7D6" stroke="#C8A97E" stroke-width="0.9" />
+        <circle cx="176" cy="86" r="13" fill="url(#lanternGlow)" />
+        <circle cx="176" cy="86" r="3.8" fill="#FFF7D6" stroke="#C8A97E" stroke-width="0.9" />
+        <circle cx="252" cy="78" r="12" fill="url(#lanternGlow)" />
+        <circle cx="252" cy="78" r="3.5" fill="#FFF7D6" stroke="#C8A97E" stroke-width="0.9" />
+        <circle cx="348" cy="78" r="12" fill="url(#lanternGlow)" />
+        <circle cx="348" cy="78" r="3.5" fill="#FFF7D6" stroke="#C8A97E" stroke-width="0.9" />
+        <circle cx="424" cy="86" r="13" fill="url(#lanternGlow)" />
+        <circle cx="424" cy="86" r="3.8" fill="#FFF7D6" stroke="#C8A97E" stroke-width="0.9" />
+        <circle cx="512" cy="79" r="14" fill="url(#lanternGlow)" />
+        <circle cx="512" cy="79" r="4" fill="#FFF7D6" stroke="#C8A97E" stroke-width="0.9" />
+      </g>
+
+      <!-- Top-left delicate tree branch & blossoms -->
+      <g>
+        <path
+          d="M -12 36 C 48 44, 108 62, 168 96 C 194 111, 218 118, 240 120"
+          stroke="#7A6755"
+          stroke-width="4.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 52 50 C 78 28, 114 22, 146 28"
+          stroke="#7A6755"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 118 72 C 134 96, 152 114, 178 128"
+          stroke="#7A6755"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 18 42 C 26 76, 40 106, 62 128"
+          stroke="#7A6755"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+
+        <!-- Sage leaves -->
+        <ellipse cx="42" cy="36" rx="14" ry="6.5" transform="rotate(-28 42 36)" fill="#8FA38A" />
+        <ellipse cx="78" cy="34" rx="13" ry="6" transform="rotate(-14 78 34)" fill="#A8BBA1" />
+        <ellipse cx="114" cy="24" rx="15" ry="6.5" transform="rotate(10 114 24)" fill="#7B9374" />
+        <ellipse cx="152" cy="30" rx="12" ry="5.5" transform="rotate(24 152 30)" fill="#9EB297" />
+        <ellipse cx="96" cy="64" rx="14" ry="6.5" transform="rotate(32 96 64)" fill="#8FA38A" />
+        <ellipse cx="144" cy="84" rx="13" ry="6" transform="rotate(-20 144 84)" fill="#A8BBA1" />
+        <ellipse cx="196" cy="108" rx="14" ry="6" transform="rotate(18 196 108)" fill="#7B9374" />
+        <ellipse cx="232" cy="118" rx="12" ry="5.5" transform="rotate(8 232 118)" fill="#9EB297" />
+        <ellipse cx="32" cy="74" rx="13" ry="6" transform="rotate(52 32 74)" fill="#7B9374" />
+        <ellipse cx="52" cy="108" rx="12" ry="5.5" transform="rotate(38 52 108)" fill="#A8BBA1" />
+        <ellipse cx="156" cy="116" rx="12" ry="5.5" transform="rotate(42 156 116)" fill="#8FA38A" />
+
+        <!-- Peach & ivory blossoms on top-left branch -->
+        <g transform="translate(64, 52)">
+          <circle cx="0" cy="-8" r="7" fill="url(#peachBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="4" fill="#F2C879" />
+        </g>
+        <g transform="translate(134, 48) scale(0.82)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="3.8" fill="#E8A68E" />
+        </g>
+        <g transform="translate(178, 106) scale(0.75)">
+          <circle cx="0" cy="-8" r="7" fill="url(#peachBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="3.5" fill="#F2C879" />
+        </g>
+        <g transform="translate(46, 118) scale(0.68)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="3.5" fill="#E8A68E" />
+        </g>
+      </g>
+
+      <!-- Top-right delicate tree branch & blossoms (mirrored organically) -->
+      <g>
+        <path
+          d="M 612 38 C 552 46, 492 64, 432 98 C 406 113, 382 120, 360 122"
+          stroke="#7A6755"
+          stroke-width="4.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 548 52 C 522 30, 486 24, 454 30"
+          stroke="#7A6755"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 482 74 C 466 98, 448 116, 422 130"
+          stroke="#7A6755"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 582 44 C 574 78, 560 108, 538 130"
+          stroke="#7A6755"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+
+        <!-- Sage leaves -->
+        <ellipse cx="558" cy="38" rx="14" ry="6.5" transform="rotate(28 558 38)" fill="#8FA38A" />
+        <ellipse cx="522" cy="36" rx="13" ry="6" transform="rotate(14 522 36)" fill="#A8BBA1" />
+        <ellipse cx="486" cy="26" rx="15" ry="6.5" transform="rotate(-10 486 26)" fill="#7B9374" />
+        <ellipse cx="448" cy="32" rx="12" ry="5.5" transform="rotate(-24 448 32)" fill="#9EB297" />
+        <ellipse cx="504" cy="66" rx="14" ry="6.5" transform="rotate(-32 504 66)" fill="#8FA38A" />
+        <ellipse cx="456" cy="86" rx="13" ry="6" transform="rotate(20 456 86)" fill="#A8BBA1" />
+        <ellipse cx="404" cy="110" rx="14" ry="6" transform="rotate(-18 404 110)" fill="#7B9374" />
+        <ellipse cx="368" cy="120" rx="12" ry="5.5" transform="rotate(-8 368 120)" fill="#9EB297" />
+        <ellipse cx="568" cy="76" rx="13" ry="6" transform="rotate(-52 568 76)" fill="#7B9374" />
+        <ellipse cx="548" cy="110" rx="12" ry="5.5" transform="rotate(-38 548 110)" fill="#A8BBA1" />
+        <ellipse cx="444" cy="118" rx="12" ry="5.5" transform="rotate(-42 444 118)" fill="#8FA38A" />
+
+        <!-- Peach & ivory blossoms on top-right branch -->
+        <g transform="translate(536, 54)">
+          <circle cx="0" cy="-8" r="7" fill="url(#peachBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="4" fill="#F2C879" />
+        </g>
+        <g transform="translate(466, 50) scale(0.82)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="3.8" fill="#E8A68E" />
+        </g>
+        <g transform="translate(422, 108) scale(0.75)">
+          <circle cx="0" cy="-8" r="7" fill="url(#peachBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="3.5" fill="#F2C879" />
+        </g>
+        <g transform="translate(554, 120) scale(0.68)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="3.5" fill="#E8A68E" />
+        </g>
+      </g>
+
+      <!-- Illustrated Garden Hills & Winding Path at Bottom -->
+      <path
+        d="M -10 712 Q 130 676 300 704 Q 470 732 610 692 L 610 870 L -10 870 Z"
+        fill="url(#hillBack)"
+        fill-opacity="0.72"
+      />
+      <path
+        d="M -10 742 Q 160 710 320 746 Q 480 780 610 734 L 610 870 L -10 870 Z"
+        fill="url(#hillMid)"
+        fill-opacity="0.82"
+      />
+      <!-- Welcoming garden archway / trellis in soft sage & beige -->
+      <g transform="translate(300, 718)" opacity="0.9">
+        <path
+          d="M -38 36 L -38 -10 C -38 -36, 38 -36, 38 -10 L 38 36"
+          stroke="#7A6755"
+          stroke-width="3.2"
+          fill="none"
+        />
+        <path
+          d="M -32 36 L -32 -8 C -32 -28, 32 -28, 32 -8 L 32 36"
+          stroke="#9E8A74"
+          stroke-width="1.4"
+          fill="none"
+        />
+        <!-- Climbing vines & mini blooms on archway -->
+        <circle cx="-36" cy="-6" r="5" fill="#7B9374" />
+        <circle cx="-32" cy="-18" r="4.5" fill="#8FA38A" />
+        <circle cx="-22" cy="-26" r="4.5" fill="#F5C7B2" />
+        <circle cx="24" cy="-25" r="4.5" fill="#F5C7B2" />
+        <circle cx="33" cy="-16" r="4.5" fill="#8FA38A" />
+        <circle cx="37" cy="-4" r="5" fill="#7B9374" />
+      </g>
+
+      <path
+        d="M -10 780 Q 170 746 300 778 Q 445 812 610 768 L 610 870 L -10 870 Z"
+        fill="url(#hillFront)"
+      />
+
+      <!-- Winding beige stone garden path -->
+      <path
+        d="M 284 748 C 282 778, 250 812, 222 866 L 378 866 C 348 812, 318 778, 314 748 Z"
+        fill="url(#pathGrad)"
+        fill-opacity="0.92"
+      />
+      <!-- Stepping stones -->
+      <ellipse cx="299" cy="768" rx="14" ry="4.5" fill="#D9C7AF" />
+      <ellipse cx="292" cy="792" rx="18" ry="5.5" fill="#D9C7AF" />
+      <ellipse cx="304" cy="818" rx="22" ry="6.5" fill="#D9C7AF" />
+      <ellipse cx="290" cy="846" rx="26" ry="7.5" fill="#D9C7AF" />
+
+      <!-- Lush Left & Right Garden Flower Clusters -->
+      <!-- Left garden foliage -->
+      <g>
+        <path d="M 38 864 C 36 818, 24 776, 8 742" stroke="#53684D" stroke-width="2.2" fill="none" />
+        <path d="M 66 864 C 72 820, 92 786, 118 762" stroke="#53684D" stroke-width="2" fill="none" />
+        <path d="M 104 864 C 118 828, 138 804, 166 792" stroke="#53684D" stroke-width="1.8" fill="none" />
+
+        <ellipse cx="22" cy="788" rx="18" ry="8" transform="rotate(-35 22 788)" fill="#6B8266" />
+        <ellipse cx="52" cy="812" rx="20" ry="8.5" transform="rotate(-22 52 812)" fill="#8FA38A" />
+        <ellipse cx="94" cy="792" rx="18" ry="7.5" transform="rotate(25 94 792)" fill="#7B9374" />
+        <ellipse cx="136" cy="822" rx="18" ry="8" transform="rotate(18 136 822)" fill="#A8BBA1" />
+        <ellipse cx="176" cy="836" rx="15" ry="6.5" transform="rotate(12 176 836)" fill="#6B8266" />
+
+        <!-- Big peach peony/rose left -->
+        <g transform="translate(58, 790) scale(1.45)">
+          <circle cx="0" cy="-9" r="8" fill="url(#peachBloom)" />
+          <circle cx="9" cy="-2" r="8" fill="url(#peachBloom)" />
+          <circle cx="5" cy="8" r="8" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="8" r="8" fill="url(#peachBloom)" />
+          <circle cx="-9" cy="-2" r="8" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="5.5" fill="#E89A80" />
+          <circle cx="0" cy="0" r="2.6" fill="#F6D186" />
+        </g>
+
+        <!-- Ivory garden bloom left -->
+        <g transform="translate(120, 774) scale(1.15)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="4" fill="#E8A68E" />
+        </g>
+
+        <!-- Small peach blossom left -->
+        <g transform="translate(164, 804) scale(0.9)">
+          <circle cx="0" cy="-8" r="7" fill="url(#peachBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="3.8" fill="#F2C879" />
+        </g>
+
+        <!-- Foreground ivory blossom -->
+        <g transform="translate(96, 834) scale(1.05)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="3.8" fill="#E8A68E" />
+        </g>
+      </g>
+
+      <!-- Right garden foliage -->
+      <g>
+        <path d="M 562 864 C 564 818, 576 776, 592 742" stroke="#53684D" stroke-width="2.2" fill="none" />
+        <path d="M 534 864 C 528 820, 508 786, 482 762" stroke="#53684D" stroke-width="2" fill="none" />
+        <path d="M 496 864 C 482 828, 462 804, 434 792" stroke="#53684D" stroke-width="1.8" fill="none" />
+
+        <ellipse cx="578" cy="788" rx="18" ry="8" transform="rotate(35 578 788)" fill="#6B8266" />
+        <ellipse cx="548" cy="812" rx="20" ry="8.5" transform="rotate(22 548 812)" fill="#8FA38A" />
+        <ellipse cx="506" cy="792" rx="18" ry="7.5" transform="rotate(-25 506 792)" fill="#7B9374" />
+        <ellipse cx="464" cy="822" rx="18" ry="8" transform="rotate(-18 464 822)" fill="#A8BBA1" />
+        <ellipse cx="424" cy="836" rx="15" ry="6.5" transform="rotate(-12 424 836)" fill="#6B8266" />
+
+        <!-- Big peach peony/rose right -->
+        <g transform="translate(542, 790) scale(1.45)">
+          <circle cx="0" cy="-9" r="8" fill="url(#peachBloom)" />
+          <circle cx="9" cy="-2" r="8" fill="url(#peachBloom)" />
+          <circle cx="5" cy="8" r="8" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="8" r="8" fill="url(#peachBloom)" />
+          <circle cx="-9" cy="-2" r="8" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="5.5" fill="#E89A80" />
+          <circle cx="0" cy="0" r="2.6" fill="#F6D186" />
+        </g>
+
+        <!-- Ivory garden bloom right -->
+        <g transform="translate(480, 774) scale(1.15)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="4" fill="#E8A68E" />
+        </g>
+
+        <!-- Small peach blossom right -->
+        <g transform="translate(436, 804) scale(0.9)">
+          <circle cx="0" cy="-8" r="7" fill="url(#peachBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#peachBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#peachBloom)" />
+          <circle cx="0" cy="0" r="3.8" fill="#F2C879" />
+        </g>
+
+        <!-- Foreground ivory blossom right -->
+        <g transform="translate(504, 834) scale(1.05)">
+          <circle cx="0" cy="-8" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-5" cy="7" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="-8" cy="-2" r="7" fill="url(#ivoryBloom)" />
+          <circle cx="0" cy="0" r="3.8" fill="#E8A68E" />
+        </g>
+      </g>
+
+      <!-- Gentle butterflies & warm garden sparkles -->
+      <g transform="translate(96, 650) rotate(-14)">
+        <ellipse cx="-6" cy="-4" rx="7" ry="5" fill="#F5C7B2" fill-opacity="0.9" />
+        <ellipse cx="6" cy="-4" rx="7" ry="5" fill="#F5C7B2" fill-opacity="0.9" />
+        <ellipse cx="-5" cy="4" rx="5" ry="4" fill="#E8A68E" fill-opacity="0.85" />
+        <ellipse cx="5" cy="4" rx="5" ry="4" fill="#E8A68E" fill-opacity="0.85" />
+        <rect x="-1" y="-6" width="2" height="12" rx="1" fill="#6E5A49" />
+      </g>
+
+      <g transform="translate(502, 636) rotate(16) scale(0.85)">
+        <ellipse cx="-6" cy="-4" rx="7" ry="5" fill="#FAF3E6" stroke="#D9B79D" stroke-width="0.8" />
+        <ellipse cx="6" cy="-4" rx="7" ry="5" fill="#FAF3E6" stroke="#D9B79D" stroke-width="0.8" />
+        <ellipse cx="-5" cy="4" rx="5" ry="4" fill="#F5C7B2" />
+        <ellipse cx="5" cy="4" rx="5" ry="4" fill="#F5C7B2" />
+        <rect x="-1" y="-6" width="2" height="12" rx="1" fill="#6E5A49" />
+      </g>
+
+      <!-- Subtle floating firefly / sparkle dots -->
+      <circle cx="132" cy="702" r="2.5" fill="#F6D186" fill-opacity="0.8" />
+      <circle cx="468" cy="696" r="2.5" fill="#F6D186" fill-opacity="0.8" />
+      <circle cx="212" cy="738" r="2" fill="#FFF7D6" fill-opacity="0.9" />
+      <circle cx="390" cy="732" r="2" fill="#FFF7D6" fill-opacity="0.9" />
+    </svg>
+
+    <!-- Editable Invitation Content -->
+    <main class="content-layer">
+      <div class="inner-panel">
+        <div
+          class="eyebrow"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Welcoming Subtitle"
+        >Together Again</div>
+
+        <h1
+          class="surname"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Family Surname"
+        >The Anderson</h1>
+
+        <div
+          class="reunion-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Family Reunion"
+        >Family Reunion</div>
+
+        <div class="divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none">
+            <path
+              d="M10 13C10 13 4 9.5 4 5.2C4 3.2 5.6 1.8 7.3 1.8C8.5 1.8 9.4 2.5 10 3.4C10.6 2.5 11.5 1.8 12.7 1.8C14.4 1.8 16 3.2 16 5.2C16 9.5 10 13 10 13Z"
+              fill="#E8A68E"
+              fill-opacity="0.75"
+            />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <p
+          class="invite-note"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Warm invitation message"
+        >Join us in the garden for laughter, shared stories, and cherished memories across generations.</p>
+
+        <div class="details-box">
+          <div class="detail-row">
+            <span class="detail-label">When</span>
+            <div class="detail-split">
+              <span
+                class="detail-primary"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Party Date"
+              >Saturday, June 14, 2027</span>
+              <span class="dot-sep" aria-hidden="true"></span>
+              <span
+                class="detail-primary"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Time"
+              >1:00 PM – 6:00 PM</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">Where</span>
+            <div
+              class="detail-primary"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Name"
+            >Willow Creek Botanical Gardens</div>
+            <div
+              class="detail-secondary"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Address"
+            >480 Meadowbrook Lane, Oakwood</div>
+          </div>
+        </div>
+
+        <div class="rsvp-block">
+          <span class="rsvp-label">R.S.V.P.</span>
+          <div
+            class="rsvp-text"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="RSVP details"
+          >Kindly reply by May 25 to Aunt Clara at (555) 234-8910 or andersonreunion@email.com</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

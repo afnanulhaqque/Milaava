@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=600, initial-scale=1.0" />
+<title>Academic Achievement Party Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(175deg, #FBF8F0 0%, #F5EFE1 55%, #EFE6D4 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 56px 46px;
+    color: #112240;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .glow-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 16%, rgba(212, 175, 90, 0.12) 0%, transparent 44%),
+      radial-gradient(circle at 50% 84%, rgba(17, 34, 64, 0.06) 0%, transparent 46%);
+    z-index: 0;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 4px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    position: relative;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(212, 175, 90, 0.14);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 1.5px rgba(212, 175, 90, 0.78);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(17, 34, 64, 0.35);
+    font-style: italic;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .top-spacer {
+    height: 138px;
+    flex-shrink: 0;
+  }
+
+  .institution-name {
+    font-family: 'Cinzel', serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #1B325C;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+
+  .party-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9F7B32;
+    padding: 2px 12px;
+    margin-bottom: 14px;
+  }
+
+  .honoring-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18.5px;
+    font-weight: 500;
+    color: #465773;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+
+  .achiever-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.06;
+    color: #112240;
+    letter-spacing: 0.01em;
+    padding: 3px 14px;
+    margin-bottom: 10px;
+  }
+
+  .achievement-badge {
+    display: inline-block;
+    background: #112240;
+    color: #FAF6EC;
+    border: 1.2px solid #D4AF5A;
+    border-radius: 999px;
+    padding: 6px 22px;
+    margin-bottom: 18px;
+    max-width: 440px;
+  }
+
+  .achievement-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 600;
+    color: #EAD08B;
+    line-height: 1.3;
+    padding: 1px 6px;
+  }
+
+  .achievement-badge [contenteditable="true"]:focus {
+    color: #112240;
+  }
+
+  .ornament-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 260px;
+    margin-bottom: 18px;
+  }
+
+  .rule-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D4AF5A, transparent);
+  }
+
+  .details-panel {
+    width: 412px;
+    background: rgba(255, 253, 248, 0.7);
+    border-top: 1.5px solid rgba(212, 175, 90, 0.6);
+    border-bottom: 1.5px solid rgba(212, 175, 90, 0.6);
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .date-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .detail-date {
+    font-family: 'Cinzel', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #112240;
+    padding: 2px 6px;
+  }
+
+  .star-sep {
+    color: #C29943;
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .detail-time {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #9F7B32;
+    padding: 2px 6px;
+  }
+
+  .detail-venue {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.38;
+    color: #24395C;
+    padding: 2px 10px;
+  }
+
+  .rsvp-line {
+    font-family: 'Cinzel', serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1B325C;
+    padding: 3px 12px;
+  }
+
+  .bottom-spacer {
+    flex: 1;
+    min-height: 138px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="glow-layer"></div>
+
+    <!-- Golden Laurel Wreaths, Books, Academic Medals, Stars & Ornamental Detailing -->
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldRich" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EAD08B" />
+          <stop offset="50%" stop-color="#D4AF5A" />
+          <stop offset="100%" stop-color="#9F7B32" />
+        </linearGradient>
+        <linearGradient id="navyRich" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1B325C" />
+          <stop offset="100%" stop-color="#0B172E" />
+        </linearGradient>
+      </defs>
+
+      <!-- Formal Navy & Gold Ornamental Borders -->
+      <rect x="22" y="22" width="556" height="816" stroke="url(#navyRich)" stroke-width="2.2" />
+      <rect x="30" y="30" width="540" height="800" stroke="url(#goldRich)" stroke-width="1.3" />
+      <rect x="37" y="37" width="526" height="786" stroke="#D4AF5A" stroke-opacity="0.38" stroke-width="0.75" />
+
+      <!-- Ornamental Corner Brackets -->
+      <g stroke="url(#goldRich)" stroke-width="1.3" fill="none">
+        <!-- Top Left -->
+        <path d="M 30 62 L 30 30 L 62 30" />
+        <path d="M 37 54 Q 48 50 54 37" />
+        <circle cx="43" cy="43" r="2.2" fill="#D4AF5A" stroke="none" />
+        <!-- Top Right -->
+        <g transform="translate(600, 0) scale(-1, 1)">
+          <path d="M 30 62 L 30 30 L 62 30" />
+          <path d="M 37 54 Q 48 50 54 37" />
+          <circle cx="43" cy="43" r="2.2" fill="#D4AF5A" stroke="none" />
+        </g>
+        <!-- Bottom Left -->
+        <g transform="translate(0, 860) scale(1, -1)">
+          <path d="M 30 62 L 30 30 L 62 30" />
+          <path d="M 37 54 Q 48 50 54 37" />
+          <circle cx="43" cy="43" r="2.2" fill="#D4AF5A" stroke="none" />
+        </g>
+        <!-- Bottom Right -->
+        <g transform="translate(600, 860) scale(-1, -1)">
+          <path d="M 30 62 L 30 30 L 62 30" />
+          <path d="M 37 54 Q 48 50 54 37" />
+          <circle cx="43" cy="43" r="2.2" fill="#D4AF5A" stroke="none" />
+        </g>
+      </g>
+
+      <!-- TOP GOLDEN LAUREL WREATH & HONOR MEDAL -->
+      <g transform="translate(300, 108)">
+        <!-- Left Laurel Wreath -->
+        <g stroke="url(#goldRich)" stroke-width="1.2" fill="none">
+          <path d="M -18 34 Q -48 16 -42 -26" />
+          <ellipse cx="-38" cy="18" rx="6.5" ry="2.8" transform="rotate(-35 -38 18)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-45" cy="3" rx="6.5" ry="2.8" transform="rotate(-15 -45 3)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-46" cy="-12" rx="6.5" ry="2.8" transform="rotate(10 -46 -12)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-40" cy="-25" rx="5.8" ry="2.5" transform="rotate(28 -40 -25)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-28" cy="27" rx="5.8" ry="2.5" transform="rotate(-50 -28 27)" fill="#D4AF5A" fill-opacity="0.38" />
+        </g>
+        <!-- Right Laurel Wreath -->
+        <g transform="scale(-1, 1)" stroke="url(#goldRich)" stroke-width="1.2" fill="none">
+          <path d="M -18 34 Q -48 16 -42 -26" />
+          <ellipse cx="-38" cy="18" rx="6.5" ry="2.8" transform="rotate(-35 -38 18)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-45" cy="3" rx="6.5" ry="2.8" transform="rotate(-15 -45 3)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-46" cy="-12" rx="6.5" ry="2.8" transform="rotate(10 -46 -12)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-40" cy="-25" rx="5.8" ry="2.5" transform="rotate(28 -40 -25)" fill="#D4AF5A" fill-opacity="0.38" />
+          <ellipse cx="-28" cy="27" rx="5.8" ry="2.5" transform="rotate(-50 -28 27)" fill="#D4AF5A" fill-opacity="0.38" />
+        </g>
+
+        <!-- Navy Ribbon -->
+        <path d="M -11 -34 L -11 -6 L 11 -6 L 11 -34 Z" fill="url(#navyRich)" stroke="url(#goldRich)" stroke-width="1.1" />
+        <line x1="-6" y1="-34" x2="-6" y2="-6" stroke="#EAD08B" stroke-width="0.9" />
+        <line x1="6" y1="-34" x2="6" y2="-6" stroke="#EAD08B" stroke-width="0.9" />
+
+        <!-- Gold Academic Medal -->
+        <circle cx="0" cy="6" r="20" fill="url(#goldRich)" stroke="#112240" stroke-width="1.4" />
+        <circle cx="0" cy="6" r="15.5" fill="none" stroke="#FAF6EC" stroke-width="0.9" />
+        <!-- Star inside Medal -->
+        <path d="M 0 -4 L 2.8 2.2 L 9.5 3 L 4.5 7.5 L 5.8 14 L 0 10.5 L -5.8 14 L -4.5 7.5 L -9.5 3 L -2.8 2.2 Z" fill="#112240" />
+
+        <!-- Subtle Flanking Stars -->
+        <path d="M -72 -6 L -70 -1 L -65 1 L -70 3 L -72 8 L -74 3 L -79 1 L -74 -1 Z" fill="#D4AF5A" />
+        <path d="M 72 -6 L 74 -1 L 79 1 L 74 3 L 72 8 L 70 3 L 65 1 L 70 -1 Z" fill="#D4AF5A" />
+      </g>
+
+      <!-- BOTTOM ACADEMIC BOOKS, MEDAL, LAUREL & STARS -->
+      <g transform="translate(300, 742)">
+        <!-- Subtle Gold Horizon Line -->
+        <line x1="-195" y1="38" x2="195" y2="38" stroke="url(#goldRich)" stroke-width="1" stroke-opacity="0.55" />
+
+        <!-- Left & Right Subtle Laurel Sprigs -->
+        <g stroke="url(#goldRich)" stroke-width="1.1" fill="none">
+          <path d="M -112 36 Q -148 16 -146 -18" />
+          <ellipse cx="-132" cy="22" rx="6.5" ry="2.8" transform="rotate(-35 -132 22)" fill="#D4AF5A" fill-opacity="0.32" />
+          <ellipse cx="-142" cy="6" rx="6.5" ry="2.8" transform="rotate(-14 -142 6)" fill="#D4AF5A" fill-opacity="0.32" />
+          <ellipse cx="-144" cy="-10" rx="5.5" ry="2.4" transform="rotate(12 -144 -10)" fill="#D4AF5A" fill-opacity="0.32" />
+        </g>
+        <g transform="scale(-1, 1)" stroke="url(#goldRich)" stroke-width="1.1" fill="none">
+          <path d="M -112 36 Q -148 16 -146 -18" />
+          <ellipse cx="-132" cy="22" rx="6.5" ry="2.8" transform="rotate(-35 -132 22)" fill="#D4AF5A" fill-opacity="0.32" />
+          <ellipse cx="-142" cy="6" rx="6.5" ry="2.8" transform="rotate(-14 -142 6)" fill="#D4AF5A" fill-opacity="0.32" />
+          <ellipse cx="-144" cy="-10" rx="5.5" ry="2.4" transform="rotate(12 -144 -10)" fill="#D4AF5A" fill-opacity="0.32" />
+        </g>
+
+        <!-- Stack of Leather-Bound Academic Books (Left-Center) -->
+        <g transform="translate(-26, 12)">
+          <!-- Bottom Book (Navy Blue) -->
+          <rect x="-66" y="4" width="116" height="22" rx="4" fill="url(#navyRich)" stroke="url(#goldRich)" stroke-width="1.3" />
+          <rect x="-56" y="7.5" width="100" height="15" rx="2" fill="#FAF6EC" />
+          <line x1="-46" y1="15" x2="34" y2="15" stroke="#D4AF5A" stroke-width="1.1" opacity="0.65" />
+          <!-- Top Book (Gold & Navy) -->
+          <rect x="-58" y="-18" width="102" height="22" rx="4" fill="#233E6E" stroke="url(#goldRich)" stroke-width="1.3" />
+          <rect x="-48" y="-14.5" width="86" height="15" rx="2" fill="#FAF6EC" />
+          <line x1="-38" y1="-7" x2="28" y2="-7" stroke="#112240" stroke-width="1" opacity="0.45" />
+          <!-- Gold Ribbon Bookmark -->
+          <path d="M 14 -18 L 14 34 L 19 29 L 24 34 L 24 -18 Z" fill="url(#goldRich)" />
+        </g>
+
+        <!-- Academic Honor Medal & Ribbon (Right-Center) -->
+        <g transform="translate(68, 8) rotate(8)">
+          <path d="M -9 -24 L 9 -24 L 12 0 L -12 0 Z" fill="url(#navyRich)" stroke="url(#goldRich)" stroke-width="1.1" />
+          <circle cx="0" cy="12" r="16" fill="url(#goldRich)" stroke="#112240" stroke-width="1.3" />
+          <circle cx="0" cy="12" r="12" fill="none" stroke="#FAF6EC" stroke-width="0.8" />
+          <path d="M 0 4 L 2.2 9.2 L 7.8 9.8 L 3.6 13.4 L 4.8 18.8 L 0 16 L -4.8 18.8 L -3.6 13.4 L -7.8 9.8 L -2.2 9.2 Z" fill="#112240" />
+        </g>
+
+        <!-- Subtle Celebratory Stars -->
+        <path d="M -92 -18 L -90 -13 L -85 -11 L -90 -9 L -92 -4 L -94 -9 L -99 -11 L -94 -13 Z" fill="#D4AF5A" />
+        <path d="M 102 -20 L 104 -15 L 109 -13 L 104 -11 L 102 -6 L 100 -11 L 95 -13 L 100 -15 Z" fill="#D4AF5A" />
+      </g>
+    </svg>
+
+    <!-- Prestigious Editable Content -->
+    <div class="content">
+      <div class="top-spacer"></div>
+
+      <div class="institution-name" contenteditable="true" spellcheck="false" data-placeholder="INSTITUTION NAME">Stanford University</div>
+
+      <h1 class="party-heading" contenteditable="true" spellcheck="false" data-placeholder="Celebration Heading">Academic Achievement Celebration</h1>
+
+      <div class="honoring-lead" contenteditable="true" spellcheck="false" data-placeholder="Introductory Phrase">Join us in honoring the distinguished accomplishments of</div>
+
+      <div class="achiever-name" contenteditable="true" spellcheck="false" data-placeholder="Achiever's Name">Julian Marcus Chen</div>
+
+      <div class="achievement-badge">
+        <div class="achievement-title" contenteditable="true" spellcheck="false" data-placeholder="Achievement Title">Dean’s List &amp; National Research Fellowship Award</div>
+      </div>
+
+      <div class="ornament-rule">
+        <span class="rule-line"></span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M 6 0 L 7.4 4.6 L 12 6 L 7.4 7.4 L 6 12 L 4.6 7.4 L 0 6 L 4.6 4.6 Z" fill="#D4AF5A" />
+        </svg>
+        <span class="rule-line"></span>
+      </div>
+
+      <div class="details-panel">
+        <div class="date-time-row">
+          <span class="detail-date" contenteditable="true" spellcheck="false" data-placeholder="Celebration Date">Saturday, June 6, 2026</span>
+          <span class="star-sep">★</span>
+          <span class="detail-time" contenteditable="true" spellcheck="false" data-placeholder="Time">6:30 PM – 9:30 PM</span>
+        </div>
+        <div class="detail-venue" contenteditable="true" spellcheck="false" data-placeholder="Venue">The Faculty Club Grand Salon<br />439 Lagunita Drive, Stanford</div>
+      </div>
+
+      <div class="rsvp-line" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">Kindly RSVP by May 26 · rsvp@chencelebration.com</div>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </div>
+</body>
+</html>

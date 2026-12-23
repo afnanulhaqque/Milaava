@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>South Asian Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --burgundy-deep: #24040b;
+      --burgundy-mid: #3a0813;
+      --burgundy-glow: #540f1e;
+      --gold-light: #f6e4ad;
+      --gold-champagne: #dfc074;
+      --gold-antique: #b68c32;
+      --ivory: #faf3e3;
+      --ivory-muted: rgba(250, 243, 227, 0.84);
+      --ivory-subtle: rgba(250, 243, 227, 0.65);
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .invitation-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 48%, var(--burgundy-glow) 0%, var(--burgundy-mid) 56%, var(--burgundy-deep) 100%);
+      color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    /* Subtle silk-paper texture overlay */
+    .texture-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: radial-gradient(rgba(246, 228, 173, 0.7) 0.6px, transparent 0.6px);
+      background-size: 6px 6px;
+      z-index: 1;
+    }
+
+    /* Full-card ornamental SVG layer */
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Content inside the central Mughal arch */
+    .arch-content {
+      position: relative;
+      z-index: 3;
+      width: 396px;
+      height: 640px;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 58px 26px 40px;
+    }
+
+    .top-blessing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sacred-motto {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      opacity: 0.92;
+    }
+
+    .hosts-block {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hosts-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      color: var(--ivory);
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 15.5px;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      color: var(--ivory-muted);
+      max-width: 310px;
+    }
+
+    /* Couple names hero section */
+    .couple-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 4px 0;
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+      text-shadow: 0 2px 14px rgba(18, 2, 5, 0.75);
+    }
+
+    .weds-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 4px 0;
+    }
+
+    .weds-line {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    .weds-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+    }
+
+    /* Flourish divider */
+    .flourish-divider {
+      width: 210px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Event details grid */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      opacity: 0.9;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    .rsvp-footer {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      color: var(--ivory-subtle);
+    }
+
+    /* Editable placeholder styling — invisible at rest, gentle gold guide on hover/focus */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 80px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(246, 228, 173, 0.06);
+      box-shadow: inset 0 -1px 0 rgba(223, 192, 116, 0.35);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(246, 228, 173, 0.11);
+      box-shadow: 0 0 0 1px rgba(223, 192, 116, 0.55);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(250, 243, 227, 0.42);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation-card" aria-label="Traditional South Asian Wedding Invitation Card">
+    <div class="texture-overlay"></div>
+
+    <!-- Symmetrical Mughal Ornamental Borders, Floral Corner Spandrels & Central Wedding Arch -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <!-- Rich Champagne Gold Gradients -->
+        <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F7E7B5" />
+          <stop offset="32%" stop-color="#DFC074" />
+          <stop offset="68%" stop-color="#B68C32" />
+          <stop offset="100%" stop-color="#EED48E" />
+        </linearGradient>
+
+        <linearGradient id="gold-vertical" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F7E7B5" />
+          <stop offset="50%" stop-color="#D4AE58" />
+          <stop offset="100%" stop-color="#B2872D" />
+        </linearGradient>
+
+        <radialGradient id="arch-sanctuary" cx="50%" cy="48%" r="54%">
+          <stop offset="0%" stop-color="#4A0D1B" stop-opacity="0.55" />
+          <stop offset="75%" stop-color="#2D050E" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#1E0208" stop-opacity="0.88" />
+        </radialGradient>
+
+        <!-- Reusable Mughal Corner Floral & Paisley-Lotus Spandrel -->
+        <g id="mughal-corner">
+          <!-- Outer corner bracket & notched detail -->
+          <path
+            d="M 28 28 L 118 28 C 98 28 84 40 76 52 C 62 40 44 36 28 28 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.16"
+          />
+          <path
+            d="M 28 28 L 28 118 C 28 98 40 84 52 76 C 40 62 36 44 28 28 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.16"
+          />
+          <!-- Main corner lotus blossom -->
+          <path
+            d="M 38 38 C 52 38 62 46 66 58 C 54 54 44 48 38 38 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.75"
+          />
+          <path
+            d="M 38 38 C 38 52 46 62 58 66 C 54 54 48 44 38 38 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.75"
+          />
+          <path
+            d="M 38 38 C 54 44 64 54 70 70 C 54 64 44 54 38 38 Z"
+            fill="#FAF3E3"
+            fill-opacity="0.5"
+          />
+          <circle cx="40" cy="40" r="3" fill="#FAF3E3" fill-opacity="0.85" />
+
+          <!-- Horizontal Mughal vine & rosebud -->
+          <path
+            d="M 62 42 C 78 36 92 48 106 40 C 118 34 132 38 144 36"
+            stroke="url(#gold-grad)"
+            stroke-width="1.35"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 88 43 C 92 34 102 32 106 38 C 100 44 92 46 88 43 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.8"
+          />
+          <path
+            d="M 118 38 C 122 30 130 30 133 35 C 128 40 122 40 118 38 Z"
+            fill="#FAF3E3"
+            fill-opacity="0.55"
+          />
+          <circle cx="75" cy="49" r="2" fill="url(#gold-grad)" />
+          <circle cx="148" cy="36" r="1.8" fill="url(#gold-grad)" />
+
+          <!-- Vertical Mughal vine & rosebud -->
+          <path
+            d="M 42 62 C 36 78 48 92 40 106 C 34 118 38 132 36 144"
+            stroke="url(#gold-grad)"
+            stroke-width="1.35"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 43 88 C 34 92 32 102 38 106 C 44 100 46 92 43 88 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.8"
+          />
+          <path
+            d="M 38 118 C 30 122 30 130 35 133 C 40 128 40 122 38 118 Z"
+            fill="#FAF3E3"
+            fill-opacity="0.55"
+          />
+          <circle cx="49" cy="75" r="2" fill="url(#gold-grad)" />
+          <circle cx="36" cy="148" r="1.8" fill="url(#gold-grad)" />
+
+          <!-- Diagonal floral rosette -->
+          <path
+            d="M 68 68 C 76 62 84 66 84 74 C 76 78 70 76 68 68 Z"
+            stroke="url(#gold-grad)"
+            stroke-width="1.1"
+            fill="url(#gold-grad)"
+            fill-opacity="0.28"
+          />
+          <circle cx="76" cy="71" r="1.6" fill="#FAF3E3" />
+        </g>
+
+        <!-- Reusable Mughal Floral Medallion (Top & Bottom Center Accent) -->
+        <g id="mughal-medallion">
+          <path
+            d="M 0 -16 C 6 -10 8 -4 0 2 C -8 -4 -6 -10 0 -16 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.9"
+          />
+          <path
+            d="M 0 -12 C 11 -11 16 -5 10 2 C 5 2 2 -3 0 -12 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.6"
+          />
+          <path
+            d="M 0 -12 C -11 -11 -16 -5 -10 2 C -5 2 -2 -3 0 -12 Z"
+            fill="url(#gold-grad)"
+            fill-opacity="0.6"
+          />
+          <path
+            d="M 0 12 C 5 7 5 3 0 0 C -5 3 -5 7 0 12 Z"
+            fill="#FAF3E3"
+            fill-opacity="0.65"
+          />
+          <circle cx="0" cy="-1" r="2.3" fill="#FAF3E3" />
+          <!-- Flanking arabesque curls -->
+          <path
+            d="M -14 0 C -26 -6 -38 4 -50 -2 C -58 -6 -66 -3 -72 0"
+            stroke="url(#gold-grad)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 14 0 C 26 -6 38 4 50 -2 C 58 -6 66 -3 72 0"
+            stroke="url(#gold-grad)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <circle cx="-32" cy="-1" r="2" fill="url(#gold-grad)" />
+          <circle cx="32" cy="-1" r="2" fill="url(#gold-grad)" />
+          <circle cx="-58" cy="-4" r="1.5" fill="#FAF3E3" fill-opacity="0.7" />
+          <circle cx="58" cy="-4" r="1.5" fill="#FAF3E3" fill-opacity="0.7" />
+        </g>
+
+        <!-- Reusable Side Pillar Mughal Vine -->
+        <g id="side-vine">
+          <path
+            d="M 0 -160 C 5 -140 -5 -120 0 -100 C 5 -80 -5 -60 0 -40 C 5 -20 -5 0 0 20 C 5 40 -5 60 0 80 C 5 100 -5 120 0 140 C 5 160 -5 180 0 200"
+            stroke="url(#gold-grad)"
+            stroke-width="1.15"
+            stroke-opacity="0.7"
+          />
+          <circle cx="0" cy="-130" r="2.2" fill="url(#gold-grad)" />
+          <circle cx="0" cy="-70" r="2.2" fill="#FAF3E3" fill-opacity="0.6" />
+          <circle cx="0" cy="-10" r="2.2" fill="url(#gold-grad)" />
+          <circle cx="0" cy="50" r="2.2" fill="#FAF3E3" fill-opacity="0.6" />
+          <circle cx="0" cy="110" r="2.2" fill="url(#gold-grad)" />
+          <circle cx="0" cy="170" r="2.2" fill="#FAF3E3" fill-opacity="0.6" />
+        </g>
+      </defs>
+
+      <!-- 1. OUTER ORNAMENTAL GOLD BORDERS -->
+      <!-- Outer crisp gold frame -->
+      <rect
+        x="18"
+        y="18"
+        width="564"
+        height="824"
+        rx="4"
+        stroke="url(#gold-grad)"
+        stroke-width="2"
+      />
+      <!-- Beaded / dotted gold border -->
+      <rect
+        x="25"
+        y="25"
+        width="550"
+        height="810"
+        rx="2"
+        stroke="url(#gold-grad)"
+        stroke-width="1.2"
+        stroke-dasharray="2 6"
+        stroke-linecap="round"
+      />
+      <!-- Inner subtle ivory-gold frame -->
+      <rect
+        x="32"
+        y="32"
+        width="536"
+        height="796"
+        rx="2"
+        stroke="#FAF3E3"
+        stroke-opacity="0.35"
+        stroke-width="0.85"
+      />
+      <!-- Secondary gold inner rule -->
+      <rect
+        x="42"
+        y="42"
+        width="516"
+        height="776"
+        stroke="url(#gold-grad)"
+        stroke-opacity="0.6"
+        stroke-width="0.9"
+      />
+
+      <!-- 2. FOUR SYMMETRICAL MUGHAL CORNER FLORAL SPANDRELS -->
+      <use href="#mughal-corner" x="0" y="0" />
+      <use href="#mughal-corner" x="0" y="0" transform="translate(600, 0) scale(-1, 1)" />
+      <use href="#mughal-corner" x="0" y="0" transform="translate(0, 860) scale(1, -1)" />
+      <use href="#mughal-corner" x="0" y="0" transform="translate(600, 860) scale(-1, -1)" />
+
+      <!-- 3. TOP & BOTTOM FLORAL MEDALLIONS -->
+      <use href="#mughal-medallion" x="300" y="64" />
+      <use href="#mughal-medallion" x="300" y="796" transform="translate(0, 1592) scale(1, -1)" />
+
+      <!-- Side border floral vines -->
+      <use href="#side-vine" x="58" y="420" />
+      <use href="#side-vine" x="542" y="420" transform="translate(1084, 0) scale(-1, 1)" />
+
+      <!-- 4. CENTRAL SYMMETRICAL MUGHAL WEDDING ARCH (MEHRAB / JHAROKHA) -->
+      <!-- Arch sanctuary fill -->
+      <path
+        d="M 92 754
+           L 92 268
+           C 92 248, 108 242, 118 228
+           C 116 210, 134 198, 148 188
+           C 150 168, 170 158, 188 152
+           C 196 132, 222 126, 242 122
+           C 262 106, 286 98, 300 84
+           C 314 98, 338 106, 358 122
+           C 378 126, 404 132, 412 152
+           C 430 158, 450 168, 452 188
+           C 466 198, 484 210, 482 228
+           C 492 242, 508 248, 508 268
+           L 508 754
+           Z"
+        fill="url(#arch-sanctuary)"
+      />
+
+      <!-- Outer Arch Gold Stroke -->
+      <path
+        d="M 92 754
+           L 92 268
+           C 92 248, 108 242, 118 228
+           C 116 210, 134 198, 148 188
+           C 150 168, 170 158, 188 152
+           C 196 132, 222 126, 242 122
+           C 262 106, 286 98, 300 84
+           C 314 98, 338 106, 358 122
+           C 378 126, 404 132, 412 152
+           C 430 158, 450 168, 452 188
+           C 466 198, 484 210, 482 228
+           C 492 242, 508 248, 508 268
+           L 508 754
+           Z"
+        stroke="url(#gold-vertical)"
+        stroke-width="2.2"
+      />
+
+      <!-- Inner Delicate Ivory-Gold Arch Hairline -->
+      <path
+        d="M 101 745
+           L 101 272
+           C 101 255, 116 248, 125 236
+           C 124 219, 140 208, 153 199
+           C 156 180, 174 170, 191 164
+           C 199 145, 224 139, 244 135
+           C 264 120, 287 112, 300 98
+           C 313 112, 336 120, 356 135
+           C 376 139, 401 145, 409 164
+           C 426 170, 444 180, 447 199
+           C 460 208, 476 219, 475 236
+           C 484 248, 499 255, 499 272
+           L 499 745
+           Z"
+        stroke="#FAF3E3"
+        stroke-opacity="0.45"
+        stroke-width="0.9"
+      />
+
+      <!-- Arch Pillar Capitals & Bases -->
+      <g stroke="url(#gold-grad)" stroke-width="1.2" fill="#3A0813">
+        <!-- Left & Right Pillar Capitals -->
+        <rect x="85" y="274" width="22" height="7" rx="2" />
+        <rect x="493" y="274" width="22" height="7" rx="2" />
+        <!-- Left & Right Pillar Bases -->
+        <rect x="84" y="746" width="24" height="8" rx="2" />
+        <rect x="492" y="746" width="24" height="8" rx="2" />
+      </g>
+
+      <!-- Hanging Mughal Lotus Finial at Arch Apex -->
+      <g transform="translate(300, 98)">
+        <line x1="0" y1="0" x2="0" y2="24" stroke="url(#gold-grad)" stroke-width="1.1" />
+        <circle cx="0" cy="12" r="2" fill="#FAF3E3" fill-opacity="0.8" />
+        <path
+          d="M 0 22 C 6 27 6 34 0 38 C -6 34 -6 27 0 22 Z"
+          fill="url(#gold-grad)"
+        />
+        <circle cx="0" cy="42" r="1.6" fill="#FAF3E3" />
+      </g>
+
+      <!-- Arch Shoulder Floral Inlays (Left & Right) -->
+      <g opacity="0.82">
+        <path
+          d="M 118 164 C 134 152 152 146 168 134 C 154 134 134 142 118 164 Z"
+          fill="url(#gold-grad)"
+          fill-opacity="0.45"
+        />
+        <circle cx="136" cy="144" r="2.2" fill="#FAF3E3" fill-opacity="0.75" />
+        <path
+          d="M 482 164 C 466 152 448 146 432 134 C 446 134 466 142 482 164 Z"
+          fill="url(#gold-grad)"
+          fill-opacity="0.45"
+        />
+        <circle cx="464" cy="144" r="2.2" fill="#FAF3E3" fill-opacity="0.75" />
+      </g>
+
+      <!-- Bottom Arch Threshold Lotus Accent -->
+      <g transform="translate(300, 745)">
+        <path d="M -38 0 L -14 0" stroke="url(#gold-grad)" stroke-width="1" />
+        <path d="M 14 0 L 38 0" stroke="url(#gold-grad)" stroke-width="1" />
+        <path
+          d="M 0 -8 C 5 -3 5 3 0 8 C -5 3 -5 -3 0 -8 Z"
+          fill="url(#gold-grad)"
+        />
+        <circle cx="0" cy="0" r="1.8" fill="#FAF3E3" />
+      </g>
+    </svg>
+
+    <!-- SYMMETRICAL TYPOGRAPHIC COMPOSITION INSIDE THE ARCH -->
+    <section class="arch-content">
+      <!-- Top Blessing & Hosts -->
+      <div class="top-blessing">
+        <p class="sacred-motto">With the blessings of the Almighty &amp; Elders</p>
+        <div class="hosts-block">
+          <div
+            class="hosts-names"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Hosts' Names (e.g., Mr. & Mrs. Sharma)"
+            aria-label="Hosts' Names"
+          >Mr. Vikramaditya &amp; Mrs. Meenakshi Sharma</div>
+          <p class="invite-prose">
+            cordially invite you to grace the auspicious wedding ceremony of their beloved
+          </p>
+        </div>
+      </div>
+
+      <!-- Couple Names -->
+      <div class="couple-section">
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Bride's Name"
+          aria-label="Bride's Name"
+        >Ananya</div>
+
+        <div class="weds-connector" aria-hidden="true">
+          <span class="weds-line"></span>
+          <span class="weds-text">weds</span>
+          <span class="weds-line"></span>
+        </div>
+
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Groom's Name"
+          aria-label="Groom's Name"
+        >Rohan</div>
+      </div>
+
+      <!-- Delicate Decorative Flourish Divider -->
+      <div class="flourish-divider" aria-hidden="true">
+        <svg width="210" height="18" viewBox="0 0 210 18" fill="none">
+          <path
+            d="M 10 9 L 76 9 C 86 9 91 3 105 9 C 119 15 124 9 134 9 L 200 9"
+            stroke="#DFC074"
+            stroke-width="1"
+            stroke-opacity="0.85"
+          />
+          <path
+            d="M 105 2 L 111 9 L 105 16 L 99 9 Z"
+            fill="#F6E4AD"
+            fill-opacity="0.9"
+          />
+          <circle cx="80" cy="9" r="1.8" fill="#FAF3E3" fill-opacity="0.8" />
+          <circle cx="130" cy="9" r="1.8" fill="#FAF3E3" fill-opacity="0.8" />
+        </svg>
+      </div>
+
+      <!-- Wedding Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Wedding Date"
+            aria-label="Wedding Date"
+          >Saturday, 14th November 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Wedding Time"
+            aria-label="Wedding Time"
+          >6:30 PM Onwards · Baraat &amp; Pheras</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Wedding Venue"
+            aria-label="Wedding Venue"
+          >The Taj Rambagh Palace, Jaipur</div>
+        </div>
+      </div>
+
+      <!-- Subtle Closing Note -->
+      <p class="rsvp-footer">Your presence and blessings are the greatest gift</p>
+    </section>
+  </main>
+</body>
+</html>

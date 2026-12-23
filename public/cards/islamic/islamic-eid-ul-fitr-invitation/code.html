@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid ul Fitr Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --pastel-blue-light: #e4f0f5;
+      --pastel-blue-mid: #cbe0ea;
+      --ivory: #fcfbf6;
+      --ivory-warm: #f6f2e8;
+      --teal-muted: #397579;
+      --teal-deep: #20494c;
+      --gold-soft: #e6cb88;
+      --gold-warm: #c49e4b;
+      --gold-deep: #9c792c;
+      --ink-primary: #1e373a;
+      --ink-muted: #4e696c;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .eid-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 74% 64% at 50% 48%,
+        var(--pastel-blue-light) 0%,
+        var(--pastel-blue-mid) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Cheerful, refined portrait content inside the ivory sanctuary */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 392px;
+      height: 606px;
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 28px 22px 24px;
+    }
+
+    .eid-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .arabic-eid {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--gold-deep);
+      direction: rtl;
+    }
+
+    .eid-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 1.06;
+      letter-spacing: 0.025em;
+      color: var(--teal-deep);
+    }
+
+    .eid-sub {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--teal-muted);
+      margin-top: 4px;
+    }
+
+    /* Family Gathering Invitation & Host Name */
+    .invitation-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gathering-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+      max-width: 320px;
+    }
+
+    .host-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: 0.025em;
+      color: var(--teal-muted);
+    }
+
+    /* Soft Gold & Teal Divider */
+    .festive-divider {
+      width: 190px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Date, Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--teal-muted);
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(57, 117, 121, 0.08);
+      box-shadow: inset 0 -1px 0 rgba(196, 158, 75, 0.5);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(57, 117, 121, 0.12);
+      box-shadow: 0 0 0 1px rgba(196, 158, 75, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(78, 105, 108, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="eid-card" aria-label="Eid ul Fitr Invitation">
+    <!-- Crescent Moon, Decorative Lanterns, Stars, Islamic Patterns & Floral Elements -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="soft-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EAD394" />
+          <stop offset="48%" stop-color="#C49E4B" />
+          <stop offset="100%" stop-color="#9C792C" />
+        </linearGradient>
+
+        <!-- Delicate Islamic Geometric Pattern -->
+        <pattern id="eid-geo" width="42" height="42" patternUnits="userSpaceOnUse">
+          <rect x="10.5" y="10.5" width="21" height="21" stroke="#397579" stroke-opacity="0.16" stroke-width="0.65" />
+          <rect
+            x="10.5"
+            y="10.5"
+            width="21"
+            height="21"
+            transform="rotate(45 21 21)"
+            stroke="#C49E4B"
+            stroke-opacity="0.2"
+            stroke-width="0.65"
+          />
+          <circle cx="21" cy="21" r="1.8" fill="#397579" fill-opacity="0.18" />
+        </pattern>
+
+        <!-- Decorative Soft Gold & Teal Lantern -->
+        <g id="eid-lantern">
+          <circle cx="0" cy="4" r="3.2" stroke="url(#soft-gold)" stroke-width="1.2" />
+          <path d="M -8 17 C -8 9 8 9 8 17 Z" fill="#397579" />
+          <rect x="-10" y="17" width="20" height="3.2" rx="1.4" fill="url(#soft-gold)" />
+          <path
+            d="M -8 20.2 L 8 20.2 L 11 40 L 5.5 52 L -5.5 52 L -11 40 Z"
+            fill="#FCFBF6"
+            fill-opacity="0.85"
+            stroke="url(#soft-gold)"
+            stroke-width="1.3"
+          />
+          <line x1="0" y1="20.2" x2="0" y2="52" stroke="#397579" stroke-opacity="0.5" stroke-width="0.85" />
+          <circle cx="0" cy="36" r="3.2" fill="#E6CB88" />
+          <rect x="-7.5" y="52" width="15" height="3.2" rx="1.4" fill="url(#soft-gold)" />
+          <path d="M 0 55.2 L 3 61.5 L 0 65 L -3 61.5 Z" fill="#397579" />
+        </g>
+
+        <!-- 8-Pointed Star -->
+        <g id="eid-star">
+          <path d="M 0 -7 L 1.6 -1.6 L 7 0 L 1.6 1.6 L 0 7 L -1.6 1.6 L -7 0 L -1.6 -1.6 Z" fill="url(#soft-gold)" />
+        </g>
+
+        <!-- Elegant Ivory & Pastel Blue Floral Cluster with Muted Teal Leaves -->
+        <g id="eid-floral">
+          <path d="M 0 0 C 16 -12 34 -14 52 -28" stroke="#397579" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M 16 -10 C 16 -22 28 -26 35 -18 C 30 -10 22 -8 16 -10 Z" fill="#4E8C90" fill-opacity="0.45" />
+          <path d="M 30 -16 C 40 -14 46 -6 38 0 C 31 -3 28 -10 30 -16 Z" fill="#397579" fill-opacity="0.35" />
+          <path d="M -8 16 C -20 16 -25 28 -16 35 C -9 30 -7 22 -8 16 Z" fill="#4E8C90" fill-opacity="0.45" />
+          <!-- Ivory & Pastel Blue Blossom -->
+          <circle cx="0" cy="0" r="16" fill="#FCFBF6" stroke="#C49E4B" stroke-width="0.85" />
+          <circle cx="0" cy="0" r="10.5" fill="#DCECF2" stroke="#397579" stroke-opacity="0.5" stroke-width="0.7" />
+          <circle cx="0" cy="0" r="4" fill="url(#soft-gold)" />
+          <!-- Small secondary bud -->
+          <circle cx="46" cy="-24" r="6.5" fill="#FCFBF6" stroke="#C49E4B" stroke-width="0.7" />
+          <circle cx="46" cy="-24" r="2.2" fill="#397579" />
+        </g>
+      </defs>
+
+      <!-- 1. ISLAMIC GEOMETRIC PATTERN IN PASTEL BLUE BORDER -->
+      <rect x="20" y="20" width="560" height="820" fill="url(#eid-geo)" opacity="0.7" />
+
+      <!-- 2. LUMINOUS IVORY ARCHED SANCTUARY -->
+      <path
+        d="M 66 794
+           L 66 214
+           C 66 130, 158 82, 300 56
+           C 442 82, 534 130, 534 214
+           L 534 794
+           Z"
+        fill="#FCFBF6"
+        fill-opacity="0.94"
+        stroke="url(#soft-gold)"
+        stroke-width="1.6"
+      />
+      <path
+        d="M 76 784
+           L 76 218
+           C 76 140, 164 94, 300 68
+           C 436 94, 524 140, 524 218
+           L 524 784
+           Z"
+        stroke="#397579"
+        stroke-opacity="0.4"
+        stroke-width="0.9"
+      />
+
+      <!-- Outer Borders -->
+      <rect x="20" y="20" width="560" height="820" stroke="url(#soft-gold)" stroke-width="1.4" />
+      <rect x="28" y="28" width="544" height="804" stroke="#397579" stroke-opacity="0.35" stroke-width="0.85" />
+
+      <!-- 3. CRESCENT MOON & STARS -->
+      <g transform="translate(300, 108)">
+        <path
+          d="M 4 -18 C -8 -18 -17 -8 -17 3 C -17 14 -8 23 4 23 C 10 23 16 20 20 15 C 14 17 7 15 3 10 C -2 4 -2 -5 3 -11 C 7 -15 13 -17 18 -16 C 14 -17 9 -18 4 -18 Z"
+          fill="url(#soft-gold)"
+        />
+      </g>
+      <use href="#eid-star" transform="translate(226, 114) scale(0.8)" />
+      <use href="#eid-star" transform="translate(374, 114) scale(0.8)" />
+      <use href="#eid-star" transform="translate(184, 146) scale(0.55)" opacity="0.7" />
+      <use href="#eid-star" transform="translate(416, 146) scale(0.55)" opacity="0.7" />
+
+      <!-- 4. DECORATIVE LANTERNS -->
+      <line x1="104" y1="20" x2="104" y2="108" stroke="url(#soft-gold)" stroke-width="1" />
+      <use href="#eid-lantern" transform="translate(104, 108) scale(0.92)" />
+
+      <line x1="496" y1="20" x2="496" y2="108" stroke="url(#soft-gold)" stroke-width="1" />
+      <use href="#eid-lantern" transform="translate(496, 108) scale(0.92)" />
+
+      <line x1="150" y1="106" x2="150" y2="162" stroke="#397579" stroke-opacity="0.6" stroke-width="0.85" />
+      <use href="#eid-lantern" transform="translate(150, 162) scale(0.68)" />
+
+      <line x1="450" y1="106" x2="450" y2="162" stroke="#397579" stroke-opacity="0.6" stroke-width="0.85" />
+      <use href="#eid-lantern" transform="translate(450, 162) scale(0.68)" />
+
+      <!-- 5. ELEGANT FLORAL ELEMENTS AT LOWER ARCH CORNERS -->
+      <use href="#eid-floral" transform="translate(86, 774) scale(0.92, -0.92)" />
+      <use href="#eid-floral" transform="translate(514, 774) scale(-0.92, -0.92)" />
+    </svg>
+
+    <!-- CHEERFUL YET REFINED TYPOGRAPHY -->
+    <section class="card-content">
+      <div class="eid-header">
+        <p class="arabic-eid" lang="ar">عِيد مُبَارَك</p>
+        <h1
+          class="eid-heading"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Eid Mubarak"
+          aria-label="Eid Mubarak Heading"
+        >Eid Mubarak</h1>
+        <span class="eid-sub">Eid ul Fitr Celebration</span>
+      </div>
+
+      <!-- Family Gathering Invitation & Host Name -->
+      <div class="invitation-block">
+        <p
+          class="gathering-prose"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Family gathering invitation message"
+          aria-label="Family Gathering Invitation"
+        >Join us for a joyful Eid ul Fitr family gathering filled with warmth, blessings, and festive delicacies</p>
+        <div
+          class="host-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Host Name"
+          aria-label="Host Name"
+        >Hosted by The Siddiqui &amp; Khan Families</div>
+      </div>
+
+      <!-- Soft Gold & Teal Divider -->
+      <div class="festive-divider" aria-hidden="true">
+        <svg width="190" height="16" viewBox="0 0 190 16" fill="none">
+          <line x1="10" y1="8" x2="76" y2="8" stroke="#397579" stroke-opacity="0.45" stroke-width="0.9" />
+          <line x1="114" y1="8" x2="180" y2="8" stroke="#397579" stroke-opacity="0.45" stroke-width="0.9" />
+          <rect x="90" y="3" width="10" height="10" stroke="#C49E4B" stroke-width="1" />
+          <rect x="90" y="3" width="10" height="10" transform="rotate(45 95 8)" stroke="#397579" stroke-width="0.85" />
+        </svg>
+      </div>
+
+      <!-- Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Eid Date"
+            aria-label="Eid Date"
+          >Friday, 20th March 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Eid Time"
+            aria-label="Eid Time"
+          >1:00 PM · Eid Luncheon &amp; Celebration</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Venue"
+            aria-label="Venue"
+          >The Azure Garden Pavilion, Gulberg</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 15th March · +92 300 9876543</div>
+    </section>
+  </main>
+</body>
+</html>

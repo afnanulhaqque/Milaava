@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quran Completion Ceremony Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory-light: #fcfaf3;
+      --ivory-mid: #f6f0e3;
+      --ivory-edge: #ece2ce;
+      --emerald-deep: #0b3625;
+      --emerald-mid: #14523a;
+      --emerald-soft: #3d755e;
+      --gold-light: #e6cd8b;
+      --gold-champagne: #c19a44;
+      --gold-deep: #947021;
+      --ink-primary: #142b21;
+      --ink-muted: #425c50;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .quran-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 72% 62% at 50% 48%,
+        var(--ivory-light) 0%,
+        var(--ivory-mid) 65%,
+        var(--ivory-edge) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Respectful portrait content below the open Quran emblem */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 396px;
+      height: 536px;
+      margin-top: 138px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 18px 22px 22px;
+    }
+
+    .ceremony-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ceremony-kicker {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .ceremony-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--emerald-deep);
+    }
+
+    /* Family & Participant Block */
+    .honour-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .family-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: 0.025em;
+      color: var(--ink-primary);
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+      max-width: 320px;
+    }
+
+    .participant-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 42px;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      color: var(--emerald-mid);
+      margin-top: 4px;
+    }
+
+    /* Gold & Emerald Divider */
+    .islamic-divider {
+      width: 190px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Date, Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 17.5px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 16.5px;
+      max-width: 300px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--emerald-mid);
+    }
+
+    /* Arabic Bismillah placed inside the top arch */
+    .bismillah-top {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      color: var(--gold-deep);
+      direction: rtl;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(20, 82, 58, 0.07);
+      box-shadow: inset 0 -1px 0 rgba(193, 154, 68, 0.5);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(20, 82, 58, 0.11);
+      box-shadow: 0 0 0 1px rgba(193, 154, 68, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(66, 92, 80, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="quran-card" aria-label="Quran Completion Ceremony Invitation">
+    <!-- Tasteful Arabic Bismillah Calligraphy -->
+    <p class="bismillah-top" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+    <!-- Open Quran on Decorative Stand, Delicate Floral Borders & Islamic Geometry -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="champagne-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E8CF8E" />
+          <stop offset="48%" stop-color="#C19A44" />
+          <stop offset="100%" stop-color="#947021" />
+        </linearGradient>
+
+        <!-- Islamic 8-Pointed Geometric Lattice -->
+        <pattern id="quran-geo" width="44" height="44" patternUnits="userSpaceOnUse">
+          <rect x="11" y="11" width="22" height="22" stroke="#0B3625" stroke-opacity="0.16" stroke-width="0.65" />
+          <rect
+            x="11"
+            y="11"
+            width="22"
+            height="22"
+            transform="rotate(45 22 22)"
+            stroke="#C19A44"
+            stroke-opacity="0.24"
+            stroke-width="0.65"
+          />
+          <circle cx="22" cy="22" r="2" fill="#0B3625" fill-opacity="0.18" />
+        </pattern>
+
+        <!-- Delicate Floral Border Vine -->
+        <g id="floral-vine">
+          <path d="M 0 0 C 16 -12 34 -14 52 -26" stroke="#14523A" stroke-opacity="0.65" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M 12 -7 C 11 -16 18 -20 23 -14 C 20 -8 15 -6 12 -7 Z" fill="#14523A" fill-opacity="0.45" />
+          <path d="M 28 -15 C 27 -24 34 -28 39 -22 C 36 -16 31 -14 28 -15 Z" fill="#3D755E" fill-opacity="0.45" />
+          <circle cx="54" cy="-27" r="2.6" fill="url(#champagne-gold)" />
+          <circle cx="23" cy="-20" r="1.8" fill="url(#champagne-gold)" />
+        </g>
+
+        <!-- Corner Geometric Medallion -->
+        <g id="quran-corner">
+          <path d="M 24 54 L 24 24 L 54 24" stroke="url(#champagne-gold)" stroke-width="1.6" />
+          <rect x="30" y="30" width="12" height="12" stroke="#0B3625" stroke-opacity="0.55" stroke-width="0.9" />
+          <rect
+            x="30"
+            y="30"
+            width="12"
+            height="12"
+            transform="rotate(45 36 36)"
+            stroke="url(#champagne-gold)"
+            stroke-width="0.9"
+          />
+        </g>
+      </defs>
+
+      <!-- 1. ISLAMIC GEOMETRY OUTER BORDER -->
+      <rect x="24" y="24" width="552" height="812" fill="url(#quran-geo)" opacity="0.65" />
+      <rect x="24" y="24" width="552" height="812" stroke="url(#champagne-gold)" stroke-width="1.5" />
+      <rect x="46" y="46" width="508" height="768" fill="#FCFAF3" fill-opacity="0.95" stroke="#0B3625" stroke-opacity="0.42" stroke-width="1" />
+
+      <use href="#quran-corner" x="0" y="0" />
+      <use href="#quran-corner" x="0" y="0" transform="translate(600, 0) scale(-1, 1)" />
+      <use href="#quran-corner" x="0" y="0" transform="translate(0, 860) scale(1, -1)" />
+      <use href="#quran-corner" x="0" y="0" transform="translate(600, 860) scale(-1, -1)" />
+
+      <!-- 2. ARCHED SANCTUARY -->
+      <path
+        d="M 84 780
+           L 84 218
+           C 84 136, 174 92, 300 62
+           C 426 92, 516 136, 516 218
+           L 516 780
+           Z"
+        fill="#FCFAF3"
+        stroke="url(#champagne-gold)"
+        stroke-width="1.5"
+      />
+      <path
+        d="M 93 772
+           L 93 222
+           C 93 144, 180 102, 300 74
+           C 420 102, 507 144, 507 222
+           L 507 772
+           Z"
+        stroke="#14523A"
+        stroke-opacity="0.4"
+        stroke-width="0.9"
+      />
+
+      <!-- 3. DELICATE FLORAL BORDERS -->
+      <use href="#floral-vine" transform="translate(104, 150) rotate(-14)" />
+      <use href="#floral-vine" transform="translate(496, 150) scale(-1, 1) rotate(-14)" />
+      <use href="#floral-vine" transform="translate(104, 760) scale(0.85, -0.85) rotate(-6)" />
+      <use href="#floral-vine" transform="translate(496, 760) scale(-0.85, -0.85) rotate(-6)" />
+
+      <!-- 4. BEAUTIFULLY ILLUSTRATED OPEN QURAN ON A DECORATIVE REHAL STAND -->
+      <g transform="translate(300, 188)">
+        <!-- Decorative Rehal (Crossed Folding Stand) -->
+        <path
+          d="M -42 36 L 26 -8 L 32 -2 L -32 42 Z"
+          fill="#14523A"
+          stroke="url(#champagne-gold)"
+          stroke-width="1.2"
+        />
+        <path
+          d="M 42 36 L -26 -8 L -32 -2 L 32 42 Z"
+          fill="#0B3625"
+          stroke="url(#champagne-gold)"
+          stroke-width="1.2"
+        />
+        <!-- Stand Ornamental Footing -->
+        <circle cx="-34" cy="38" r="2.2" fill="url(#champagne-gold)" />
+        <circle cx="34" cy="38" r="2.2" fill="url(#champagne-gold)" />
+
+        <!-- Open Quran Cover (Emerald & Gold) -->
+        <path
+          d="M -54 -22 Q -28 -30 0 -18 Q 28 -30 54 -22 L 48 16 Q 24 8 0 18 Q -24 8 -48 16 Z"
+          fill="#0B3625"
+          stroke="url(#champagne-gold)"
+          stroke-width="1.4"
+        />
+
+        <!-- Left & Right Ivory Pages -->
+        <path
+          d="M -48 -20 Q -24 -27 0 -16 L 0 15 Q -24 6 -44 13 Z"
+          fill="#FCFAF3"
+          stroke="url(#champagne-gold)"
+          stroke-width="0.9"
+        />
+        <path
+          d="M 48 -20 Q 24 -27 0 -16 L 0 15 Q 24 6 44 13 Z"
+          fill="#F6F0E3"
+          stroke="url(#champagne-gold)"
+          stroke-width="0.9"
+        />
+
+        <!-- Illuminated Gold & Emerald Page Inner Borders & Script Lines -->
+        <g stroke="#C19A44" stroke-width="0.7" stroke-opacity="0.75">
+          <!-- Left page lines -->
+          <line x1="-38" y1="-12" x2="-8" y2="-10" />
+          <line x1="-37" y1="-6" x2="-8" y2="-4" />
+          <line x1="-36" y1="0" x2="-8" y2="2" />
+          <line x1="-35" y1="6" x2="-8" y2="8" />
+          <!-- Right page lines -->
+          <line x1="8" y1="-10" x2="38" y2="-12" />
+          <line x1="8" y1="-4" x2="37" y2="-6" />
+          <line x1="8" y1="2" x2="36" y2="0" />
+          <line x1="8" y1="8" x2="35" y2="6" />
+        </g>
+
+        <!-- Center Spine Accent -->
+        <circle cx="0" cy="-16" r="2" fill="url(#champagne-gold)" />
+      </g>
+    </svg>
+
+    <!-- RESPECTFUL, LEGIBLE TYPOGRAPHY -->
+    <section class="card-content">
+      <div class="ceremony-header">
+        <span class="ceremony-kicker">Khatam-ul-Quran</span>
+        <h1
+          class="ceremony-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Ceremony Title"
+          aria-label="Ceremony Title"
+        >Ameen Ceremony</h1>
+      </div>
+
+      <!-- Family Name & Participant's Name -->
+      <div class="honour-block">
+        <div
+          class="family-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Family Name"
+          aria-label="Family Name"
+        >Mr. Tariq &amp; Mrs. Fatima Siddiqui</div>
+        <p class="invite-prose">
+          cordially invite you and your family to share in the blessed completion of the Holy Quran by their beloved
+        </p>
+        <div
+          class="participant-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Participant's Name"
+          aria-label="Participant's Name"
+        >Hafsa Siddiqui</div>
+      </div>
+
+      <!-- Islamic Geometric & Gold Divider -->
+      <div class="islamic-divider" aria-hidden="true">
+        <svg width="190" height="16" viewBox="0 0 190 16" fill="none">
+          <line x1="10" y1="8" x2="76" y2="8" stroke="#14523A" stroke-opacity="0.45" stroke-width="0.9" />
+          <line x1="114" y1="8" x2="180" y2="8" stroke="#14523A" stroke-opacity="0.45" stroke-width="0.9" />
+          <rect x="90" y="3" width="10" height="10" stroke="#C19A44" stroke-width="1" />
+          <rect x="90" y="3" width="10" height="10" transform="rotate(45 95 8)" stroke="#14523A" stroke-width="0.85" />
+        </svg>
+      </div>
+
+      <!-- Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Ceremony Date"
+            aria-label="Ceremony Date"
+          >Sunday, 14th June 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Ceremony Time"
+            aria-label="Ceremony Time"
+          >11:00 AM · Recitation, Dua &amp; Luncheon</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Venue"
+            aria-label="Venue"
+          >The Emerald Hall, Islamabad</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 7th June · +92 300 4567890</div>
+    </section>
+  </main>
+</body>
+</html>

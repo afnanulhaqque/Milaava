@@ -41,6 +41,23 @@ export const Route = createFileRoute("/account")({
 });
 
 export function AccountPage({ initialSection = "Overview" }: { initialSection?: string }) {
+  const { account, loading } = useAccount();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (loading) return;
+    if (!account) {
+      void navigate({ to: "/login", replace: true });
+    } else if (account.role === "admin") {
+      void navigate({ to: "/admin", replace: true });
+    }
+  }, [account, loading, navigate]);
+
+  if (loading || !account || account.role === "admin") return null;
+  return <_LegacyAccountPage initialSection={initialSection} />;
+}
+
+function _LegacyAccountPage({ initialSection = "Overview" }: { initialSection?: string }) {
   const [profileSaved, setProfileSaved] = useState(false);
   const [profileError, setProfileError] = useState("");
   const [logoutError, setLogoutError] = useState("");

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parents' Wedding Anniversary Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Raleway:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, #fffdf9 0%, #faf3e8 58%, #f2e6d6 100%);
+      color: #3e332f;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 130px 76px 136px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(198, 159, 84, 0.1);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(198, 159, 84, 0.16);
+      box-shadow: 0 0 0 1px rgba(198, 159, 84, 0.48);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .host-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: #6b5650;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      padding: 2px 10px;
+    }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 3.8px;
+      text-transform: uppercase;
+      color: #63795d;
+      margin-bottom: 10px;
+      padding: 2px 8px;
+    }
+
+    .anniversary-badge {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .anniversary-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 54px;
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #b88c3e 0%, #dfc07c 48%, #9b732d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 2px 10px;
+    }
+
+    .occasion-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #4f3e3a;
+      margin-bottom: 8px;
+      padding: 2px 10px;
+    }
+
+    .honoring-text {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 3.6px;
+      text-transform: uppercase;
+      color: #b36a71;
+      margin-bottom: 4px;
+    }
+
+    .parents-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 58px;
+      line-height: 1.12;
+      font-weight: 400;
+      color: #9e565e;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+      padding: 2px 14px;
+      max-width: 460px;
+    }
+
+    .divider-gap {
+      height: 26px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .details-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #63795d;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #3e332f;
+      letter-spacing: 0.4px;
+      line-height: 1.3;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #6c5953;
+      padding: 1px 8px;
+    }
+
+    .host-footer {
+      margin-top: 16px;
+      padding: 9px 22px;
+      border-top: 1px solid rgba(198, 159, 84, 0.42);
+      border-bottom: 1px solid rgba(198, 159, 84, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .host-footer-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: #a98139;
+    }
+
+    .host-footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      color: #4f3e3a;
+      letter-spacing: 0.3px;
+      padding: 1px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e9cf96" />
+          <stop offset="35%" stop-color="#c69f54" />
+          <stop offset="70%" stop-color="#9e7a35" />
+          <stop offset="100%" stop-color="#e5c88a" />
+        </linearGradient>
+
+        <radialGradient id="dustyRoseOuter" cx="42%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#ecc7ca" />
+          <stop offset="55%" stop-color="#cf9298" />
+          <stop offset="100%" stop-color="#a8646b" />
+        </radialGradient>
+
+        <radialGradient id="dustyRoseInner" cx="40%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#f6dfe0" />
+          <stop offset="55%" stop-color="#dba4a9" />
+          <stop offset="100%" stop-color="#b57178" />
+        </radialGradient>
+
+        <radialGradient id="ivoryRose" cx="42%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#fffdf8" />
+          <stop offset="60%" stop-color="#f3e4d8" />
+          <stop offset="100%" stop-color="#d7b6b0" />
+        </radialGradient>
+
+        <linearGradient id="sageLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a6b89e" />
+          <stop offset="60%" stop-color="#7c9175" />
+          <stop offset="100%" stop-color="#586d52" />
+        </linearGradient>
+
+        <linearGradient id="sageSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c4d1bd" />
+          <stop offset="100%" stop-color="#879c80" />
+        </linearGradient>
+
+        <pattern id="linenWeave" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M0 16 H32 M16 0 V32" stroke="#c69f54" stroke-opacity="0.045" stroke-width="0.6" />
+        </pattern>
+
+        <g id="vintageRose">
+          <path d="M0,-28 C16,-30 28,-16 26,0 C30,16 16,30 0,26 C-16,30 -30,16 -26,0 C-28,-16 -16,-30 0,-28 Z" fill="url(#dustyRoseOuter)" stroke="#9e5a62" stroke-width="0.5" stroke-opacity="0.5" />
+          <path d="M-21,-9 C-24,-22 -7,-29 5,-22 C19,-26 28,-10 21,4 C26,18 11,28 -3,21 C-19,24 -28,10 -21,-9 Z" fill="url(#dustyRoseInner)" opacity="0.92" />
+          <path d="M0,-18 C11,-19 19,-9 17,1 C18,11 9,19 -2,17 C-12,19 -20,9 -16,-2 C-17,-11 -9,-19 0,-18 Z" fill="#cb8b91" stroke="#9e5a62" stroke-width="0.45" stroke-opacity="0.45" />
+          <path d="M-11,-8 C-13,-16 -2,-19 6,-13 C15,-14 17,-2 10,5 C13,13 2,16 -5,10 C-14,12 -16,1 -11,-8 Z" fill="#e5b8bc" opacity="0.9" />
+          <path d="M0,-9 C6,-10 10,-4 8,2 C8,8 2,11 -3,8 C-9,8 -10,1 -7,-4 C-5,-8 -2,-9 0,-9 Z" fill="#b46d74" />
+          <path d="M-3,-3 C0,-6 6,-4 5,1 C4,5 -2,6 -4,2 C-6,0 -5,-2 -3,-3 Z" fill="#f3d5d7" opacity="0.95" />
+          <path d="M-12,-20 C-4,-24 5,-23 12,-18" stroke="#dfc07c" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round" fill="none" />
+        </g>
+
+        <g id="ivoryBlossom">
+          <path d="M0,-20 C12,-21 21,-11 19,0 C22,12 11,22 0,19 C-11,22 -22,12 -19,0 C-21,-11 -12,-21 0,-20 Z" fill="url(#ivoryRose)" stroke="#c69f54" stroke-width="0.45" stroke-opacity="0.4" />
+          <path d="M0,-12 C7,-12 12,-6 11,1 C12,8 6,13 -1,11 C-8,13 -13,7 -11,-1 C-12,-7 -6,-12 0,-12 Z" fill="#f8ede6" />
+          <circle cx="0" cy="0" r="3.5" fill="#dfc07c" opacity="0.85" />
+          <circle cx="-4" cy="-2" r="1.2" fill="#b88c3e" opacity="0.7" />
+          <circle cx="4" cy="2" r="1.2" fill="#b88c3e" opacity="0.7" />
+        </g>
+
+        <g id="roseBud">
+          <path d="M0,15 C-8,10 -12,-3 -5,-13 C-2,-17 2,-17 5,-13 C12,-3 8,10 0,15 Z" fill="url(#dustyRoseOuter)" />
+          <path d="M0,13 C-5,7 -6,-4 -1,-12 C3,-6 5,5 0,13 Z" fill="#e6b6ba" />
+          <path d="M-6,10 C-3,15 3,15 6,10 C2,13 -2,13 -6,10 Z" fill="url(#sageLeaf)" />
+        </g>
+      </defs>
+
+      <!-- Subtle vintage linen weave -->
+      <rect x="0" y="0" width="600" height="860" fill="url(#linenWeave)" />
+
+      <!-- Ornamental vintage double frame -->
+      <rect x="22" y="22" width="556" height="816" rx="8" stroke="url(#goldBorder)" stroke-width="1.6" stroke-opacity="0.85" />
+      <rect x="31" y="31" width="538" height="798" rx="4" stroke="#7c9175" stroke-width="0.9" stroke-opacity="0.55" />
+      <path d="M40,68 L40,40 L68,40 M532,40 L560,40 L560,68 M40,792 L40,820 L68,820 M532,820 L560,820 L560,792" stroke="url(#goldBorder)" stroke-width="1.8" />
+
+      <!-- Delicate vintage scalloped inner arch accents -->
+      <path d="M90,42 C170,32 230,32 300,50 C370,32 430,32 510,42" stroke="url(#goldBorder)" stroke-width="0.8" stroke-opacity="0.6" />
+      <path d="M90,818 C170,828 230,828 300,810 C370,828 430,828 510,818" stroke="url(#goldBorder)" stroke-width="0.8" stroke-opacity="0.6" />
+
+      <!-- Top-Center Botanical & Gold Crest -->
+      <g transform="translate(300, 74)">
+        <path d="M-95,6 C-62,6 -42,-12 -18,-3" stroke="url(#goldBorder)" stroke-width="1" opacity="0.85" />
+        <path d="M95,6 C62,6 42,-12 18,-3" stroke="url(#goldBorder)" stroke-width="1" opacity="0.85" />
+        <path d="M-32,-2 C-40,-10 -50,-9 -54,-2 C-48,4 -39,4 -32,-2 Z" fill="url(#sageSoft)" opacity="0.85" />
+        <path d="M32,-2 C40,-10 50,-9 54,-2 C48,4 39,4 32,-2 Z" fill="url(#sageSoft)" opacity="0.85" />
+        <circle cx="0" cy="-2" r="11" fill="#fcf8f2" stroke="url(#goldBorder)" stroke-width="1.2" />
+        <path d="M0,-8 L2.5,-2.5 L8,0 L2.5,2.5 L0,8 L-2.5,2.5 L-8,0 L-2.5,-2.5 Z" fill="url(#goldBorder)" opacity="0.85" />
+        <circle cx="-102" cy="6" r="1.8" fill="#c69f54" />
+        <circle cx="102" cy="6" r="1.8" fill="#c69f54" />
+      </g>
+
+      <!-- Mid-Content Ornamental Floral Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 405)">
+        <line x1="-150" y1="0" x2="-24" y2="0" stroke="url(#goldBorder)" stroke-width="0.9" opacity="0.75" />
+        <line x1="24" y1="0" x2="150" y2="0" stroke="url(#goldBorder)" stroke-width="0.9" opacity="0.75" />
+        <path d="M-20,0 C-14,-6 -7,-6 -4,0 C-7,6 -14,6 -20,0 Z" fill="url(#sageSoft)" />
+        <path d="M20,0 C14,-6 7,-6 4,0 C7,6 14,6 20,0 Z" fill="url(#sageSoft)" />
+        <circle cx="0" cy="0" r="4" fill="#cf9298" stroke="url(#goldBorder)" stroke-width="1" />
+        <circle cx="-154" cy="0" r="1.6" fill="#c69f54" />
+        <circle cx="154" cy="0" r="1.6" fill="#c69f54" />
+      </g>
+
+      <!-- Top-Left Vintage Floral Arrangement -->
+      <g transform="translate(68, 72)">
+        <path d="M-26,38 C-10,16 12,4 44,-12" stroke="#6d8267" stroke-width="1.6" />
+        <path d="M-12,18 C-28,6 -26,-16 -10,-22 C-2,-8 -2,8 -12,18 Z" fill="url(#sageLeaf)" />
+        <path d="M20,-8 C28,-26 48,-28 56,-14 C42,-4 30,-2 20,-8 Z" fill="url(#sageSoft)" />
+        <path d="M-20,34 C-36,32 -42,48 -30,56 C-18,50 -16,40 -20,34 Z" fill="url(#sageLeaf)" />
+        <!-- Gold accent sprig -->
+        <path d="M36,6 C50,4 62,-6 72,-16" stroke="url(#goldBorder)" stroke-width="0.9" />
+        <circle cx="74" cy="-18" r="2.2" fill="#dfc07c" />
+        <circle cx="60" cy="-6" r="1.8" fill="#dfc07c" />
+        <!-- Blossoms -->
+        <use href="#roseBud" transform="translate(52, -16) rotate(48) scale(0.75)" />
+        <use href="#roseBud" transform="translate(-16, 52) rotate(-135) scale(0.75)" />
+        <use href="#ivoryBlossom" transform="translate(30, 14) scale(0.72)" />
+        <use href="#vintageRose" transform="translate(0, 2) scale(0.92)" />
+      </g>
+
+      <!-- Top-Right Vintage Floral Arrangement -->
+      <g transform="translate(532, 72) scale(-1, 1)">
+        <path d="M-26,38 C-10,16 12,4 44,-12" stroke="#6d8267" stroke-width="1.6" />
+        <path d="M-12,18 C-28,6 -26,-16 -10,-22 C-2,-8 -2,8 -12,18 Z" fill="url(#sageLeaf)" />
+        <path d="M20,-8 C28,-26 48,-28 56,-14 C42,-4 30,-2 20,-8 Z" fill="url(#sageSoft)" />
+        <path d="M-20,34 C-36,32 -42,48 -30,56 C-18,50 -16,40 -20,34 Z" fill="url(#sageLeaf)" />
+        <path d="M36,6 C50,4 62,-6 72,-16" stroke="url(#goldBorder)" stroke-width="0.9" />
+        <circle cx="74" cy="-18" r="2.2" fill="#dfc07c" />
+        <circle cx="60" cy="-6" r="1.8" fill="#dfc07c" />
+        <use href="#roseBud" transform="translate(52, -16) rotate(48) scale(0.75)" />
+        <use href="#roseBud" transform="translate(-16, 52) rotate(-135) scale(0.75)" />
+        <use href="#ivoryBlossom" transform="translate(30, 14) scale(0.72)" />
+        <use href="#vintageRose" transform="translate(0, 2) scale(0.92)" />
+      </g>
+
+      <!-- Bottom-Left Lush Vintage Floral Swag -->
+      <g transform="translate(76, 774)">
+        <path d="M-36,-18 C-48,-36 -30,-54 -14,-44 C-10,-28 -20,-18 -36,-18 Z" fill="url(#sageLeaf)" />
+        <path d="M24,-16 C40,-30 56,-18 46,-2 C32,4 24,-6 24,-16 Z" fill="url(#sageSoft)" />
+        <path d="M44,18 C62,12 72,28 58,40 C44,38 38,26 44,18 Z" fill="url(#sageLeaf)" />
+        <path d="M62,24 C84,22 104,28 122,32" stroke="url(#goldBorder)" stroke-width="1" />
+        <circle cx="126" cy="33" r="2.2" fill="#dfc07c" />
+        <circle cx="106" cy="28" r="1.8" fill="#dfc07c" />
+        <use href="#roseBud" transform="translate(-20, -44) rotate(-22) scale(0.82)" />
+        <use href="#roseBud" transform="translate(64, 24) rotate(72) scale(0.78)" />
+        <use href="#ivoryBlossom" transform="translate(34, 14) scale(0.85)" />
+        <use href="#vintageRose" transform="translate(-2, 2) scale(1.05)" />
+      </g>
+
+      <!-- Bottom-Right Lush Vintage Floral Swag -->
+      <g transform="translate(524, 774) scale(-1, 1)">
+        <path d="M-36,-18 C-48,-36 -30,-54 -14,-44 C-10,-28 -20,-18 -36,-18 Z" fill="url(#sageLeaf)" />
+        <path d="M24,-16 C40,-30 56,-18 46,-2 C32,4 24,-6 24,-16 Z" fill="url(#sageSoft)" />
+        <path d="M44,18 C62,12 72,28 58,40 C44,38 38,26 44,18 Z" fill="url(#sageLeaf)" />
+        <path d="M62,24 C84,22 104,28 122,32" stroke="url(#goldBorder)" stroke-width="1" />
+        <circle cx="126" cy="33" r="2.2" fill="#dfc07c" />
+        <circle cx="106" cy="28" r="1.8" fill="#dfc07c" />
+        <use href="#roseBud" transform="translate(-20, -44) rotate(-22) scale(0.82)" />
+        <use href="#roseBud" transform="translate(64, 24) rotate(72) scale(0.78)" />
+        <use href="#ivoryBlossom" transform="translate(34, 14) scale(0.85)" />
+        <use href="#vintageRose" transform="translate(-2, 2) scale(1.05)" />
+      </g>
+
+      <!-- Bottom-Center Gold & Sage Botanical Wreath Accent -->
+      <g transform="translate(300, 790)">
+        <path d="M-75,0 C-50,10 -25,10 0,0 C25,10 50,10 75,0" stroke="url(#goldBorder)" stroke-width="1" opacity="0.7" />
+        <use href="#ivoryBlossom" transform="translate(0, 0) scale(0.68)" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="host-lead" contenteditable="true" spellcheck="false" data-placeholder="Host Family Lead-in">
+        With love from their children · The Bennett Family
+      </div>
+
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Invitation Line">
+        Invite You to Celebrate the
+      </div>
+
+      <div class="anniversary-badge">
+        <div class="anniversary-number" contenteditable="true" spellcheck="false" data-placeholder="35th">
+          35th
+        </div>
+      </div>
+
+      <div class="occasion-title" contenteditable="true" spellcheck="false" data-placeholder="Wedding Anniversary">
+        Wedding Anniversary
+      </div>
+
+      <div class="honoring-text">Honoring Our Beloved Parents</div>
+
+      <div class="parents-names" contenteditable="true" spellcheck="false" data-placeholder="Parents' Names">
+        Catherine &amp; Arthur
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="details-block">
+        <div class="detail-row">
+          <span class="detail-label">Celebration Date &amp; Time</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date & Time">
+            Sunday, June 20, 2027 · 4:00 PM
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Venue</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Venue Name">
+            Rosewood Conservatory Garden
+          </div>
+          <div class="detail-sub" contenteditable="true" spellcheck="false" data-placeholder="Address">
+            215 Meadow Lane · Savannah, Georgia
+          </div>
+        </div>
+      </div>
+
+      <div class="host-footer">
+        <span class="host-footer-label">Hosted With Joy By</span>
+        <div class="host-footer-text" contenteditable="true" spellcheck="false" data-placeholder="Host Family & RSVP">
+          Emily, Daniel &amp; Sophia · Kindly RSVP by June 1st
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

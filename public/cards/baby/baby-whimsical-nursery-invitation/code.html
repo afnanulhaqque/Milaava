@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=600, initial-scale=1.0" />
+<title>Whimsical Nursery Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(175deg, #FBF8F1 0%, #F7F1E5 55%, #F4ECE0 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 58px 56px 52px;
+    color: #3D4744;
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  /* Subtle watercolor paper grain */
+  .paper-texture {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 18%, rgba(181, 203, 224, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 86% 16%, rgba(232, 197, 200, 0.20) 0%, transparent 40%),
+      radial-gradient(circle at 12% 84%, rgba(143, 168, 149, 0.18) 0%, transparent 44%),
+      radial-gradient(circle at 88% 82%, rgba(181, 203, 224, 0.18) 0%, transparent 42%);
+    z-index: 0;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Editable field styling */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 6px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    position: relative;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(140, 168, 190, 0.10);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 0 0 1.5px rgba(143, 168, 149, 0.65);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(61, 71, 68, 0.40);
+    font-style: italic;
+  }
+
+  /* Content layout */
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .top-spacer {
+    height: 118px;
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #6B8575;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+
+  .event-title {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.12;
+    color: #384642;
+    letter-spacing: -0.01em;
+    padding: 2px 12px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 500;
+    color: #6D7A7E;
+    padding: 2px 10px;
+    margin-bottom: 12px;
+  }
+
+  .baby-name-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 28px;
+    margin-bottom: 10px;
+  }
+
+  .baby-name {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 34px;
+    font-weight: 500;
+    color: #557288;
+    line-height: 1.15;
+    padding: 2px 10px;
+  }
+
+  .host-names {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #5E6B66;
+    letter-spacing: 0.03em;
+    padding: 3px 12px;
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 240px;
+    margin-bottom: 20px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(143, 168, 149, 0.55), transparent);
+  }
+
+  /* Details card */
+  .details-box {
+    width: 396px;
+    background: rgba(255, 253, 249, 0.72);
+    border: 1px solid rgba(143, 168, 149, 0.34);
+    border-radius: 22px;
+    padding: 18px 26px 18px;
+    box-shadow: 0 8px 24px rgba(85, 114, 136, 0.06);
+    backdrop-filter: blur(2px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .date-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .detail-date {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #3D4744;
+    padding: 2px 8px;
+  }
+
+  .dot-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #D9A7AC;
+    flex-shrink: 0;
+  }
+
+  .detail-time {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #557288;
+    padding: 2px 8px;
+  }
+
+  .detail-venue {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #4E5B57;
+    padding: 2px 10px;
+  }
+
+  .rsvp-block {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #6B8575;
+    padding: 3px 12px;
+    background: rgba(232, 197, 200, 0.22);
+    border-radius: 999px;
+    border: 1px solid rgba(217, 167, 172, 0.35);
+  }
+
+  .bottom-spacer {
+    flex: 1;
+    min-height: 140px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="paper-texture"></div>
+
+    <!-- Storybook Watercolor & Woodland Illustration Layer -->
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="wc-soft" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="12" />
+        </filter>
+        <filter id="wc-leaf" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="2.5" />
+        </filter>
+        <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F6E6C9" />
+          <stop offset="100%" stop-color="#E7C896" />
+        </linearGradient>
+        <linearGradient id="archFrame" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8FA895" stop-opacity="0.48" />
+          <stop offset="50%" stop-color="#8CA8BE" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#D9A7AC" stop-opacity="0.45" />
+        </linearGradient>
+      </defs>
+
+      <!-- Soft watercolor washes behind border -->
+      <ellipse cx="105" cy="115" rx="95" ry="70" fill="#B5CBE0" opacity="0.24" filter="url(#wc-soft)" />
+      <ellipse cx="495" cy="120" rx="90" ry="68" fill="#E8C5C8" opacity="0.26" filter="url(#wc-soft)" />
+      <ellipse cx="120" cy="755" rx="115" ry="85" fill="#8FA895" opacity="0.24" filter="url(#wc-soft)" />
+      <ellipse cx="485" cy="745" rx="115" ry="85" fill="#B5CBE0" opacity="0.24" filter="url(#wc-soft)" />
+      <ellipse cx="300" cy="790" rx="165" ry="55" fill="#E8C5C8" opacity="0.20" filter="url(#wc-soft)" />
+
+      <!-- Storybook arched double frame -->
+      <path d="M 32 828 L 32 165 C 32 76 115 30 300 30 C 485 30 568 76 568 165 L 568 828 Z" stroke="url(#archFrame)" stroke-width="1.5" fill="none" />
+      <path d="M 41 819 L 41 170 C 41 87 121 40 300 40 C 479 40 559 87 559 170 L 559 819 Z" stroke="#8FA895" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="4 5" fill="none" />
+
+      <!-- TOP SKY: Crescent Moon, Fluffy Clouds, Hanging Stars -->
+      <!-- Left Cloud -->
+      <g transform="translate(88, 72)">
+        <path d="M 16 36 C 5 36 0 28 3 20 C 5 13 13 10 20 12 C 25 3 38 1 48 6 C 56 2 69 5 73 14 C 82 14 88 22 86 29 C 84 35 77 36 70 36 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#B5CBE0" stroke-width="1.2" />
+        <path d="M 22 31 C 34 31 58 31 68 31" stroke="#DCE7F1" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Right Cloud -->
+      <g transform="translate(422, 82)">
+        <path d="M 14 32 C 4 32 0 25 3 18 C 5 12 12 9 18 11 C 23 3 34 2 43 6 C 50 2 61 5 64 13 C 72 13 77 20 75 26 C 73 31 67 32 61 32 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#E8C5C8" stroke-width="1.2" />
+      </g>
+
+      <!-- Center Sleeping Crescent Moon -->
+      <g transform="translate(274, 54)">
+        <path d="M 38 6 C 21 9 10 24 12 41 C 14 58 29 70 46 69 C 33 63 26 50 28 35 C 30 22 38 12 49 8 C 45 6 41 6 38 6 Z" fill="url(#moonGrad)" stroke="#D4B07A" stroke-width="1.2" />
+        <!-- Tiny sleeping eye & rosy cheek -->
+        <path d="M 21 38 Q 24 41 27 38" stroke="#9B7E56" stroke-width="1.2" stroke-linecap="round" fill="none" />
+        <circle cx="24" cy="43" r="2.2" fill="#E8C5C8" opacity="0.7" />
+      </g>
+
+      <!-- Twinkling Stars -->
+      <g fill="#E7C896">
+        <path d="M 192 78 L 195 85 L 202 88 L 195 91 L 192 98 L 189 91 L 182 88 L 189 85 Z" opacity="0.9" />
+        <path d="M 405 70 L 407 75 L 412 77 L 407 79 L 405 84 L 403 79 L 398 77 L 403 75 Z" opacity="0.85" />
+        <path d="M 244 114 L 246 118 L 250 120 L 246 122 L 244 126 L 242 122 L 238 120 L 242 118 Z" opacity="0.75" />
+        <path d="M 358 108 L 360 112 L 364 114 L 360 116 L 358 120 L 356 116 L 352 114 L 356 112 Z" opacity="0.8" />
+        <circle cx="152" cy="116" r="2.2" fill="#8CA8BE" opacity="0.65" />
+        <circle cx="445" cy="132" r="2" fill="#D9A7AC" opacity="0.75" />
+        <circle cx="215" cy="64" r="1.8" fill="#8FA895" opacity="0.65" />
+        <circle cx="384" cy="128" r="1.8" fill="#E7C896" opacity="0.85" />
+      </g>
+
+      <!-- Delicate Hanging Strings for Stars -->
+      <line x1="192" y1="42" x2="192" y2="78" stroke="#D4B07A" stroke-opacity="0.45" stroke-width="1" />
+      <line x1="405" y1="42" x2="405" y2="70" stroke="#D4B07A" stroke-opacity="0.45" stroke-width="1" />
+
+      <!-- TOP SIDE FOLIAGE ACCENTS -->
+      <!-- Left watercolor branch -->
+      <g transform="translate(46, 150)">
+        <path d="M 0 90 Q 12 45 36 8" stroke="#7E9785" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <ellipse cx="14" cy="64" rx="11" ry="5.5" transform="rotate(-35 14 64)" fill="#9EB6A4" opacity="0.72" />
+        <ellipse cx="26" cy="44" rx="10" ry="5" transform="rotate(28 26 44)" fill="#B5CBE0" opacity="0.65" />
+        <ellipse cx="18" cy="26" rx="11" ry="5" transform="rotate(-40 18 26)" fill="#8FA895" opacity="0.68" />
+        <ellipse cx="36" cy="12" rx="9" ry="4.5" transform="rotate(-12 36 12)" fill="#A8BFA9" opacity="0.75" />
+        <circle cx="31" cy="28" r="3" fill="#E8C5C8" opacity="0.85" />
+      </g>
+
+      <!-- Right watercolor branch -->
+      <g transform="translate(554, 150) scale(-1, 1)">
+        <path d="M 0 90 Q 12 45 36 8" stroke="#7E9785" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <ellipse cx="14" cy="64" rx="11" ry="5.5" transform="rotate(-35 14 64)" fill="#9EB6A4" opacity="0.72" />
+        <ellipse cx="26" cy="44" rx="10" ry="5" transform="rotate(28 26 44)" fill="#E8C5C8" opacity="0.68" />
+        <ellipse cx="18" cy="26" rx="11" ry="5" transform="rotate(-40 18 26)" fill="#8FA895" opacity="0.68" />
+        <ellipse cx="36" cy="12" rx="9" ry="4.5" transform="rotate(-12 36 12)" fill="#B5CBE0" opacity="0.70" />
+        <circle cx="31" cy="28" r="3" fill="#E7C896" opacity="0.85" />
+      </g>
+
+      <!-- BOTTOM WOODLAND SCENE: Watercolor Foliage, Bear, Rabbit, Meadow -->
+      <!-- Soft meadow hill -->
+      <path d="M 41 756 Q 170 722 300 742 Q 430 762 559 730 L 559 819 L 41 819 Z" fill="#DDE6DC" opacity="0.68" />
+      <path d="M 41 780 Q 195 750 340 772 Q 465 790 559 764 L 559 819 L 41 819 Z" fill="#C9D7CA" opacity="0.55" />
+
+      <!-- Left Botanical Foliage Cluster -->
+      <g transform="translate(52, 650)">
+        <path d="M 20 130 Q 12 75 44 20" stroke="#789280" stroke-width="1.8" fill="none" stroke-linecap="round" />
+        <path d="M 25 125 Q 52 88 76 54" stroke="#789280" stroke-width="1.4" fill="none" stroke-linecap="round" />
+        <!-- Watercolor leaves -->
+        <ellipse cx="18" cy="94" rx="14" ry="7" transform="rotate(-42 18 94)" fill="#8FA895" opacity="0.78" />
+        <ellipse cx="34" cy="74" rx="13" ry="6.5" transform="rotate(24 34 74)" fill="#A8BFA9" opacity="0.82" />
+        <ellipse cx="26" cy="48" rx="12" ry="6" transform="rotate(-38 26 48)" fill="#8FA895" opacity="0.74" />
+        <ellipse cx="44" cy="24" rx="10" ry="5.5" transform="rotate(-10 44 24)" fill="#B5CBE0" opacity="0.72" />
+        <ellipse cx="58" cy="78" rx="12" ry="6" transform="rotate(35 58 78)" fill="#9EB6A4" opacity="0.76" />
+        <ellipse cx="74" cy="54" rx="10" ry="5" transform="rotate(14 74 54)" fill="#A8BFA9" opacity="0.78" />
+        <!-- Blush berries / blossoms -->
+        <circle cx="48" cy="52" r="4.5" fill="#E8C5C8" />
+        <circle cx="48" cy="52" r="1.6" fill="#FAF6EE" />
+        <circle cx="14" cy="64" r="3.5" fill="#E8C5C8" opacity="0.85" />
+        <circle cx="64" cy="96" r="3" fill="#B5CBE0" opacity="0.85" />
+      </g>
+
+      <!-- Right Botanical Foliage Cluster -->
+      <g transform="translate(548, 650) scale(-1, 1)">
+        <path d="M 20 130 Q 12 75 44 20" stroke="#789280" stroke-width="1.8" fill="none" stroke-linecap="round" />
+        <path d="M 25 125 Q 52 88 76 54" stroke="#789280" stroke-width="1.4" fill="none" stroke-linecap="round" />
+        <ellipse cx="18" cy="94" rx="14" ry="7" transform="rotate(-42 18 94)" fill="#8FA895" opacity="0.78" />
+        <ellipse cx="34" cy="74" rx="13" ry="6.5" transform="rotate(24 34 74)" fill="#B5CBE0" opacity="0.76" />
+        <ellipse cx="26" cy="48" rx="12" ry="6" transform="rotate(-38 26 48)" fill="#8FA895" opacity="0.74" />
+        <ellipse cx="44" cy="24" rx="10" ry="5.5" transform="rotate(-10 44 24)" fill="#A8BFA9" opacity="0.75" />
+        <ellipse cx="58" cy="78" rx="12" ry="6" transform="rotate(35 58 78)" fill="#9EB6A4" opacity="0.76" />
+        <ellipse cx="74" cy="54" rx="10" ry="5" transform="rotate(14 74 54)" fill="#E8C5C8" opacity="0.78" />
+        <circle cx="48" cy="52" r="4.5" fill="#E8C5C8" />
+        <circle cx="48" cy="52" r="1.6" fill="#FAF6EE" />
+        <circle cx="14" cy="64" r="3.5" fill="#E7C896" opacity="0.85" />
+      </g>
+
+      <!-- ADORABLE WOODLAND BEAR (Left-Center) -->
+      <g transform="translate(178, 668)">
+        <!-- Soft shadow -->
+        <ellipse cx="52" cy="112" rx="44" ry="9" fill="#8FA895" opacity="0.22" />
+        <!-- Ears -->
+        <circle cx="28" cy="22" r="12" fill="#C9A88D" />
+        <circle cx="28" cy="22" r="6.5" fill="#E8C5C8" opacity="0.85" />
+        <circle cx="76" cy="22" r="12" fill="#C9A88D" />
+        <circle cx="76" cy="22" r="6.5" fill="#E8C5C8" opacity="0.85" />
+        <!-- Body -->
+        <ellipse cx="52" cy="82" rx="33" ry="30" fill="#D2B49B" />
+        <ellipse cx="52" cy="86" rx="20" ry="20" fill="#F3E7D8" />
+        <!-- Dusty blue knitted scarf -->
+        <path d="M 27 58 Q 52 68 77 58 Q 79 65 73 68 Q 52 76 31 68 Q 25 65 27 58 Z" fill="#8CA8BE" />
+        <path d="M 60 66 L 68 85 L 58 88 L 53 68 Z" fill="#7C99B0" />
+        <!-- Head -->
+        <ellipse cx="52" cy="38" rx="30" ry="26" fill="#D2B49B" />
+        <!-- Snout -->
+        <ellipse cx="52" cy="44" rx="12" ry="9.5" fill="#F5EBDD" />
+        <ellipse cx="52" cy="41" rx="4.2" ry="3" fill="#5D4B41" />
+        <path d="M 52 44 L 52 48 M 48 48 Q 52 51 56 48" stroke="#5D4B41" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        <!-- Eyes & rosy cheeks -->
+        <circle cx="38" cy="36" r="2.6" fill="#463A34" />
+        <circle cx="37.2" cy="35.1" r="0.8" fill="#FFFFFF" />
+        <circle cx="66" cy="36" r="2.6" fill="#463A34" />
+        <circle cx="65.2" cy="35.1" r="0.8" fill="#FFFFFF" />
+        <ellipse cx="31" cy="43" rx="5" ry="3" fill="#E8C5C8" opacity="0.75" />
+        <ellipse cx="73" cy="43" rx="5" ry="3" fill="#E8C5C8" opacity="0.75" />
+        <!-- Paws -->
+        <ellipse cx="28" cy="82" rx="9" ry="12" transform="rotate(18 28 82)" fill="#C9A88D" />
+        <ellipse cx="76" cy="82" rx="9" ry="12" transform="rotate(-18 76 82)" fill="#C9A88D" />
+        <ellipse cx="33" cy="105" rx="11" ry="8" fill="#C9A88D" />
+        <ellipse cx="33" cy="105" rx="6" ry="4.5" fill="#F3E7D8" />
+        <ellipse cx="71" cy="105" rx="11" ry="8" fill="#C9A88D" />
+        <ellipse cx="71" cy="105" rx="6" ry="4.5" fill="#F3E7D8" />
+      </g>
+
+      <!-- ADORABLE WOODLAND RABBIT (Right-Center) -->
+      <g transform="translate(324, 672)">
+        <!-- Soft shadow -->
+        <ellipse cx="46" cy="108" rx="34" ry="8" fill="#8FA895" opacity="0.22" />
+        <!-- Long Bunny Ears -->
+        <ellipse cx="34" cy="18" rx="8" ry="22" transform="rotate(-12 34 18)" fill="#EFE6DA" stroke="#D7CBB9" stroke-width="1" />
+        <ellipse cx="34" cy="19" rx="4.2" ry="15" transform="rotate(-12 34 19)" fill="#E8C5C8" opacity="0.78" />
+        <ellipse cx="58" cy="18" rx="8" ry="22" transform="rotate(12 58 18)" fill="#EFE6DA" stroke="#D7CBB9" stroke-width="1" />
+        <ellipse cx="58" cy="19" rx="4.2" ry="15" transform="rotate(12 58 19)" fill="#E8C5C8" opacity="0.78" />
+        <!-- Fluffy Tail -->
+        <circle cx="72" cy="94" r="9" fill="#FAF6EE" stroke="#E0D6C8" stroke-width="1" />
+        <!-- Body -->
+        <ellipse cx="46" cy="82" rx="25" ry="24" fill="#EFE6DA" stroke="#D7CBB9" stroke-width="1" />
+        <ellipse cx="45" cy="85" rx="14" ry="15" fill="#FAF6EE" />
+        <!-- Blush pink ribbon bow -->
+        <path d="M 35 62 L 46 66 L 35 70 Z" fill="#E4B7BC" />
+        <path d="M 57 62 L 46 66 L 57 70 Z" fill="#E4B7BC" />
+        <circle cx="46" cy="66" r="3" fill="#D9A7AC" />
+        <!-- Head -->
+        <ellipse cx="46" cy="46" rx="23" ry="20" fill="#EFE6DA" stroke="#D7CBB9" stroke-width="1" />
+        <!-- Eyes, pink nose & rosy cheeks -->
+        <circle cx="36" cy="44" r="2.3" fill="#463A34" />
+        <circle cx="35.3" cy="43.2" r="0.7" fill="#FFFFFF" />
+        <circle cx="56" cy="44" r="2.3" fill="#463A34" />
+        <circle cx="55.3" cy="43.2" r="0.7" fill="#FFFFFF" />
+        <ellipse cx="46" cy="49" rx="3" ry="2" fill="#D9A7AC" />
+        <path d="M 46 51 L 46 54 M 42.5 54 Q 46 56.5 49.5 54" stroke="#7A6B63" stroke-width="1.2" stroke-linecap="round" fill="none" />
+        <ellipse cx="30" cy="50" rx="4.5" ry="2.6" fill="#E8C5C8" opacity="0.82" />
+        <ellipse cx="62" cy="50" rx="4.5" ry="2.6" fill="#E8C5C8" opacity="0.82" />
+        <!-- Paws -->
+        <ellipse cx="32" cy="103" rx="9" ry="6" fill="#FAF6EE" stroke="#D7CBB9" stroke-width="1" />
+        <ellipse cx="58" cy="103" rx="9" ry="6" fill="#FAF6EE" stroke="#D7CBB9" stroke-width="1" />
+      </g>
+
+      <!-- Tiny meadow flowers & stars between bear and rabbit -->
+      <g>
+        <circle cx="298" cy="768" r="4" fill="#E8C5C8" />
+        <circle cx="298" cy="768" r="1.5" fill="#E7C896" />
+        <circle cx="310" cy="776" r="3" fill="#B5CBE0" />
+        <circle cx="310" cy="776" r="1.2" fill="#FAF6EE" />
+        <circle cx="152" cy="775" r="3.5" fill="#E8C5C8" />
+        <circle cx="152" cy="775" r="1.3" fill="#FAF6EE" />
+        <circle cx="438" cy="772" r="3.5" fill="#B5CBE0" />
+        <circle cx="438" cy="772" r="1.3" fill="#FAF6EE" />
+      </g>
+    </svg>
+
+    <!-- Editable Storybook Text Content -->
+    <div class="content">
+      <div class="top-spacer"></div>
+
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="EVENT TAGLINE">A Storybook Celebration</div>
+
+      <h1 class="event-title" contenteditable="true" spellcheck="false" data-placeholder="Event Title">Welcome to the Nursery</h1>
+
+      <div class="subtitle-line" contenteditable="true" spellcheck="false" data-placeholder="Introductory phrase">join us to celebrate sweet little</div>
+
+      <div class="baby-name-wrap">
+        <div class="baby-name" contenteditable="true" spellcheck="false" data-placeholder="Baby's Name">Oliver Theodore</div>
+      </div>
+
+      <div class="host-names" contenteditable="true" spellcheck="false" data-placeholder="Host Names">Hosted with love by Clara &amp; Julian</div>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1 L9.6 5.8 L14.5 7.5 L9.6 9.2 L8 14 L6.4 9.2 L1.5 7.5 L6.4 5.8 Z" fill="#D9A7AC" opacity="0.85" />
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="details-box">
+        <div class="date-time-row">
+          <span class="detail-date" contenteditable="true" spellcheck="false" data-placeholder="Date">Saturday, May 16, 2026</span>
+          <span class="dot-sep"></span>
+          <span class="detail-time" contenteditable="true" spellcheck="false" data-placeholder="Time">2:00 PM – 4:30 PM</span>
+        </div>
+        <div class="detail-venue" contenteditable="true" spellcheck="false" data-placeholder="Venue Address">The Willow Garden Conservatory<br />42 Meadowbrook Lane, Rosewood</div>
+      </div>
+
+      <div class="rsvp-block" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">RSVP by May 5 to Clara · (555) 234-8910</div>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </div>
+</body>
+</html>

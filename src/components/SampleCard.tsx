@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Product } from "@/data/products";
+import { getCardTemplateById } from "@/data/card-templates";
+import { CardTemplateViewer } from "@/components/CardTemplateViewer";
 
 type SampleCardProps = {
   product: Product;
@@ -16,6 +18,17 @@ const namesByCategory: Record<string, string> = {
 };
 
 export function SampleCard({ product, view = "front", variant = "gallery" }: SampleCardProps) {
+  const realTemplate = getCardTemplateById(product.id);
+  if (realTemplate) {
+    return (
+      <CardTemplateViewer
+        template={realTemplate}
+        mode={variant === "detail" ? "iframe" : "thumbnail"}
+        className={`sample-card${variant === "detail" ? " sample-card-detail" : ""}`}
+      />
+    );
+  }
+
   const isDetails = view === "details";
   const isBack = view === "back";
   const names = namesByCategory[product.category] ?? "A Day to Celebrate";

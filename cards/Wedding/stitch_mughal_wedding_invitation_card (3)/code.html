@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Pakistani Baraat Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --emerald-deep: #04160e;
+      --emerald-mid: #08281a;
+      --emerald-glow: #103d29;
+      --gold-highlight: #f2dda0;
+      --gold-antique: #c89f46;
+      --gold-bronze: #8e691e;
+      --ivory: #faf6eb;
+      --ivory-muted: rgba(250, 246, 235, 0.85);
+      --ivory-subtle: rgba(250, 246, 235, 0.65);
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .baraat-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 68% 58% at 50% 48%,
+        var(--emerald-glow) 0%,
+        var(--emerald-mid) 56%,
+        var(--emerald-deep) 100%
+      );
+      color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .silk-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(242, 221, 160, 0.65) 0.55px, transparent 0.55px);
+      background-size: 6px 6px;
+      z-index: 1;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Symmetrical content inside the royal emerald arch */
+    .arch-content {
+      position: relative;
+      z-index: 3;
+      width: 386px;
+      height: 626px;
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 54px 24px 36px;
+    }
+
+    .ceremony-badge {
+      font-family: 'Imprima', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-highlight);
+      opacity: 0.92;
+    }
+
+    .hosts-block {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .host-family {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.32;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 15.5px;
+      line-height: 1.44;
+      color: var(--ivory-muted);
+      max-width: 305px;
+    }
+
+    /* Couple Names */
+    .couple-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 2px 0;
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      color: var(--gold-highlight);
+      text-shadow: 0 2px 14px rgba(2, 12, 7, 0.78);
+    }
+
+    .weds-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 4px 0;
+    }
+
+    .weds-line {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+    }
+
+    .weds-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+    }
+
+    /* Heritage Divider */
+    .heritage-divider {
+      width: 210px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Baraat Details */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-antique);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.025em;
+      color: var(--ivory);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    .closing-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--ivory-subtle);
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(242, 221, 160, 0.07);
+      box-shadow: inset 0 -1px 0 rgba(200, 159, 70, 0.42);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(242, 221, 160, 0.12);
+      box-shadow: 0 0 0 1px rgba(200, 159, 70, 0.62);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(250, 246, 235, 0.42);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="baraat-card" aria-label="Royal Pakistani Baraat Invitation Card">
+    <div class="silk-grain"></div>
+
+    <!-- Elaborate Golden Arch, Heritage Jali Lattice & Luxurious Floral Arrangements -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <!-- Antique Gold Gradients -->
+        <linearGradient id="antique-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F5E3AA" />
+          <stop offset="35%" stop-color="#CFA64B" />
+          <stop offset="70%" stop-color="#8E691E" />
+          <stop offset="100%" stop-color="#E5C572" />
+        </linearGradient>
+
+        <linearGradient id="gold-column" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F5E3AA" />
+          <stop offset="50%" stop-color="#C89F46" />
+          <stop offset="100%" stop-color="#8E691E" />
+        </linearGradient>
+
+        <radialGradient id="royal-sanctuary" cx="50%" cy="46%" r="55%">
+          <stop offset="0%" stop-color="#0E3B28" stop-opacity="0.6" />
+          <stop offset="75%" stop-color="#062015" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#03120B" stop-opacity="0.92" />
+        </radialGradient>
+
+        <!-- Subtle Lahori Heritage Jali Lattice -->
+        <pattern id="jali-lattice" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path
+            d="M 18 0 L 36 18 L 18 36 L 0 18 Z"
+            stroke="#C89F46"
+            stroke-opacity="0.14"
+            stroke-width="0.75"
+          />
+          <circle cx="18" cy="18" r="3.5" stroke="#FAF6EB" stroke-opacity="0.1" stroke-width="0.65" />
+          <circle cx="18" cy="0" r="1.2" fill="#C89F46" fill-opacity="0.18" />
+          <circle cx="18" cy="36" r="1.2" fill="#C89F46" fill-opacity="0.18" />
+        </pattern>
+
+        <!-- Luxurious Ivory & Antique Gold Floral Arrangement -->
+        <g id="royal-floral-cluster">
+          <!-- Gold leaves -->
+          <path d="M 0 0 C -18 -14 -32 -12 -38 2 C -24 8 -10 6 0 0 Z" fill="url(#antique-gold)" fill-opacity="0.7" />
+          <path d="M 0 0 C 14 -20 30 -20 38 -8 C 24 0 10 2 0 0 Z" fill="url(#antique-gold)" fill-opacity="0.6" />
+          <path d="M -6 8 C -22 14 -28 28 -16 36 C -6 28 -2 18 -6 8 Z" fill="#1A593E" stroke="url(#antique-gold)" stroke-width="0.8" />
+          <!-- Layered Ivory Rose -->
+          <circle cx="0" cy="0" r="13" fill="#FAF6EB" fill-opacity="0.92" />
+          <circle cx="0" cy="0" r="9.5" fill="#EDE3CA" stroke="url(#antique-gold)" stroke-width="0.9" />
+          <path
+            d="M -5 -2 C -2 -7 5 -6 5 0 C 5 5 -2 7 -5 3 C -7 0 -4 -3 -1 -2"
+            stroke="#8E691E"
+            stroke-width="1"
+            fill="none"
+          />
+          <!-- Flanking Gold Buds -->
+          <circle cx="-20" cy="-8" r="4" fill="url(#antique-gold)" />
+          <circle cx="20" cy="-10" r="3.5" fill="#FAF6EB" fill-opacity="0.85" />
+          <circle cx="-12" cy="18" r="3" fill="url(#antique-gold)" />
+        </g>
+
+        <!-- Corner Heritage Bracket -->
+        <g id="heritage-corner">
+          <path
+            d="M 22 22 L 88 22 C 66 22 54 34 48 48 C 34 54 22 66 22 88 Z"
+            fill="url(#antique-gold)"
+            fill-opacity="0.16"
+          />
+          <path
+            d="M 22 96 L 22 22 L 96 22"
+            stroke="url(#antique-gold)"
+            stroke-width="2"
+          />
+          <circle cx="36" cy="36" r="5" stroke="url(#antique-gold)" stroke-width="1.1" fill="#062015" />
+          <circle cx="36" cy="36" r="1.8" fill="#FAF6EB" />
+        </g>
+      </defs>
+
+      <!-- 1. SUBTLE JALI LATTICE IN OUTER MARGINS -->
+      <rect x="22" y="22" width="556" height="816" fill="url(#jali-lattice)" />
+
+      <!-- 2. ORNAMENTAL ANTIQUE GOLD & IVORY BORDERS -->
+      <rect
+        x="22"
+        y="22"
+        width="556"
+        height="816"
+        stroke="url(#antique-gold)"
+        stroke-width="2"
+      />
+      <rect
+        x="30"
+        y="30"
+        width="540"
+        height="800"
+        stroke="#FAF6EB"
+        stroke-opacity="0.38"
+        stroke-width="0.85"
+      />
+      <rect
+        x="37"
+        y="37"
+        width="526"
+        height="786"
+        stroke="url(#antique-gold)"
+        stroke-opacity="0.65"
+        stroke-width="1"
+        stroke-dasharray="2 5"
+        stroke-linecap="round"
+      />
+
+      <!-- Four Symmetrical Heritage Corners -->
+      <use href="#heritage-corner" x="0" y="0" />
+      <use href="#heritage-corner" x="0" y="0" transform="translate(600, 0) scale(-1, 1)" />
+      <use href="#heritage-corner" x="0" y="0" transform="translate(0, 860) scale(1, -1)" />
+      <use href="#heritage-corner" x="0" y="0" transform="translate(600, 860) scale(-1, -1)" />
+
+      <!-- 3. ELABORATE GOLDEN SHAHI WEDDING ARCH -->
+      <!-- Arch Sanctuary Fill -->
+      <path
+        d="M 94 762
+           L 94 274
+           C 94 252, 112 246, 122 230
+           C 120 212, 138 198, 154 188
+           C 156 168, 178 156, 198 150
+           C 208 130, 232 122, 254 118
+           C 272 102, 290 92, 300 76
+           C 310 92, 328 102, 346 118
+           C 368 122, 392 130, 402 150
+           C 422 156, 444 168, 446 188
+           C 462 198, 480 212, 478 230
+           C 488 246, 506 252, 506 274
+           L 506 762
+           Z"
+        fill="url(#royal-sanctuary)"
+      />
+
+      <!-- Outer Elaborate Antique Gold Arch -->
+      <path
+        d="M 94 762
+           L 94 274
+           C 94 252, 112 246, 122 230
+           C 120 212, 138 198, 154 188
+           C 156 168, 178 156, 198 150
+           C 208 130, 232 122, 254 118
+           C 272 102, 290 92, 300 76
+           C 310 92, 328 102, 346 118
+           C 368 122, 392 130, 402 150
+           C 422 156, 444 168, 446 188
+           C 462 198, 480 212, 478 230
+           C 488 246, 506 252, 506 274
+           L 506 762
+           Z"
+        stroke="url(#gold-column)"
+        stroke-width="2.4"
+      />
+
+      <!-- Inner Pearl-Ivory Arch Hairline -->
+      <path
+        d="M 103 753
+           L 103 278
+           C 103 258, 119 252, 129 238
+           C 128 221, 144 208, 159 199
+           C 162 180, 182 169, 200 163
+           C 210 144, 234 137, 255 133
+           C 272 118, 290 108, 300 92
+           C 310 108, 328 118, 345 133
+           C 366 137, 390 144, 400 163
+           C 418 169, 438 180, 441 199
+           C 456 208, 472 221, 471 238
+           C 481 252, 497 258, 497 278
+           L 497 753
+           Z"
+        stroke="#FAF6EB"
+        stroke-opacity="0.45"
+        stroke-width="0.9"
+      />
+
+      <!-- Royal Arch Crest Finial (Top Center) -->
+      <g transform="translate(300, 62)">
+        <path d="M 0 -14 L 5 -2 L 0 10 L -5 -2 Z" fill="url(#antique-gold)" />
+        <circle cx="0" cy="-16" r="2.2" fill="#FAF6EB" />
+        <path d="M -18 4 C -10 -4 10 -4 18 4" stroke="url(#antique-gold)" stroke-width="1.2" />
+      </g>
+
+      <!-- Fluted Pillar Capitals & Bases -->
+      <g stroke="url(#antique-gold)" stroke-width="1.2" fill="#062015">
+        <rect x="86" y="276" width="24" height="8" rx="2" />
+        <rect x="490" y="276" width="24" height="8" rx="2" />
+        <rect x="84" y="754" width="28" height="9" rx="2" />
+        <rect x="488" y="754" width="28" height="9" rx="2" />
+      </g>
+
+      <!-- 4. LUXURIOUS SYMMETRICAL FLORAL ARRANGEMENTS -->
+      <!-- Upper Arch Shoulder Florals -->
+      <use href="#royal-floral-cluster" transform="translate(122, 150) scale(0.95)" />
+      <use href="#royal-floral-cluster" transform="translate(478, 150) scale(-0.95, 0.95)" />
+
+      <!-- Lower Arch Base Florals -->
+      <use href="#royal-floral-cluster" transform="translate(116, 756) scale(0.85, -0.85)" />
+      <use href="#royal-floral-cluster" transform="translate(484, 756) scale(-0.85, -0.85)" />
+
+      <!-- Bottom Center Heritage Medallion -->
+      <g transform="translate(300, 753)">
+        <line x1="-46" y1="0" x2="-14" y2="0" stroke="url(#antique-gold)" stroke-width="1" />
+        <line x1="14" y1="0" x2="46" y2="0" stroke="url(#antique-gold)" stroke-width="1" />
+        <path d="M 0 -7 L 7 0 L 0 7 L -7 0 Z" fill="url(#antique-gold)" />
+        <circle cx="0" cy="0" r="2" fill="#FAF6EB" />
+      </g>
+    </svg>
+
+    <!-- PREMIUM SYMMETRICAL TYPOGRAPHY -->
+    <section class="arch-content">
+      <div>
+        <p class="ceremony-badge">Baraat Ceremony</p>
+        <div class="hosts-block">
+          <div
+            class="host-family"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Host Family Name"
+            aria-label="Host Family Name"
+          >Mr. Tariq &amp; Mrs. Fatima Siddiqui</div>
+          <p class="invite-prose">
+            cordially request the pleasure of your company on the auspicious occasion of the Baraat of their beloved
+          </p>
+        </div>
+      </div>
+
+      <!-- Bride & Groom Names -->
+      <div class="couple-section">
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Bride's Name"
+          aria-label="Bride's Name"
+        >Zara</div>
+
+        <div class="weds-connector" aria-hidden="true">
+          <span class="weds-line"></span>
+          <span class="weds-text">with</span>
+          <span class="weds-line"></span>
+        </div>
+
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Groom's Name"
+          aria-label="Groom's Name"
+        >Zayd</div>
+      </div>
+
+      <!-- Heritage Divider -->
+      <div class="heritage-divider" aria-hidden="true">
+        <svg width="210" height="18" viewBox="0 0 210 18" fill="none">
+          <line x1="12" y1="9" x2="82" y2="9" stroke="#C89F46" stroke-opacity="0.7" stroke-width="1" />
+          <line x1="128" y1="9" x2="198" y2="9" stroke="#C89F46" stroke-opacity="0.7" stroke-width="1" />
+          <path d="M 105 2 L 112 9 L 105 16 L 98 9 Z" fill="#F2DDA0" />
+          <circle cx="88" cy="9" r="1.8" fill="#FAF6EB" fill-opacity="0.8" />
+          <circle cx="122" cy="9" r="1.8" fill="#FAF6EB" fill-opacity="0.8" />
+        </svg>
+      </div>
+
+      <!-- Baraat Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Baraat Date"
+            aria-label="Baraat Date"
+          >Saturday, 21st November 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Baraat Time"
+            aria-label="Baraat Time"
+          >7:00 PM · Arrival of Baraat &amp; Dinner</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Baraat Venue"
+            aria-label="Baraat Venue"
+          >Royal Palm Golf &amp; Country Club, Lahore</div>
+        </div>
+      </div>
+
+      <!-- Closing Note -->
+      <p class="closing-note">We look forward to celebrating this blessed evening with you</p>
+    </section>
+  </main>
+</body>
+</html>

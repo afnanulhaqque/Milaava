@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Shower Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 34%, #fffdf8 0%, #faf3e8 58%, #f1e4d3 100%);
+      color: #4b3e37;
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 132px 76px 205px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(155, 192, 220, 0.16);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(155, 192, 220, 0.24);
+      box-shadow: 0 0 0 1px rgba(155, 192, 220, 0.65);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #82a3bc;
+      margin-bottom: 10px;
+      padding: 2px 8px;
+    }
+
+    .shower-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 68px;
+      line-height: 1.08;
+      font-weight: 400;
+      color: #5c4b42;
+      margin-bottom: 6px;
+      padding: 2px 14px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .honoring-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #8a766a;
+      margin-bottom: 2px;
+    }
+
+    .parents-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 31px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #b47880;
+      margin-bottom: 10px;
+      padding: 2px 10px;
+    }
+
+    .divider-gap {
+      height: 28px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .details-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #82a3bc;
+    }
+
+    .detail-value {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #4b3e37;
+      line-height: 1.35;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #7c6b61;
+      padding: 1px 8px;
+    }
+
+    .rsvp-pill {
+      margin-top: 16px;
+      padding: 9px 24px;
+      border-radius: 999px;
+      background: rgba(243, 203, 208, 0.32);
+      border: 1px solid rgba(180, 120, 128, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b47880;
+    }
+
+    .rsvp-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5c4b42;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="blueBalloon" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#e5f2fa" />
+          <stop offset="55%" stop-color="#b8d4e8" />
+          <stop offset="100%" stop-color="#8eb5d1" />
+        </radialGradient>
+
+        <radialGradient id="pinkBalloon" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#fdf0f2" />
+          <stop offset="55%" stop-color="#f3cbd0" />
+          <stop offset="100%" stop-color="#dba3ab" />
+        </radialGradient>
+
+        <radialGradient id="creamBalloon" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="60%" stop-color="#f4e8d6" />
+          <stop offset="100%" stop-color="#dec9ae" />
+        </radialGradient>
+
+        <radialGradient id="teddyFur" cx="42%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#e7ccb0" />
+          <stop offset="62%" stop-color="#cfa882" />
+          <stop offset="100%" stop-color="#b38860" />
+        </radialGradient>
+
+        <linearGradient id="botanicalSage" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#cad6c2" />
+          <stop offset="100%" stop-color="#96a88c" />
+        </linearGradient>
+
+        <g id="star">
+          <path d="M0,-8 L2,-2.2 L8,0 L2,2.2 L0,8 L-2,2.2 L-8,0 L-2,-2.2 Z" fill="#dfc496" />
+        </g>
+
+        <g id="tinyDotStar">
+          <circle cx="0" cy="0" r="2.2" fill="#d9b984" />
+        </g>
+      </defs>
+
+      <!-- Soft Nursery Double Frame -->
+      <rect x="24" y="24" width="552" height="812" rx="18" stroke="#d8c3a8" stroke-width="1.4" />
+      <rect x="33" y="33" width="534" height="794" rx="12" stroke="#b8d4e8" stroke-width="0.9" stroke-dasharray="5 4" />
+
+      <!-- Fluffy Clouds (Top) -->
+      <g fill="#ffffff" opacity="0.88">
+        <path d="M68,94 C68,82 80,74 92,78 C98,66 116,64 126,74 C138,70 152,78 152,92 C160,94 162,106 150,108 L74,108 C62,108 60,96 68,94 Z" />
+        <path d="M446,102 C446,91 457,84 468,88 C474,77 490,76 499,84 C510,80 522,88 522,100 C529,102 531,113 520,114 L451,114 C441,114 439,104 446,102 Z" />
+      </g>
+
+      <!-- Twinkling Stars -->
+      <use href="#star" transform="translate(210, 74) scale(1.05)" />
+      <use href="#star" transform="translate(300, 62) scale(1.25)" />
+      <use href="#star" transform="translate(390, 74) scale(1.05)" />
+      <use href="#star" transform="translate(155, 138) scale(0.75)" />
+      <use href="#star" transform="translate(445, 138) scale(0.75)" />
+      <use href="#tinyDotStar" transform="translate(252, 66)" />
+      <use href="#tinyDotStar" transform="translate(348, 66)" />
+      <use href="#tinyDotStar" transform="translate(115, 220)" />
+      <use href="#tinyDotStar" transform="translate(485, 220)" />
+
+      <!-- Delicate Balloons: Top-Left Cluster -->
+      <g>
+        <!-- Strings -->
+        <path d="M78,128 C76,154 88,175 82,202" stroke="#b5a192" stroke-width="1" fill="none" />
+        <path d="M112,116 C118,142 104,166 108,194" stroke="#b5a192" stroke-width="1" fill="none" />
+        <!-- Pastel Blue Balloon -->
+        <ellipse cx="78" cy="100" rx="22" ry="27" fill="url(#blueBalloon)" />
+        <polygon points="75,127 81,127 78,131" fill="#8eb5d1" />
+        <ellipse cx="71" cy="90" rx="4" ry="7" fill="#ffffff" opacity="0.5" transform="rotate(-20 71 90)" />
+        <!-- Powder Pink Balloon -->
+        <ellipse cx="112" cy="88" rx="20" ry="25" fill="url(#pinkBalloon)" />
+        <polygon points="109,113 115,113 112,117" fill="#dba3ab" />
+        <ellipse cx="106" cy="79" rx="3.5" ry="6.5" fill="#ffffff" opacity="0.5" transform="rotate(-20 106 79)" />
+      </g>
+
+      <!-- Delicate Balloons: Top-Right Cluster -->
+      <g>
+        <path d="M522,128 C524,154 512,175 518,202" stroke="#b5a192" stroke-width="1" fill="none" />
+        <path d="M488,116 C482,142 496,166 492,194" stroke="#b5a192" stroke-width="1" fill="none" />
+        <!-- Powder Pink Balloon -->
+        <ellipse cx="522" cy="100" rx="22" ry="27" fill="url(#pinkBalloon)" />
+        <polygon points="519,127 525,127 522,131" fill="#dba3ab" />
+        <ellipse cx="515" cy="90" rx="4" ry="7" fill="#ffffff" opacity="0.5" transform="rotate(-20 515 90)" />
+        <!-- Cream Balloon -->
+        <ellipse cx="488" cy="88" rx="20" ry="25" fill="url(#creamBalloon)" />
+        <polygon points="485,113 491,113 488,117" fill="#dec9ae" />
+        <ellipse cx="482" cy="79" rx="3.5" ry="6.5" fill="#ffffff" opacity="0.6" transform="rotate(-20 482 79)" />
+      </g>
+
+      <!-- Mid-Content Star & Botanical Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 326)">
+        <line x1="-130" y1="0" x2="-22" y2="0" stroke="#d8c3a8" stroke-width="1" />
+        <line x1="22" y1="0" x2="130" y2="0" stroke="#d8c3a8" stroke-width="1" />
+        <path d="M-20,0 C-14,-5 -7,-5 -4,0 C-7,5 -14,5 -20,0 Z" fill="url(#botanicalSage)" opacity="0.85" />
+        <path d="M20,0 C14,-5 7,-5 4,0 C7,5 14,5 20,0 Z" fill="url(#botanicalSage)" opacity="0.85" />
+        <use href="#star" transform="translate(0, 0) scale(0.95)" />
+      </g>
+
+      <!-- Bottom Botanical Decorations (Left & Right) -->
+      <g transform="translate(86, 760)">
+        <path d="M-22,28 C-4,4 16,-14 42,-28" stroke="#8ea085" stroke-width="1.5" fill="none" />
+        <path d="M-8,12 C-24,2 -24,-14 -10,-20 C-2,-8 -2,4 -8,12 Z" fill="url(#botanicalSage)" />
+        <path d="M16,-10 C22,-26 38,-28 46,-16 C34,-6 24,-4 16,-10 Z" fill="url(#botanicalSage)" />
+        <path d="M26,4 C42,0 50,14 40,24 C28,22 24,12 26,4 Z" fill="url(#botanicalSage)" />
+        <!-- Soft powder pink & cream blossoms -->
+        <circle cx="-12" cy="18" r="6" fill="#f3cbd0" />
+        <circle cx="42" cy="-28" r="5" fill="#b8d4e8" />
+        <circle cx="14" cy="14" r="5" fill="#ffffff" stroke="#d8c3a8" stroke-width="0.8" />
+      </g>
+
+      <g transform="translate(514, 760) scale(-1, 1)">
+        <path d="M-22,28 C-4,4 16,-14 42,-28" stroke="#8ea085" stroke-width="1.5" fill="none" />
+        <path d="M-8,12 C-24,2 -24,-14 -10,-20 C-2,-8 -2,4 -8,12 Z" fill="url(#botanicalSage)" />
+        <path d="M16,-10 C22,-26 38,-28 46,-16 C34,-6 24,-4 16,-10 Z" fill="url(#botanicalSage)" />
+        <path d="M26,4 C42,0 50,14 40,24 C28,22 24,12 26,4 Z" fill="url(#botanicalSage)" />
+        <circle cx="-12" cy="18" r="6" fill="#b8d4e8" />
+        <circle cx="42" cy="-28" r="5" fill="#f3cbd0" />
+        <circle cx="14" cy="14" r="5" fill="#ffffff" stroke="#d8c3a8" stroke-width="0.8" />
+      </g>
+
+      <!-- Fluffy Cloud Pedestal (Bottom Center) -->
+      <g fill="#ffffff" opacity="0.95">
+        <path d="M185,786 C185,764 206,748 228,754 C240,730 274,724 296,742 C314,722 354,726 368,750 C392,746 416,762 416,784 C426,788 424,806 404,806 L198,806 C176,806 172,788 185,786 Z" />
+      </g>
+
+      <!-- Adorable Soft Teddy Bear Sitting on Cloud -->
+      <g transform="translate(300, 722)">
+        <!-- Floating mini balloon held by teddy -->
+        <path d="M-38,16 C-52,-10 -66,-34 -74,-58" stroke="#b5a192" stroke-width="1" fill="none" />
+        <ellipse cx="-76" cy="-76" rx="14" ry="18" fill="url(#blueBalloon)" />
+        <polygon points="-78,-58 -74,-58 -76,-55" fill="#8eb5d1" />
+        <ellipse cx="-80" cy="-82" rx="2.8" ry="4.5" fill="#ffffff" opacity="0.55" transform="rotate(-20 -80 -82)" />
+
+        <!-- Teddy Ears -->
+        <circle cx="-26" cy="-34" r="13" fill="url(#teddyFur)" />
+        <circle cx="-26" cy="-34" r="7" fill="#f2dec8" />
+        <circle cx="26" cy="-34" r="13" fill="url(#teddyFur)" />
+        <circle cx="26" cy="-34" r="7" fill="#f2dec8" />
+
+        <!-- Teddy Body -->
+        <ellipse cx="0" cy="24" rx="28" ry="30" fill="url(#teddyFur)" />
+        <ellipse cx="0" cy="26" rx="18" ry="20" fill="#f2dec8" />
+
+        <!-- Teddy Arms -->
+        <ellipse cx="-26" cy="18" rx="10" ry="16" transform="rotate(28 -26 18)" fill="url(#teddyFur)" />
+        <ellipse cx="26" cy="18" rx="10" ry="16" transform="rotate(-28 26 18)" fill="url(#teddyFur)" />
+
+        <!-- Teddy Feet -->
+        <ellipse cx="-20" cy="46" rx="13" ry="10" transform="rotate(-14 -20 46)" fill="url(#teddyFur)" />
+        <ellipse cx="-20" cy="46" rx="7" ry="5.5" transform="rotate(-14 -20 46)" fill="#f2dec8" />
+        <ellipse cx="20" cy="46" rx="13" ry="10" transform="rotate(14 20 46)" fill="url(#teddyFur)" />
+        <ellipse cx="20" cy="46" rx="7" ry="5.5" transform="rotate(14 20 46)" fill="#f2dec8" />
+
+        <!-- Teddy Head -->
+        <ellipse cx="0" cy="-12" rx="30" ry="26" fill="url(#teddyFur)" />
+        <!-- Muzzle -->
+        <ellipse cx="0" cy="-4" rx="13" ry="10" fill="#f6e7d6" />
+        <!-- Eyes -->
+        <circle cx="-11" cy="-15" r="2.8" fill="#4b3e37" />
+        <circle cx="-10" cy="-16" r="0.9" fill="#ffffff" />
+        <circle cx="11" cy="-15" r="2.8" fill="#4b3e37" />
+        <circle cx="12" cy="-16" r="0.9" fill="#ffffff" />
+        <!-- Rosy Powder Pink Cheeks -->
+        <ellipse cx="-18" cy="-8" rx="5.5" ry="3.2" fill="#f0b6be" opacity="0.65" />
+        <ellipse cx="18" cy="-8" rx="5.5" ry="3.2" fill="#f0b6be" opacity="0.65" />
+        <!-- Cute Nose & Smile -->
+        <ellipse cx="0" cy="-7" rx="4" ry="2.8" fill="#6b4e3d" />
+        <path d="M-4,-2 Q0,2 4,-2" stroke="#6b4e3d" stroke-width="1.4" stroke-linecap="round" fill="none" />
+
+        <!-- Pastel Blue Bow Tie -->
+        <g transform="translate(0, 12)">
+          <path d="M0,0 L-11,-5 L-11,5 Z" fill="#b8d4e8" stroke="#8eb5d1" stroke-width="0.6" />
+          <path d="M0,0 L11,-5 L11,5 Z" fill="#b8d4e8" stroke="#8eb5d1" stroke-width="0.6" />
+          <circle cx="0" cy="0" r="3" fill="#9bc0dc" />
+        </g>
+      </g>
+
+      <!-- Bottom Stars around Cloud -->
+      <use href="#star" transform="translate(155, 765) scale(0.85)" />
+      <use href="#star" transform="translate(445, 765) scale(0.85)" />
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Subtitle">
+        A Sweet Little Blessing Is On The Way
+      </div>
+
+      <div class="shower-title" contenteditable="true" spellcheck="false" data-placeholder="Baby Shower">
+        Baby Shower
+      </div>
+
+      <div class="honoring-label">In honor of parents-to-be</div>
+
+      <div class="parents-names" contenteditable="true" spellcheck="false" data-placeholder="Parents' Names">
+        Hannah &amp; Noah
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="details-block">
+        <div class="detail-row">
+          <span class="detail-label">Date &amp; Time</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date & Time">
+            Saturday, May 15, 2027 · 2:00 PM
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Venue</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Venue Name">
+            The Willow Tea Room
+          </div>
+          <div class="detail-sub" contenteditable="true" spellcheck="false" data-placeholder="Address">
+            142 Clover Street · Portland, Oregon
+          </div>
+        </div>
+      </div>
+
+      <div class="rsvp-pill">
+        <span class="rsvp-label">R.S.V.P.</span>
+        <div class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">
+          Kindly reply by May 1st · Sarah at (555) 481-2093
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

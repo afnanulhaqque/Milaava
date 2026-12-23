@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Friends' Get-Together Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: #FFFBF2;
+      overflow: hidden;
+      color: #231F36;
+    }
+
+    .svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 66px 48px 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFE169;
+      color: #231F36;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 2.5px solid #231F36;
+      box-shadow: 3px 3px 0 #231F36;
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-block {
+      margin-top: 8px;
+    }
+
+    .doodle-kicker {
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: #FF6B5B;
+      line-height: 1;
+      transform: rotate(-2deg);
+      margin-bottom: 4px;
+    }
+
+    .main-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: #231F36;
+      text-shadow: 4px 4px 0 #C5A3FF;
+    }
+
+    .subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #463F66;
+      margin-top: 12px;
+      max-width: 390px;
+      margin-inline: auto;
+      line-height: 1.4;
+    }
+
+    .details-stack {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .date-time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sticker-box {
+      background: #FFFFFF;
+      border: 2.5px solid #231F36;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 4px 4px 0 #231F36;
+    }
+
+    .sticker-box.turquoise {
+      background: #DDF7F4;
+      box-shadow: 4px 4px 0 #2EC4B6;
+    }
+
+    .sticker-box.lavender {
+      background: #EFE4FF;
+      box-shadow: 4px 4px 0 #C5A3FF;
+    }
+
+    .sticker-box.coral {
+      background: #FFE6E2;
+      box-shadow: 4px 4px 0 #FF6B5B;
+    }
+
+    .field-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5C547E;
+      margin-bottom: 4px;
+    }
+
+    .field-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #231F36;
+      line-height: 1.2;
+    }
+
+    .venue-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #463F66;
+      margin-top: 3px;
+    }
+
+    .rsvp-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #2EC4B6;
+      color: #231F36;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 2.5px solid #231F36;
+      box-shadow: 4px 4px 0 #231F36;
+    }
+
+    .rsvp-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #164A45;
+    }
+
+    .rsvp-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #231F36;
+      margin-top: 1px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(255, 225, 105, 0.35);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 2px #FF6B5B;
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Vibrant Abstract Shapes, Hand-Drawn Doodles, Smileys, Stars & Friendship Stickers -->
+    <svg class="svg-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Abstract Organic Background Blobs -->
+      <path d="M-30 90 C30 20 150 40 164 118 C178 196 76 230 -10 198 Z" fill="#C5A3FF" fill-opacity="0.45" />
+      <path d="M460 -20 C540 10 620 80 595 170 C570 250 470 210 445 130 C420 50 410 -10 460 -20 Z" fill="#2EC4B6" fill-opacity="0.32" />
+      <path d="M-25 650 C40 610 135 655 128 745 C120 835 20 875 -35 820 Z" fill="#FFE169" fill-opacity="0.58" />
+      <path d="M472 670 C545 630 625 685 612 785 C598 875 485 885 442 805 C405 735 420 698 472 670 Z" fill="#FF6B5B" fill-opacity="0.34" />
+
+      <!-- Outer Playful Rounded Frame -->
+      <rect x="20" y="20" width="560" height="820" rx="28" stroke="#231F36" stroke-width="3" stroke-dasharray="10 8" stroke-opacity="0.45" />
+
+      <!-- Hand-Drawn Smiley Face 1 (Top Left) -->
+      <g transform="translate(86, 114) rotate(-14)">
+        <circle cx="0" cy="0" r="32" fill="#FFE169" stroke="#231F36" stroke-width="2.8" />
+        <ellipse cx="-10" cy="-7" rx="3.2" ry="5.5" fill="#231F36" />
+        <ellipse cx="10" cy="-7" rx="3.2" ry="5.5" fill="#231F36" />
+        <path d="M-14 5 Q0 20 14 5" stroke="#231F36" stroke-width="3" stroke-linecap="round" fill="none" />
+        <circle cx="-18" cy="4" r="3.5" fill="#FF6B5B" fill-opacity="0.65" />
+        <circle cx="18" cy="4" r="3.5" fill="#FF6B5B" fill-opacity="0.65" />
+      </g>
+
+      <!-- Hand-Drawn Starburst & Sparkles (Top Right) -->
+      <g transform="translate(508, 108) rotate(12)">
+        <path d="M0 -30 L8 -9 L30 -8 L13 6 L19 28 L0 15 L-19 28 L-13 6 L-30 -8 L-8 -9 Z" fill="#FF6B5B" stroke="#231F36" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="0" cy="2" r="4.5" fill="#FFE169" stroke="#231F36" stroke-width="2" />
+      </g>
+
+      <!-- Hand-Drawn Squiggles & Motion Loops -->
+      <path d="M48 240 Q68 220 82 242 T116 244" stroke="#2EC4B6" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <path d="M488 212 Q512 192 526 216 T556 216" stroke="#C5A3FF" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <path d="M52 548 C72 528 92 558 76 572 C60 586 52 562 72 554 C94 546 106 566 96 584" stroke="#FF6B5B" stroke-width="3" stroke-linecap="round" fill="none" />
+
+      <!-- Friendship Illustration 1: Clinking Iced Drinks (Bottom Left) -->
+      <g transform="translate(96, 738) rotate(-8)">
+        <!-- Cup 1 (Coral) -->
+        <g transform="translate(-18, 4) rotate(-14)">
+          <path d="M-14 -16 L14 -16 L10 22 L-10 22 Z" fill="#FF6B5B" stroke="#231F36" stroke-width="2.4" stroke-linejoin="round" />
+          <ellipse cx="0" cy="-16" rx="14" ry="4" fill="#FFE169" stroke="#231F36" stroke-width="2" />
+          <path d="M2 -16 L6 -34 L14 -36" stroke="#231F36" stroke-width="2.8" stroke-linecap="round" fill="none" />
+          <circle cx="0" cy="4" r="4" fill="#FFFBF2" />
+        </g>
+        <!-- Cup 2 (Turquoise) -->
+        <g transform="translate(18, 4) rotate(14)">
+          <path d="M-14 -16 L14 -16 L10 22 L-10 22 Z" fill="#2EC4B6" stroke="#231F36" stroke-width="2.4" stroke-linejoin="round" />
+          <ellipse cx="0" cy="-16" rx="14" ry="4" fill="#C5A3FF" stroke="#231F36" stroke-width="2" />
+          <path d="M-2 -16 L-6 -34 L-14 -36" stroke="#231F36" stroke-width="2.8" stroke-linecap="round" fill="none" />
+          <circle cx="0" cy="4" r="4" fill="#FFFBF2" />
+        </g>
+        <!-- Clink Sparkles -->
+        <line x1="-2" y1="-34" x2="-6" y2="-44" stroke="#231F36" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="4" y1="-34" x2="8" y2="-44" stroke="#231F36" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      <!-- Friendship Illustration 2: Retro Cassette Tape & Music Notes (Bottom Right) -->
+      <g transform="translate(502, 742) rotate(10)">
+        <rect x="-36" y="-22" width="72" height="44" rx="7" fill="#C5A3FF" stroke="#231F36" stroke-width="2.5" />
+        <rect x="-28" y="-15" width="56" height="20" rx="3" fill="#FFFBF2" stroke="#231F36" stroke-width="2" />
+        <circle cx="-13" cy="-5" r="5" fill="#231F36" />
+        <circle cx="13" cy="-5" r="5" fill="#231F36" />
+        <line x1="-8" y1="-5" x2="8" y2="-5" stroke="#231F36" stroke-width="2" />
+        <path d="M-22 22 L-16 12 L16 12 L22 22 Z" fill="#FFE169" stroke="#231F36" stroke-width="2" />
+        <!-- Music Note -->
+        <g transform="translate(34, -36)">
+          <circle cx="0" cy="8" r="4.5" fill="#FF6B5B" stroke="#231F36" stroke-width="1.8" />
+          <path d="M4 8 L4 -8 L13 -5" stroke="#231F36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </g>
+      </g>
+
+      <!-- Hand-Drawn Winking Smiley Sticker (Mid Right) -->
+      <g transform="translate(528, 392) rotate(16)">
+        <circle cx="0" cy="0" r="24" fill="#2EC4B6" stroke="#231F36" stroke-width="2.4" />
+        <circle cx="-7" cy="-5" r="2.6" fill="#231F36" />
+        <path d="M4 -6 Q8 -10 12 -6" stroke="#231F36" stroke-width="2.4" stroke-linecap="round" fill="none" />
+        <path d="M-10 4 Q0 14 10 4" stroke="#231F36" stroke-width="2.5" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Hand-Drawn Heart Doodle (Mid Left) -->
+      <g transform="translate(66, 366) rotate(-18)">
+        <path d="M0 14 C-14 4 -22 -8 -12 -16 C-4 -22 0 -12 0 -10 C0 -12 4 -22 12 -16 C22 -8 14 4 0 14 Z" fill="#FF6B5B" stroke="#231F36" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+
+      <!-- Scattered Stars & Dots -->
+      <g fill="#FFE169" stroke="#231F36" stroke-width="2">
+        <path d="M168 62 L172 72 L182 74 L174 81 L176 91 L168 86 L160 91 L162 81 L154 74 L164 72 Z" />
+        <path d="M432 590 L435 598 L443 600 L437 606 L438 614 L432 610 L426 614 L427 606 L421 600 L429 598 Z" fill="#C5A3FF" />
+      </g>
+      <circle cx="520" cy="534" r="7" fill="#FFE169" stroke="#231F36" stroke-width="2" />
+      <circle cx="88" cy="624" r="6" fill="#2EC4B6" stroke="#231F36" stroke-width="2" />
+      <circle cx="300" cy="816" r="5" fill="#FF6B5B" stroke="#231F36" stroke-width="2" />
+    </svg>
+
+    <div class="content">
+      <div>
+        <div class="top-pill" contenteditable="true" spellcheck="false" data-placeholder="HOSTED BY MIA &amp; LEO">HOSTED BY MIA &amp; LEO</div>
+      </div>
+
+      <div class="hero-block">
+        <div class="doodle-kicker" contenteditable="true" spellcheck="false" data-placeholder="You're on the VIP list!">You're on the VIP list!</div>
+        <h1 class="main-title" contenteditable="true" spellcheck="false" data-placeholder="Friends' Hangout Night">Friends' Hangout Night</h1>
+        <p class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Come for the snacks, stay for the playlists, board games &amp; endless laughs.">Come for the snacks, stay for the playlists, board games &amp; endless laughs.</p>
+      </div>
+
+      <div class="details-stack">
+        <div class="date-time-row">
+          <div class="sticker-box turquoise">
+            <div class="field-label">DATE</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Friday, Aug 14">Friday, Aug 14</div>
+          </div>
+          <div class="sticker-box lavender">
+            <div class="field-label">TIME</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="7:00 PM – Late">7:00 PM – Late</div>
+          </div>
+        </div>
+
+        <div class="sticker-box coral">
+          <div class="field-label">VENUE</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Mia's Loft &amp; Rooftop">Mia's Loft &amp; Rooftop</div>
+          <div class="venue-sub" contenteditable="true" spellcheck="false" data-placeholder="88 Willow Street, Apt 4B">88 Willow Street, Apt 4B</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="rsvp-pill">
+          <span class="rsvp-label">RSVP</span>
+          <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Text Mia at (415) 555-0182 by Aug 7">Text Mia at (415) 555-0182 by Aug 7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

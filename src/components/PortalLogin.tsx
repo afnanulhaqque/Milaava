@@ -454,14 +454,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
                 Customer Login
               </Link>
               <Link
-                to="/organizer/login"
-                className={`rounded-full border px-3 py-1 transition ${
-                  portal === "organizer" ? "border-black bg-black text-white" : "hover:bg-neutral-100"
-                }`}
-              >
-                Organizer Login
-              </Link>
-              <Link
                 to="/admin/login"
                 className={`rounded-full border px-3 py-1 transition ${
                   portal === "admin" ? "border-black bg-black text-white" : "hover:bg-neutral-100"

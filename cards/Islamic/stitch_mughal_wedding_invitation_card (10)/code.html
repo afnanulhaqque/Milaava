@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramadan Iftar Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --midnight-top: #071326;
+      --midnight-mid: #0c2238;
+      --emerald-mid: #0a3127;
+      --emerald-deep: #051c16;
+      --gold-glow: #fce6a2;
+      --gold-warm: #e0b352;
+      --gold-antique: #b48528;
+      --ivory: #faf4e6;
+      --ivory-muted: rgba(250, 244, 230, 0.84);
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .ramadan-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        var(--midnight-top) 0%,
+        var(--midnight-mid) 36%,
+        var(--emerald-mid) 72%,
+        var(--emerald-deep) 100%
+      );
+      color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Welcoming balanced portrait content */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 390px;
+      height: 580px;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 26px 22px 24px;
+    }
+
+    /* Arabic Greeting & Gathering Title */
+    .header-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .arabic-greeting {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--gold-glow);
+      direction: rtl;
+    }
+
+    .gathering-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+      text-shadow: 0 2px 14px rgba(4, 15, 22, 0.7);
+      margin-top: 2px;
+    }
+
+    /* Host Section */
+    .host-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.44;
+      color: var(--ivory-muted);
+      max-width: 310px;
+    }
+
+    .host-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      color: var(--gold-glow);
+    }
+
+    /* Geometric Gold Divider */
+    .geo-divider {
+      width: 190px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Date, Iftar Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-warm);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ivory);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-glow);
+      opacity: 0.92;
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(252, 230, 162, 0.08);
+      box-shadow: inset 0 -1px 0 rgba(224, 179, 82, 0.48);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(252, 230, 162, 0.14);
+      box-shadow: 0 0 0 1px rgba(224, 179, 82, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(250, 244, 230, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="ramadan-card" aria-label="Ramadan Iftar Invitation">
+    <!-- Crescent Moon, Glowing Lanterns, Islamic Geometric Patterns & Mosque Silhouette -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="warm-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FCE6A2" />
+          <stop offset="48%" stop-color="#E0B352" />
+          <stop offset="100%" stop-color="#B48528" />
+        </linearGradient>
+
+        <!-- Warm Lantern Glow Halo -->
+        <radialGradient id="lantern-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE89E" stop-opacity="0.65" />
+          <stop offset="45%" stop-color="#E0B352" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#E0B352" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Subtle Islamic 8-Pointed Geometric Pattern -->
+        <pattern id="ramadan-geo" width="44" height="44" patternUnits="userSpaceOnUse">
+          <rect x="11" y="11" width="22" height="22" stroke="#E0B352" stroke-opacity="0.14" stroke-width="0.65" />
+          <rect
+            x="11"
+            y="11"
+            width="22"
+            height="22"
+            transform="rotate(45 22 22)"
+            stroke="#E0B352"
+            stroke-opacity="0.14"
+            stroke-width="0.65"
+          />
+          <circle cx="22" cy="22" r="2" fill="#FCE6A2" fill-opacity="0.15" />
+        </pattern>
+
+        <!-- Traditional Glowing Fanoos Lantern -->
+        <g id="fanoos-lantern">
+          <!-- Ambient warm glow -->
+          <circle cx="0" cy="36" r="38" fill="url(#lantern-glow)" />
+          <!-- Top hanging ring & dome -->
+          <circle cx="0" cy="4" r="3.5" stroke="url(#warm-gold)" stroke-width="1.2" />
+          <path d="M -8 18 C -8 10 8 10 8 18 Z" fill="url(#warm-gold)" />
+          <rect x="-11" y="18" width="22" height="3.5" rx="1.5" fill="url(#warm-gold)" />
+          <!-- Glass body with inner flame -->
+          <path
+            d="M -9 21.5 L 9 21.5 L 12 42 L 6 54 L -6 54 L -12 42 Z"
+            fill="#FFE699"
+            fill-opacity="0.25"
+            stroke="url(#warm-gold)"
+            stroke-width="1.3"
+          />
+          <!-- Inner lantern lattice & candle flame -->
+          <line x1="0" y1="21.5" x2="0" y2="54" stroke="url(#warm-gold)" stroke-width="0.8" stroke-opacity="0.7" />
+          <path d="M 0 30 C 3 34 3 39 0 42 C -3 39 -3 34 0 30 Z" fill="#FFF3C4" />
+          <!-- Lantern base finial -->
+          <rect x="-8" y="54" width="16" height="3.5" rx="1.5" fill="url(#warm-gold)" />
+          <path d="M 0 57.5 L 3.5 64 L 0 68 L -3.5 64 Z" fill="url(#warm-gold)" />
+        </g>
+
+        <!-- Twinkling 8-Pointed Star -->
+        <g id="star-eight">
+          <path d="M 0 -7 L 1.6 -1.6 L 7 0 L 1.6 1.6 L 0 7 L -1.6 1.6 L -7 0 L -1.6 -1.6 Z" fill="#FCE6A2" />
+        </g>
+      </defs>
+
+      <!-- 1. SUBTLE ISLAMIC GEOMETRIC PATTERN IN OUTER BORDER -->
+      <rect x="20" y="20" width="560" height="820" fill="url(#ramadan-geo)" opacity="0.55" />
+
+      <!-- 2. WARM GOLD ARCHED INNER SANCTUARY -->
+      <path
+        d="M 74 790
+           L 74 220
+           C 74 134, 166 84, 300 56
+           C 434 84, 526 134, 526 220
+           L 526 790
+           Z"
+        fill="#071923"
+        fill-opacity="0.62"
+        stroke="url(#warm-gold)"
+        stroke-width="1.6"
+      />
+      <path
+        d="M 84 780
+           L 84 224
+           C 84 144, 172 94, 300 68
+           C 428 94, 516 144, 516 224
+           L 516 780
+           Z"
+        stroke="#FCE6A2"
+        stroke-opacity="0.35"
+        stroke-width="0.85"
+      />
+
+      <!-- Outer Frame Rules -->
+      <rect x="20" y="20" width="560" height="820" stroke="url(#warm-gold)" stroke-width="1.4" />
+      <rect x="28" y="28" width="544" height="804" stroke="url(#warm-gold)" stroke-opacity="0.4" stroke-width="0.8" />
+
+      <!-- 3. GLOWING CRESCENT MOON & TWINKLING STARS -->
+      <g transform="translate(300, 108)">
+        <circle cx="0" cy="0" r="34" fill="url(#lantern-glow)" />
+        <path
+          d="M 4 -18 C -8 -18 -17 -8 -17 3 C -17 14 -8 23 4 23 C 10 23 16 20 20 15 C 14 17 7 15 3 10 C -2 4 -2 -5 3 -11 C 7 -15 13 -17 18 -16 C 14 -17 9 -18 4 -18 Z"
+          fill="url(#warm-gold)"
+        />
+      </g>
+      <use href="#star-eight" transform="translate(215, 118) scale(0.75)" opacity="0.85" />
+      <use href="#star-eight" transform="translate(385, 118) scale(0.75)" opacity="0.85" />
+      <use href="#star-eight" transform="translate(174, 152) scale(0.5)" opacity="0.6" />
+      <use href="#star-eight" transform="translate(426, 152) scale(0.5)" opacity="0.6" />
+
+      <!-- 4. GLOWING TRADITIONAL LANTERNS (LEFT & RIGHT) -->
+      <!-- Outer taller lanterns -->
+      <line x1="104" y1="20" x2="104" y2="112" stroke="url(#warm-gold)" stroke-width="1" stroke-opacity="0.7" />
+      <use href="#fanoos-lantern" transform="translate(104, 112) scale(0.95)" />
+
+      <line x1="496" y1="20" x2="496" y2="112" stroke="url(#warm-gold)" stroke-width="1" stroke-opacity="0.7" />
+      <use href="#fanoos-lantern" transform="translate(496, 112) scale(0.95)" />
+
+      <!-- Inner shorter lanterns -->
+      <line x1="154" y1="102" x2="154" y2="164" stroke="url(#warm-gold)" stroke-width="0.9" stroke-opacity="0.6" />
+      <use href="#fanoos-lantern" transform="translate(154, 164) scale(0.72)" />
+
+      <line x1="446" y1="102" x2="446" y2="164" stroke="url(#warm-gold)" stroke-width="0.9" stroke-opacity="0.6" />
+      <use href="#fanoos-lantern" transform="translate(446, 164) scale(0.72)" />
+
+      <!-- 5. SUBTLE MOSQUE SILHOUETTE ALONG THE LOWER HORIZON -->
+      <g transform="translate(0, 0)">
+        <path
+          d="M 28 832
+             L 28 776
+             L 78 776
+             L 86 734 L 94 776
+             L 124 776
+             C 124 756, 156 756, 156 776
+             L 184 776
+             L 190 718 L 196 776
+             L 246 776
+             C 246 742, 300 726, 300 726
+             C 300 726, 354 742, 354 776
+             L 404 776
+             L 410 718 L 416 776
+             L 444 776
+             C 444 756, 476 756, 476 776
+             L 506 776
+             L 514 734 L 522 776
+             L 572 776
+             L 572 832
+             Z"
+          fill="#041510"
+          fill-opacity="0.88"
+          stroke="url(#warm-gold)"
+          stroke-opacity="0.35"
+          stroke-width="0.9"
+        />
+        <!-- Central Mosque Spire Finial -->
+        <line x1="300" y1="716" x2="300" y2="728" stroke="url(#warm-gold)" stroke-width="1.2" />
+        <circle cx="300" cy="714" r="2" fill="#FCE6A2" />
+      </g>
+    </svg>
+
+    <!-- PEACEFUL, WELCOMING TYPOGRAPHY -->
+    <section class="card-content">
+      <div class="header-block">
+        <p class="arabic-greeting" lang="ar">رَمَضَانُ كَرِيم</p>
+        <h1
+          class="gathering-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Ramadan Iftar Title"
+          aria-label="Ramadan Iftar Title"
+        >Ramadan Iftar Gathering</h1>
+      </div>
+
+      <!-- Host Name & Welcoming Prose -->
+      <div class="host-section">
+        <p class="invite-prose">
+          With warm hearts and gratitude, you are cordially invited by
+        </p>
+        <div
+          class="host-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Host Name"
+          aria-label="Host Name"
+        >The Al-Mansoor Family</div>
+        <p class="invite-prose">
+          to break fast together and share in the blessings of this sacred month
+        </p>
+      </div>
+
+      <!-- Geometric Gold Divider -->
+      <div class="geo-divider" aria-hidden="true">
+        <svg width="190" height="16" viewBox="0 0 190 16" fill="none">
+          <line x1="10" y1="8" x2="76" y2="8" stroke="#E0B352" stroke-opacity="0.55" stroke-width="0.9" />
+          <line x1="114" y1="8" x2="180" y2="8" stroke="#E0B352" stroke-opacity="0.55" stroke-width="0.9" />
+          <rect x="90" y="3" width="10" height="10" stroke="#FCE6A2" stroke-width="0.9" />
+          <rect x="90" y="3" width="10" height="10" transform="rotate(45 95 8)" stroke="#E0B352" stroke-width="0.9" />
+        </svg>
+      </div>
+
+      <!-- Date, Iftar Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Iftar Date"
+            aria-label="Iftar Date"
+          >Saturday, 14th March 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Iftar Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Iftar Time"
+            aria-label="Iftar Time"
+          >6:12 PM · Maghrib &amp; Iftar Dinner</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Venue"
+            aria-label="Venue"
+          >The Crescent Courtyard, Emerald Gardens</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 8th March · +971 50 123 4567</div>
+    </section>
+  </main>
+</body>
+</html>

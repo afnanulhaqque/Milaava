@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romantic Anniversary Dinner Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Raleway:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(122, 18, 38, 0.42) 0%, rgba(44, 7, 15, 0.85) 48%, rgba(14, 4, 7, 1) 100%),
+        linear-gradient(170deg, #1b060b 0%, #2c0913 42%, #130407 100%);
+      color: #fdf5e6;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 132px 72px 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(229, 200, 138, 0.08);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(229, 200, 138, 0.14);
+      box-shadow: 0 0 0 1px rgba(229, 200, 138, 0.45);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: #e5c88a;
+      margin-bottom: 10px;
+      padding: 2px 8px;
+    }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 62px;
+      line-height: 1.12;
+      font-weight: 400;
+      background: linear-gradient(135deg, #fff5dc 0%, #f0d494 42%, #c99d4c 78%, #f8e7bd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
+      margin-bottom: 6px;
+      padding: 2px 14px;
+      max-width: 470px;
+    }
+
+    .invite-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16.5px;
+      letter-spacing: 0.6px;
+      color: #e8d5c4;
+      margin-bottom: 14px;
+      padding: 2px 8px;
+    }
+
+    .dinner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #fdf5e6;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      margin-bottom: 4px;
+      padding: 2px 10px;
+    }
+
+    .milestone-sub {
+      font-family: 'Great Vibes', cursive;
+      font-size: 27px;
+      color: #e5c88a;
+      margin-bottom: 16px;
+      padding: 1px 10px;
+    }
+
+    .divider-gap {
+      height: 26px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .details-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: #c9a255;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #fdf5e6;
+      line-height: 1.3;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #e6d2bf;
+      padding: 1px 8px;
+    }
+
+    .rsvp-box {
+      margin-top: 16px;
+      padding: 8px 22px;
+      border-top: 1px solid rgba(229, 200, 138, 0.35);
+      border-bottom: 1px solid rgba(229, 200, 138, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 3.6px;
+      text-transform: uppercase;
+      color: #e5c88a;
+    }
+
+    .rsvp-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      color: #f4e6d2;
+      letter-spacing: 0.4px;
+      padding: 1px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f7e7bf" />
+          <stop offset="35%" stop-color="#dfc07c" />
+          <stop offset="70%" stop-color="#b88c3e" />
+          <stop offset="100%" stop-color="#f2d99b" />
+        </linearGradient>
+
+        <linearGradient id="goldSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f4e0af" stop-opacity="0.95" />
+          <stop offset="50%" stop-color="#c9a255" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#8c6727" stop-opacity="0.9" />
+        </linearGradient>
+
+        <radialGradient id="candleHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.58" />
+          <stop offset="35%" stop-color="#ff9b42" stop-opacity="0.22" />
+          <stop offset="70%" stop-color="#a3182e" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#120407" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="candleWax" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#d8c3a8" />
+          <stop offset="35%" stop-color="#fff7ea" />
+          <stop offset="75%" stop-color="#e8d4b7" />
+          <stop offset="100%" stop-color="#b59b7c" />
+        </linearGradient>
+
+        <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#ff7b1f" />
+          <stop offset="45%" stop-color="#ffcf54" />
+          <stop offset="100%" stop-color="#fffce6" />
+        </linearGradient>
+
+        <radialGradient id="roseDeep" cx="42%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#d4223f" />
+          <stop offset="52%" stop-color="#8f0f24" />
+          <stop offset="100%" stop-color="#3d0510" />
+        </radialGradient>
+
+        <radialGradient id="roseMid" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#e63550" />
+          <stop offset="58%" stop-color="#9e1229" />
+          <stop offset="100%" stop-color="#4f0715" />
+        </radialGradient>
+
+        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3a4c32" />
+          <stop offset="60%" stop-color="#22301d" />
+          <stop offset="100%" stop-color="#131c10" />
+        </linearGradient>
+
+        <pattern id="velvetLattice" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M22 0 L44 22 L22 44 L0 22 Z" stroke="#e5c88a" stroke-opacity="0.045" stroke-width="0.7" fill="none" />
+          <circle cx="22" cy="22" r="1.1" fill="#e5c88a" fill-opacity="0.06" />
+        </pattern>
+
+        <g id="roseFlower">
+          <!-- Outer petals -->
+          <path d="M0,-32 C18,-34 32,-18 30,0 C34,18 18,34 0,30 C-18,34 -34,18 -30,0 C-32,-18 -18,-34 0,-32 Z" fill="url(#roseDeep)" stroke="#2c030b" stroke-width="0.8" />
+          <path d="M-24,-10 C-28,-26 -8,-34 6,-26 C22,-30 32,-12 24,4 C30,20 12,32 -4,24 C-22,28 -32,12 -24,-10 Z" fill="url(#roseMid)" opacity="0.92" />
+          <!-- Mid petals -->
+          <path d="M0,-21 C12,-22 22,-11 20,1 C21,13 10,22 -2,19 C-14,22 -23,11 -19,-2 C-20,-13 -11,-22 0,-21 Z" fill="#a8152d" stroke="#570816" stroke-width="0.7" />
+          <path d="M-13,-9 C-15,-18 -2,-22 7,-15 C17,-16 20,-3 12,6 C15,15 2,19 -6,12 C-16,14 -19,1 -13,-9 Z" fill="#c91c38" opacity="0.88" />
+          <!-- Inner spiral -->
+          <path d="M0,-11 C7,-12 12,-5 10,2 C10,9 3,13 -4,10 C-10,9 -12,1 -8,-5 C-6,-9 -3,-11 0,-11 Z" fill="#820c20" />
+          <path d="M-4,-4 C0,-8 7,-5 6,1 C5,6 -2,7 -5,3 C-7,0 -6,-3 -4,-4 Z" fill="#e63e58" opacity="0.9" />
+          <path d="M-2,-1 C1,-3 3,-1 2,2 C1,3 -2,3 -2,1 Z" fill="#4f0512" />
+          <!-- Subtle gold petal rim highlights -->
+          <path d="M-14,-24 C-5,-28 6,-27 14,-21" stroke="#f2d99b" stroke-opacity="0.32" stroke-width="0.9" stroke-linecap="round" fill="none" />
+          <path d="M18,-10 C22,-1 21,9 15,16" stroke="#f2d99b" stroke-opacity="0.25" stroke-width="0.8" stroke-linecap="round" fill="none" />
+        </g>
+
+        <g id="roseBud">
+          <path d="M0,18 C-10,12 -14,-4 -6,-16 C-2,-20 2,-20 6,-16 C14,-4 10,12 0,18 Z" fill="url(#roseDeep)" />
+          <path d="M0,15 C-6,8 -7,-5 -1,-14 C4,-8 6,6 0,15 Z" fill="#cf203c" />
+          <path d="M-7,12 C-4,18 4,18 7,12 C3,15 -3,15 -7,12 Z" fill="url(#leafGrad)" />
+        </g>
+
+        <g id="goldHeart">
+          <path d="M0,6 C-1,4 -7,0 -7,-4 C-7,-7 -4,-9 -2,-9 C0,-9 0,-7 0,-7 C0,-7 0,-9 2,-9 C4,-9 7,-7 7,-4 C7,0 1,4 0,6 Z" />
+        </g>
+      </defs>
+
+      <!-- Velvet lattice texture -->
+      <rect x="0" y="0" width="600" height="860" fill="url(#velvetLattice)" />
+
+      <!-- Outer & inner refined champagne gold borders -->
+      <rect x="20" y="20" width="560" height="820" rx="4" stroke="url(#goldGrad)" stroke-width="1.6" stroke-opacity="0.85" />
+      <rect x="29" y="29" width="542" height="802" rx="2" stroke="url(#goldGrad)" stroke-width="0.75" stroke-opacity="0.55" />
+      <rect x="36" y="36" width="528" height="788" rx="12" stroke="url(#goldGrad)" stroke-width="0.6" stroke-opacity="0.35" stroke-dasharray="4 4" />
+
+      <!-- Corner Art-Deco filigree brackets -->
+      <!-- Top-Left -->
+      <path d="M29,76 L29,29 L76,29" stroke="url(#goldGrad)" stroke-width="2.2" />
+      <path d="M38,64 C38,46 46,38 64,38" stroke="url(#goldGrad)" stroke-width="1.1" />
+      <circle cx="42" cy="42" r="2.2" fill="#f2d99b" />
+      <!-- Top-Right -->
+      <path d="M524,29 L571,29 L571,76" stroke="url(#goldGrad)" stroke-width="2.2" />
+      <path d="M536,38 C554,38 562,46 562,64" stroke="url(#goldGrad)" stroke-width="1.1" />
+      <circle cx="558" cy="42" r="2.2" fill="#f2d99b" />
+      <!-- Bottom-Left -->
+      <path d="M29,784 L29,831 L76,831" stroke="url(#goldGrad)" stroke-width="2.2" />
+      <path d="M38,796 C38,814 46,822 64,822" stroke="url(#goldGrad)" stroke-width="1.1" />
+      <circle cx="42" cy="818" r="2.2" fill="#f2d99b" />
+      <!-- Bottom-Right -->
+      <path d="M524,831 L571,831 L571,784" stroke="url(#goldGrad)" stroke-width="2.2" />
+      <path d="M536,822 C554,822 562,814 562,796" stroke="url(#goldGrad)" stroke-width="1.1" />
+      <circle cx="558" cy="818" r="2.2" fill="#f2d99b" />
+
+      <!-- Top-Center Heart & Botanical Crest -->
+      <g transform="translate(300, 74)">
+        <!-- Decorative sweeping gold arcs -->
+        <path d="M-110,6 C-72,6 -52,-14 -24,-4" stroke="url(#goldGrad)" stroke-width="1.1" opacity="0.85" />
+        <path d="M110,6 C72,6 52,-14 24,-4" stroke="url(#goldGrad)" stroke-width="1.1" opacity="0.85" />
+        <path d="M-85,12 C-55,14 -38,2 -18,4" stroke="url(#goldGrad)" stroke-width="0.7" opacity="0.55" />
+        <path d="M85,12 C55,14 38,2 18,4" stroke="url(#goldGrad)" stroke-width="0.7" opacity="0.55" />
+        <!-- Small gold leaves -->
+        <path d="M-38,-2 C-44,-10 -54,-9 -58,-2 C-52,3 -43,3 -38,-2 Z" fill="url(#goldSoft)" opacity="0.8" />
+        <path d="M38,-2 C44,-10 54,-9 58,-2 C52,3 43,3 38,-2 Z" fill="url(#goldSoft)" opacity="0.8" />
+        <!-- Twin intertwined hearts -->
+        <use href="#goldHeart" transform="translate(-5, 0) scale(1.45) rotate(-10)" fill="none" stroke="url(#goldGrad)" stroke-width="1.25" />
+        <use href="#goldHeart" transform="translate(5, 1) scale(1.45) rotate(10)" fill="#a3182e" fill-opacity="0.75" stroke="url(#goldGrad)" stroke-width="1.25" />
+        <circle cx="-116" cy="6" r="1.8" fill="#f2d99b" />
+        <circle cx="116" cy="6" r="1.8" fill="#f2d99b" />
+      </g>
+
+      <!-- Mid-Content Heart & Filigree Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 366)">
+        <line x1="-145" y1="0" x2="-22" y2="0" stroke="url(#goldGrad)" stroke-width="0.9" opacity="0.75" />
+        <line x1="22" y1="0" x2="145" y2="0" stroke="url(#goldGrad)" stroke-width="0.9" opacity="0.75" />
+        <circle cx="-149" cy="0" r="1.8" fill="#e5c88a" opacity="0.8" />
+        <circle cx="149" cy="0" r="1.8" fill="#e5c88a" opacity="0.8" />
+        <circle cx="-26" cy="0" r="1.5" fill="#e5c88a" />
+        <circle cx="26" cy="0" r="1.5" fill="#e5c88a" />
+        <use href="#goldHeart" transform="translate(0, 1) scale(1.15)" fill="url(#goldGrad)" />
+      </g>
+
+      <!-- Top-Left Rose Cluster -->
+      <g transform="translate(66, 74)">
+        <path d="M-25,35 C-10,15 10,5 38,-10" stroke="url(#leafGrad)" stroke-width="2" />
+        <path d="M-12,18 C-28,6 -26,-16 -10,-22 C-2,-8 -2,8 -12,18 Z" fill="url(#leafGrad)" />
+        <path d="M18,-6 C26,-24 46,-26 54,-12 C40,-2 28,0 18,-6 Z" fill="url(#leafGrad)" />
+        <path d="M-18,32 C-34,30 -40,46 -28,54 C-16,48 -14,38 -18,32 Z" fill="url(#leafGrad)" />
+        <use href="#roseBud" transform="translate(48, -14) rotate(48) scale(0.75)" />
+        <use href="#roseBud" transform="translate(-14, 48) rotate(-135) scale(0.75)" />
+        <use href="#roseFlower" transform="translate(0, 2) scale(0.88)" />
+      </g>
+
+      <!-- Top-Right Rose Cluster -->
+      <g transform="translate(534, 74) scale(-1, 1)">
+        <path d="M-25,35 C-10,15 10,5 38,-10" stroke="url(#leafGrad)" stroke-width="2" />
+        <path d="M-12,18 C-28,6 -26,-16 -10,-22 C-2,-8 -2,8 -12,18 Z" fill="url(#leafGrad)" />
+        <path d="M18,-6 C26,-24 46,-26 54,-12 C40,-2 28,0 18,-6 Z" fill="url(#leafGrad)" />
+        <path d="M-18,32 C-34,30 -40,46 -28,54 C-16,48 -14,38 -18,32 Z" fill="url(#leafGrad)" />
+        <use href="#roseBud" transform="translate(48, -14) rotate(48) scale(0.75)" />
+        <use href="#roseBud" transform="translate(-14, 48) rotate(-135) scale(0.75)" />
+        <use href="#roseFlower" transform="translate(0, 2) scale(0.88)" />
+      </g>
+
+      <!-- Bottom Candlelight Glow Halos -->
+      <circle cx="156" cy="705" r="78" fill="url(#candleHalo)" />
+      <circle cx="204" cy="722" r="68" fill="url(#candleHalo)" />
+      <circle cx="444" cy="705" r="78" fill="url(#candleHalo)" />
+      <circle cx="396" cy="722" r="68" fill="url(#candleHalo)" />
+
+      <!-- Bottom-Left Glowing Candles -->
+      <g transform="translate(156, 705)">
+        <!-- Tall Candle -->
+        <rect x="-11" y="18" width="22" height="72" rx="3" fill="url(#candleWax)" />
+        <ellipse cx="0" cy="18" rx="11" ry="3.5" fill="#fffaf0" />
+        <path d="M-7,19 C-6,29 -3,31 -3,23 C-1,29 2,26 2,20" fill="#fff8ec" opacity="0.85" />
+        <!-- Gold candlestick base -->
+        <path d="M-16,90 L16,90 L12,96 L-12,96 Z" fill="url(#goldSoft)" />
+        <rect x="-4" y="96" width="8" height="14" fill="url(#goldSoft)" />
+        <path d="M-18,110 L18,110 L22,116 L-22,116 Z" fill="url(#goldGrad)" />
+        <!-- Wick & Flame -->
+        <line x1="0" y1="18" x2="0" y2="11" stroke="#2c1708" stroke-width="1.4" />
+        <path d="M0,-10 C6,-2 7,9 0,12 C-7,9 -6,-2 0,-10 Z" fill="url(#flameGrad)" />
+        <ellipse cx="0" cy="5" rx="2.2" ry="4.5" fill="#ffffff" opacity="0.9" />
+      </g>
+
+      <g transform="translate(202, 725)">
+        <!-- Shorter Candle -->
+        <rect x="-9.5" y="18" width="19" height="54" rx="3" fill="url(#candleWax)" />
+        <ellipse cx="0" cy="18" rx="9.5" ry="3" fill="#fffaf0" />
+        <path d="M-13,72 L13,72 L10,77 L-10,77 Z" fill="url(#goldSoft)" />
+        <rect x="-3" y="77" width="6" height="11" fill="url(#goldSoft)" />
+        <path d="M-15,88 L15,88 L18,93 L-18,93 Z" fill="url(#goldGrad)" />
+        <line x1="0" y1="18" x2="0" y2="12" stroke="#2c1708" stroke-width="1.3" />
+        <path d="M0,-7 C5,0 6,9 0,12 C-6,9 -5,0 0,-7 Z" fill="url(#flameGrad)" />
+        <ellipse cx="0" cy="6" rx="1.8" ry="3.8" fill="#ffffff" opacity="0.9" />
+      </g>
+
+      <!-- Bottom-Right Glowing Candles -->
+      <g transform="translate(444, 705)">
+        <rect x="-11" y="18" width="22" height="72" rx="3" fill="url(#candleWax)" />
+        <ellipse cx="0" cy="18" rx="11" ry="3.5" fill="#fffaf0" />
+        <path d="M2,19 C3,28 6,30 6,22 C8,27 10,25 10,19" fill="#fff8ec" opacity="0.85" />
+        <path d="M-16,90 L16,90 L12,96 L-12,96 Z" fill="url(#goldSoft)" />
+        <rect x="-4" y="96" width="8" height="14" fill="url(#goldSoft)" />
+        <path d="M-18,110 L18,110 L22,116 L-22,116 Z" fill="url(#goldGrad)" />
+        <line x1="0" y1="18" x2="0" y2="11" stroke="#2c1708" stroke-width="1.4" />
+        <path d="M0,-10 C6,-2 7,9 0,12 C-7,9 -6,-2 0,-10 Z" fill="url(#flameGrad)" />
+        <ellipse cx="0" cy="5" rx="2.2" ry="4.5" fill="#ffffff" opacity="0.9" />
+      </g>
+
+      <g transform="translate(398, 725)">
+        <rect x="-9.5" y="18" width="19" height="54" rx="3" fill="url(#candleWax)" />
+        <ellipse cx="0" cy="18" rx="9.5" ry="3" fill="#fffaf0" />
+        <path d="M-13,72 L13,72 L10,77 L-10,77 Z" fill="url(#goldSoft)" />
+        <rect x="-3" y="77" width="6" height="11" fill="url(#goldSoft)" />
+        <path d="M-15,88 L15,88 L18,93 L-18,93 Z" fill="url(#goldGrad)" />
+        <line x1="0" y1="18" x2="0" y2="12" stroke="#2c1708" stroke-width="1.3" />
+        <path d="M0,-7 C5,0 6,9 0,12 C-6,9 -5,0 0,-7 Z" fill="url(#flameGrad)" />
+        <ellipse cx="0" cy="6" rx="1.8" ry="3.8" fill="#ffffff" opacity="0.9" />
+      </g>
+
+      <!-- Bottom-Center Delicate Heart & Gold Table Runner Line -->
+      <g transform="translate(300, 810)">
+        <line x1="-185" y1="0" x2="-35" y2="0" stroke="url(#goldGrad)" stroke-width="1" opacity="0.65" />
+        <line x1="35" y1="0" x2="185" y2="0" stroke="url(#goldGrad)" stroke-width="1" opacity="0.65" />
+        <use href="#goldHeart" transform="translate(-14, 0) scale(0.75)" fill="url(#goldGrad)" opacity="0.7" />
+        <use href="#goldHeart" transform="translate(0, 0) scale(1.1)" fill="#c41e3a" stroke="url(#goldGrad)" stroke-width="1" />
+        <use href="#goldHeart" transform="translate(14, 0) scale(0.75)" fill="url(#goldGrad)" opacity="0.7" />
+      </g>
+
+      <!-- Bottom-Left Lush Rose Arrangement -->
+      <g transform="translate(74, 780)">
+        <path d="M-32,-20 C-44,-38 -28,-54 -14,-44 C-10,-30 -18,-20 -32,-20 Z" fill="url(#leafGrad)" />
+        <path d="M22,-18 C38,-32 54,-20 44,-4 C30,2 22,-8 22,-18 Z" fill="url(#leafGrad)" />
+        <path d="M40,18 C58,12 68,28 54,40 C40,38 34,26 40,18 Z" fill="url(#leafGrad)" />
+        <use href="#roseBud" transform="translate(-18, -42) rotate(-24) scale(0.8)" />
+        <use href="#roseBud" transform="translate(54, 24) rotate(68) scale(0.78)" />
+        <use href="#roseFlower" transform="translate(32, 16) scale(0.78)" />
+        <use href="#roseFlower" transform="translate(-4, 2) scale(1.02)" />
+      </g>
+
+      <!-- Bottom-Right Lush Rose Arrangement -->
+      <g transform="translate(526, 780) scale(-1, 1)">
+        <path d="M-32,-20 C-44,-38 -28,-54 -14,-44 C-10,-30 -18,-20 -32,-20 Z" fill="url(#leafGrad)" />
+        <path d="M22,-18 C38,-32 54,-20 44,-4 C30,2 22,-8 22,-18 Z" fill="url(#leafGrad)" />
+        <path d="M40,18 C58,12 68,28 54,40 C40,38 34,26 40,18 Z" fill="url(#leafGrad)" />
+        <use href="#roseBud" transform="translate(-18, -42) rotate(-24) scale(0.8)" />
+        <use href="#roseBud" transform="translate(54, 24) rotate(68) scale(0.78)" />
+        <use href="#roseFlower" transform="translate(32, 16) scale(0.78)" />
+        <use href="#roseFlower" transform="translate(-4, 2) scale(1.02)" />
+      </g>
+
+      <!-- Scattered subtle gold sparkles & tiny floating hearts -->
+      <circle cx="145" cy="645" r="1.4" fill="#ffe7a3" opacity="0.7" />
+      <circle cx="176" cy="656" r="1" fill="#ffd27d" opacity="0.6" />
+      <circle cx="452" cy="642" r="1.4" fill="#ffe7a3" opacity="0.7" />
+      <circle cx="424" cy="658" r="1" fill="#ffd27d" opacity="0.6" />
+      <use href="#goldHeart" transform="translate(96, 430) scale(0.55) rotate(-14)" fill="#e5c88a" opacity="0.32" />
+      <use href="#goldHeart" transform="translate(504, 430) scale(0.55) rotate(14)" fill="#e5c88a" opacity="0.32" />
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Occasion">
+        An Intimate Evening
+      </div>
+
+      <div class="couple-names" contenteditable="true" spellcheck="false" data-placeholder="Couple's Names">
+        Isabella &amp; Julian
+      </div>
+
+      <div class="invite-lead" contenteditable="true" spellcheck="false" data-placeholder="Invitation line">
+        cordially invite you to join us for our
+      </div>
+
+      <div class="dinner-title" contenteditable="true" spellcheck="false" data-placeholder="Anniversary Dinner">
+        Anniversary Dinner
+      </div>
+
+      <div class="milestone-sub" contenteditable="true" spellcheck="false" data-placeholder="Milestone">
+        Five Years of Love &amp; Devotion
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="details-block">
+        <div class="detail-row">
+          <span class="detail-label">Date &amp; Time</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date & Time">
+            Saturday, February 14, 2027 · 7:30 PM
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Restaurant &amp; Venue</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Restaurant Name">
+            Le Jardin Rouge
+          </div>
+          <div class="detail-sub" contenteditable="true" spellcheck="false" data-placeholder="Address">
+            Private Candlelit Salon · 420 Mercer Street, New York
+          </div>
+        </div>
+      </div>
+
+      <div class="rsvp-box">
+        <span class="rsvp-title">R.S.V.P.</span>
+        <div class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">
+          Kindly reply by February 1st · +1 (555) 392-8410
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

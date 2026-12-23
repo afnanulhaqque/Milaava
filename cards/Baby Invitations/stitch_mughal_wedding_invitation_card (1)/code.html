@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newborn Birth Announcement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Raleway:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 38%, #fffdf8 0%, #faf4e9 62%, #f1e7d7 100%);
+      color: #453c36;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 158px 80px 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(198, 159, 84, 0.09);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(198, 159, 84, 0.15);
+      box-shadow: 0 0 0 1px rgba(198, 159, 84, 0.48);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #6e8266;
+      margin-bottom: 14px;
+      padding: 2px 8px;
+    }
+
+    .baby-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 68px;
+      line-height: 1.1;
+      font-weight: 400;
+      color: #453c36;
+      margin-bottom: 8px;
+      padding: 2px 14px;
+      max-width: 450px;
+    }
+
+    .intro-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #7b6d62;
+      margin-bottom: 10px;
+      padding: 2px 8px;
+    }
+
+    .divider-gap {
+      height: 30px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .stat-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: rgba(198, 159, 84, 0.4);
+      align-self: stretch;
+      margin: 4px 0;
+    }
+
+    .stat-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #a48240;
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #453c36;
+      padding: 1px 6px;
+    }
+
+    .birth-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 18px;
+    }
+
+    .detail-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #6e8266;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: #5a4f47;
+      padding: 1px 8px;
+    }
+
+    .parents-block {
+      padding: 10px 24px;
+      border-top: 1px solid rgba(198, 159, 84, 0.38);
+      border-bottom: 1px solid rgba(198, 159, 84, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .parents-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #a48240;
+    }
+
+    .parents-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 500;
+      color: #453c36;
+      padding: 1px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldHairline" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e7cc90" />
+          <stop offset="50%" stop-color="#c69f54" />
+          <stop offset="100%" stop-color="#e7cc90" />
+        </linearGradient>
+
+        <radialGradient id="teddySoft" cx="42%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#e9d3b9" />
+          <stop offset="65%" stop-color="#cbb091" />
+          <stop offset="100%" stop-color="#ad8f6e" />
+        </radialGradient>
+
+        <linearGradient id="sageSprig" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#bcc9b5" />
+          <stop offset="100%" stop-color="#85977d" />
+        </linearGradient>
+
+        <g id="tinyStar">
+          <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#d8b979" />
+        </g>
+
+        <g id="babyFoot">
+          <!-- Sole -->
+          <path d="M0,16 C-5,16 -7,11 -6,5 C-5,-1 -7,-7 -3,-11 C1,-14 6,-11 7,-5 C8,1 5,8 4,12 C3,15 2,16 0,16 Z" />
+          <!-- Five tiny toes -->
+          <circle cx="-4.5" cy="-14.5" r="1.7" />
+          <circle cx="-1.5" cy="-16" r="1.8" />
+          <circle cx="1.8" cy="-15.5" r="1.7" />
+          <circle cx="4.8" cy="-14" r="1.5" />
+          <circle cx="7.2" cy="-11.5" r="1.3" />
+        </g>
+      </defs>
+
+      <!-- Minimalist Double Frame -->
+      <rect x="26" y="26" width="548" height="808" rx="14" stroke="url(#goldHairline)" stroke-width="1.4" stroke-opacity="0.8" />
+      <rect x="35" y="35" width="530" height="790" rx="10" stroke="#8ea086" stroke-width="0.8" stroke-opacity="0.55" />
+
+      <!-- Soft Minimalist Clouds (Top Left & Right) -->
+      <g fill="#ffffff" opacity="0.85">
+        <path d="M64,102 C64,92 74,86 84,89 C89,79 104,78 112,86 C122,82 134,89 134,100 C140,102 142,112 132,113 L69,113 C59,113 58,104 64,102 Z" />
+        <path d="M466,102 C466,92 476,86 486,89 C491,79 506,78 514,86 C524,82 536,89 536,100 C542,102 544,112 534,113 L471,113 C461,113 460,104 466,102 Z" />
+      </g>
+
+      <!-- Top-Center Delicate Baby Footprints Crest -->
+      <g transform="translate(300, 96)">
+        <path d="M-85,4 C-55,4 -38,-10 -22,-2" stroke="url(#goldHairline)" stroke-width="0.9" opacity="0.8" />
+        <path d="M85,4 C55,4 38,-10 22,-2" stroke="url(#goldHairline)" stroke-width="0.9" opacity="0.8" />
+        <path d="M-36,-2 C-42,-8 -50,-7 -54,-1 C-48,3 -41,3 -36,-2 Z" fill="url(#sageSprig)" opacity="0.8" />
+        <path d="M36,-2 C42,-8 50,-7 54,-1 C48,3 41,3 36,-2 Z" fill="url(#sageSprig)" opacity="0.8" />
+        <!-- Left & Right Tiny Footprints -->
+        <use href="#babyFoot" transform="translate(-10, 0) rotate(-12) scale(1.05)" fill="#cbb69b" />
+        <use href="#babyFoot" transform="translate(10, 2) rotate(12) scale(-1.05, 1.05)" fill="#c69f54" opacity="0.85" />
+      </g>
+
+      <!-- Tiny Twinkling Stars -->
+      <use href="#tinyStar" transform="translate(190, 78) scale(0.95)" />
+      <use href="#tinyStar" transform="translate(410, 78) scale(0.95)" />
+      <use href="#tinyStar" transform="translate(148, 134) scale(0.65)" />
+      <use href="#tinyStar" transform="translate(452, 134) scale(0.65)" />
+      <circle cx="222" cy="68" r="1.6" fill="#d8b979" />
+      <circle cx="378" cy="68" r="1.6" fill="#d8b979" />
+
+      <!-- Mid-Content Sage & Gold Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 326)">
+        <line x1="-125" y1="0" x2="-22" y2="0" stroke="url(#goldHairline)" stroke-width="0.9" opacity="0.75" />
+        <line x1="22" y1="0" x2="125" y2="0" stroke="url(#goldHairline)" stroke-width="0.9" opacity="0.75" />
+        <path d="M-18,0 C-12,-4.5 -6,-4.5 -3,0 C-6,4.5 -12,4.5 -18,0 Z" fill="url(#sageSprig)" />
+        <path d="M18,0 C12,-4.5 6,-4.5 3,0 C6,4.5 12,4.5 18,0 Z" fill="url(#sageSprig)" />
+        <use href="#tinyStar" transform="translate(0, 0) scale(0.85)" />
+      </g>
+
+      <!-- Soft Cloud Pedestal (Bottom Center) -->
+      <g fill="#ffffff" opacity="0.94">
+        <path d="M192,784 C192,764 212,750 232,756 C244,734 276,728 296,744 C314,726 350,730 364,752 C386,748 408,764 408,782 C418,786 416,802 396,802 L204,802 C184,802 180,786 192,784 Z" />
+      </g>
+
+      <!-- Adorable Minimalist Teddy Bear Illustration -->
+      <g transform="translate(300, 728)">
+        <!-- Ears -->
+        <circle cx="-23" cy="-30" r="11.5" fill="url(#teddySoft)" />
+        <circle cx="-23" cy="-30" r="6" fill="#f3e6d6" />
+        <circle cx="23" cy="-30" r="11.5" fill="url(#teddySoft)" />
+        <circle cx="23" cy="-30" r="6" fill="#f3e6d6" />
+        <!-- Body -->
+        <ellipse cx="0" cy="22" rx="25" ry="27" fill="url(#teddySoft)" />
+        <ellipse cx="0" cy="24" rx="16" ry="18" fill="#f5eadb" />
+        <!-- Arms -->
+        <ellipse cx="-23" cy="17" rx="9" ry="14" transform="rotate(26 -23 17)" fill="url(#teddySoft)" />
+        <ellipse cx="23" cy="17" rx="9" ry="14" transform="rotate(-26 23 17)" fill="url(#teddySoft)" />
+        <!-- Feet -->
+        <ellipse cx="-18" cy="42" rx="11.5" ry="8.5" transform="rotate(-12 -18 42)" fill="url(#teddySoft)" />
+        <ellipse cx="-18" cy="42" rx="6" ry="4.5" transform="rotate(-12 -18 42)" fill="#f5eadb" />
+        <ellipse cx="18" cy="42" rx="11.5" ry="8.5" transform="rotate(12 18 42)" fill="url(#teddySoft)" />
+        <ellipse cx="18" cy="42" rx="6" ry="4.5" transform="rotate(12 18 42)" fill="#f5eadb" />
+        <!-- Head -->
+        <ellipse cx="0" cy="-10" rx="27" ry="23.5" fill="url(#teddySoft)" />
+        <ellipse cx="0" cy="-3" rx="11.5" ry="9" fill="#f7ede0" />
+        <!-- Eyes -->
+        <circle cx="-9.5" cy="-13" r="2.4" fill="#453c36" />
+        <circle cx="-8.8" cy="-13.8" r="0.8" fill="#ffffff" />
+        <circle cx="9.5" cy="-13" r="2.4" fill="#453c36" />
+        <circle cx="10.2" cy="-13.8" r="0.8" fill="#ffffff" />
+        <!-- Nose & Smile -->
+        <ellipse cx="0" cy="-5.5" rx="3.4" ry="2.3" fill="#6b5646" />
+        <path d="M-3.5,-1 Q0,2.5 3.5,-1" stroke="#6b5646" stroke-width="1.2" stroke-linecap="round" fill="none" />
+        <!-- Muted Sage Bow Tie -->
+        <g transform="translate(0, 11)">
+          <path d="M0,0 L-10,-4.5 L-10,4.5 Z" fill="#a8b89f" stroke="#7d9074" stroke-width="0.6" />
+          <path d="M0,0 L10,-4.5 L10,4.5 Z" fill="#a8b89f" stroke="#7d9074" stroke-width="0.6" />
+          <circle cx="0" cy="0" r="2.8" fill="#8ea086" />
+        </g>
+      </g>
+
+      <!-- Subtle Sage Botanical Sprigs Flanking Cloud -->
+      <g transform="translate(154, 772)">
+        <path d="M0,12 C12,0 22,-8 34,-12" stroke="#8ea086" stroke-width="1.1" fill="none" />
+        <path d="M10,2 C2,-8 4,-18 14,-18 C18,-10 16,-2 10,2 Z" fill="url(#sageSprig)" opacity="0.8" />
+        <path d="M22,-6 C26,-16 36,-16 38,-8 C32,-2 26,-2 22,-6 Z" fill="url(#sageSprig)" opacity="0.8" />
+      </g>
+      <g transform="translate(446, 772) scale(-1, 1)">
+        <path d="M0,12 C12,0 22,-8 34,-12" stroke="#8ea086" stroke-width="1.1" fill="none" />
+        <path d="M10,2 C2,-8 4,-18 14,-18 C18,-10 16,-2 10,2 Z" fill="url(#sageSprig)" opacity="0.8" />
+        <path d="M22,-6 C26,-16 36,-16 38,-8 C32,-2 26,-2 22,-6 Z" fill="url(#sageSprig)" opacity="0.8" />
+      </g>
+
+      <!-- Bottom Tiny Stars -->
+      <use href="#tinyStar" transform="translate(198, 720) scale(0.85)" />
+      <use href="#tinyStar" transform="translate(402, 720) scale(0.85)" />
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Announcement Title">
+        Welcome To The World
+      </div>
+
+      <div class="baby-name" contenteditable="true" spellcheck="false" data-placeholder="Baby's Name">
+        Oliver James
+      </div>
+
+      <div class="intro-line" contenteditable="true" spellcheck="false" data-placeholder="Short note">
+        born into our hearts and forever loved
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="stats-row">
+        <div class="stat-col">
+          <span class="stat-label">Birth Date</span>
+          <div class="stat-value" contenteditable="true" spellcheck="false" data-placeholder="Birth Date">
+            April 14, 2027
+          </div>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="stat-col">
+          <span class="stat-label">Birth Time</span>
+          <div class="stat-value" contenteditable="true" spellcheck="false" data-placeholder="Birth Time">
+            7:42 AM
+          </div>
+        </div>
+      </div>
+
+      <div class="birth-details">
+        <span class="detail-label">Birth Details</span>
+        <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Weight, Length & Place">
+          7 lbs 8 oz · 20.5 inches · Willowbrook Hospital
+        </div>
+      </div>
+
+      <div class="parents-block">
+        <span class="parents-label">Joyfully Announced By</span>
+        <div class="parents-names" contenteditable="true" spellcheck="false" data-placeholder="Parents' Names">
+          Elena &amp; Marcus Reid
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

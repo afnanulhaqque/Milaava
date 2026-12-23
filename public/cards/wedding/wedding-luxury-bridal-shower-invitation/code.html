@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Bridal Shower Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory: #fffdfb;
+      --powder-pink: #fcedf2;
+      --powder-edge: #f5d8e2;
+      --rose-mauve: #924e65;
+      --lavender-muted: #8b789b;
+      --lavender-soft: #d9cfe3;
+      --champagne-light: #e7cf93;
+      --champagne: #c4a054;
+      --ink-primary: #362734;
+      --ink-muted: #6c5a6a;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .shower-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 72% 62% at 50% 48%,
+        var(--ivory) 0%,
+        var(--powder-pink) 65%,
+        var(--powder-edge) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .silk-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: radial-gradient(rgba(139, 120, 155, 0.5) 0.55px, transparent 0.55px);
+      background-size: 7px 7px;
+      z-index: 1;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Charming portrait content inside the pearl & ribbon frame */
+    .card-content {
+      position: relative;
+      z-index: 3;
+      width: 396px;
+      height: 616px;
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 26px 22px 24px;
+    }
+
+    .top-kicker {
+      font-family: 'Imprima', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--lavender-muted);
+    }
+
+    .shower-title {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: 50px;
+      line-height: 1.12;
+      color: var(--rose-mauve);
+      margin-top: 4px;
+    }
+
+    .honour-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Bride's Name */
+    .bride-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 2px 0;
+    }
+
+    .bride-name {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: 54px;
+      line-height: 1.1;
+      color: var(--ink-primary);
+    }
+
+    .bride-subtitle {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    /* Pearl & Ribbon Divider */
+    .pearl-divider {
+      width: 180px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Date, Time & Location */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--lavender-muted);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.location {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    /* Host & RSVP Footer */
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .host-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+    }
+
+    .rsvp-line {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-mauve);
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(146, 78, 101, 0.07);
+      box-shadow: inset 0 -1px 0 rgba(196, 160, 84, 0.48);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(146, 78, 101, 0.11);
+      box-shadow: 0 0 0 1px rgba(196, 160, 84, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(108, 90, 106, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="shower-card" aria-label="Luxury Bridal Shower Invitation">
+    <div class="silk-grain"></div>
+
+    <!-- Satin Bows, Pearl Details, Ribbons & Delicate Pink Roses -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="champagne-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EAD49A" />
+          <stop offset="50%" stop-color="#C4A054" />
+          <stop offset="100%" stop-color="#9E7B33" />
+        </linearGradient>
+
+        <!-- Satin Ribbon Gradient (Muted Lavender) -->
+        <linearGradient id="satin-lavender" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D9CFE3" />
+          <stop offset="50%" stop-color="#A693B5" />
+          <stop offset="100%" stop-color="#7E6B8F" />
+        </linearGradient>
+
+        <!-- Luminous Pearl Gradient -->
+        <radialGradient id="pearl-grad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="55%" stop-color="#F7F1E8" />
+          <stop offset="100%" stop-color="#D5C6B2" />
+        </radialGradient>
+
+        <!-- Delicate Powder Pink Rose & Lavender Botanical Cluster -->
+        <g id="pink-rose-cluster">
+          <!-- Soft botanical leaves -->
+          <path
+            d="M 0 0 C 18 -12 38 -14 56 -28"
+            stroke="#9E7B33"
+            stroke-opacity="0.4"
+            stroke-width="1"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 18 -10 C 18 -22 30 -27 38 -18 C 33 -10 24 -8 18 -10 Z"
+            fill="#D9CFE3"
+            fill-opacity="0.7"
+            stroke="#9A88A8"
+            stroke-width="0.65"
+          />
+          <path
+            d="M 32 -16 C 42 -14 48 -6 40 0 C 33 -3 30 -10 32 -16 Z"
+            fill="#E3DCEB"
+            fill-opacity="0.75"
+            stroke="#9A88A8"
+            stroke-width="0.65"
+          />
+          <path
+            d="M -10 18 C -22 18 -27 30 -18 38 C -10 33 -8 24 -10 18 Z"
+            fill="#D9CFE3"
+            fill-opacity="0.7"
+            stroke="#9A88A8"
+            stroke-width="0.65"
+          />
+          <!-- Lavender bud -->
+          <circle cx="48" cy="-24" r="7.5" fill="#E6DCF0" stroke="#9A88A8" stroke-width="0.7" />
+          <!-- Powder Pink Rose -->
+          <path
+            d="M 0 -22 C 14 -22 22 -12 22 0 C 22 14 12 22 0 22 C -14 22 -22 12 -22 0 C -22 -14 -12 -22 0 -22 Z"
+            fill="#FCE2EA"
+            stroke="#D69DB0"
+            stroke-width="0.8"
+          />
+          <path
+            d="M -15 -8 C -9 -17 8 -17 14 -8 C 18 2 13 14 2 15 C -10 16 -18 8 -15 -8 Z"
+            fill="#F6C8D6"
+            stroke="#C78198"
+            stroke-width="0.75"
+          />
+          <path
+            d="M -9 -5 C -3 -11 6 -10 9 -3 C 11 4 5 10 -2 9 C -8 8 -12 1 -9 -5 Z"
+            fill="#EAA8BD"
+            stroke="#AD617B"
+            stroke-width="0.7"
+          />
+          <path
+            d="M -4 -2 C -1 -5 4 -4 4 0 C 4 4 -1 5 -4 2"
+            stroke="#924E65"
+            stroke-width="0.85"
+            fill="none"
+          />
+          <!-- Pearl accents -->
+          <circle cx="24" cy="-20" r="3.2" fill="url(#pearl-grad)" />
+          <circle cx="-20" cy="24" r="3.2" fill="url(#pearl-grad)" />
+        </g>
+      </defs>
+
+      <!-- 1. CHAMPAGNE & PEARL OUTER FRAMES -->
+      <rect
+        x="26"
+        y="26"
+        width="548"
+        height="808"
+        stroke="url(#champagne-grad)"
+        stroke-width="1.3"
+      />
+      <rect
+        x="36"
+        y="36"
+        width="528"
+        height="788"
+        stroke="#9A88A8"
+        stroke-opacity="0.4"
+        stroke-width="0.85"
+      />
+
+      <!-- 2. INNER ARCHED SANCTUARY WITH PEARL BEADING -->
+      <path
+        d="M 68 792
+           L 68 188
+           C 68 106, 152 68, 300 68
+           C 448 68, 532 106, 532 188
+           L 532 792
+           Z"
+        fill="#FFFDFB"
+        fill-opacity="0.78"
+        stroke="url(#champagne-grad)"
+        stroke-width="1.2"
+      />
+      <!-- Pearl chain inner border -->
+      <path
+        d="M 76 784
+           L 76 192
+           C 76 116, 158 78, 300 78
+           C 442 78, 524 116, 524 192
+           L 524 784
+           Z"
+        stroke="#E4D6C1"
+        stroke-width="2.6"
+        stroke-dasharray="0.1 10"
+        stroke-linecap="round"
+      />
+
+      <!-- 3. ELEGANT SATIN RIBBON SWAGS & TOP SATIN BOW -->
+      <!-- Delicate draped ribbon swags -->
+      <path
+        d="M 76 150 Q 186 110 300 84 Q 414 110 524 150"
+        stroke="url(#satin-lavender)"
+        stroke-width="2.4"
+        stroke-opacity="0.55"
+        fill="none"
+      />
+
+      <!-- Sculpted Satin Bow at Top Center -->
+      <g transform="translate(300, 82)">
+        <!-- Left ribbon tail -->
+        <path
+          d="M -4 4 C -16 18 -26 32 -34 46 L -22 42 L -18 52 C -12 36 -6 20 -2 6 Z"
+          fill="url(#satin-lavender)"
+          fill-opacity="0.88"
+        />
+        <!-- Right ribbon tail -->
+        <path
+          d="M 4 4 C 16 18 26 32 34 46 L 22 42 L 18 52 C 12 36 6 20 2 6 Z"
+          fill="url(#satin-lavender)"
+          fill-opacity="0.88"
+        />
+        <!-- Left bow loop -->
+        <path
+          d="M -4 0 C -28 -18 -46 -6 -38 8 C -30 18 -12 10 -4 2 Z"
+          fill="url(#satin-lavender)"
+          stroke="#7E6B8F"
+          stroke-width="0.7"
+        />
+        <!-- Right bow loop -->
+        <path
+          d="M 4 0 C 28 -18 46 -6 38 8 C 30 18 12 10 4 2 Z"
+          fill="url(#satin-lavender)"
+          stroke="#7E6B8F"
+          stroke-width="0.7"
+        />
+        <!-- Satin knot with pearl center -->
+        <rect x="-7" y="-5" width="14" height="11" rx="4" fill="#9A88A8" />
+        <circle cx="0" cy="0.5" r="4" fill="url(#pearl-grad)" />
+      </g>
+
+      <!-- 4. DELICATE PINK ROSES IN FOUR CORNERS -->
+      <use href="#pink-rose-cluster" transform="translate(76, 82) scale(0.92)" />
+      <use href="#pink-rose-cluster" transform="translate(524, 82) scale(-0.92, 0.92)" />
+      <use href="#pink-rose-cluster" transform="translate(74, 782) scale(0.9, -0.9)" />
+      <use href="#pink-rose-cluster" transform="translate(526, 782) scale(-0.9, -0.9)" />
+
+      <!-- Bottom center pearl cluster -->
+      <g transform="translate(300, 784)">
+        <circle cx="-10" cy="0" r="2.6" fill="url(#pearl-grad)" />
+        <circle cx="0" cy="0" r="3.8" fill="url(#pearl-grad)" />
+        <circle cx="10" cy="0" r="2.6" fill="url(#pearl-grad)" />
+      </g>
+    </svg>
+
+    <!-- CHARMING FEMININE TYPOGRAPHY -->
+    <section class="card-content">
+      <div>
+        <p class="top-kicker">Sip, Celebrate &amp; Shower the Bride</p>
+        <h1
+          class="shower-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Bridal Shower Title"
+          aria-label="Bridal Shower Title"
+        >Bridal Shower</h1>
+        <p class="honour-prose">in honour of our lovely bride-to-be</p>
+      </div>
+
+      <!-- Bride's Name -->
+      <div class="bride-section">
+        <div
+          class="bride-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Bride's Name"
+          aria-label="Bride's Name"
+        >Meera Kapoor</div>
+        <span class="bride-subtitle">Bride-to-be</span>
+      </div>
+
+      <!-- Pearl & Champagne Divider -->
+      <div class="pearl-divider" aria-hidden="true">
+        <svg width="180" height="14" viewBox="0 0 180 14" fill="none">
+          <line x1="10" y1="7" x2="72" y2="7" stroke="#C4A054" stroke-opacity="0.5" stroke-width="0.9" />
+          <line x1="108" y1="7" x2="170" y2="7" stroke="#C4A054" stroke-opacity="0.5" stroke-width="0.9" />
+          <circle cx="81" cy="7" r="2.2" fill="#EAD49A" />
+          <circle cx="90" cy="7" r="3.6" fill="#FFFFFF" stroke="#C4A054" stroke-width="0.9" />
+          <circle cx="99" cy="7" r="2.2" fill="#EAD49A" />
+        </svg>
+      </div>
+
+      <!-- Date, Time & Location -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Bridal Shower Date"
+            aria-label="Bridal Shower Date"
+          >Sunday, 27th December 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Bridal Shower Time"
+            aria-label="Bridal Shower Time"
+          >2:00 PM · High Tea &amp; Celebration</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Location</span>
+          <div
+            class="detail-value location"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Location"
+            aria-label="Location"
+          >The Lavender Salon, Oberoi Gardens</div>
+        </div>
+      </div>
+
+      <!-- Host & RSVP -->
+      <div class="footer-section">
+        <div
+          class="host-line"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Host Name"
+          aria-label="Host Name"
+        >Hosted with love by Priya Kapoor &amp; Maya Sharma</div>
+        <div
+          class="rsvp-line"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="RSVP Details"
+          aria-label="RSVP Details"
+        >RSVP by 10th Dec · priya@kapoorfamily.com</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

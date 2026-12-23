@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Merry Christmas Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: #173628;
+      overflow: hidden;
+      color: #193B2B;
+    }
+
+    .ivory-sheet {
+      position: absolute;
+      inset: 16px;
+      background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FBF5E8 66%, #F3E9D4 100%);
+      border-radius: 12px;
+      border: 1.5px solid #D9B978;
+      pointer-events: none;
+    }
+
+    .svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 88px 66px 214px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #8C1D24;
+      margin-bottom: 6px;
+    }
+
+    .host-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-style: italic;
+      font-weight: 600;
+      color: #28543E;
+    }
+
+    .title-block {
+      margin: 4px 0;
+    }
+
+    .main-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: #8C1D24;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: #465B4D;
+      margin-top: 8px;
+      max-width: 360px;
+      margin-inline: auto;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 240px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C49E59, transparent);
+    }
+
+    .details-panel {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(255, 253, 248, 0.78);
+      border: 1.25px solid rgba(196, 158, 89, 0.65);
+      border-radius: 14px;
+      padding: 15px 20px;
+      box-shadow: 0 6px 20px rgba(25, 59, 43, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(196, 158, 89, 0.4);
+    }
+
+    .detail-col {
+      flex: 1;
+    }
+
+    .v-sep {
+      width: 1px;
+      height: 34px;
+      background: rgba(196, 158, 89, 0.45);
+    }
+
+    .field-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8C1D24;
+      margin-bottom: 3px;
+    }
+
+    .field-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #193B2B;
+      line-height: 1.22;
+    }
+
+    .venue-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #4A6354;
+      margin-top: 2px;
+    }
+
+    .rsvp-pill {
+      display: inline-block;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: rgba(140, 29, 36, 0.07);
+      border: 1px solid rgba(196, 158, 89, 0.72);
+    }
+
+    .rsvp-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8C1D24;
+    }
+
+    .rsvp-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #193B2B;
+      margin-top: 1px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(217, 185, 120, 0.22);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1.5px #8C1D24;
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="ivory-sheet"></div>
+
+    <!-- Decorated Christmas Tree, Evergreen Branches, Snowflakes, Golden Stars & Ornaments -->
+    <svg class="svg-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE7A6" stop-opacity="0.75" />
+          <stop offset="60%" stop-color="#D9B978" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#D9B978" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="goldBorder" x1="0" y1="0" x2="600" y2="860" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ECD49E" />
+          <stop offset="50%" stop-color="#B9914A" />
+          <stop offset="100%" stop-color="#E7CA8E" />
+        </linearGradient>
+      </defs>
+
+      <!-- Champagne Gold Ornamental Frame -->
+      <rect x="26" y="26" width="548" height="808" rx="10" stroke="url(#goldBorder)" stroke-width="1.2" stroke-opacity="0.78" />
+      <rect x="34" y="34" width="532" height="792" rx="7" stroke="#C49E59" stroke-width="0.8" stroke-opacity="0.45" />
+
+      <!-- Top Left Evergreen Branch, Holly Berries & Hanging Ornaments -->
+      <g transform="translate(34, 34)">
+        <path d="M0 78 Q38 42 104 12" stroke="#193B2B" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M16 62 L6 42 M26 52 L18 30 M42 42 L34 20 M62 30 L56 10 M82 20 L80 4" stroke="#28543E" stroke-width="2" stroke-linecap="round" />
+        <path d="M24 58 L42 64 M42 46 L62 52 M64 32 L84 38" stroke="#193B2B" stroke-width="1.8" stroke-linecap="round" />
+        <!-- Holly Berries -->
+        <circle cx="34" cy="48" r="3.5" fill="#8C1D24" />
+        <circle cx="40" cy="53" r="3.2" fill="#A9262E" />
+        <circle cx="33" cy="55" r="3" fill="#8C1D24" />
+        <!-- Hanging Red Bauble -->
+        <line x1="66" y1="32" x2="66" y2="56" stroke="#B9914A" stroke-width="1.2" />
+        <rect x="62" y="55" width="8" height="4" rx="1" fill="#D9B978" />
+        <circle cx="66" cy="72" r="14" fill="#8C1D24" />
+        <circle cx="61" cy="67" r="4" fill="#C44B52" fill-opacity="0.55" />
+        <!-- Hanging Gold Bauble -->
+        <line x1="28" y1="54" x2="28" y2="86" stroke="#B9914A" stroke-width="1.1" />
+        <rect x="25" y="85" width="6" height="3.5" rx="1" fill="#B9914A" />
+        <circle cx="28" cy="99" r="10.5" fill="#D9B978" />
+        <circle cx="24" cy="95" r="3" fill="#FFF7DF" fill-opacity="0.65" />
+      </g>
+
+      <!-- Top Right Evergreen Branch, Holly Berries & Hanging Ornaments -->
+      <g transform="translate(566, 34) scale(-1, 1)">
+        <path d="M0 78 Q38 42 104 12" stroke="#193B2B" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M16 62 L6 42 M26 52 L18 30 M42 42 L34 20 M62 30 L56 10 M82 20 L80 4" stroke="#28543E" stroke-width="2" stroke-linecap="round" />
+        <path d="M24 58 L42 64 M42 46 L62 52 M64 32 L84 38" stroke="#193B2B" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="34" cy="48" r="3.5" fill="#8C1D24" />
+        <circle cx="40" cy="53" r="3.2" fill="#A9262E" />
+        <circle cx="33" cy="55" r="3" fill="#8C1D24" />
+        <line x1="66" y1="32" x2="66" y2="56" stroke="#B9914A" stroke-width="1.2" />
+        <rect x="62" y="55" width="8" height="4" rx="1" fill="#D9B978" />
+        <circle cx="66" cy="72" r="14" fill="#8C1D24" />
+        <circle cx="61" cy="67" r="4" fill="#C44B52" fill-opacity="0.55" />
+        <line x1="28" y1="54" x2="28" y2="86" stroke="#B9914A" stroke-width="1.1" />
+        <rect x="25" y="85" width="6" height="3.5" rx="1" fill="#B9914A" />
+        <circle cx="28" cy="99" r="10.5" fill="#D9B978" />
+        <circle cx="24" cy="95" r="3" fill="#FFF7DF" fill-opacity="0.65" />
+      </g>
+
+      <!-- Delicate Snowflakes & Golden Stars -->
+      <g stroke="#B9914A" stroke-width="1.2" stroke-linecap="round" opacity="0.72">
+        <!-- Snowflake 1 (Left) -->
+        <g transform="translate(86, 260)">
+          <line x1="0" y1="-12" x2="0" y2="12" />
+          <line x1="-10.4" y1="-6" x2="10.4" y2="6" />
+          <line x1="-10.4" y1="6" x2="10.4" y2="-6" />
+          <circle cx="0" cy="0" r="2.5" fill="#FBF5E8" />
+        </g>
+        <!-- Snowflake 2 (Right) -->
+        <g transform="translate(514, 272)">
+          <line x1="0" y1="-12" x2="0" y2="12" />
+          <line x1="-10.4" y1="-6" x2="10.4" y2="6" />
+          <line x1="-10.4" y1="6" x2="10.4" y2="-6" />
+          <circle cx="0" cy="0" r="2.5" fill="#FBF5E8" />
+        </g>
+        <!-- Snowflake 3 (Lower Left) -->
+        <g transform="translate(106, 650) scale(0.85)">
+          <line x1="0" y1="-12" x2="0" y2="12" />
+          <line x1="-10.4" y1="-6" x2="10.4" y2="6" />
+          <line x1="-10.4" y1="6" x2="10.4" y2="-6" />
+        </g>
+        <!-- Snowflake 4 (Lower Right) -->
+        <g transform="translate(494, 658) scale(0.85)">
+          <line x1="0" y1="-12" x2="0" y2="12" />
+          <line x1="-10.4" y1="-6" x2="10.4" y2="6" />
+          <line x1="-10.4" y1="6" x2="10.4" y2="-6" />
+        </g>
+      </g>
+
+      <!-- Golden Stars -->
+      <g fill="#D9B978">
+        <path d="M180 56 L182 62 L188 64 L182 66 L180 72 L178 66 L172 64 L178 62 Z" />
+        <path d="M420 56 L422 62 L428 64 L422 66 L420 72 L418 66 L412 64 L418 62 Z" />
+        <path d="M74 440 L76 446 L82 448 L76 450 L74 456 L72 450 L66 448 L72 446 Z" />
+        <path d="M526 440 L528 446 L534 448 L528 450 L526 456 L524 450 L518 448 L524 446 Z" />
+      </g>
+
+      <!-- BEAUTIFULLY DECORATED CHRISTMAS TREE (Bottom Center) -->
+      <g transform="translate(300, 742)">
+        <!-- Tree Base / Gold Pot -->
+        <polygon points="-20,44 20,44 14,68 -14,68" fill="#8C1D24" stroke="#B9914A" stroke-width="1.5" />
+        <rect x="-23" y="40" width="46" height="6" rx="2" fill="#D9B978" />
+
+        <!-- Evergreen Tree Tiers -->
+        <polygon points="0,-62 -76,40 76,40" fill="#193B2B" />
+        <polygon points="0,-86 -62,4 62,4" fill="#204935" />
+        <polygon points="0,-108 -44,-32 44,-32" fill="#28543E" />
+
+        <!-- Champagne Gold Garland Swags -->
+        <path d="M-32 -44 Q0 -30 32 -44" stroke="#E7CA8E" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M-48 -10 Q0 8 48 -10" stroke="#E7CA8E" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        <path d="M-62 24 Q0 42 62 24" stroke="#E7CA8E" stroke-width="2.4" fill="none" stroke-linecap="round" />
+
+        <!-- Red & Gold Festive Ornaments on Tree -->
+        <circle cx="-16" cy="-58" r="5" fill="#8C1D24" stroke="#E7CA8E" stroke-width="0.8" />
+        <circle cx="14" cy="-46" r="4.5" fill="#D9B978" />
+        <circle cx="-28" cy="-14" r="5.5" fill="#D9B978" />
+        <circle cx="4" cy="-18" r="6" fill="#8C1D24" stroke="#E7CA8E" stroke-width="0.8" />
+        <circle cx="32" cy="-8" r="5" fill="#A9262E" />
+        <circle cx="-42" cy="22" r="6" fill="#8C1D24" stroke="#E7CA8E" stroke-width="0.8" />
+        <circle cx="-8" cy="18" r="5.5" fill="#D9B978" />
+        <circle cx="24" cy="26" r="6" fill="#8C1D24" stroke="#E7CA8E" stroke-width="0.8" />
+        <circle cx="48" cy="20" r="5" fill="#D9B978" />
+
+        <!-- Glowing Golden Star Topper -->
+        <circle cx="0" cy="-118" r="24" fill="url(#starGlow)" />
+        <path d="M0 -134 L4.5 -122 L17 -122 L7 -114 L11 -102 L0 -109 L-11 -102 L-7 -114 L-17 -122 L-4.5 -122 Z" fill="#F0D9A3" stroke="#B9914A" stroke-width="1.2" stroke-linejoin="round" />
+      </g>
+
+      <!-- Bottom Evergreen Boughs Flanking the Tree -->
+      <g transform="translate(48, 804)">
+        <path d="M0 0 Q64 -8 136 8" stroke="#193B2B" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M24 -2 L14 -16 M48 -3 L42 -18 M76 -2 L74 -16 M104 2 L106 -12" stroke="#28543E" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="58" cy="-4" r="3.5" fill="#8C1D24" />
+        <circle cx="64" cy="1" r="3" fill="#A9262E" />
+      </g>
+      <g transform="translate(552, 804) scale(-1, 1)">
+        <path d="M0 0 Q64 -8 136 8" stroke="#193B2B" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M24 -2 L14 -16 M48 -3 L42 -18 M76 -2 L74 -16 M104 2 L106 -12" stroke="#28543E" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="58" cy="-4" r="3.5" fill="#8C1D24" />
+        <circle cx="64" cy="1" r="3" fill="#A9262E" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div>
+        <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="SEASON'S GREETINGS">SEASON'S GREETINGS</div>
+        <div class="host-line" contenteditable="true" spellcheck="false" data-placeholder="Hosted by The Sterling Family">Hosted by The Sterling Family</div>
+      </div>
+
+      <div class="title-block">
+        <h1 class="main-heading" contenteditable="true" spellcheck="false" data-placeholder="Merry Christmas">Merry Christmas</h1>
+        <p class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Warm wishes, candlelight &amp; joyful holiday cheer">Warm wishes, candlelight &amp; joyful holiday cheer</p>
+      </div>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 1 L11 7 L17 9 L11 11 L9 17 L7 11 L1 9 L7 7 Z" fill="#C49E59" />
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="details-panel">
+        <div class="date-time-row">
+          <div class="detail-col">
+            <div class="field-label">CELEBRATION DATE</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Friday, December 25">Friday, December 25</div>
+          </div>
+          <div class="v-sep"></div>
+          <div class="detail-col">
+            <div class="field-label">TIME</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="6:00 PM – 10:30 PM">6:00 PM – 10:30 PM</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">VENUE</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Evergreen Manor">Evergreen Manor</div>
+          <div class="venue-sub" contenteditable="true" spellcheck="false" data-placeholder="742 Winterberry Lane, Boston">742 Winterberry Lane, Boston</div>
+        </div>
+      </div>
+
+      <div class="rsvp-pill">
+        <div class="rsvp-label">RSVP</div>
+        <div class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Kindly reply by Dec 15 to claire@sterlingholiday.com">Kindly reply by Dec 15 to claire@sterlingholiday.com</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

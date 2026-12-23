@@ -61,8 +61,6 @@ export function Header() {
         <Brand logoOnly />
         <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
           <Link to="/shop">{t.shop}</Link>
-          <Link to="/packages">{t.packages}</Link>
-          <Link to="/customize">{t.customize}</Link>
           <Link to="/account">{t.account}</Link>
         </nav>
         <div className="header-tools">
@@ -122,8 +120,6 @@ export function Footer() {
         <div>
           <h3>{t.explore}</h3>
           <Link to="/shop">{t.shop}</Link>
-          <Link to="/packages">{t.packages}</Link>
-          <Link to="/customize">{t.customization}</Link>
           <Link to="/track-order">{t.trackOrder}</Link>
         </div>
         <div>

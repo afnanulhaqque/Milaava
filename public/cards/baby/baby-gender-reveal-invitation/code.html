@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gender Reveal Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Satisfy&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(247, 197, 204, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 78% 22%, rgba(182, 214, 236, 0.28) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, #fffdf8 0%, #f9f3eb 65%, #f1e9f2 100%);
+      color: #3e3642;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 126px 76px 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 8px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(180, 159, 209, 0.14);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(180, 159, 209, 0.22);
+      box-shadow: 0 0 0 1px rgba(180, 159, 209, 0.65);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #8c78a8;
+      margin-bottom: 10px;
+      padding: 2px 8px;
+    }
+
+    .reveal-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #e07b8c 0%, #9b82bd 50%, #6ba3cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      padding: 2px 12px;
+    }
+
+    .parents-lead {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #7c6f82;
+      margin-bottom: 2px;
+    }
+
+    .parents-names {
+      font-family: 'Satisfy', cursive;
+      font-size: 40px;
+      line-height: 1.15;
+      color: #4b3e52;
+      margin-bottom: 10px;
+      padding: 2px 12px;
+    }
+
+    .divider-gap {
+      height: 30px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .details-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Nunito', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #8c78a8;
+    }
+
+    .detail-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: #3e3642;
+      line-height: 1.3;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #74677a;
+      padding: 1px 8px;
+    }
+
+    .rsvp-pill {
+      margin-top: 16px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(247, 197, 204, 0.35), rgba(213, 198, 230, 0.35), rgba(182, 214, 236, 0.35));
+      border: 1.2px solid rgba(180, 159, 209, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-family: 'Nunito', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #8c78a8;
+    }
+
+    .rsvp-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #4b3e52;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="pinkBall" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#fff0f2" />
+          <stop offset="55%" stop-color="#f7c5cc" />
+          <stop offset="100%" stop-color="#e39ba6" />
+        </radialGradient>
+
+        <radialGradient id="blueBall" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#eef8ff" />
+          <stop offset="55%" stop-color="#b6d6ec" />
+          <stop offset="100%" stop-color="#87b5d8" />
+        </radialGradient>
+
+        <radialGradient id="lavBall" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#f6f1fc" />
+          <stop offset="55%" stop-color="#d5c6e6" />
+          <stop offset="100%" stop-color="#b19bc9" />
+        </radialGradient>
+
+        <g id="twinkleStar">
+          <path d="M0,-8 L2,-2.2 L8,0 L2,2.2 L0,8 L-2,2.2 L-8,0 L-2,-2.2 Z" />
+        </g>
+      </defs>
+
+      <!-- Cheerful Outer & Inner Borders -->
+      <rect x="22" y="22" width="556" height="816" rx="22" stroke="#d5c6e6" stroke-width="1.8" />
+      <rect x="32" y="32" width="536" height="796" rx="16" stroke="#b6d6ec" stroke-width="1" stroke-dasharray="6 5" />
+
+      <!-- Fluffy Clouds -->
+      <g fill="#ffffff" opacity="0.9">
+        <path d="M62,92 C62,80 74,72 86,76 C92,64 110,62 120,72 C132,68 146,76 146,90 C154,92 156,104 144,106 L68,106 C56,106 54,94 62,92 Z" />
+        <path d="M452,98 C452,87 463,80 474,84 C480,73 496,72 505,80 C516,76 528,84 528,96 C535,98 537,109 526,110 L457,110 C447,110 445,100 452,98 Z" />
+        <!-- Bottom clouds -->
+        <path d="M48,792 C48,778 62,768 78,774 C86,758 108,756 122,768 C136,764 152,774 152,790 C162,792 164,808 150,810 L54,810 C40,810 38,794 48,792 Z" />
+        <path d="M446,794 C446,780 460,770 476,776 C484,760 506,758 520,770 C534,766 550,776 550,792 C560,794 562,810 548,810 L452,810 C438,810 436,796 446,794 Z" />
+      </g>
+
+      <!-- Pink & Blue Balloons (Top-Left) -->
+      <g>
+        <path d="M74,132 C72,158 84,180 78,208" stroke="#b49fd1" stroke-width="1.2" fill="none" />
+        <path d="M112,118 C118,144 104,168 108,196" stroke="#b49fd1" stroke-width="1.2" fill="none" />
+        <!-- Baby Pink Balloon with subtle ? -->
+        <ellipse cx="74" cy="102" rx="23" ry="28" fill="url(#pinkBall)" />
+        <polygon points="71,130 77,130 74,134" fill="#e39ba6" />
+        <ellipse cx="66" cy="92" rx="4" ry="7" fill="#ffffff" opacity="0.55" transform="rotate(-20 66 92)" />
+        <text x="74" y="109" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" fill="#ffffff" opacity="0.85">?</text>
+        <!-- Soft Lavender Balloon -->
+        <ellipse cx="112" cy="88" rx="20" ry="25" fill="url(#lavBall)" />
+        <polygon points="109,113 115,113 112,117" fill="#b19bc9" />
+        <ellipse cx="105" cy="79" rx="3.5" ry="6.5" fill="#ffffff" opacity="0.55" transform="rotate(-20 105 79)" />
+      </g>
+
+      <!-- Pink & Blue Balloons (Top-Right) -->
+      <g>
+        <path d="M526,132 C528,158 516,180 522,208" stroke="#b49fd1" stroke-width="1.2" fill="none" />
+        <path d="M488,118 C482,144 496,168 492,196" stroke="#b49fd1" stroke-width="1.2" fill="none" />
+        <!-- Powder Blue Balloon with subtle ? -->
+        <ellipse cx="526" cy="102" rx="23" ry="28" fill="url(#blueBall)" />
+        <polygon points="523,130 529,130 526,134" fill="#87b5d8" />
+        <ellipse cx="518" cy="92" rx="4" ry="7" fill="#ffffff" opacity="0.55" transform="rotate(-20 518 92)" />
+        <text x="526" y="109" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" fill="#ffffff" opacity="0.85">?</text>
+        <!-- Baby Pink Balloon -->
+        <ellipse cx="488" cy="88" rx="20" ry="25" fill="url(#pinkBall)" />
+        <polygon points="485,113 491,113 488,117" fill="#e39ba6" />
+        <ellipse cx="481" cy="79" rx="3.5" ry="6.5" fill="#ffffff" opacity="0.55" transform="rotate(-20 481 79)" />
+      </g>
+
+      <!-- Top Stars & Subtle Question Mark Motifs -->
+      <use href="#twinkleStar" transform="translate(215, 72) scale(1.1)" fill="#f7c5cc" />
+      <use href="#twinkleStar" transform="translate(300, 58) scale(1.3)" fill="#d5c6e6" />
+      <use href="#twinkleStar" transform="translate(385, 72) scale(1.1)" fill="#b6d6ec" />
+      <use href="#twinkleStar" transform="translate(152, 146) scale(0.75)" fill="#b6d6ec" />
+      <use href="#twinkleStar" transform="translate(448, 146) scale(0.75)" fill="#f7c5cc" />
+      <text x="255" y="76" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="600" fill="#d5c6e6" transform="rotate(-12 255 76)">?</text>
+      <text x="345" y="76" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="600" fill="#b6d6ec" transform="rotate(12 345 76)">?</text>
+
+      <!-- Mid-Content Question Mark & Star Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 316)">
+        <line x1="-130" y1="0" x2="-26" y2="0" stroke="#d5c6e6" stroke-width="1.2" />
+        <line x1="26" y1="0" x2="130" y2="0" stroke="#d5c6e6" stroke-width="1.2" />
+        <circle cx="-134" cy="0" r="2.2" fill="#f7c5cc" />
+        <circle cx="134" cy="0" r="2.2" fill="#b6d6ec" />
+        <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#d5c6e6" stroke-width="1.2" />
+        <text x="0" y="5" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="600" fill="#9b82bd">?</text>
+      </g>
+
+      <!-- Wrapped Gift Boxes (Bottom Center Trio) -->
+      <!-- Left Gift Box (Baby Pink with Powder Blue Ribbon) -->
+      <g transform="translate(216, 742)">
+        <rect x="-26" y="-12" width="52" height="44" rx="4" fill="#f7c5cc" stroke="#e39ba6" stroke-width="1" />
+        <rect x="-29" y="-18" width="58" height="10" rx="3" fill="#fae0e4" stroke="#e39ba6" stroke-width="1" />
+        <!-- Ribbon -->
+        <rect x="-5" y="-18" width="10" height="50" fill="#b6d6ec" />
+        <!-- Bow -->
+        <path d="M0,-18 C-14,-30 -20,-18 -4,-18 Z" fill="#8eb8d9" />
+        <path d="M0,-18 C14,-30 20,-18 4,-18 Z" fill="#8eb8d9" />
+        <circle cx="0" cy="-18" r="3.5" fill="#6ba3cc" />
+      </g>
+
+      <!-- Right Gift Box (Powder Blue with Baby Pink Ribbon) -->
+      <g transform="translate(384, 742)">
+        <rect x="-26" y="-12" width="52" height="44" rx="4" fill="#b6d6ec" stroke="#87b5d8" stroke-width="1" />
+        <rect x="-29" y="-18" width="58" height="10" rx="3" fill="#dceef9" stroke="#87b5d8" stroke-width="1" />
+        <!-- Ribbon -->
+        <rect x="-5" y="-18" width="10" height="50" fill="#f7c5cc" />
+        <!-- Bow -->
+        <path d="M0,-18 C-14,-30 -20,-18 -4,-18 Z" fill="#ea9ea8" />
+        <path d="M0,-18 C14,-30 20,-18 4,-18 Z" fill="#ea9ea8" />
+        <circle cx="0" cy="-18" r="3.5" fill="#e07b8c" />
+      </g>
+
+      <!-- Center Gift Box (Soft Lavender with ? Tag) -->
+      <g transform="translate(300, 734)">
+        <rect x="-30" y="-14" width="60" height="54" rx="5" fill="#d5c6e6" stroke="#b19bc9" stroke-width="1.1" />
+        <rect x="-34" y="-21" width="68" height="11" rx="3.5" fill="#ece4f6" stroke="#b19bc9" stroke-width="1.1" />
+        <!-- Ribbon -->
+        <rect x="-6" y="-21" width="12" height="61" fill="#ffffff" opacity="0.85" />
+        <!-- Bow -->
+        <path d="M0,-21 C-16,-34 -24,-20 -4,-21 Z" fill="#b49fd1" />
+        <path d="M0,-21 C16,-34 24,-20 4,-21 Z" fill="#b49fd1" />
+        <circle cx="0" cy="-21" r="4" fill="#8c78a8" />
+        <!-- ? Tag -->
+        <circle cx="0" cy="14" r="11" fill="#ffffff" stroke="#b19bc9" stroke-width="1" />
+        <text x="0" y="19" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="600" fill="#8c78a8">?</text>
+      </g>
+
+      <!-- Bottom Twinkle Stars -->
+      <use href="#twinkleStar" transform="translate(154, 734) scale(0.95)" fill="#f7c5cc" />
+      <use href="#twinkleStar" transform="translate(446, 734) scale(0.95)" fill="#b6d6ec" />
+      <use href="#twinkleStar" transform="translate(300, 686) scale(0.8)" fill="#d5c6e6" />
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Subtitle">
+        He or She? What Will Baby Be?
+      </div>
+
+      <div class="reveal-title" contenteditable="true" spellcheck="false" data-placeholder="Gender Reveal">
+        Gender Reveal
+      </div>
+
+      <div class="parents-lead">Join parents-to-be</div>
+
+      <div class="parents-names" contenteditable="true" spellcheck="false" data-placeholder="Parents' Names">
+        Chloe &amp; Ethan
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="details-block">
+        <div class="detail-row">
+          <span class="detail-label">Date &amp; Time</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date & Time">
+            Saturday, July 10, 2027 · 3:00 PM
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Venue</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Venue Name">
+            Sunnybrook Pavilion
+          </div>
+          <div class="detail-sub" contenteditable="true" spellcheck="false" data-placeholder="Address">
+            74 Magnolia Way · Austin, Texas
+          </div>
+        </div>
+      </div>
+
+      <div class="rsvp-pill">
+        <span class="rsvp-label">R.S.V.P.</span>
+        <div class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">
+          Kindly reply by June 25th · Wear Pink or Blue!
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

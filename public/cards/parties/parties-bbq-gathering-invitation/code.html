@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>BBQ Gathering Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: #FCF5E8;
+      overflow: hidden;
+      color: #264733;
+    }
+
+    /* Rustic Checkered Gingham Border */
+    .gingham-border {
+      position: absolute;
+      inset: 0;
+      background-color: #C95B3C;
+      background-image:
+        linear-gradient(90deg, rgba(252, 245, 232, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(252, 245, 232, 0.45) 50%, transparent 50%);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .inner-paper {
+      position: absolute;
+      inset: 18px;
+      background: linear-gradient(180deg, #FFF9EE 0%, #FBF1DF 65%, #F7E8CF 100%);
+      border-radius: 18px;
+      border: 2.5px solid #264733;
+      box-shadow: inset 0 0 0 4px #FCF5E8, inset 0 0 0 6px rgba(226, 168, 41, 0.45);
+      pointer-events: none;
+    }
+
+    .svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 86px 52px 218px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .host-badge {
+      display: inline-block;
+      background: #264733;
+      color: #FCF5E8;
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      border-radius: 999px;
+      border: 2px solid #E2A829;
+      box-shadow: 0 3px 0 rgba(38, 71, 51, 0.18);
+    }
+
+    .title-section {
+      margin-top: 2px;
+    }
+
+    .script-kicker {
+      font-family: 'Caveat', cursive;
+      font-size: 30px;
+      font-weight: 700;
+      color: #C95B3C;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .main-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: #264733;
+      text-shadow: 2px 3px 0 rgba(226, 168, 41, 0.35);
+    }
+
+    .subtitle {
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #6B533E;
+      margin-top: 8px;
+    }
+
+    .info-card {
+      width: 100%;
+      max-width: 446px;
+      background: rgba(255, 252, 246, 0.88);
+      border: 2px solid #264733;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 4px 5px 0 rgba(201, 91, 60, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-time-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed rgba(38, 71, 51, 0.28);
+    }
+
+    .v-divider {
+      width: 1.5px;
+      height: 38px;
+      background: rgba(201, 91, 60, 0.35);
+    }
+
+    .field-label {
+      font-family: 'Nunito', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #C95B3C;
+      margin-bottom: 3px;
+    }
+
+    .field-value {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #264733;
+      line-height: 1.2;
+    }
+
+    .location-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #556E5B;
+      margin-top: 2px;
+    }
+
+    .rsvp-banner {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #E2A829;
+      color: #264733;
+      padding: 9px 24px;
+      border-radius: 12px;
+      border: 2px solid #264733;
+      box-shadow: 3px 3px 0 #264733;
+    }
+
+    .rsvp-label {
+      font-family: 'Nunito', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #264733;
+    }
+
+    .rsvp-value {
+      font-family: 'Nunito', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1B3324;
+      margin-top: 1px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(226, 168, 41, 0.2);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 2px #C95B3C;
+    }
+
+    .host-badge[contenteditable="true"]:hover,
+    .host-badge[contenteditable="true"]:focus {
+      background-color: #315940;
+      box-shadow: 0 0 0 2px #E2A829;
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="gingham-border"></div>
+    <div class="inner-paper"></div>
+
+    <!-- Illustrated Summer Garden, Bunting, BBQ Grill, Picnic Table & Food -->
+    <svg class="svg-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="miniCheck" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#FCF5E8" />
+          <rect width="6" height="6" fill="#C95B3C" />
+          <rect x="6" y="6" width="6" height="6" fill="#C95B3C" />
+        </pattern>
+      </defs>
+
+      <!-- Warm Summer Sunburst Glow Top Right -->
+      <circle cx="516" cy="96" r="34" fill="#F2C14E" fill-opacity="0.32" />
+      <circle cx="516" cy="96" r="21" fill="#E2A829" fill-opacity="0.45" />
+      <g stroke="#E2A829" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55">
+        <line x1="516" y1="54" x2="516" y2="66" />
+        <line x1="516" y1="126" x2="516" y2="138" />
+        <line x1="474" y1="96" x2="486" y2="96" />
+        <line x1="546" y1="96" x2="558" y2="96" />
+        <line x1="486" y1="66" x2="495" y2="75" />
+        <line x1="537" y1="117" x2="546" y2="126" />
+      </g>
+
+      <!-- Top Festive Bunting Flags -->
+      <path d="M26 42 Q300 94 574 42" stroke="#264733" stroke-width="2" fill="none" />
+      <polygon points="56,48 82,53 65,78" fill="#C95B3C" stroke="#264733" stroke-width="1.5" />
+      <polygon points="104,56 132,60 115,86" fill="#E2A829" stroke="#264733" stroke-width="1.5" />
+      <polygon points="156,63 184,66 168,92" fill="#264733" stroke="#264733" stroke-width="1.5" />
+      <polygon points="210,68 238,70 223,96" fill="#C95B3C" stroke="#264733" stroke-width="1.5" />
+      <polygon points="264,71 292,71 278,97" fill="#E2A829" stroke="#264733" stroke-width="1.5" />
+      <polygon points="318,71 346,70 332,96" fill="#264733" stroke="#264733" stroke-width="1.5" />
+      <polygon points="372,68 400,66 386,92" fill="#C95B3C" stroke="#264733" stroke-width="1.5" />
+      <polygon points="424,63 452,59 439,86" fill="#E2A829" stroke="#264733" stroke-width="1.5" />
+      <polygon points="476,55 504,50 492,77" fill="#264733" stroke="#264733" stroke-width="1.5" />
+      <polygon points="524,47 550,42 539,69" fill="#C95B3C" stroke="#264733" stroke-width="1.5" />
+
+      <!-- Side Summer Garden Foliage & Flowers -->
+      <!-- Left Garden Leaves -->
+      <g transform="translate(22, 230)">
+        <path d="M0 40 Q28 24 44 4 Q24 2 0 40 Z" fill="#386649" />
+        <path d="M0 70 Q34 62 46 42 Q20 42 0 70 Z" fill="#264733" />
+        <circle cx="24" cy="24" r="9" fill="#E2A829" />
+        <circle cx="24" cy="24" r="4" fill="#C95B3C" />
+      </g>
+      <!-- Right Garden Leaves -->
+      <g transform="translate(578, 250) scale(-1, 1)">
+        <path d="M0 40 Q28 24 44 4 Q24 2 0 40 Z" fill="#386649" />
+        <path d="M0 70 Q34 62 46 42 Q20 42 0 70 Z" fill="#264733" />
+        <circle cx="24" cy="24" r="9" fill="#E2A829" />
+        <circle cx="24" cy="24" r="4" fill="#C95B3C" />
+      </g>
+
+      <!-- Floating Food Illustrations (Top-Mid Corners) -->
+      <!-- Corn on the Cob (Left) -->
+      <g transform="translate(72, 146) rotate(-24)">
+        <rect x="-10" y="-22" width="20" height="44" rx="10" fill="#F2C14E" stroke="#264733" stroke-width="2" />
+        <line x1="-8" y1="-10" x2="8" y2="-10" stroke="#C98A1A" stroke-width="1.2" />
+        <line x1="-9" y1="0" x2="9" y2="0" stroke="#C98A1A" stroke-width="1.2" />
+        <line x1="-8" y1="10" x2="8" y2="10" stroke="#C98A1A" stroke-width="1.2" />
+        <line x1="0" y1="-20" x2="0" y2="20" stroke="#C98A1A" stroke-width="1.2" />
+        <path d="M-12 6 Q-18 26 0 28 Q-6 14 -12 6 Z" fill="#386649" stroke="#264733" stroke-width="1.5" />
+        <path d="M12 6 Q18 26 0 28 Q6 14 12 6 Z" fill="#264733" stroke="#264733" stroke-width="1.5" />
+      </g>
+
+      <!-- Watermelon Slice (Right) -->
+      <g transform="translate(524, 152) rotate(18)">
+        <path d="M-28 0 A28 28 0 0 0 28 0 Z" fill="#386649" stroke="#264733" stroke-width="2" />
+        <path d="M-23 0 A23 23 0 0 0 23 0 Z" fill="#FCF5E8" />
+        <path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="#C95B3C" />
+        <circle cx="-8" cy="7" r="1.6" fill="#264733" />
+        <circle cx="0" cy="11" r="1.6" fill="#264733" />
+        <circle cx="8" cy="7" r="1.6" fill="#264733" />
+      </g>
+
+      <!-- Bottom Summer Lawn & Garden Scene -->
+      <path d="M19 756 Q160 726 310 744 Q460 762 581 734 L581 826 Q581 841 566 841 L34 841 Q19 841 19 826 Z" fill="#386649" />
+      <path d="M19 782 Q180 756 340 778 Q480 796 581 772 L581 826 Q581 841 566 841 L34 841 Q19 841 19 826 Z" fill="#264733" />
+
+      <!-- Garden Bushes & Summer Flowers Behind Scene -->
+      <g>
+        <circle cx="62" cy="738" r="24" fill="#4A7C59" />
+        <circle cx="94" cy="744" r="18" fill="#386649" />
+        <circle cx="536" cy="732" r="26" fill="#4A7C59" />
+        <circle cx="502" cy="740" r="18" fill="#386649" />
+        <!-- Little Sunflowers -->
+        <circle cx="58" cy="732" r="7" fill="#E2A829" />
+        <circle cx="58" cy="732" r="3" fill="#264733" />
+        <circle cx="538" cy="726" r="7" fill="#E2A829" />
+        <circle cx="538" cy="726" r="3" fill="#264733" />
+      </g>
+
+      <!-- ILLUSTRATED KETTLE BARBECUE GRILL (Bottom Left) -->
+      <g transform="translate(152, 706)">
+        <!-- Rising Aromatic Smoke -->
+        <path d="M-14 -36 Q-22 -52 -10 -66 Q0 -78 -8 -92" stroke="#9EA99D" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-opacity="0.65" />
+        <path d="M8 -38 Q16 -54 4 -68 Q-4 -80 6 -96" stroke="#9EA99D" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-opacity="0.55" />
+        <path d="M26 -32 Q34 -46 24 -58" stroke="#9EA99D" stroke-width="2" stroke-linecap="round" fill="none" stroke-opacity="0.5" />
+
+        <!-- Grill Legs & Wheels -->
+        <line x1="-26" y1="34" x2="-38" y2="86" stroke="#264733" stroke-width="5" stroke-linecap="round" />
+        <line x1="26" y1="34" x2="38" y2="86" stroke="#264733" stroke-width="5" stroke-linecap="round" />
+        <line x1="0" y1="36" x2="0" y2="84" stroke="#264733" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="-30" y1="68" x2="30" y2="68" stroke="#E2A829" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="-38" cy="86" r="8" fill="#264733" stroke="#FCF5E8" stroke-width="2" />
+        <circle cx="38" cy="86" r="8" fill="#264733" stroke="#FCF5E8" stroke-width="2" />
+
+        <!-- Kettle Bowl -->
+        <path d="M-48 0 A48 44 0 0 0 48 0 Z" fill="#C95B3C" stroke="#264733" stroke-width="2.5" />
+        <!-- Grill Grate & Sizzling Food on Top -->
+        <ellipse cx="0" cy="0" rx="48" ry="9" fill="#264733" />
+        <ellipse cx="0" cy="-1" rx="43" ry="6" fill="#46594D" />
+        <!-- Burger & Sausage on Grate -->
+        <ellipse cx="-16" cy="-4" rx="12" ry="5" fill="#7D3520" stroke="#264733" stroke-width="1.5" />
+        <rect x="4" y="-8" width="22" height="7" rx="3.5" fill="#B44B2E" stroke="#264733" stroke-width="1.5" />
+
+        <!-- Tilted Kettle Lid -->
+        <g transform="translate(-44, -22) rotate(-32)">
+          <path d="M-36 0 A36 28 0 0 1 36 0 Z" fill="#C95B3C" stroke="#264733" stroke-width="2.5" />
+          <rect x="-8" y="-33" width="16" height="5" rx="2.5" fill="#E2A829" stroke="#264733" stroke-width="1.5" />
+        </g>
+      </g>
+
+      <!-- ILLUSTRATED WOODEN PICNIC TABLE & FOOD (Bottom Right) -->
+      <g transform="translate(402, 742)">
+        <!-- Table Legs -->
+        <line x1="-76" y1="6" x2="-96" y2="56" stroke="#7D4E2D" stroke-width="7" stroke-linecap="round" />
+        <line x1="76" y1="6" x2="96" y2="56" stroke="#7D4E2D" stroke-width="7" stroke-linecap="round" />
+        <!-- Benches -->
+        <rect x="-118" y="28" width="54" height="10" rx="3" fill="#A46B3E" stroke="#264733" stroke-width="2" />
+        <rect x="64" y="28" width="54" height="10" rx="3" fill="#A46B3E" stroke="#264733" stroke-width="2" />
+        <!-- Tabletop -->
+        <rect x="-108" y="-4" width="216" height="14" rx="4" fill="#B5784A" stroke="#264733" stroke-width="2.5" />
+        <!-- Checkered Table Runner -->
+        <rect x="-46" y="-4" width="92" height="14" fill="url(#miniCheck)" stroke="#264733" stroke-width="1.5" />
+        <path d="M-46 10 L-46 28 L-34 22 L-22 28 L-10 22 L2 28 L14 22 L26 28 L38 22 L46 28 L46 10 Z" fill="url(#miniCheck)" stroke="#264733" stroke-width="1.5" />
+
+        <!-- Food on Picnic Table -->
+        <!-- Classic Burger on Plate (Left) -->
+        <g transform="translate(-68, -14)">
+          <ellipse cx="0" cy="9" rx="22" ry="4" fill="#FCF5E8" stroke="#264733" stroke-width="1.5" />
+          <path d="M-14 6 L14 6 L14 2 L-14 2 Z" fill="#D99B4E" stroke="#264733" stroke-width="1.3" />
+          <rect x="-15" y="-2" width="30" height="5" rx="2" fill="#6E331F" />
+          <path d="M-16 -2 Q-8 -6 0 -2 Q8 -6 16 -2" stroke="#386649" stroke-width="3" fill="none" />
+          <path d="M-14 -4 A14 11 0 0 1 14 -4 Z" fill="#E2A829" stroke="#264733" stroke-width="1.5" />
+        </g>
+
+        <!-- Lemonade Pitcher & Cup (Center) -->
+        <g transform="translate(8, -22)">
+          <rect x="-12" y="-8" width="24" height="26" rx="4" fill="#F2C14E" fill-opacity="0.88" stroke="#264733" stroke-width="1.8" />
+          <path d="M12 -2 Q20 -2 20 6 Q20 14 12 14" stroke="#264733" stroke-width="2" fill="none" />
+          <line x1="-6" y1="-16" x2="2" y2="8" stroke="#C95B3C" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- Mustard & Ketchup Bottles (Right) -->
+        <g transform="translate(68, -16)">
+          <rect x="-14" y="-6" width="11" height="18" rx="3" fill="#E2A829" stroke="#264733" stroke-width="1.5" />
+          <polygon points="-11,-6 -6,-6 -8.5,-12" fill="#E2A829" stroke="#264733" stroke-width="1.2" />
+          <rect x="3" y="-6" width="11" height="18" rx="3" fill="#C95B3C" stroke="#264733" stroke-width="1.5" />
+          <polygon points="6,-6 11,-6 8.5,-12" fill="#C95B3C" stroke="#264733" stroke-width="1.2" />
+        </g>
+      </g>
+
+      <!-- BBQ Skewer Accent (Bottom Center-Left) -->
+      <g transform="translate(274, 738) rotate(-14)">
+        <line x1="-26" y1="0" x2="28" y2="0" stroke="#7D4E2D" stroke-width="2.5" stroke-linecap="round" />
+        <rect x="-16" y="-6" width="10" height="12" rx="2" fill="#C95B3C" stroke="#264733" stroke-width="1.4" />
+        <circle cx="1" cy="0" r="6" fill="#E2A829" stroke="#264733" stroke-width="1.4" />
+        <rect x="11" y="-6" width="10" height="12" rx="2" fill="#386649" stroke="#264733" stroke-width="1.4" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div>
+        <div class="host-badge" contenteditable="true" spellcheck="false" data-placeholder="HOSTED BY THE MILLER FAMILY">HOSTED BY THE MILLER FAMILY</div>
+      </div>
+
+      <div class="title-section">
+        <div class="script-kicker" contenteditable="true" spellcheck="false" data-placeholder="Fire Up the Grill!">Fire Up the Grill!</div>
+        <h1 class="main-title" contenteditable="true" spellcheck="false" data-placeholder="Backyard BBQ Gathering">Backyard BBQ Gathering</h1>
+        <p class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Good food, cold drinks &amp; warm summer evenings">Good food, cold drinks &amp; warm summer evenings</p>
+      </div>
+
+      <div class="info-card">
+        <div class="date-time-grid">
+          <div>
+            <div class="field-label">DATE</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, July 18">Saturday, July 18</div>
+          </div>
+          <div class="v-divider"></div>
+          <div>
+            <div class="field-label">TIME</div>
+            <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="4:00 PM – Sundown">4:00 PM – Sundown</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">OUTDOOR LOCATION</div>
+          <div class="field-value" contenteditable="true" spellcheck="false" data-placeholder="Oakwood Backyard &amp; Patio">Oakwood Backyard &amp; Patio</div>
+          <div class="location-sub" contenteditable="true" spellcheck="false" data-placeholder="248 Cedar Grove Way, Austin, TX">248 Cedar Grove Way, Austin, TX</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="rsvp-banner">
+          <span class="rsvp-label">RSVP</span>
+          <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Text Sam at (512) 555-0194 by July 10">Text Sam at (512) 555-0194 by July 10</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

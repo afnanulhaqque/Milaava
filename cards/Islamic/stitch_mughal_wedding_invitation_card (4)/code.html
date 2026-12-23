@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Aqiqah Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ivory: #fcfbf6;
+      --beige-light: #f4ede0;
+      --beige-mid: #e8decb;
+      --sage-dark: #4b664e;
+      --sage-mid: #6e8a71;
+      --sage-soft: #b8c9b9;
+      --gold-light: #e5ca87;
+      --gold-champagne: #bd9744;
+      --gold-deep: #947224;
+      --ink-primary: #283329;
+      --ink-muted: #566457;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .aqiqah-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 74% 64% at 50% 48%,
+        var(--beige-light) 0%,
+        var(--beige-mid) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Warm, gentle portrait composition */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 392px;
+      height: 590px;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 24px 22px 24px;
+    }
+
+    .ceremony-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .arabic-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--gold-deep);
+      direction: rtl;
+    }
+
+    .ceremony-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--sage-dark);
+    }
+
+    /* Parents & Baby's Name */
+    .parents-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .parents-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: 0.025em;
+      color: var(--ink-primary);
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+      max-width: 315px;
+    }
+
+    .baby-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 2px 0;
+    }
+
+    .baby-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 48px;
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      color: var(--sage-dark);
+    }
+
+    .baby-blessing {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    /* Botanical & Gold Divider */
+    .gentle-divider {
+      width: 180px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Date, Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--sage-mid);
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(110, 138, 113, 0.08);
+      box-shadow: inset 0 -1px 0 rgba(189, 151, 68, 0.48);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(110, 138, 113, 0.12);
+      box-shadow: 0 0 0 1px rgba(189, 151, 68, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(86, 100, 87, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="aqiqah-card" aria-label="Islamic Aqiqah Invitation">
+    <!-- Crescent Moon, Stars, Soft Botanical Illustrations & Subtle Islamic Geometric Patterns -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="champagne-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E7CD8A" />
+          <stop offset="48%" stop-color="#BD9744" />
+          <stop offset="100%" stop-color="#947224" />
+        </linearGradient>
+
+        <!-- Subtle Islamic 8-Pointed Geometric Pattern -->
+        <pattern id="aqiqah-geo" width="42" height="42" patternUnits="userSpaceOnUse">
+          <rect x="10.5" y="10.5" width="21" height="21" stroke="#6E8A71" stroke-opacity="0.16" stroke-width="0.65" />
+          <rect
+            x="10.5"
+            y="10.5"
+            width="21"
+            height="21"
+            transform="rotate(45 21 21)"
+            stroke="#BD9744"
+            stroke-opacity="0.2"
+            stroke-width="0.65"
+          />
+          <circle cx="21" cy="21" r="1.8" fill="#6E8A71" fill-opacity="0.18" />
+        </pattern>
+
+        <!-- Soft Sage & Beige Botanical Sprig -->
+        <g id="sage-sprig">
+          <path
+            d="M 0 0 C 16 -12 34 -14 50 -28"
+            stroke="#6E8A71"
+            stroke-opacity="0.65"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+          <path d="M 12 -7 C 11 -17 18 -21 23 -14 C 20 -8 15 -6 12 -7 Z" fill="#6E8A71" fill-opacity="0.42" />
+          <path d="M 18 -9 C 26 -7 29 -1 22 2 C 18 0 17 -5 18 -9 Z" fill="#8EA790" fill-opacity="0.45" />
+          <path d="M 29 -16 C 28 -25 35 -29 40 -23 C 37 -17 32 -15 29 -16 Z" fill="#6E8A71" fill-opacity="0.42" />
+          <path d="M 35 -19 C 43 -17 45 -11 39 -8 C 35 -10 34 -15 35 -19 Z" fill="#8EA790" fill-opacity="0.45" />
+          <!-- Ivory & Champagne Buds -->
+          <circle cx="52" cy="-29" r="2.6" fill="url(#champagne-gold)" />
+          <circle cx="24" cy="-21" r="2" fill="#FCFBF6" stroke="#BD9744" stroke-width="0.7" />
+        </g>
+
+        <!-- 8-Pointed Star -->
+        <g id="gentle-star">
+          <path d="M 0 -6 L 1.4 -1.4 L 6 0 L 1.4 1.4 L 0 6 L -1.4 1.4 L -6 0 L -1.4 -1.4 Z" fill="url(#champagne-gold)" />
+        </g>
+      </defs>
+
+      <!-- 1. SUBTLE ISLAMIC GEOMETRIC PATTERN IN BEIGE OUTER MAT -->
+      <rect x="22" y="22" width="556" height="816" fill="url(#aqiqah-geo)" opacity="0.68" />
+      <rect x="22" y="22" width="556" height="816" stroke="url(#champagne-gold)" stroke-width="1.35" />
+      <rect x="30" y="30" width="540" height="800" stroke="#6E8A71" stroke-opacity="0.35" stroke-width="0.8" />
+
+      <!-- 2. WARM IVORY ARCHED SANCTUARY -->
+      <path
+        d="M 68 794
+           L 68 214
+           C 68 130, 158 84, 300 56
+           C 442 84, 532 130, 532 214
+           L 532 794
+           Z"
+        fill="#FCFBF6"
+        fill-opacity="0.96"
+        stroke="url(#champagne-gold)"
+        stroke-width="1.5"
+      />
+      <path
+        d="M 77 784
+           L 77 218
+           C 77 140, 164 96, 300 68
+           C 436 96, 523 140, 523 218
+           L 523 784
+           Z"
+        stroke="#6E8A71"
+        stroke-opacity="0.38"
+        stroke-width="0.9"
+      />
+
+      <!-- 3. DELICATE CRESCENT MOON & HANGING STARS -->
+      <g transform="translate(300, 112)">
+        <path
+          d="M 4 -18 C -8 -18 -17 -8 -17 3 C -17 14 -8 23 4 23 C 10 23 16 20 20 15 C 14 17 7 15 3 10 C -2 4 -2 -5 3 -11 C 7 -15 13 -17 18 -16 C 14 -17 9 -18 4 -18 Z"
+          fill="url(#champagne-gold)"
+        />
+      </g>
+      <!-- Delicate hanging stars -->
+      <line x1="226" y1="84" x2="226" y2="122" stroke="url(#champagne-gold)" stroke-opacity="0.55" stroke-width="0.85" />
+      <use href="#gentle-star" transform="translate(226, 124) scale(0.95)" />
+
+      <line x1="374" y1="84" x2="374" y2="122" stroke="url(#champagne-gold)" stroke-opacity="0.55" stroke-width="0.85" />
+      <use href="#gentle-star" transform="translate(374, 124) scale(0.95)" />
+
+      <line x1="184" y1="104" x2="184" y2="148" stroke="#6E8A71" stroke-opacity="0.45" stroke-width="0.8" />
+      <use href="#gentle-star" transform="translate(184, 150) scale(0.65)" />
+
+      <line x1="416" y1="104" x2="416" y2="148" stroke="#6E8A71" stroke-opacity="0.45" stroke-width="0.8" />
+      <use href="#gentle-star" transform="translate(416, 150) scale(0.65)" />
+
+      <!-- 4. SOFT BOTANICAL ILLUSTRATIONS -->
+      <use href="#sage-sprig" transform="translate(94, 166) rotate(-14)" />
+      <use href="#sage-sprig" transform="translate(506, 166) scale(-1, 1) rotate(-14)" />
+      <use href="#sage-sprig" transform="translate(90, 772) scale(0.9, -0.9) rotate(-6)" />
+      <use href="#sage-sprig" transform="translate(510, 772) scale(-0.9, -0.9) rotate(-6)" />
+
+      <!-- Bottom threshold diamond -->
+      <g transform="translate(300, 784)">
+        <path d="M 0 -5 L 5 0 L 0 5 L -5 0 Z" fill="#FCFBF6" stroke="url(#champagne-gold)" stroke-width="1" />
+      </g>
+    </svg>
+
+    <!-- WARM, GENTLE, READABLE TYPOGRAPHY -->
+    <section class="card-content">
+      <div class="ceremony-header">
+        <p class="arabic-bismillah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h1
+          class="ceremony-heading"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Aqiqah Ceremony Heading"
+          aria-label="Aqiqah Ceremony Heading"
+        >Aqiqah Ceremony</h1>
+      </div>
+
+      <!-- Parents' Names & Prose -->
+      <div class="parents-block">
+        <div
+          class="parents-names"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Parents' Names"
+          aria-label="Parents' Names"
+        >Zayd &amp; Zara Khan</div>
+        <p class="invite-prose">
+          with grateful hearts, invite you to celebrate the Aqiqah and naming of their beloved baby boy
+        </p>
+      </div>
+
+      <!-- Baby's Name -->
+      <div class="baby-section">
+        <div
+          class="baby-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Baby's Name"
+          aria-label="Baby's Name"
+        >Ayaan Khan</div>
+        <span class="baby-blessing">May he grow in faith, joy &amp; light</span>
+      </div>
+
+      <!-- Gentle Botanical & Gold Divider -->
+      <div class="gentle-divider" aria-hidden="true">
+        <svg width="180" height="14" viewBox="0 0 180 14" fill="none">
+          <line x1="10" y1="7" x2="72" y2="7" stroke="#6E8A71" stroke-opacity="0.45" stroke-width="0.9" />
+          <line x1="108" y1="7" x2="170" y2="7" stroke="#6E8A71" stroke-opacity="0.45" stroke-width="0.9" />
+          <path d="M 90 2 L 95 7 L 90 12 L 85 7 Z" fill="#BD9744" />
+        </svg>
+      </div>
+
+      <!-- Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Aqiqah Date"
+            aria-label="Aqiqah Date"
+          >Saturday, 18th July 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Aqiqah Time"
+            aria-label="Aqiqah Time"
+          >12:30 PM · Dua &amp; Family Luncheon</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Venue"
+            aria-label="Venue"
+          >The Sage Pavilion, Rosewood Gardens</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 10th July · +92 300 5551234</div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Family Home Gathering Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: linear-gradient(180deg, #FCF8F1 0%, #FAF2E6 55%, #F5E8D8 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #4A3328;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 72px 62px 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(122, 145, 120, 0.12);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 253, 249, 0.88);
+      box-shadow: 0 0 0 1.5px rgba(122, 145, 120, 0.45);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(74, 51, 40, 0.36);
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #6B8269;
+      margin-bottom: 10px;
+    }
+
+    .gathering-title {
+      font-family: 'Fraunces', serif;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: #4A3328;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      padding: 2px 8px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 600;
+      color: #B86F58;
+      margin-bottom: 18px;
+    }
+
+    .host-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .host-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #7D5A48;
+      margin-bottom: 2px;
+    }
+
+    .host-family {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #5C4033;
+      padding: 2px 10px;
+    }
+
+    .warm-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      line-height: 1.42;
+      font-weight: 500;
+      color: #6A4D3E;
+      max-width: 390px;
+      margin-bottom: 214px;
+    }
+
+    .details-card {
+      width: 100%;
+      max-width: 424px;
+      padding: 18px 24px 16px;
+      border-radius: 14px;
+      background: rgba(255, 252, 247, 0.78);
+      border: 1.2px solid rgba(158, 179, 156, 0.55);
+      box-shadow: 0 8px 24px rgba(92, 64, 51, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .detail-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6B8269;
+      margin-bottom: 3px;
+    }
+
+    .detail-value {
+      font-family: 'Fraunces', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4A3328;
+      padding: 1px 6px;
+    }
+
+    .leaf-sep {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #DF9B86;
+      flex-shrink: 0;
+    }
+
+    .address-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .address-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #4A3328;
+      max-width: 360px;
+      padding: 1px 6px;
+    }
+
+    .rsvp-block {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #B86F58;
+    }
+
+    .rsvp-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6A4D3E;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Watercolor Washes -->
+        <radialGradient id="peachWashTop" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#EBB4A2" stop-opacity="0.42" />
+          <stop offset="60%" stop-color="#F2C8BA" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#FCF8F1" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="sageWash" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#A5BBA3" stop-opacity="0.38" />
+          <stop offset="65%" stop-color="#C4D5C2" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#FCF8F1" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="groundWash" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#9EB39C" stop-opacity="0.34" />
+          <stop offset="70%" stop-color="#D7BFA8" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#FCF8F1" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D68E79" />
+          <stop offset="100%" stop-color="#BA6F5A" />
+        </linearGradient>
+        <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFDF9" />
+          <stop offset="100%" stop-color="#F4E7D7" />
+        </linearGradient>
+        <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8AA188" />
+          <stop offset="100%" stop-color="#6B8269" />
+        </linearGradient>
+        <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
+      </defs>
+
+      <!-- Soft Watercolor Background Blobs -->
+      <ellipse cx="140" cy="110" rx="180" ry="130" fill="url(#peachWashTop)" filter="url(#softBlur)" />
+      <ellipse cx="470" cy="135" rx="170" ry="125" fill="url(#sageWash)" filter="url(#softBlur)" />
+      <ellipse cx="300" cy="435" rx="220" ry="110" fill="url(#peachWashTop)" filter="url(#softBlur)" />
+      <ellipse cx="300" cy="495" rx="235" ry="68" fill="url(#groundWash)" filter="url(#softBlur)" />
+      <ellipse cx="110" cy="765" rx="165" ry="115" fill="url(#sageWash)" filter="url(#softBlur)" />
+      <ellipse cx="490" cy="775" rx="165" ry="115" fill="url(#peachWashTop)" filter="url(#softBlur)" />
+
+      <!-- Delicate Inner Frame & Soft Decorative Corner Patterns -->
+      <rect x="24" y="24" width="552" height="812" rx="18" stroke="#9EB39C" stroke-width="1.4" opacity="0.65" />
+      <rect x="33" y="33" width="534" height="794" rx="12" stroke="#DF9B86" stroke-width="1" stroke-dasharray="4 5" opacity="0.7" />
+
+      <!-- Top & Bottom Botanical Sprigs -->
+      <g opacity="0.88">
+        <!-- Top Left Botanical Branch -->
+        <path d="M40 88 Q68 56 112 42" stroke="#7A9178" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <ellipse cx="56" cy="72" rx="9" ry="4.5" transform="rotate(-38 56 72)" fill="#9EB39C" opacity="0.85" />
+        <ellipse cx="76" cy="59" rx="9" ry="4.5" transform="rotate(-24 76 59)" fill="#7A9178" opacity="0.8" />
+        <ellipse cx="96" cy="49" rx="8" ry="4" transform="rotate(-12 96 49)" fill="#9EB39C" opacity="0.85" />
+        <circle cx="48" cy="52" r="5" fill="#E8A895" />
+        <circle cx="48" cy="52" r="2" fill="#FCF8F1" />
+        <circle cx="64" cy="43" r="3.5" fill="#DF9B86" />
+
+        <!-- Top Right Botanical Branch -->
+        <path d="M560 88 Q532 56 488 42" stroke="#7A9178" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <ellipse cx="544" cy="72" rx="9" ry="4.5" transform="rotate(38 544 72)" fill="#9EB39C" opacity="0.85" />
+        <ellipse cx="524" cy="59" rx="9" ry="4.5" transform="rotate(24 524 59)" fill="#7A9178" opacity="0.8" />
+        <ellipse cx="504" cy="49" rx="8" ry="4" transform="rotate(12 504 49)" fill="#9EB39C" opacity="0.85" />
+        <circle cx="552" cy="52" r="5" fill="#E8A895" />
+        <circle cx="552" cy="52" r="2" fill="#FCF8F1" />
+        <circle cx="536" cy="43" r="3.5" fill="#DF9B86" />
+
+        <!-- Bottom Left Botanical Branch -->
+        <path d="M40 772 Q68 804 112 818" stroke="#7A9178" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <ellipse cx="56" cy="788" rx="9" ry="4.5" transform="rotate(38 56 788)" fill="#9EB39C" opacity="0.85" />
+        <ellipse cx="76" cy="801" rx="9" ry="4.5" transform="rotate(24 76 801)" fill="#7A9178" opacity="0.8" />
+        <circle cx="48" cy="808" r="5" fill="#E8A895" />
+        <circle cx="48" cy="808" r="2" fill="#FCF8F1" />
+
+        <!-- Bottom Right Botanical Branch -->
+        <path d="M560 772 Q532 804 488 818" stroke="#7A9178" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <ellipse cx="544" cy="788" rx="9" ry="4.5" transform="rotate(-38 544 788)" fill="#9EB39C" opacity="0.85" />
+        <ellipse cx="524" cy="801" rx="9" ry="4.5" transform="rotate(-24 524 801)" fill="#7A9178" opacity="0.8" />
+        <circle cx="552" cy="808" r="5" fill="#E8A895" />
+        <circle cx="552" cy="808" r="2" fill="#FCF8F1" />
+      </g>
+
+      <!-- Cozy Watercolor-Inspired House & Garden Illustration -->
+      <g transform="translate(300, 405)">
+        <!-- Soft Garden Lawn & Ground -->
+        <ellipse cx="0" cy="76" rx="168" ry="18" fill="#B7C8B5" opacity="0.55" />
+        <ellipse cx="0" cy="74" rx="132" ry="11" fill="#9EB39C" opacity="0.45" />
+
+        <!-- Chimney & Gentle Smoke -->
+        <rect x="46" y="-76" width="20" height="36" rx="2" fill="#C97B63" stroke="#5C4033" stroke-width="1.4" />
+        <rect x="43" y="-80" width="26" height="6" rx="2" fill="#A65E49" stroke="#5C4033" stroke-width="1.4" />
+        <path d="M56 -86 C52 -96 63 -102 58 -112" stroke="#B8A396" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+        <path d="M62 -90 C67 -98 59 -105 65 -114" stroke="#CBB9AE" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+
+        <!-- Back Garden Trees / Shrubs -->
+        <circle cx="-102" cy="36" r="28" fill="#8FA68D" opacity="0.85" />
+        <circle cx="-120" cy="52" r="20" fill="#7A9178" opacity="0.9" />
+        <circle cx="104" cy="38" r="27" fill="#8FA68D" opacity="0.85" />
+        <circle cx="122" cy="53" r="19" fill="#7A9178" opacity="0.9" />
+
+        <!-- House Main Body -->
+        <rect x="-82" y="-12" width="164" height="84" rx="4" fill="url(#wallGrad)" stroke="#5C4033" stroke-width="1.6" />
+        <!-- Subtle Timber/Siding Detail -->
+        <line x1="-82" y1="68" x2="82" y2="68" stroke="#D9C3B0" stroke-width="2" />
+
+        <!-- Pitched Cozy Roof -->
+        <path d="M-98 -8 L0 -76 L98 -8 Z" fill="url(#roofGrad)" stroke="#5C4033" stroke-width="1.8" stroke-linejoin="round" />
+        <!-- Roof Trim / Eaves -->
+        <path d="M-98 -8 L0 -76 L98 -8" stroke="#FCF8F1" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+        <!-- Attic Round Window -->
+        <circle cx="0" cy="-38" r="12" fill="#FDE8C8" stroke="#5C4033" stroke-width="1.5" />
+        <line x1="0" y1="-50" x2="0" y2="-26" stroke="#5C4033" stroke-width="1.1" />
+        <line x1="-12" y1="-38" x2="12" y2="-38" stroke="#5C4033" stroke-width="1.1" />
+
+        <!-- Welcoming Arched Sage Doorway -->
+        <path d="M-21 72 L-21 24 C-21 10 21 10 21 24 L21 72 Z" fill="url(#doorGrad)" stroke="#5C4033" stroke-width="1.6" />
+        <!-- Door Arch Trim -->
+        <path d="M-25 72 L-25 23 C-25 5 25 5 25 23 L25 72" stroke="#E8A895" stroke-width="2.5" fill="none" />
+        <!-- Door Window & Panels -->
+        <path d="M-10 30 L-10 24 C-10 17 10 17 10 24 L10 30 Z" fill="#FDE8C8" stroke="#5C4033" stroke-width="1.1" />
+        <rect x="-12" y="38" width="24" height="22" rx="2" stroke="#5C4033" stroke-width="1.1" fill="none" opacity="0.7" />
+        <circle cx="13" cy="46" r="2.2" fill="#E8C27A" stroke="#5C4033" stroke-width="0.8" />
+        <!-- Porch Lantern -->
+        <circle cx="29" cy="24" r="3.5" fill="#FDE68A" stroke="#5C4033" stroke-width="1" />
+
+        <!-- Left & Right Cozy Windows with Shutters -->
+        <!-- Left Window -->
+        <rect x="-66" y="16" width="28" height="28" rx="3" fill="#FDE8C8" stroke="#5C4033" stroke-width="1.4" />
+        <line x1="-52" y1="16" x2="-52" y2="44" stroke="#5C4033" stroke-width="1.1" />
+        <line x1="-66" y1="30" x2="-38" y2="30" stroke="#5C4033" stroke-width="1.1" />
+        <rect x="-70" y="43" width="36" height="5" rx="2" fill="#8AA188" stroke="#5C4033" stroke-width="1.1" />
+        <!-- Window Box Flowers Left -->
+        <circle cx="-61" cy="41" r="4" fill="#E8A895" />
+        <circle cx="-52" cy="40" r="4.5" fill="#DF9B86" />
+        <circle cx="-43" cy="41" r="4" fill="#F2C8BA" />
+
+        <!-- Right Window -->
+        <rect x="38" y="16" width="28" height="28" rx="3" fill="#FDE8C8" stroke="#5C4033" stroke-width="1.4" />
+        <line x1="52" y1="16" x2="52" y2="44" stroke="#5C4033" stroke-width="1.1" />
+        <line x1="38" y1="30" x2="66" y2="30" stroke="#5C4033" stroke-width="1.1" />
+        <rect x="34" y="43" width="36" height="5" rx="2" fill="#8AA188" stroke="#5C4033" stroke-width="1.1" />
+        <!-- Window Box Flowers Right -->
+        <circle cx="43" cy="41" r="4" fill="#F2C8BA" />
+        <circle cx="52" cy="40" r="4.5" fill="#DF9B86" />
+        <circle cx="61" cy="41" r="4" fill="#E8A895" />
+
+        <!-- Terracotta Flower Pots Flanking Doorway -->
+        <!-- Left Pot -->
+        <g transform="translate(-38, 62)">
+          <path d="M-8 0 L8 0 L6 12 L-6 12 Z" fill="#C97B63" stroke="#5C4033" stroke-width="1.2" />
+          <rect x="-9.5" y="-3" width="19" height="3.5" rx="1.5" fill="#D68E79" stroke="#5C4033" stroke-width="1.1" />
+          <circle cx="-4" cy="-8" r="5" fill="#7A9178" />
+          <circle cx="4" cy="-8" r="5" fill="#8AA188" />
+          <circle cx="0" cy="-12" r="5" fill="#9EB39C" />
+          <circle cx="-3" cy="-10" r="3" fill="#F2C8BA" />
+          <circle cx="3" cy="-11" r="2.8" fill="#E8A895" />
+        </g>
+
+        <!-- Right Pot -->
+        <g transform="translate(38, 62)">
+          <path d="M-8 0 L8 0 L6 12 L-6 12 Z" fill="#C97B63" stroke="#5C4033" stroke-width="1.2" />
+          <rect x="-9.5" y="-3" width="19" height="3.5" rx="1.5" fill="#D68E79" stroke="#5C4033" stroke-width="1.1" />
+          <circle cx="-4" cy="-8" r="5" fill="#8AA188" />
+          <circle cx="4" cy="-8" r="5" fill="#7A9178" />
+          <circle cx="0" cy="-12" r="5" fill="#9EB39C" />
+          <circle cx="-2" cy="-11" r="2.8" fill="#E8A895" />
+          <circle cx="3" cy="-10" r="3" fill="#F2C8BA" />
+        </g>
+
+        <!-- Front Garden Bushes & Wildflowers -->
+        <ellipse cx="-84" cy="68" rx="20" ry="11" fill="#7A9178" />
+        <ellipse cx="-68" cy="72" rx="14" ry="8" fill="#9EB39C" />
+        <circle cx="-88" cy="64" r="3.5" fill="#F2C8BA" />
+        <circle cx="-76" cy="66" r="3" fill="#FCF8F1" />
+
+        <ellipse cx="84" cy="68" rx="20" ry="11" fill="#7A9178" />
+        <ellipse cx="68" cy="72" rx="14" ry="8" fill="#9EB39C" />
+        <circle cx="88" cy="64" r="3.5" fill="#E8A895" />
+        <circle cx="76" cy="66" r="3" fill="#FCF8F1" />
+
+        <!-- Stone Porch Step & Stepping Stones -->
+        <rect x="-26" y="71" width="52" height="6" rx="2.5" fill="#D9C3B0" stroke="#5C4033" stroke-width="1.2" />
+        <ellipse cx="-4" cy="83" rx="13" ry="4" fill="#E3D2C3" stroke="#9C8270" stroke-width="0.9" />
+        <ellipse cx="6" cy="92" rx="10" ry="3.2" fill="#E3D2C3" stroke="#9C8270" stroke-width="0.9" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Warmly Invited">
+        You Are Warmly Invited
+      </div>
+
+      <h1 class="gathering-title" contenteditable="true" spellcheck="false" data-placeholder="Family Home Gathering">
+        Family Home Gathering
+      </h1>
+
+      <div class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="An afternoon of laughter, comfort & good company">
+        An afternoon of laughter, comfort &amp; good company
+      </div>
+
+      <div class="host-block">
+        <div class="host-lead" contenteditable="true" spellcheck="false" data-placeholder="Hosted with love by">
+          Hosted with love by
+        </div>
+        <div class="host-family" contenteditable="true" spellcheck="false" data-placeholder="The Miller Family">
+          The Miller Family
+        </div>
+      </div>
+
+      <p class="warm-note" contenteditable="true" spellcheck="false" data-placeholder="Join us around our table and garden for homemade treats, warm conversation, and cherished memories together.">
+        Join us around our table and garden for homemade treats, warm conversation, and cherished memories together.
+      </p>
+
+      <div class="details-card">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, Oct 17, 2026">
+              Saturday, Oct 17, 2026
+            </span>
+          </div>
+          <div class="leaf-sep"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="4:00 PM – 8:30 PM">
+              4:00 PM – 8:30 PM
+            </span>
+          </div>
+        </div>
+
+        <div class="address-block">
+          <span class="detail-label">Home Address</span>
+          <span class="address-value" contenteditable="true" spellcheck="false" data-placeholder="42 Willowbrook Lane, Maplewood, NJ 07040">
+            42 Willowbrook Lane, Maplewood, NJ 07040
+          </span>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Kindly reply by Oct 10 · Sarah · (973) 555-0182">
+          Kindly reply by Oct 10 · Sarah · (973) 555-0182
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

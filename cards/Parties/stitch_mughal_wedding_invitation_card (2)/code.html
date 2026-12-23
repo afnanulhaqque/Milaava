@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Watercolor Garden Party Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: #FCF9F2;
+      overflow: hidden;
+      color: #364134;
+    }
+
+    .bg-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(212, 198, 229, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 86% 14%, rgba(244, 199, 208, 0.36) 0%, transparent 42%),
+        radial-gradient(circle at 14% 88%, rgba(182, 204, 180, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 86% 86%, rgba(212, 198, 229, 0.32) 0%, transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.85) 0%, rgba(250, 245, 235, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 102px 76px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #6B7D66;
+      margin-bottom: 10px;
+    }
+
+    .host-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 500;
+      color: #5A5368;
+      letter-spacing: 0.03em;
+    }
+
+    .title-block {
+      margin: 6px 0 4px;
+    }
+
+    .title-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: 64px;
+      line-height: 1.04;
+      font-weight: 400;
+      color: #465743;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .subtitle-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-style: italic;
+      color: #7D6278;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+      max-width: 360px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 240px;
+      margin: 8px auto;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139, 158, 134, 0.55), transparent);
+    }
+
+    .details-grid {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 12px 16px;
+      border-top: 1px solid rgba(154, 173, 148, 0.4);
+      border-bottom: 1px solid rgba(154, 173, 148, 0.4);
+      background: rgba(255, 253, 249, 0.55);
+    }
+
+    .detail-cell {
+      flex: 1;
+    }
+
+    .detail-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #82738F;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #364134;
+      line-height: 1.25;
+    }
+
+    .v-sep {
+      width: 1px;
+      height: 36px;
+      background: rgba(154, 173, 148, 0.45);
+    }
+
+    .location-block {
+      padding: 2px 10px;
+    }
+
+    .location-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-style: italic;
+      color: #5E6B5B;
+      margin-top: 2px;
+    }
+
+    .dress-pill {
+      display: inline-block;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: rgba(235, 224, 240, 0.55);
+      border: 1px solid rgba(188, 169, 204, 0.55);
+    }
+
+    .dress-pill .detail-label {
+      margin-bottom: 2px;
+      color: #745D80;
+    }
+
+    .dress-pill .detail-value {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #463E4D;
+    }
+
+    .rsvp-block {
+      margin-top: 4px;
+    }
+
+    .rsvp-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #6B7D66;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #3E4A3B;
+      line-height: 1.35;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(143, 168, 137, 0.12);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 0 0 1.5px rgba(154, 134, 176, 0.55);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="bg-wash"></div>
+
+    <!-- Botanical Watercolor Frame, Flowers, Foliage & Butterflies -->
+    <svg class="svg-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="wcSoft" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <filter id="wcGentle" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="2.5" />
+        </filter>
+        <linearGradient id="goldBotanical" x1="0" y1="0" x2="600" y2="860" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#C9B38C" />
+          <stop offset="50%" stop-color="#9BB095" />
+          <stop offset="100%" stop-color="#C7A9B8" />
+        </linearGradient>
+        <radialGradient id="blushWash" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F1B7C4" stop-opacity="0.72" />
+          <stop offset="60%" stop-color="#F5CFD7" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#F5CFD7" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="lavenderWash" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#C4B0DC" stop-opacity="0.68" />
+          <stop offset="65%" stop-color="#DDD0EC" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#DDD0EC" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="sageWash" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#98B392" stop-opacity="0.62" />
+          <stop offset="65%" stop-color="#BED1B8" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#BED1B8" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Subtle Watercolor Paper Border & Botanical Arch Frame -->
+      <rect x="26" y="26" width="548" height="808" rx="14" stroke="url(#goldBotanical)" stroke-width="1.2" stroke-opacity="0.65" />
+      <rect x="36" y="36" width="528" height="788" rx="10" stroke="#99AE94" stroke-width="0.9" stroke-opacity="0.45" stroke-dasharray="4 5" />
+      <path d="M54 794 L54 140 C54 78 104 52 170 52 L430 52 C496 52 546 78 546 140 L546 794 C546 802 540 808 532 808 L68 808 C60 808 54 802 54 794 Z"
+            fill="rgba(255,253,249,0.42)" stroke="#A5B89F" stroke-width="1.15" stroke-opacity="0.55" />
+
+      <!-- Soft Watercolor Ambient Blooms (Top & Bottom Corners) -->
+      <g filter="url(#wcSoft)">
+        <circle cx="96" cy="108" r="68" fill="url(#blushWash)" />
+        <circle cx="154" cy="76" r="52" fill="url(#lavenderWash)" />
+        <circle cx="72" cy="168" r="46" fill="url(#sageWash)" />
+
+        <circle cx="504" cy="108" r="68" fill="url(#lavenderWash)" />
+        <circle cx="446" cy="76" r="52" fill="url(#blushWash)" />
+        <circle cx="528" cy="168" r="46" fill="url(#sageWash)" />
+
+        <circle cx="98" cy="756" r="70" fill="url(#sageWash)" />
+        <circle cx="164" cy="792" r="52" fill="url(#blushWash)" />
+        <circle cx="74" cy="692" r="44" fill="url(#lavenderWash)" />
+
+        <circle cx="502" cy="756" r="70" fill="url(#blushWash)" />
+        <circle cx="436" cy="792" r="52" fill="url(#lavenderWash)" />
+        <circle cx="526" cy="692" r="44" fill="url(#sageWash)" />
+      </g>
+
+      <!-- TOP LEFT BOTANICAL CLUSTER -->
+      <g transform="translate(24, 24)">
+        <!-- Lush Sage Foliage Stems & Leaves -->
+        <path d="M24 176 Q46 116 98 62" stroke="#789472" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M40 138 Q12 126 14 96 Q38 106 40 138 Z" fill="#9BB595" fill-opacity="0.72" />
+        <path d="M52 114 Q28 90 42 66 Q66 86 52 114 Z" fill="#88A582" fill-opacity="0.68" />
+        <path d="M74 88 Q68 56 96 42 Q102 72 74 88 Z" fill="#ACC3A6" fill-opacity="0.75" />
+        <path d="M62 118 Q94 126 114 104 Q88 94 62 118 Z" fill="#8EA988" fill-opacity="0.68" />
+        <path d="M88 76 Q124 72 146 46 Q116 40 88 76 Z" fill="#9BB595" fill-opacity="0.7" />
+        <path d="M32 162 Q6 164 4 190 Q28 184 32 162 Z" fill="#86A180" fill-opacity="0.65" />
+
+        <!-- Lavender Sprig -->
+        <path d="M108 54 Q146 36 184 30" stroke="#7D9677" stroke-width="1.3" stroke-linecap="round" />
+        <ellipse cx="132" cy="40" rx="5" ry="8" transform="rotate(-35 132 40)" fill="#B59CD1" fill-opacity="0.78" />
+        <ellipse cx="146" cy="36" rx="5" ry="8" transform="rotate(-25 146 36)" fill="#C5B0DE" fill-opacity="0.82" />
+        <ellipse cx="160" cy="33" rx="4.5" ry="7.5" transform="rotate(-20 160 33)" fill="#A78BC7" fill-opacity="0.75" />
+        <ellipse cx="174" cy="30" rx="4" ry="6.5" transform="rotate(-15 174 30)" fill="#CBB8E3" fill-opacity="0.82" />
+
+        <!-- Watercolor Blush Peony / Rose -->
+        <g transform="translate(76, 78)">
+          <circle cx="0" cy="0" r="28" fill="#F4C7D1" fill-opacity="0.58" filter="url(#wcGentle)" />
+          <path d="M0 -24 C16 -24 24 -10 18 4 C14 14 -14 14 -18 4 C-24 -10 -16 -24 0 -24 Z" fill="#F2B8C6" fill-opacity="0.68" />
+          <path d="M-20 -4 C-24 10 -10 22 4 18 C16 14 18 -6 4 -12 C-6 -16 -16 -12 -20 -4 Z" fill="#EA9FB2" fill-opacity="0.55" />
+          <path d="M20 -4 C24 10 10 22 -4 18 C-16 14 -18 -6 -4 -12 C6 -16 16 -12 20 -4 Z" fill="#F6D1DA" fill-opacity="0.65" />
+          <circle cx="0" cy="-2" r="8" fill="#E38CA3" fill-opacity="0.65" />
+          <circle cx="-2" cy="-3" r="3" fill="#F6DF9F" fill-opacity="0.9" />
+          <circle cx="3" cy="-1" r="2.2" fill="#E8C677" fill-opacity="0.85" />
+        </g>
+
+        <!-- Small Lavender Blossom -->
+        <g transform="translate(46, 134)">
+          <circle cx="0" cy="-8" r="7" fill="#C9B4E2" fill-opacity="0.72" />
+          <circle cx="8" cy="-2" r="7" fill="#B89FD8" fill-opacity="0.68" />
+          <circle cx="5" cy="7" r="7" fill="#D4C3E9" fill-opacity="0.74" />
+          <circle cx="-5" cy="7" r="7" fill="#C4ADE0" fill-opacity="0.7" />
+          <circle cx="-8" cy="-2" r="7" fill="#D7C7EC" fill-opacity="0.75" />
+          <circle cx="0" cy="0" r="3.5" fill="#EED58F" fill-opacity="0.9" />
+        </g>
+      </g>
+
+      <!-- TOP RIGHT BOTANICAL CLUSTER (Mirrored & Varied) -->
+      <g transform="translate(576, 24) scale(-1, 1)">
+        <path d="M24 176 Q46 116 98 62" stroke="#789472" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M40 138 Q12 126 14 96 Q38 106 40 138 Z" fill="#9BB595" fill-opacity="0.72" />
+        <path d="M52 114 Q28 90 42 66 Q66 86 52 114 Z" fill="#88A582" fill-opacity="0.68" />
+        <path d="M74 88 Q68 56 96 42 Q102 72 74 88 Z" fill="#ACC3A6" fill-opacity="0.75" />
+        <path d="M62 118 Q94 126 114 104 Q88 94 62 118 Z" fill="#8EA988" fill-opacity="0.68" />
+        <path d="M88 76 Q124 72 146 46 Q116 40 88 76 Z" fill="#9BB595" fill-opacity="0.7" />
+
+        <path d="M108 54 Q146 36 184 30" stroke="#7D9677" stroke-width="1.3" stroke-linecap="round" />
+        <ellipse cx="132" cy="40" rx="5" ry="8" transform="rotate(-35 132 40)" fill="#F0B6C5" fill-opacity="0.76" />
+        <ellipse cx="146" cy="36" rx="5" ry="8" transform="rotate(-25 146 36)" fill="#F4C7D2" fill-opacity="0.82" />
+        <ellipse cx="160" cy="33" rx="4.5" ry="7.5" transform="rotate(-20 160 33)" fill="#E69EB1" fill-opacity="0.74" />
+
+        <!-- Watercolor Lavender Rose -->
+        <g transform="translate(76, 78)">
+          <circle cx="0" cy="0" r="28" fill="#D5C3EA" fill-opacity="0.58" filter="url(#wcGentle)" />
+          <path d="M0 -24 C16 -24 24 -10 18 4 C14 14 -14 14 -18 4 C-24 -10 -16 -24 0 -24 Z" fill="#C4AEDF" fill-opacity="0.68" />
+          <path d="M-20 -4 C-24 10 -10 22 4 18 C16 14 18 -6 4 -12 C-6 -16 -16 -12 -20 -4 Z" fill="#B197D4" fill-opacity="0.55" />
+          <path d="M20 -4 C24 10 10 22 -4 18 C-16 14 -18 -6 -4 -12 C6 -16 16 -12 20 -4 Z" fill="#DFD1F0" fill-opacity="0.65" />
+          <circle cx="0" cy="-2" r="8" fill="#9E82C4" fill-opacity="0.62" />
+          <circle cx="-1" cy="-2" r="3" fill="#F6DF9F" fill-opacity="0.9" />
+        </g>
+
+        <!-- Small Blush Blossom -->
+        <g transform="translate(46, 134)">
+          <circle cx="0" cy="-8" r="7" fill="#F5CCD6" fill-opacity="0.75" />
+          <circle cx="8" cy="-2" r="7" fill="#EEB4C3" fill-opacity="0.7" />
+          <circle cx="5" cy="7" r="7" fill="#F7D8E0" fill-opacity="0.75" />
+          <circle cx="-5" cy="7" r="7" fill="#F1C0CC" fill-opacity="0.72" />
+          <circle cx="-8" cy="-2" r="7" fill="#F7D8E0" fill-opacity="0.75" />
+          <circle cx="0" cy="0" r="3.5" fill="#EED58F" fill-opacity="0.9" />
+        </g>
+      </g>
+
+      <!-- BOTTOM LEFT BOTANICAL CLUSTER -->
+      <g transform="translate(24, 836) scale(1, -1)">
+        <path d="M24 176 Q48 114 106 60" stroke="#789472" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M40 138 Q12 126 14 96 Q38 106 40 138 Z" fill="#9BB595" fill-opacity="0.74" />
+        <path d="M56 112 Q32 88 46 64 Q70 84 56 112 Z" fill="#88A582" fill-opacity="0.68" />
+        <path d="M78 86 Q72 54 100 40 Q106 70 78 86 Z" fill="#ACC3A6" fill-opacity="0.75" />
+        <path d="M64 118 Q96 126 116 104 Q90 94 64 118 Z" fill="#8EA988" fill-opacity="0.68" />
+        <path d="M96 74 Q134 68 158 42 Q126 36 96 74 Z" fill="#9BB595" fill-opacity="0.72" />
+
+        <g transform="translate(76, 76)">
+          <circle cx="0" cy="0" r="26" fill="#F4C7D1" fill-opacity="0.56" filter="url(#wcGentle)" />
+          <circle cx="0" cy="-12" r="12" fill="#F2B8C6" fill-opacity="0.68" />
+          <circle cx="12" cy="-2" r="12" fill="#EA9FB2" fill-opacity="0.62" />
+          <circle cx="8" cy="11" r="12" fill="#F6D1DA" fill-opacity="0.68" />
+          <circle cx="-8" cy="11" r="12" fill="#F2B8C6" fill-opacity="0.65" />
+          <circle cx="-12" cy="-2" r="12" fill="#F6D1DA" fill-opacity="0.68" />
+          <circle cx="0" cy="0" r="6" fill="#F4DB96" fill-opacity="0.88" />
+        </g>
+
+        <g transform="translate(132, 46)">
+          <circle cx="0" cy="-7" r="6.5" fill="#C9B4E2" fill-opacity="0.75" />
+          <circle cx="7" cy="-2" r="6.5" fill="#B89FD8" fill-opacity="0.7" />
+          <circle cx="4" cy="6" r="6.5" fill="#D4C3E9" fill-opacity="0.75" />
+          <circle cx="-4" cy="6" r="6.5" fill="#C4ADE0" fill-opacity="0.72" />
+          <circle cx="-7" cy="-2" r="6.5" fill="#D7C7EC" fill-opacity="0.75" />
+          <circle cx="0" cy="0" r="3" fill="#EED58F" fill-opacity="0.9" />
+        </g>
+      </g>
+
+      <!-- BOTTOM RIGHT BOTANICAL CLUSTER -->
+      <g transform="translate(576, 836) scale(-1, -1)">
+        <path d="M24 176 Q48 114 106 60" stroke="#789472" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M40 138 Q12 126 14 96 Q38 106 40 138 Z" fill="#9BB595" fill-opacity="0.74" />
+        <path d="M56 112 Q32 88 46 64 Q70 84 56 112 Z" fill="#88A582" fill-opacity="0.68" />
+        <path d="M78 86 Q72 54 100 40 Q106 70 78 86 Z" fill="#ACC3A6" fill-opacity="0.75" />
+        <path d="M64 118 Q96 126 116 104 Q90 94 64 118 Z" fill="#8EA988" fill-opacity="0.68" />
+        <path d="M96 74 Q134 68 158 42 Q126 36 96 74 Z" fill="#9BB595" fill-opacity="0.72" />
+
+        <g transform="translate(76, 76)">
+          <circle cx="0" cy="0" r="26" fill="#D5C3EA" fill-opacity="0.56" filter="url(#wcGentle)" />
+          <circle cx="0" cy="-12" r="12" fill="#C4AEDF" fill-opacity="0.68" />
+          <circle cx="12" cy="-2" r="12" fill="#B197D4" fill-opacity="0.62" />
+          <circle cx="8" cy="11" r="12" fill="#DFD1F0" fill-opacity="0.68" />
+          <circle cx="-8" cy="11" r="12" fill="#C4AEDF" fill-opacity="0.65" />
+          <circle cx="-12" cy="-2" r="12" fill="#DFD1F0" fill-opacity="0.68" />
+          <circle cx="0" cy="0" r="6" fill="#F4DB96" fill-opacity="0.88" />
+        </g>
+
+        <g transform="translate(132, 46)">
+          <circle cx="0" cy="-7" r="6.5" fill="#F5CCD6" fill-opacity="0.76" />
+          <circle cx="7" cy="-2" r="6.5" fill="#EEB4C3" fill-opacity="0.72" />
+          <circle cx="4" cy="6" r="6.5" fill="#F7D8E0" fill-opacity="0.76" />
+          <circle cx="-4" cy="6" r="6.5" fill="#F1C0CC" fill-opacity="0.74" />
+          <circle cx="-7" cy="-2" r="6.5" fill="#F7D8E0" fill-opacity="0.76" />
+          <circle cx="0" cy="0" r="3" fill="#EED58F" fill-opacity="0.9" />
+        </g>
+      </g>
+
+      <!-- Side Trailing Vines (Left & Right Mid-Frame) -->
+      <g opacity="0.78">
+        <path d="M54 340 Q42 400 54 460 Q64 510 54 560" stroke="#8CA686" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M52 380 Q32 372 34 352 Q52 360 52 380 Z" fill="#9EB898" fill-opacity="0.7" />
+        <path d="M54 430 Q72 422 70 402 Q54 410 54 430 Z" fill="#B2C7AD" fill-opacity="0.68" />
+        <path d="M54 490 Q34 484 36 464 Q54 472 54 490 Z" fill="#94AF8E" fill-opacity="0.7" />
+
+        <path d="M546 340 Q558 400 546 460 Q536 510 546 560" stroke="#8CA686" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M548 380 Q568 372 566 352 Q548 360 548 380 Z" fill="#9EB898" fill-opacity="0.7" />
+        <path d="M546 430 Q528 422 530 402 Q546 410 546 430 Z" fill="#B2C7AD" fill-opacity="0.68" />
+        <path d="M546 490 Q566 484 564 464 Q546 472 546 490 Z" fill="#94AF8E" fill-opacity="0.7" />
+      </g>
+
+      <!-- Top Center Botanical Crest -->
+      <g transform="translate(300, 62)">
+        <path d="M-46 4 Q-20 -10 0 0 Q20 -10 46 4" stroke="#89A283" stroke-width="1.3" stroke-linecap="round" />
+        <path d="M-24 -2 Q-34 -14 -44 -8 Q-36 2 -24 -2 Z" fill="#A5BCA0" fill-opacity="0.75" />
+        <path d="M24 -2 Q34 -14 44 -8 Q36 2 24 -2 Z" fill="#A5BCA0" fill-opacity="0.75" />
+        <circle cx="-12" cy="-2" r="5" fill="#F2B8C6" fill-opacity="0.78" />
+        <circle cx="12" cy="-2" r="5" fill="#C7B2E2" fill-opacity="0.78" />
+        <circle cx="0" cy="-4" r="6.5" fill="#F5CCD6" fill-opacity="0.85" />
+        <circle cx="0" cy="-4" r="2.2" fill="#E8C677" />
+      </g>
+
+      <!-- Delicate Butterflies -->
+      <!-- Butterfly 1: Upper Right -->
+      <g transform="translate(470, 224) rotate(-22)">
+        <path d="M0 0 C-14 -18 -26 -10 -18 4 C-12 12 -4 8 0 2 Z" fill="#D5C1EA" fill-opacity="0.82" stroke="#8E76AD" stroke-width="0.7" />
+        <path d="M0 0 C14 -18 26 -10 18 4 C12 12 4 8 0 2 Z" fill="#C6AEE3" fill-opacity="0.82" stroke="#8E76AD" stroke-width="0.7" />
+        <path d="M0 2 C-12 6 -16 18 -6 18 C-1 18 0 10 0 2 Z" fill="#F2C2CE" fill-opacity="0.78" stroke="#8E76AD" stroke-width="0.6" />
+        <path d="M0 2 C12 6 16 18 6 18 C1 18 0 10 0 2 Z" fill="#F2C2CE" fill-opacity="0.78" stroke="#8E76AD" stroke-width="0.6" />
+        <line x1="0" y1="-4" x2="0" y2="12" stroke="#6B5C7B" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M0 -4 Q-4 -10 -7 -11 M0 -4 Q4 -10 7 -11" stroke="#6B5C7B" stroke-width="0.8" stroke-linecap="round" />
+      </g>
+
+      <!-- Butterfly 2: Mid Left -->
+      <g transform="translate(114, 342) rotate(18) scale(0.86)">
+        <path d="M0 0 C-14 -18 -26 -10 -18 4 C-12 12 -4 8 0 2 Z" fill="#F4C7D2" fill-opacity="0.85" stroke="#B27A8A" stroke-width="0.7" />
+        <path d="M0 0 C14 -18 26 -10 18 4 C12 12 4 8 0 2 Z" fill="#EEB4C3" fill-opacity="0.85" stroke="#B27A8A" stroke-width="0.7" />
+        <path d="M0 2 C-12 6 -16 18 -6 18 C-1 18 0 10 0 2 Z" fill="#D7C5EB" fill-opacity="0.78" stroke="#B27A8A" stroke-width="0.6" />
+        <path d="M0 2 C12 6 16 18 6 18 C1 18 0 10 0 2 Z" fill="#D7C5EB" fill-opacity="0.78" stroke="#B27A8A" stroke-width="0.6" />
+        <line x1="0" y1="-4" x2="0" y2="12" stroke="#6D5761" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M0 -4 Q-4 -10 -7 -11 M0 -4 Q4 -10 7 -11" stroke="#6D5761" stroke-width="0.8" stroke-linecap="round" />
+      </g>
+
+      <!-- Butterfly 3: Lower Right -->
+      <g transform="translate(476, 650) rotate(15) scale(0.76)">
+        <path d="M0 0 C-14 -18 -26 -10 -18 4 C-12 12 -4 8 0 2 Z" fill="#B5CBB0" fill-opacity="0.85" stroke="#6F8A69" stroke-width="0.7" />
+        <path d="M0 0 C14 -18 26 -10 18 4 C12 12 4 8 0 2 Z" fill="#A0BA9A" fill-opacity="0.85" stroke="#6F8A69" stroke-width="0.7" />
+        <path d="M0 2 C-12 6 -16 18 -6 18 C-1 18 0 10 0 2 Z" fill="#F4C7D2" fill-opacity="0.8" stroke="#6F8A69" stroke-width="0.6" />
+        <path d="M0 2 C12 6 16 18 6 18 C1 18 0 10 0 2 Z" fill="#F4C7D2" fill-opacity="0.8" stroke="#6F8A69" stroke-width="0.6" />
+        <line x1="0" y1="-4" x2="0" y2="12" stroke="#4D5F49" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M0 -4 Q-4 -10 -7 -11 M0 -4 Q4 -10 7 -11" stroke="#4D5F49" stroke-width="0.8" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div>
+        <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="YOU ARE WARMLY INVITED">YOU ARE WARMLY INVITED</div>
+        <div class="host-line" contenteditable="true" spellcheck="false" data-placeholder="Hosted by Clara &amp; Julian Vance">Hosted by Clara &amp; Julian Vance</div>
+      </div>
+
+      <div class="title-block">
+        <h1 class="title-script" contenteditable="true" spellcheck="false" data-placeholder="Garden Party">Garden Party</h1>
+        <p class="subtitle-italic" contenteditable="true" spellcheck="false" data-placeholder="An afternoon of blooms, botanical tea &amp; sunlit conversation">An afternoon of blooms, botanical tea &amp; sunlit conversation</p>
+      </div>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <svg width="24" height="14" viewBox="0 0 24 14" fill="none">
+          <path d="M12 1C13.5 4.5 16.5 6 20 7C16.5 8 13.5 9.5 12 13C10.5 9.5 7.5 8 4 7C7.5 6 10.5 4.5 12 1Z" fill="#B59FD3" fill-opacity="0.7" />
+          <circle cx="12" cy="7" r="2" fill="#E8C677" />
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="details-grid">
+        <div class="date-time-row">
+          <div class="detail-cell">
+            <div class="detail-label">DATE</div>
+            <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, May 23">Saturday, May 23</div>
+          </div>
+          <div class="v-sep"></div>
+          <div class="detail-cell">
+            <div class="detail-label">TIME</div>
+            <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="3:00 PM – 6:30 PM">3:00 PM – 6:30 PM</div>
+          </div>
+        </div>
+
+        <div class="location-block">
+          <div class="detail-label">LOCATION</div>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="The Lavender Conservatory">The Lavender Conservatory</div>
+          <div class="location-sub" contenteditable="true" spellcheck="false" data-placeholder="418 Meadowbrook Lane, Botanical District">418 Meadowbrook Lane, Botanical District</div>
+        </div>
+
+        <div>
+          <div class="dress-pill">
+            <div class="detail-label">DRESS CODE</div>
+            <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Garden Chic &amp; Pastel Florals">Garden Chic &amp; Pastel Florals</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <div class="rsvp-title">RSVP</div>
+        <div class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="Kindly reply by May 10 to clara@vancegarden.com">Kindly reply by May 10 to clara@vancegarden.com</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

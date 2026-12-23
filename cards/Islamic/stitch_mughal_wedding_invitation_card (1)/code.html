@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid ul Adha Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Imprima&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream-light: #fcf9f1;
+      --cream-mid: #f6efe1;
+      --cream-edge: #ece1cd;
+      --forest-dark: #183627;
+      --forest-mid: #27503b;
+      --forest-soft: #4e735f;
+      --gold-light: #e2c57e;
+      --gold-antique: #b88f39;
+      --gold-deep: #8b671b;
+      --ink-primary: #1a2d23;
+      --ink-muted: #4b6155;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .adha-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse 72% 62% at 50% 48%,
+        var(--cream-light) 0%,
+        var(--cream-mid) 65%,
+        var(--cream-edge) 100%
+      );
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+    }
+
+    .ornament-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Respectful, balanced portrait composition */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      width: 392px;
+      height: 586px;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 26px 22px 24px;
+    }
+
+    .eid-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .arabic-adha {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--gold-deep);
+      direction: rtl;
+    }
+
+    .eid-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--forest-dark);
+    }
+
+    .eid-sub {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-top: 4px;
+    }
+
+    /* Host Family & Gathering Message */
+    .host-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+      max-width: 315px;
+    }
+
+    .host-family {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: 0.025em;
+      color: var(--forest-mid);
+    }
+
+    /* Geometric & Gold Divider */
+    .geo-divider {
+      width: 190px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Gathering Date, Time & Venue */
+    .details-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: 'Imprima', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .detail-value.venue {
+      font-size: 17px;
+      max-width: 300px;
+    }
+
+    /* RSVP */
+    .rsvp-footer {
+      font-family: 'Imprima', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--forest-mid);
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+      min-width: 72px;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(39, 80, 59, 0.07);
+      box-shadow: inset 0 -1px 0 rgba(184, 143, 57, 0.5);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(39, 80, 59, 0.11);
+      box-shadow: 0 0 0 1px rgba(184, 143, 57, 0.65);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(75, 97, 85, 0.45);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="adha-card" aria-label="Eid ul Adha Family Gathering Invitation">
+    <!-- Islamic Geometric Patterns, Crescent Moon, Mosque Architecture & Botanical Accents -->
+    <svg
+      class="ornament-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="antique-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E4C882" />
+          <stop offset="48%" stop-color="#B88F39" />
+          <stop offset="100%" stop-color="#8B671B" />
+        </linearGradient>
+
+        <!-- Elegant Islamic 8-Pointed Geometric Pattern -->
+        <pattern id="adha-geo" width="44" height="44" patternUnits="userSpaceOnUse">
+          <rect x="11" y="11" width="22" height="22" stroke="#183627" stroke-opacity="0.16" stroke-width="0.65" />
+          <rect
+            x="11"
+            y="11"
+            width="22"
+            height="22"
+            transform="rotate(45 22 22)"
+            stroke="#B88F39"
+            stroke-opacity="0.24"
+            stroke-width="0.65"
+          />
+          <circle cx="22" cy="22" r="2" fill="#183627" fill-opacity="0.18" />
+        </pattern>
+
+        <!-- Botanical Forest Green & Antique Gold Sprig -->
+        <g id="olive-sprig">
+          <path
+            d="M 0 0 C 16 -10 32 -14 48 -26"
+            stroke="#27503B"
+            stroke-opacity="0.65"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+          <path d="M 12 -7 C 11 -16 18 -20 23 -14 C 20 -8 15 -6 12 -7 Z" fill="#27503B" fill-opacity="0.45" />
+          <path d="M 18 -9 C 26 -7 29 -1 22 2 C 18 0 17 -5 18 -9 Z" fill="#4E735F" fill-opacity="0.4" />
+          <path d="M 29 -16 C 28 -25 35 -29 40 -23 C 37 -17 32 -15 29 -16 Z" fill="#27503B" fill-opacity="0.45" />
+          <path d="M 35 -19 C 43 -17 45 -11 39 -8 C 35 -10 34 -15 35 -19 Z" fill="#4E735F" fill-opacity="0.4" />
+          <circle cx="50" cy="-27" r="2.4" fill="url(#antique-gold)" />
+          <circle cx="24" cy="-20" r="1.6" fill="url(#antique-gold)" />
+        </g>
+
+        <!-- Corner Geometric Accent -->
+        <g id="adha-corner">
+          <path d="M 24 54 L 24 24 L 54 24" stroke="url(#antique-gold)" stroke-width="1.6" />
+          <rect x="30" y="30" width="12" height="12" stroke="#183627" stroke-opacity="0.55" stroke-width="0.9" />
+          <rect
+            x="30"
+            y="30"
+            width="12"
+            height="12"
+            transform="rotate(45 36 36)"
+            stroke="url(#antique-gold)"
+            stroke-width="0.9"
+          />
+        </g>
+      </defs>
+
+      <!-- 1. FOREST GREEN & ANTIQUE GOLD GEOMETRIC BORDER FRAME -->
+      <rect x="24" y="24" width="552" height="812" fill="url(#adha-geo)" opacity="0.65" />
+      <rect x="24" y="24" width="552" height="812" stroke="url(#antique-gold)" stroke-width="1.5" />
+      <rect x="46" y="46" width="508" height="768" fill="#FCF9F1" fill-opacity="0.94" stroke="#183627" stroke-opacity="0.45" stroke-width="1" />
+
+      <use href="#adha-corner" x="0" y="0" />
+      <use href="#adha-corner" x="0" y="0" transform="translate(600, 0) scale(-1, 1)" />
+      <use href="#adha-corner" x="0" y="0" transform="translate(0, 860) scale(1, -1)" />
+      <use href="#adha-corner" x="0" y="0" transform="translate(600, 860) scale(-1, -1)" />
+
+      <!-- 2. GRACEFUL ARCHED SANCTUARY -->
+      <path
+        d="M 86 776
+           L 86 220
+           C 86 140, 174 96, 300 66
+           C 426 96, 514 140, 514 220
+           L 514 776
+           Z"
+        fill="#FCF9F1"
+        stroke="url(#antique-gold)"
+        stroke-width="1.5"
+      />
+      <path
+        d="M 95 768
+           L 95 224
+           C 95 148, 180 106, 300 78
+           C 420 106, 505 148, 505 224
+           L 505 768
+           Z"
+        stroke="#27503B"
+        stroke-opacity="0.38"
+        stroke-width="0.9"
+      />
+
+      <!-- 3. CRESCENT MOON ORNAMENT AT ARCH APEX -->
+      <g transform="translate(300, 114)">
+        <path
+          d="M 4 -17 C -7 -17 -16 -8 -16 3 C -16 14 -7 22 4 22 C 10 22 15 19 19 14 C 13 16 7 14 3 9 C -2 4 -2 -4 3 -10 C 7 -14 12 -16 17 -15 C 13 -16 9 -17 4 -17 Z"
+          fill="url(#antique-gold)"
+        />
+        <path
+          d="M 16 -6 L 17.5 -2 L 21.5 -0.5 L 17.5 1 L 16 5 L 14.5 1 L 10.5 -0.5 L 14.5 -2 Z"
+          fill="#27503B"
+          fill-opacity="0.85"
+        />
+      </g>
+
+      <!-- 4. BOTANICAL ACCENTS FRAMING THE ARCH -->
+      <use href="#olive-sprig" transform="translate(106, 152) rotate(-14)" />
+      <use href="#olive-sprig" transform="translate(494, 152) scale(-1, 1) rotate(-14)" />
+      <use href="#olive-sprig" transform="translate(106, 756) scale(0.85, -0.85) rotate(-6)" />
+      <use href="#olive-sprig" transform="translate(494, 756) scale(-0.85, -0.85) rotate(-6)" />
+
+      <!-- 5. SUBTLE MOSQUE ARCHITECTURE ALONG THE LOWER THRESHOLD -->
+      <g stroke="#27503B" stroke-opacity="0.42" stroke-width="1" fill="#183627" fill-opacity="0.06">
+        <path
+          d="M 140 768
+             L 196 768
+             L 200 726 L 204 768
+             L 248 768
+             C 248 738, 300 720, 300 720
+             C 300 720, 352 738, 352 768
+             L 396 768
+             L 400 726 L 404 768
+             L 460 768"
+        />
+        <line x1="300" y1="710" x2="300" y2="720" stroke="url(#antique-gold)" stroke-width="1.2" />
+        <circle cx="300" cy="708" r="1.8" fill="url(#antique-gold)" stroke="none" />
+      </g>
+    </svg>
+
+    <!-- BALANCED, RESPECTFUL TYPOGRAPHY -->
+    <section class="card-content">
+      <div class="eid-header">
+        <p class="arabic-adha" lang="ar">عِيدُ الأَضْحَىٰ مُبَارَك</p>
+        <h1
+          class="eid-heading"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Eid Celebration Heading"
+          aria-label="Eid Celebration Heading"
+        >Eid ul Adha Mubarak</h1>
+        <span class="eid-sub">Family Gathering Invitation</span>
+      </div>
+
+      <!-- Host Family -->
+      <div class="host-section">
+        <p class="invite-prose">
+          With heartfelt gratitude and warm wishes,
+        </p>
+        <div
+          class="host-family"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Host Family Name"
+          aria-label="Host Family Name"
+        >The Al-Rahman Family</div>
+        <p class="invite-prose">
+          cordially invite you to join us for a blessed Eid ul Adha gathering and feast
+        </p>
+      </div>
+
+      <!-- Geometric & Gold Divider -->
+      <div class="geo-divider" aria-hidden="true">
+        <svg width="190" height="16" viewBox="0 0 190 16" fill="none">
+          <line x1="10" y1="8" x2="76" y2="8" stroke="#27503B" stroke-opacity="0.45" stroke-width="0.9" />
+          <line x1="114" y1="8" x2="180" y2="8" stroke="#27503B" stroke-opacity="0.45" stroke-width="0.9" />
+          <rect x="90" y="3" width="10" height="10" stroke="#B88F39" stroke-width="1" />
+          <rect x="90" y="3" width="10" height="10" transform="rotate(45 95 8)" stroke="#27503B" stroke-width="0.85" />
+        </svg>
+      </div>
+
+      <!-- Gathering Date, Time & Venue -->
+      <div class="details-section">
+        <div class="detail-group">
+          <span class="detail-label">Date</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Gathering Date"
+            aria-label="Gathering Date"
+          >Wednesday, 27th May 2026</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Time</span>
+          <div
+            class="detail-value"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Gathering Time"
+            aria-label="Gathering Time"
+          >1:30 PM · Family Gathering &amp; Feast</div>
+        </div>
+
+        <div class="detail-group">
+          <span class="detail-label">Venue</span>
+          <div
+            class="detail-value venue"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="Venue"
+            aria-label="Venue"
+          >The Olive Courtyard, Islamabad</div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div
+        class="rsvp-footer"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >RSVP by 20th May · +92 321 7654321</div>
+    </section>
+  </main>
+</body>
+</html>

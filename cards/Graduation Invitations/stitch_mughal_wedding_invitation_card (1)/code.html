@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=600, initial-scale=1.0" />
+<title>School Graduation Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(175deg, #F6FBFF 0%, #FFFFFF 48%, #F4FBF6 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 52px 44px;
+    color: #263B4D;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .bg-blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(168, 209, 235, 0.28) 0%, transparent 38%),
+      radial-gradient(circle at 88% 16%, rgba(253, 225, 120, 0.28) 0%, transparent 36%),
+      radial-gradient(circle at 14% 84%, rgba(169, 217, 184, 0.28) 0%, transparent 40%),
+      radial-gradient(circle at 86% 82%, rgba(168, 209, 235, 0.25) 0%, transparent 38%);
+    z-index: 0;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    position: relative;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(168, 209, 235, 0.18);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 0 0 2px rgba(74, 127, 163, 0.55);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(38, 59, 77, 0.35);
+    font-style: italic;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .top-spacer {
+    height: 132px;
+    flex-shrink: 0;
+  }
+
+  .school-pill {
+    display: inline-block;
+    background: #E8F4FC;
+    border: 1.5px solid #A8D1EB;
+    color: #366B8F;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .grad-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #263B4D;
+    padding: 2px 12px;
+    margin-bottom: 8px;
+  }
+
+  .celebrate-sub {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #4B8562;
+    padding: 2px 10px;
+    margin-bottom: 14px;
+  }
+
+  .student-banner {
+    background: linear-gradient(135deg, #FFF5C8 0%, #FFE999 100%);
+    border: 2px solid #F0C954;
+    border-radius: 18px;
+    padding: 10px 30px;
+    box-shadow: 0 6px 16px rgba(224, 177, 54, 0.16);
+    margin-bottom: 18px;
+  }
+
+  .student-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #263B4D;
+    line-height: 1.15;
+    padding: 2px 8px;
+  }
+
+  .details-card {
+    width: 408px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid #CBE5F6;
+    border-radius: 24px;
+    padding: 18px 24px;
+    box-shadow: 0 10px 24px rgba(74, 127, 163, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .date-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .detail-date {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #263B4D;
+    padding: 2px 8px;
+  }
+
+  .star-sep {
+    color: #E0B136;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .detail-time {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #4A7FA3;
+    padding: 2px 8px;
+  }
+
+  .detail-venue {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #425B6B;
+    padding: 2px 10px;
+  }
+
+  .rsvp-pill {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #3D7352;
+    background: #E4F5EA;
+    border: 1.5px solid #A9D9B8;
+    border-radius: 999px;
+    padding: 6px 18px;
+  }
+
+  .bottom-spacer {
+    flex: 1;
+    min-height: 170px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="bg-blobs"></div>
+
+    <!-- Cheerful Illustrated Academic SVG Layer -->
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Rounded Cheerful Outer Frame -->
+      <rect x="24" y="24" width="552" height="812" rx="34" stroke="#A8D1EB" stroke-width="3" stroke-dasharray="10 7" />
+      <rect x="34" y="34" width="532" height="792" rx="28" stroke="#A9D9B8" stroke-width="1.5" />
+
+      <!-- TOP CELEBRATORY BUNTING FLAGS -->
+      <path d="M 55 58 Q 300 96 545 58" stroke="#78A7C7" stroke-width="2" fill="none" />
+      <polygon points="82,63 114,68 95,96" fill="#A8D1EB" />
+      <polygon points="134,70 166,73 148,101" fill="#FDE178" />
+      <polygon points="188,74 220,76 203,104" fill="#A9D9B8" />
+      <polygon points="380,76 412,74 397,104" fill="#A9D9B8" />
+      <polygon points="434,73 466,70 452,101" fill="#FDE178" />
+      <polygon points="486,68 518,63 505,96" fill="#A8D1EB" />
+
+      <!-- TOP CENTER TOSSED GRADUATION CAP -->
+      <g transform="translate(300, 92) rotate(-8)">
+        <!-- Cap Base -->
+        <path d="M -26 4 L -26 22 C -12 30 12 30 26 22 L 26 4 Z" fill="#4A7FA3" stroke="#263B4D" stroke-width="2" stroke-linejoin="round" />
+        <!-- Cap Board -->
+        <polygon points="0,-20 50,0 0,18 -50,0" fill="#6398BC" stroke="#263B4D" stroke-width="2" stroke-linejoin="round" />
+        <!-- Center Button -->
+        <circle cx="0" cy="-1" r="4" fill="#FDE178" stroke="#263B4D" stroke-width="1.5" />
+        <!-- Yellow Tassel -->
+        <path d="M 0 -1 L 32 7 L 35 28" stroke="#E0B136" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M 31 28 L 39 28 L 41 40 L 29 40 Z" fill="#FDE178" stroke="#263B4D" stroke-width="1.5" stroke-linejoin="round" />
+      </g>
+
+      <!-- FLOATING STARS & CONFETTI -->
+      <g>
+        <!-- Yellow Stars -->
+        <path d="M 105 148 L 109 157 L 119 158 L 111 165 L 113 175 L 105 170 L 97 175 L 99 165 L 91 158 L 101 157 Z" fill="#FDE178" stroke="#E0B136" stroke-width="1.3" />
+        <path d="M 495 145 L 499 154 L 509 155 L 501 162 L 503 172 L 495 167 L 487 172 L 489 162 L 481 155 L 491 154 Z" fill="#FDE178" stroke="#E0B136" stroke-width="1.3" />
+        <path d="M 78 465 L 81 471 L 88 472 L 83 477 L 84 484 L 78 480 L 72 484 L 73 477 L 68 472 L 75 471 Z" fill="#A9D9B8" />
+        <path d="M 522 458 L 525 464 L 532 465 L 527 470 L 528 477 L 522 473 L 516 477 L 517 470 L 512 465 L 519 464 Z" fill="#A8D1EB" />
+        <!-- Confetti Dots & Ribbons -->
+        <circle cx="155" cy="128" r="4" fill="#A9D9B8" />
+        <circle cx="445" cy="128" r="4" fill="#A8D1EB" />
+        <circle cx="72" cy="285" r="4.5" fill="#FDE178" />
+        <circle cx="528" cy="295" r="4.5" fill="#A9D9B8" />
+        <rect x="64" y="340" width="9" height="4" rx="2" transform="rotate(28 64 340)" fill="#A8D1EB" />
+        <rect x="524" y="352" width="9" height="4" rx="2" transform="rotate(-32 524 352)" fill="#FDE178" />
+      </g>
+
+      <!-- BOTTOM PLAYFUL ACADEMIC SCENE: STACKED BOOKS, DIPLOMA, CAP, PENCIL & STARS -->
+      <g transform="translate(300, 728)">
+        <!-- Soft Ground Shadow -->
+        <ellipse cx="0" cy="54" rx="190" ry="12" fill="#A8D1EB" opacity="0.28" />
+
+        <!-- LEFT: STACK OF COLORFUL SCHOOL BOOKS -->
+        <g transform="translate(-86, 12)">
+          <!-- Bottom Book (Soft Green) -->
+          <rect x="-56" y="14" width="112" height="24" rx="6" fill="#A9D9B8" stroke="#263B4D" stroke-width="2" />
+          <rect x="-46" y="18" width="96" height="16" rx="3" fill="#FFFFFF" />
+          <line x1="-38" y1="26" x2="36" y2="26" stroke="#D4EFE0" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Middle Book (Pastel Blue) -->
+          <rect x="-50" y="-10" width="104" height="24" rx="6" fill="#A8D1EB" stroke="#263B4D" stroke-width="2" />
+          <rect x="-40" y="-6" width="88" height="16" rx="3" fill="#FFFFFF" />
+          <line x1="-30" y1="2" x2="34" y2="2" stroke="#CBE5F6" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Top Book (Sunny Yellow) -->
+          <rect x="-44" y="-34" width="94" height="24" rx="6" fill="#FDE178" stroke="#263B4D" stroke-width="2" />
+          <rect x="-34" y="-30" width="78" height="16" rx="3" fill="#FFFFFF" />
+          <line x1="-24" y1="-22" x2="30" y2="-22" stroke="#FFF1B8" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Little Graduation Cap resting on top book -->
+          <g transform="translate(4, -46) rotate(-5)">
+            <path d="M -18 2 L -18 13 C -8 18 8 18 18 13 L 18 2 Z" fill="#4A7FA3" stroke="#263B4D" stroke-width="1.8" />
+            <polygon points="0,-13 34,0 0,11 -34,0" fill="#6398BC" stroke="#263B4D" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="0" cy="-1" r="2.8" fill="#FDE178" stroke="#263B4D" stroke-width="1.2" />
+            <path d="M 0 -1 L 22 5 L 24 18" stroke="#E0B136" stroke-width="2" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+
+        <!-- RIGHT: ROLLED DIPLOMA SCROLL & PLAYFUL PENCIL -->
+        <g transform="translate(76, 18)">
+          <!-- Rolled Diploma -->
+          <g transform="rotate(-10)">
+            <rect x="-54" y="-13" width="108" height="26" rx="5" fill="#FFFFFF" stroke="#263B4D" stroke-width="2" />
+            <ellipse cx="-54" cy="0" rx="5.5" ry="13" fill="#E8F4FC" stroke="#263B4D" stroke-width="2" />
+            <ellipse cx="54" cy="0" rx="5.5" ry="13" fill="#FFFFFF" stroke="#263B4D" stroke-width="2" />
+            <!-- Soft Green Ribbon -->
+            <rect x="-10" y="-14" width="20" height="28" rx="3" fill="#A9D9B8" stroke="#263B4D" stroke-width="1.8" />
+            <path d="M -4 14 L -12 30 L -2 25 L 4 31 L 5 14 Z" fill="#8CC9A0" stroke="#263B4D" stroke-width="1.6" stroke-linejoin="round" />
+            <!-- Gold Star Seal -->
+            <circle cx="0" cy="0" r="6" fill="#FDE178" stroke="#263B4D" stroke-width="1.5" />
+          </g>
+
+          <!-- Cheerful Yellow Pencil -->
+          <g transform="translate(34, 22) rotate(18)">
+            <rect x="-32" y="-5" width="52" height="10" rx="2" fill="#FDE178" stroke="#263B4D" stroke-width="1.8" />
+            <rect x="-38" y="-5" width="8" height="10" rx="2" fill="#F5B7B1" stroke="#263B4D" stroke-width="1.8" />
+            <polygon points="20,-5 32,0 20,5" fill="#F9E3C6" stroke="#263B4D" stroke-width="1.8" stroke-linejoin="round" />
+            <polygon points="28,-1.7 32,0 28,1.7" fill="#263B4D" />
+          </g>
+        </g>
+
+        <!-- Playful Sparkles & Stars around Bottom Scene -->
+        <path d="M -178 16 L -175 23 L -168 24 L -173 29 L -172 36 L -178 32 L -184 36 L -183 29 L -188 24 L -181 23 Z" fill="#FDE178" stroke="#E0B136" stroke-width="1.2" />
+        <path d="M 176 -8 L 179 -1 L 186 0 L 181 5 L 182 12 L 176 8 L 170 12 L 171 5 L 166 0 L 173 -1 Z" fill="#A8D1EB" />
+        <circle cx="-162" cy="-24" r="4" fill="#A9D9B8" />
+        <circle cx="164" cy="-32" r="4" fill="#FDE178" />
+        <circle cx="2" cy="40" r="3.5" fill="#A8D1EB" />
+      </g>
+    </svg>
+
+    <!-- Editable Celebratory Content -->
+    <div class="content">
+      <div class="top-spacer"></div>
+
+      <div class="school-pill" contenteditable="true" spellcheck="false" data-placeholder="SCHOOL NAME">Oakridge Academy</div>
+
+      <h1 class="grad-title" contenteditable="true" spellcheck="false" data-placeholder="Graduation Title">Class of 2026 Graduation!</h1>
+
+      <div class="celebrate-sub" contenteditable="true" spellcheck="false" data-placeholder="Celebration Subtitle">Hooray! Come celebrate our shining star</div>
+
+      <div class="student-banner">
+        <div class="student-name" contenteditable="true" spellcheck="false" data-placeholder="Student's Name">Maya Linwood</div>
+      </div>
+
+      <div class="details-card">
+        <div class="date-time-row">
+          <span class="detail-date" contenteditable="true" spellcheck="false" data-placeholder="Graduation Date">Friday, June 5, 2026</span>
+          <span class="star-sep">★</span>
+          <span class="detail-time" contenteditable="true" spellcheck="false" data-placeholder="Time">10:30 AM – 12:30 PM</span>
+        </div>
+        <div class="detail-venue" contenteditable="true" spellcheck="false" data-placeholder="School Venue">Oakridge School Auditorium<br />120 Maple Avenue, Sunnyvale</div>
+      </div>
+
+      <div class="rsvp-pill" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">RSVP by May 25 to Sarah · (555) 391-7204</div>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </div>
+</body>
+</html>

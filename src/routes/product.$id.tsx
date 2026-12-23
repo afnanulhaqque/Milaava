@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, Heart, ShoppingBag, Star, Truck } from "lucide-react";
 import { useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
@@ -14,6 +14,7 @@ export const Route = createFileRoute("/product/$id")({
 
 export function ProductPage() {
   const { id } = Route.useParams();
+  const navigate = useNavigate();
   const product = products.find((item) => item.id === id) ?? products[0];
   const [wishlist, setWishlist] = useState(() => readList("mim-wishlist"));
   const [preview, setPreview] = useState(0);
@@ -49,6 +50,7 @@ export function ProductPage() {
       >;
       previous[product.id] = { format, packageName, language, customizations };
       localStorage.setItem(selectionKey, JSON.stringify(previous));
+      void navigate({ to: "/checkout" });
     }
     if (type === "wishlist") setWishlist([...wishlist, product.id]);
   }

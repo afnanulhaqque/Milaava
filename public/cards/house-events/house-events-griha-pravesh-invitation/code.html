@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Griha Pravesh Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: radial-gradient(circle at 50% 44%, #FFFDF7 0%, #FDF4E1 68%, #F8E8C8 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #4A1812;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 132px 64px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(197, 155, 39, 0.10);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 253, 247, 0.85);
+      box-shadow: 0 0 0 1.5px rgba(155, 27, 48, 0.35);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(74, 24, 18, 0.38);
+      font-style: italic;
+    }
+
+    .invocation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9B1B30;
+      margin-bottom: 10px;
+    }
+
+    .ceremony-title {
+      font-family: 'Cinzel', serif;
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8B1526;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 600;
+      color: #B45309;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .family-block {
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+
+    .invite-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #6B3226;
+      margin-bottom: 4px;
+    }
+
+    .family-name {
+      font-family: 'Cinzel', serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #4A1812;
+      padding: 2px 10px;
+    }
+
+    .blessing-copy {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: #5E2B22;
+      max-width: 390px;
+      margin-bottom: 152px;
+    }
+
+    .details-panel {
+      width: 100%;
+      max-width: 420px;
+      padding: 16px 22px 14px;
+      border-top: 1.5px solid rgba(197, 155, 39, 0.65);
+      border-bottom: 1.5px solid rgba(197, 155, 39, 0.65);
+      background: linear-gradient(180deg, rgba(255, 251, 240, 0.72) 0%, rgba(253, 243, 220, 0.55) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .detail-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #B45309;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-family: 'Cinzel', serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #4A1812;
+      letter-spacing: 0.03em;
+      padding: 1px 6px;
+    }
+
+    .divider-dot {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      background: #C59B27;
+      flex-shrink: 0;
+    }
+
+    .address-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .address-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #4A1812;
+      max-width: 360px;
+      padding: 1px 6px;
+    }
+
+    .rsvp-row {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9B1B30;
+    }
+
+    .rsvp-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5E2B22;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="600" y2="860" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#D4AF37" />
+          <stop offset="50%" stop-color="#B8860B" />
+          <stop offset="100%" stop-color="#E6C25A" />
+        </linearGradient>
+        <linearGradient id="saffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="100%" stop-color="#E85D04" />
+        </linearGradient>
+        <linearGradient id="maroonGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9B1B30" />
+          <stop offset="100%" stop-color="#6B1020" />
+        </linearGradient>
+        <linearGradient id="doorWood" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8C2F1B" />
+          <stop offset="50%" stop-color="#6D1E12" />
+          <stop offset="100%" stop-color="#4A120A" />
+        </linearGradient>
+        <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF3B0" />
+          <stop offset="55%" stop-color="#FF9F1C" />
+          <stop offset="100%" stop-color="#E85D04" stop-opacity="0" />
+        </radialGradient>
+        <!-- Marigold Flower Symbol -->
+        <g id="marigold">
+          <circle cx="0" cy="0" r="14" fill="#E85D04" />
+          <circle cx="0" cy="-9" r="6" fill="#FF9F1C" />
+          <circle cx="8.5" cy="-3" r="6" fill="#FF9F1C" />
+          <circle cx="5.5" cy="7.5" r="6" fill="#FF9F1C" />
+          <circle cx="-5.5" cy="7.5" r="6" fill="#FF9F1C" />
+          <circle cx="-8.5" cy="-3" r="6" fill="#FF9F1C" />
+          <circle cx="0" cy="0" r="8" fill="#FFB703" />
+          <circle cx="0" cy="0" r="4" fill="#D97706" />
+        </g>
+        <!-- Small Marigold -->
+        <g id="marigold-sm">
+          <circle cx="0" cy="0" r="9.5" fill="#E85D04" />
+          <circle cx="0" cy="-6" r="4.2" fill="#FF9F1C" />
+          <circle cx="5.7" cy="-2" r="4.2" fill="#FF9F1C" />
+          <circle cx="3.6" cy="5" r="4.2" fill="#FF9F1C" />
+          <circle cx="-3.6" cy="5" r="4.2" fill="#FF9F1C" />
+          <circle cx="-5.7" cy="-2" r="4.2" fill="#FF9F1C" />
+          <circle cx="0" cy="0" r="5" fill="#FFB703" />
+        </g>
+        <!-- Mango Leaf Pair -->
+        <g id="mango-leaves">
+          <path d="M0 0 C-7 10 -6 24 0 32 C6 24 7 10 0 0 Z" fill="#2D6A4F" stroke="#1B4332" stroke-width="0.8" />
+          <path d="M0 2 L0 28" stroke="#74C69D" stroke-width="0.8" opacity="0.6" />
+        </g>
+      </defs>
+
+      <!-- Outer Ornamental Borders -->
+      <rect x="16" y="16" width="568" height="828" rx="14" stroke="url(#goldGrad)" stroke-width="2.5" />
+      <rect x="24" y="24" width="552" height="812" rx="10" stroke="#9B1B30" stroke-width="1.2" opacity="0.85" />
+      <rect x="30" y="30" width="540" height="800" rx="8" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="4 4" />
+
+      <!-- Corner Lotus/Mandala Filigree -->
+      <g opacity="0.9">
+        <!-- Top Left -->
+        <path d="M30 82 C30 48 48 30 82 30" stroke="#9B1B30" stroke-width="2" fill="none" />
+        <path d="M36 68 C36 48 48 36 68 36" stroke="url(#goldGrad)" stroke-width="1.5" fill="none" />
+        <circle cx="44" cy="44" r="5" fill="#FF9F1C" stroke="#9B1B30" stroke-width="1.2" />
+        <!-- Top Right -->
+        <path d="M570 82 C570 48 552 30 518 30" stroke="#9B1B30" stroke-width="2" fill="none" />
+        <path d="M564 68 C564 48 552 36 532 36" stroke="url(#goldGrad)" stroke-width="1.5" fill="none" />
+        <circle cx="556" cy="44" r="5" fill="#FF9F1C" stroke="#9B1B30" stroke-width="1.2" />
+        <!-- Bottom Left -->
+        <path d="M30 778 C30 812 48 830 82 830" stroke="#9B1B30" stroke-width="2" fill="none" />
+        <path d="M36 792 C36 812 48 824 68 824" stroke="url(#goldGrad)" stroke-width="1.5" fill="none" />
+        <circle cx="44" cy="816" r="5" fill="#FF9F1C" stroke="#9B1B30" stroke-width="1.2" />
+        <!-- Bottom Right -->
+        <path d="M570 778 C570 812 552 830 518 830" stroke="#9B1B30" stroke-width="2" fill="none" />
+        <path d="M564 792 C564 812 552 824 532 824" stroke="url(#goldGrad)" stroke-width="1.5" fill="none" />
+        <circle cx="556" cy="816" r="5" fill="#FF9F1C" stroke="#9B1B30" stroke-width="1.2" />
+      </g>
+
+      <!-- Top Marigold & Mango Leaf Toran (Garland) -->
+      <g>
+        <!-- Scalloped Garland Swags -->
+        <path d="M32 38 Q115 95 200 42 Q300 98 400 42 Q485 95 568 38" stroke="#2D6A4F" stroke-width="2.5" fill="none" />
+        <path d="M32 42 Q115 102 200 46 Q300 105 400 46 Q485 102 568 42" stroke="#D4AF37" stroke-width="1.2" fill="none" stroke-dasharray="3 3" />
+
+        <!-- Mango Leaves along Toran -->
+        <use href="#mango-leaves" transform="translate(88, 63) rotate(12)" />
+        <use href="#mango-leaves" transform="translate(145, 63) rotate(-12)" />
+        <use href="#mango-leaves" transform="translate(245, 64) rotate(10)" />
+        <use href="#mango-leaves" transform="translate(355, 64) rotate(-10)" />
+        <use href="#mango-leaves" transform="translate(455, 63) rotate(12)" />
+        <use href="#mango-leaves" transform="translate(512, 63) rotate(-12)" />
+
+        <!-- Hanging Side Tassels -->
+        <line x1="56" y1="54" x2="56" y2="118" stroke="#D4AF37" stroke-width="1.5" />
+        <use href="#marigold-sm" transform="translate(56, 76)" />
+        <use href="#marigold-sm" transform="translate(56, 98)" />
+        <path d="M51 112 L56 126 L61 112 Z" fill="#9B1B30" />
+
+        <line x1="544" y1="54" x2="544" y2="118" stroke="#D4AF37" stroke-width="1.5" />
+        <use href="#marigold-sm" transform="translate(544, 76)" />
+        <use href="#marigold-sm" transform="translate(544, 98)" />
+        <path d="M539 112 L544 126 L549 112 Z" fill="#9B1B30" />
+
+        <!-- Marigolds on Swags -->
+        <use href="#marigold" transform="translate(115, 72)" />
+        <use href="#marigold-sm" transform="translate(72, 58)" />
+        <use href="#marigold-sm" transform="translate(160, 58)" />
+
+        <use href="#marigold" transform="translate(200, 44)" />
+        <use href="#marigold-sm" transform="translate(250, 62)" />
+        <use href="#marigold" transform="translate(300, 74)" />
+        <use href="#marigold-sm" transform="translate(350, 62)" />
+        <use href="#marigold" transform="translate(400, 44)" />
+
+        <use href="#marigold-sm" transform="translate(440, 58)" />
+        <use href="#marigold" transform="translate(485, 72)" />
+        <use href="#marigold-sm" transform="translate(528, 58)" />
+      </g>
+
+      <!-- Auspicious Kalash Emblem above Title -->
+      <g transform="translate(300, 102)">
+        <circle cx="0" cy="0" r="21" fill="#FFFDF7" stroke="url(#goldGrad)" stroke-width="1.5" />
+        <!-- Mango leaves on Kalash -->
+        <path d="M-8 -4 C-13 -12 -8 -18 -2 -14 C-1 -10 -3 -6 -8 -4 Z" fill="#2D6A4F" />
+        <path d="M8 -4 C13 -12 8 -18 2 -14 C1 -10 3 -6 8 -4 Z" fill="#2D6A4F" />
+        <path d="M0 -6 C-4 -14 0 -20 0 -20 C0 -20 4 -14 0 -6 Z" fill="#40916C" />
+        <!-- Coconut -->
+        <ellipse cx="0" cy="-6" rx="5.5" ry="6.5" fill="#7F4F24" stroke="#582F0E" stroke-width="0.8" />
+        <!-- Kalash Pot -->
+        <path d="M-7 -2 L7 -2 L5 1 C9 3 10 10 5 14 L-5 14 C-10 10 -9 3 -5 1 Z" fill="url(#saffronGrad)" stroke="#9B1B30" stroke-width="1" />
+        <path d="M-6 6 L6 6" stroke="#FFD166" stroke-width="1.2" />
+        <!-- Swastik / Auspicious Bindu -->
+        <circle cx="0" cy="10" r="1.8" fill="#9B1B30" />
+      </g>
+
+      <!-- Decorative Traditional Entrance Archway & Rangoli Centerpiece -->
+      <g transform="translate(300, 468)">
+        <!-- Subtle Mandala Halo behind Doorway -->
+        <circle cx="0" cy="0" r="72" fill="#FDF1D6" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="0" cy="0" r="64" stroke="#E85D04" stroke-width="0.8" opacity="0.35" />
+
+        <!-- Ornate Cusped Archway Frame -->
+        <path d="M-54 54 L-54 -14 C-54 -44 -28 -52 0 -64 C28 -52 54 -44 54 -14 L54 54 Z" fill="#F6E2B3" stroke="url(#goldGrad)" stroke-width="2.5" />
+        <!-- Inner Carved Doorway -->
+        <path d="M-42 54 L-42 -10 C-42 -34 -20 -40 0 -50 C20 -40 42 -34 42 -10 L42 54 Z" fill="url(#doorWood)" stroke="#9B1B30" stroke-width="1.5" />
+        <!-- Double Wooden Doors Center Seam & Panels -->
+        <line x1="0" y1="-48" x2="0" y2="54" stroke="#D4AF37" stroke-width="1.2" />
+        <rect x="-32" y="-10" width="24" height="24" rx="2" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.8" />
+        <rect x="8" y="-10" width="24" height="24" rx="2" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.8" />
+        <rect x="-32" y="20" width="24" height="24" rx="2" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.8" />
+        <rect x="8" y="20" width="24" height="24" rx="2" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.8" />
+        <!-- Brass Door Rings -->
+        <circle cx="-6" cy="14" r="3" stroke="#FFD166" stroke-width="1.4" fill="none" />
+        <circle cx="6" cy="14" r="3" stroke="#FFD166" stroke-width="1.4" fill="none" />
+
+        <!-- Threshold Step -->
+        <rect x="-64" y="52" width="128" height="8" rx="3" fill="url(#maroonGrad)" stroke="url(#goldGrad)" stroke-width="1.2" />
+
+        <!-- Flanking Lit Diyas on Threshold -->
+        <!-- Left Diya -->
+        <g transform="translate(-52, 46)">
+          <circle cx="0" cy="-7" r="9" fill="url(#flameGlow)" />
+          <path d="M0 -13 C3 -8 3 -4 0 -3 C-3 -4 -3 -8 0 -13 Z" fill="#FFB703" />
+          <path d="M-8 0 Q0 7 8 0 Z" fill="#B45309" stroke="#D4AF37" stroke-width="0.8" />
+        </g>
+        <!-- Right Diya -->
+        <g transform="translate(52, 46)">
+          <circle cx="0" cy="-7" r="9" fill="url(#flameGlow)" />
+          <path d="M0 -13 C3 -8 3 -4 0 -3 C-3 -4 -3 -8 0 -13 Z" fill="#FFB703" />
+          <path d="M-8 0 Q0 7 8 0 Z" fill="#B45309" stroke="#D4AF37" stroke-width="0.8" />
+        </g>
+
+        <!-- Side Floral Urns -->
+        <use href="#marigold-sm" transform="translate(-74, 48)" />
+        <use href="#marigold-sm" transform="translate(74, 48)" />
+      </g>
+
+      <!-- Intricate Bottom Rangoli Pattern -->
+      <g transform="translate(300, 822)">
+        <!-- Outer Rangoli Ring -->
+        <circle cx="0" cy="0" r="64" fill="none" stroke="#9B1B30" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+        <!-- 12 Lotus Petals -->
+        <g fill="#FF9F1C" stroke="#9B1B30" stroke-width="1">
+          <path d="M0 -58 C8 -44 8 -30 0 -22 C-8 -30 -8 -44 0 -58 Z" />
+          <path d="M0 -58 C8 -44 8 -30 0 -22 C-8 -30 -8 -44 0 -58 Z" transform="rotate(30)" />
+          <path d="M0 -58 C8 -44 8 -30 0 -22 C-8 -30 -8 -44 0 -58 Z" transform="rotate(60)" />
+          <path d="M0 -58 C8 -44 8 -30 0 -22 C-8 -30 -8 -44 0 -58 Z" transform="rotate(90)" />
+          <path d="M0 -58 C8 -44 8 -30 0 -22 C-8 -30 -8 -44 0 -58 Z" transform="rotate(-30)" />
+          <path d="M0 -58 C8 -44 8 -30 0 -22 C-8 -30 -8 -44 0 -58 Z" transform="rotate(-60)" />
+          <path d="M0 -58 C8 -44 8 -30 0 -22 C-8 -30 -8 -44 0 -58 Z" transform="rotate(-90)" />
+        </g>
+        <!-- Inner Maroon Petals -->
+        <g fill="#9B1B30" stroke="#D4AF37" stroke-width="0.9">
+          <path d="M0 -38 C6 -28 6 -18 0 -12 C-6 -18 -6 -28 0 -38 Z" transform="rotate(15)" />
+          <path d="M0 -38 C6 -28 6 -18 0 -12 C-6 -18 -6 -28 0 -38 Z" transform="rotate(45)" />
+          <path d="M0 -38 C6 -28 6 -18 0 -12 C-6 -18 -6 -28 0 -38 Z" transform="rotate(75)" />
+          <path d="M0 -38 C6 -28 6 -18 0 -12 C-6 -18 -6 -28 0 -38 Z" transform="rotate(-15)" />
+          <path d="M0 -38 C6 -28 6 -18 0 -12 C-6 -18 -6 -28 0 -38 Z" transform="rotate(-45)" />
+          <path d="M0 -38 C6 -28 6 -18 0 -12 C-6 -18 -6 -28 0 -38 Z" transform="rotate(-75)" />
+        </g>
+        <!-- Center Gold Core -->
+        <circle cx="0" cy="0" r="18" fill="#FFFDF7" stroke="url(#goldGrad)" stroke-width="2" />
+        <circle cx="0" cy="0" r="10" fill="#E85D04" />
+        <circle cx="0" cy="0" r="4" fill="#FFD166" />
+      </g>
+
+      <!-- Side Border Floral Flourishes -->
+      <g opacity="0.85">
+        <circle cx="30" cy="430" r="5" fill="#9B1B30" stroke="#D4AF37" stroke-width="1.2" />
+        <circle cx="570" cy="430" r="5" fill="#9B1B30" stroke="#D4AF37" stroke-width="1.2" />
+        <path d="M30 412 L36 430 L30 448" stroke="#D4AF37" stroke-width="1.2" fill="none" />
+        <path d="M570 412 L564 430 L570 448" stroke="#D4AF37" stroke-width="1.2" fill="none" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="invocation" contenteditable="true" spellcheck="false" data-placeholder="Shubh Griha Pravesh">
+        || Shree Ganeshaya Namah ||
+      </div>
+
+      <h1 class="ceremony-title" contenteditable="true" spellcheck="false" data-placeholder="Griha Pravesh">
+        Griha Pravesh
+      </h1>
+
+      <div class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Auspicious Housewarming Ceremony">
+        Auspicious Housewarming Ceremony
+      </div>
+
+      <div class="family-block">
+        <div class="invite-lead" contenteditable="true" spellcheck="false" data-placeholder="With the blessings of elders,">
+          With warm hearts and gratitude,
+        </div>
+        <div class="family-name" contenteditable="true" spellcheck="false" data-placeholder="The Sharma Family">
+          The Sharma Family
+        </div>
+      </div>
+
+      <p class="blessing-copy" contenteditable="true" spellcheck="false" data-placeholder="cordially invites you to grace the sacred ceremony and bless our new home.">
+        cordially invites you and your family to join us for the sacred Puja &amp; celebration as we step into our new home.
+      </p>
+
+      <div class="details-panel">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Sunday, Nov 15, 2026">
+              Sunday, Nov 15, 2026
+            </span>
+          </div>
+          <div class="divider-dot"></div>
+          <div class="detail-item">
+            <span class="detail-label">Muhurat &amp; Puja</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="9:30 AM Onwards">
+              9:30 AM Onwards
+            </span>
+          </div>
+        </div>
+
+        <div class="address-block">
+          <span class="detail-label">Home Address</span>
+          <span class="address-value" contenteditable="true" spellcheck="false" data-placeholder="108 Lotus Enclave, Saffron Valley, Austin, TX 78704">
+            108 Lotus Enclave, Saffron Valley, Austin, TX 78704
+          </span>
+        </div>
+      </div>
+
+      <div class="rsvp-row">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Kindly confirm by Nov 8 · (512) 555-0194">
+          Kindly confirm by Nov 8 · Rajesh &amp; Meera · (512) 555-0194
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

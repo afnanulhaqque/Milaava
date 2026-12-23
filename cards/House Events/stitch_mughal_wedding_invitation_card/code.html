@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=600, initial-scale=1.0" />
+<title>Housewarming Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: linear-gradient(175deg, #FCF9F2 0%, #F6EFE2 58%, #EFE4D2 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 54px 44px;
+    color: #2E3A32;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .warm-wash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 16%, rgba(155, 179, 158, 0.18) 0%, transparent 42%),
+      radial-gradient(circle at 84% 18%, rgba(198, 122, 99, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 50% 82%, rgba(232, 220, 200, 0.45) 0%, transparent 48%);
+    z-index: 0;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 6px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    position: relative;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(127, 154, 131, 0.14);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 1.5px rgba(127, 154, 131, 0.65);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(46, 58, 50, 0.35);
+    font-style: italic;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .top-spacer {
+    height: 86px;
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #A65D48;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+
+  .party-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.08;
+    color: #2E3A32;
+    letter-spacing: -0.01em;
+    padding: 2px 12px;
+    margin-bottom: 8px;
+  }
+
+  .welcome-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 500;
+    color: #547059;
+    padding: 2px 10px;
+    margin-bottom: 12px;
+  }
+
+  .homeowners-wrap {
+    display: inline-block;
+    background: rgba(127, 154, 131, 0.14);
+    border: 1px solid rgba(127, 154, 131, 0.42);
+    border-radius: 999px;
+    padding: 7px 28px;
+    margin-bottom: 18px;
+  }
+
+  .homeowners-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    font-weight: 700;
+    color: #2E3A32;
+    line-height: 1.15;
+    padding: 1px 8px;
+  }
+
+  .botanical-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 240px;
+    margin-bottom: 18px;
+  }
+
+  .div-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(198, 122, 99, 0.55), transparent);
+  }
+
+  .details-card {
+    width: 406px;
+    background: rgba(255, 253, 249, 0.78);
+    border: 1px solid rgba(127, 154, 131, 0.38);
+    border-radius: 20px;
+    padding: 16px 24px;
+    box-shadow: 0 8px 22px rgba(46, 58, 50, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .date-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .detail-date {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2E3A32;
+    padding: 2px 6px;
+  }
+
+  .terra-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #C67A63;
+    flex-shrink: 0;
+  }
+
+  .detail-time {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #A65D48;
+    padding: 2px 6px;
+  }
+
+  .detail-address {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #46574C;
+    padding: 2px 10px;
+  }
+
+  .rsvp-pill {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #FAF6EE;
+    background: #547059;
+    border-radius: 999px;
+    padding: 7px 20px;
+  }
+
+  .rsvp-pill[contenteditable="true"]:focus {
+    color: #2E3A32;
+  }
+
+  .bottom-spacer {
+    flex: 1;
+    min-height: 185px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="warm-wash"></div>
+
+    <!-- Charming Illustrated Home, Decorative Doorway, Blooming Flowers & Botanical Branches -->
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Arched Welcoming Architectural Frame -->
+      <path d="M 28 832 L 28 175 C 28 80 112 28 300 28 C 488 28 572 80 572 175 L 572 832 Z" stroke="#7F9A83" stroke-opacity="0.45" stroke-width="1.5" fill="none" />
+      <path d="M 36 824 L 36 179 C 36 90 118 37 300 37 C 482 37 564 90 564 179 L 564 824 Z" stroke="#C67A63" stroke-opacity="0.32" stroke-width="1" fill="none" />
+
+      <!-- TOP BOTANICAL BRANCHES & BLOOMING FLOWERS -->
+      <!-- Left Branch -->
+      <g transform="translate(52, 128)">
+        <path d="M 0 64 Q 32 22 86 2" stroke="#547059" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        <ellipse cx="22" cy="40" rx="10" ry="4.5" transform="rotate(-35 22 40)" fill="#9BB39E" opacity="0.8" />
+        <ellipse cx="42" cy="28" rx="9.5" ry="4.2" transform="rotate(20 42 28)" fill="#7F9A83" opacity="0.75" />
+        <ellipse cx="56" cy="14" rx="10" ry="4.5" transform="rotate(-28 56 14)" fill="#9BB39E" opacity="0.8" />
+        <ellipse cx="78" cy="4" rx="8.5" ry="4" transform="rotate(-10 78 4)" fill="#7F9A83" opacity="0.7" />
+        <!-- Terracotta Blossoms -->
+        <circle cx="34" cy="18" r="5" fill="#D8957F" />
+        <circle cx="34" cy="18" r="1.8" fill="#FAF6EE" />
+        <circle cx="68" cy="22" r="4" fill="#C67A63" opacity="0.85" />
+        <circle cx="68" cy="22" r="1.5" fill="#FAF6EE" />
+      </g>
+
+      <!-- Right Branch -->
+      <g transform="translate(548, 128) scale(-1, 1)">
+        <path d="M 0 64 Q 32 22 86 2" stroke="#547059" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        <ellipse cx="22" cy="40" rx="10" ry="4.5" transform="rotate(-35 22 40)" fill="#9BB39E" opacity="0.8" />
+        <ellipse cx="42" cy="28" rx="9.5" ry="4.2" transform="rotate(20 42 28)" fill="#7F9A83" opacity="0.75" />
+        <ellipse cx="56" cy="14" rx="10" ry="4.5" transform="rotate(-28 56 14)" fill="#9BB39E" opacity="0.8" />
+        <ellipse cx="78" cy="4" rx="8.5" ry="4" transform="rotate(-10 78 4)" fill="#7F9A83" opacity="0.7" />
+        <circle cx="34" cy="18" r="5" fill="#D8957F" />
+        <circle cx="34" cy="18" r="1.8" fill="#FAF6EE" />
+        <circle cx="68" cy="22" r="4" fill="#C67A63" opacity="0.85" />
+        <circle cx="68" cy="22" r="1.5" fill="#FAF6EE" />
+      </g>
+
+      <!-- Top Center Little Key / Welcome Leaf Accent -->
+      <g transform="translate(300, 68)">
+        <circle cx="0" cy="0" r="14" fill="#FAF6EE" stroke="#C67A63" stroke-width="1.2" />
+        <path d="M -6 3 L 0 -3 L 6 3 M -4 1.5 L -4 6 L 4 6 L 4 1.5" stroke="#547059" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+
+      <!-- BOTTOM CHARMING ILLUSTRATED HOME & GARDEN SCENE -->
+      <g transform="translate(300, 720)">
+        <!-- Soft Garden Lawn -->
+        <path d="M -264 68 Q -130 48 0 58 Q 130 68 264 48 L 264 104 L -264 104 Z" fill="#DCE6DC" opacity="0.72" />
+        <path d="M -264 82 Q -100 66 40 78 Q 160 88 264 72 L 264 104 L -264 104 Z" fill="#C8D7C9" opacity="0.6" />
+
+        <!-- Winding Porch Path -->
+        <path d="M -18 58 L 18 58 L 36 104 L -36 104 Z" fill="#E8DCC8" stroke="#D6C5AD" stroke-width="1" />
+
+        <!-- HOUSE ILLUSTRATION -->
+        <!-- Chimney -->
+        <rect x="46" y="-82" width="18" height="36" fill="#C67A63" stroke="#5E3A2F" stroke-width="1.4" />
+        <rect x="43" y="-86" width="24" height="6" rx="1.5" fill="#A65D48" stroke="#5E3A2F" stroke-width="1.2" />
+        <!-- Soft Chimney Smoke -->
+        <circle cx="55" cy="-98" r="4" fill="#E8DCC8" opacity="0.7" />
+        <circle cx="62" cy="-108" r="5.5" fill="#E8DCC8" opacity="0.55" />
+
+        <!-- Main House Facade (Ivory Plaster) -->
+        <rect x="-92" y="-36" width="184" height="94" fill="#FCF9F2" stroke="#547059" stroke-width="1.6" />
+
+        <!-- Gabled Terracotta Roof -->
+        <polygon points="-108,-32 0,-96 108,-32" fill="#C67A63" stroke="#5E3A2F" stroke-width="1.6" stroke-linejoin="round" />
+        <!-- Roof Trim / Eaves -->
+        <polyline points="-108,-32 0,-96 108,-32" stroke="#FAF6EE" stroke-width="2" fill="none" opacity="0.65" />
+        <!-- Attic Round Window -->
+        <circle cx="0" cy="-54" r="10" fill="#FBEAC2" stroke="#547059" stroke-width="1.4" />
+        <line x1="0" y1="-64" x2="0" y2="-44" stroke="#547059" stroke-width="1" />
+        <line x1="-10" y1="-54" x2="10" y2="-54" stroke="#547059" stroke-width="1" />
+
+        <!-- Decorative Arched Front Doorway -->
+        <g transform="translate(0, 12)">
+          <!-- Stone Arch Trim -->
+          <path d="M -22 46 L -22 -4 C -22 -20 22 -20 22 -4 L 22 46 Z" fill="#E8DCC8" stroke="#547059" stroke-width="1.4" />
+          <!-- Sage Green Door -->
+          <path d="M -17 46 L -17 -2 C -17 -14 17 -14 17 -2 L 17 46 Z" fill="#7F9A83" stroke="#3F5643" stroke-width="1.3" />
+          <!-- Door Panels & Brass Knob -->
+          <rect x="-11" y="6" width="22" height="14" rx="2" fill="none" stroke="#FAF6EE" stroke-opacity="0.55" stroke-width="1" />
+          <rect x="-11" y="24" width="22" height="16" rx="2" fill="none" stroke="#FAF6EE" stroke-opacity="0.55" stroke-width="1" />
+          <circle cx="11" cy="22" r="2.2" fill="#E8C680" />
+          <!-- Welcome Wreath on Door -->
+          <circle cx="0" cy="0" r="6" fill="none" stroke="#547059" stroke-width="2.5" />
+          <circle cx="0" cy="6" r="1.8" fill="#C67A63" />
+          <!-- Porch Steps -->
+          <rect x="-26" y="46" width="52" height="5" rx="1" fill="#D6C5AD" stroke="#547059" stroke-width="1" />
+        </g>
+
+        <!-- Left Shuttered Window -->
+        <g transform="translate(-56, 8)">
+          <rect x="-15" y="-16" width="30" height="32" rx="2" fill="#FBEAC2" stroke="#547059" stroke-width="1.3" />
+          <line x1="0" y1="-16" x2="0" y2="16" stroke="#547059" stroke-width="1.1" />
+          <line x1="-15" y1="0" x2="15" y2="0" stroke="#547059" stroke-width="1.1" />
+          <!-- Sage Shutters -->
+          <rect x="-23" y="-16" width="7" height="32" rx="1" fill="#9BB39E" stroke="#547059" stroke-width="1.1" />
+          <rect x="16" y="-16" width="7" height="32" rx="1" fill="#9BB39E" stroke="#547059" stroke-width="1.1" />
+          <!-- Flower Box -->
+          <rect x="-18" y="16" width="36" height="7" rx="2" fill="#C67A63" stroke="#5E3A2F" stroke-width="1" />
+          <circle cx="-10" cy="14" r="3" fill="#D8957F" />
+          <circle cx="0" cy="13" r="3.2" fill="#FAF6EE" />
+          <circle cx="10" cy="14" r="3" fill="#D8957F" />
+        </g>
+
+        <!-- Right Shuttered Window -->
+        <g transform="translate(56, 8)">
+          <rect x="-15" y="-16" width="30" height="32" rx="2" fill="#FBEAC2" stroke="#547059" stroke-width="1.3" />
+          <line x1="0" y1="-16" x2="0" y2="16" stroke="#547059" stroke-width="1.1" />
+          <line x1="-15" y1="0" x2="15" y2="0" stroke="#547059" stroke-width="1.1" />
+          <rect x="-23" y="-16" width="7" height="32" rx="1" fill="#9BB39E" stroke="#547059" stroke-width="1.1" />
+          <rect x="16" y="-16" width="7" height="32" rx="1" fill="#9BB39E" stroke="#547059" stroke-width="1.1" />
+          <rect x="-18" y="16" width="36" height="7" rx="2" fill="#C67A63" stroke="#5E3A2F" stroke-width="1" />
+          <circle cx="-10" cy="14" r="3" fill="#FAF6EE" />
+          <circle cx="0" cy="13" r="3.2" fill="#D8957F" />
+          <circle cx="10" cy="14" r="3" fill="#FAF6EE" />
+        </g>
+
+        <!-- Flanking Botanical Branches & Blooming Garden Bushes -->
+        <!-- Left Garden -->
+        <g transform="translate(-148, 28)">
+          <ellipse cx="14" cy="24" rx="28" ry="18" fill="#9BB39E" opacity="0.85" />
+          <ellipse cx="-8" cy="30" rx="20" ry="14" fill="#7F9A83" opacity="0.85" />
+          <path d="M 8 34 Q -6 -10 -24 -42" stroke="#547059" stroke-width="1.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="-8" cy="-4" rx="8" ry="4" transform="rotate(-35 -8 -4)" fill="#7F9A83" />
+          <ellipse cx="-16" cy="-22" rx="8" ry="4" transform="rotate(-25 -16 -22)" fill="#9BB39E" />
+          <!-- Blooming Flowers -->
+          <circle cx="18" cy="16" r="5" fill="#D8957F" />
+          <circle cx="18" cy="16" r="1.8" fill="#FAF6EE" />
+          <circle cx="2" cy="26" r="4.5" fill="#FAF6EE" />
+          <circle cx="2" cy="26" r="1.6" fill="#C67A63" />
+          <circle cx="30" cy="28" r="4" fill="#C67A63" />
+          <circle cx="30" cy="28" r="1.4" fill="#FAF6EE" />
+        </g>
+
+        <!-- Right Garden -->
+        <g transform="translate(148, 28) scale(-1, 1)">
+          <ellipse cx="14" cy="24" rx="28" ry="18" fill="#9BB39E" opacity="0.85" />
+          <ellipse cx="-8" cy="30" rx="20" ry="14" fill="#7F9A83" opacity="0.85" />
+          <path d="M 8 34 Q -6 -10 -24 -42" stroke="#547059" stroke-width="1.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="-8" cy="-4" rx="8" ry="4" transform="rotate(-35 -8 -4)" fill="#7F9A83" />
+          <ellipse cx="-16" cy="-22" rx="8" ry="4" transform="rotate(-25 -16 -22)" fill="#9BB39E" />
+          <circle cx="18" cy="16" r="5" fill="#D8957F" />
+          <circle cx="18" cy="16" r="1.8" fill="#FAF6EE" />
+          <circle cx="2" cy="26" r="4.5" fill="#FAF6EE" />
+          <circle cx="2" cy="26" r="1.6" fill="#C67A63" />
+          <circle cx="30" cy="28" r="4" fill="#C67A63" />
+          <circle cx="30" cy="28" r="1.4" fill="#FAF6EE" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Welcoming Editable Content -->
+    <div class="content">
+      <div class="top-spacer"></div>
+
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="INVITATION TAGLINE">New Home · New Memories</div>
+
+      <h1 class="party-title" contenteditable="true" spellcheck="false" data-placeholder="Housewarming Party Title">Housewarming Party</h1>
+
+      <div class="welcome-sub" contenteditable="true" spellcheck="false" data-placeholder="Welcoming Phrase">come raise a glass and tour our new home with</div>
+
+      <div class="homeowners-wrap">
+        <div class="homeowners-names" contenteditable="true" spellcheck="false" data-placeholder="Homeowners' Names">Hannah &amp; Liam Bennett</div>
+      </div>
+
+      <div class="botanical-divider">
+        <span class="div-line"></span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="4.5" fill="#D8957F" />
+          <circle cx="8" cy="8" r="1.8" fill="#FAF6EE" />
+        </svg>
+        <span class="div-line"></span>
+      </div>
+
+      <div class="details-card">
+        <div class="date-time-row">
+          <span class="detail-date" contenteditable="true" spellcheck="false" data-placeholder="Date">Saturday, June 27, 2026</span>
+          <span class="terra-dot"></span>
+          <span class="detail-time" contenteditable="true" spellcheck="false" data-placeholder="Time">3:00 PM – 7:00 PM</span>
+        </div>
+        <div class="detail-address" contenteditable="true" spellcheck="false" data-placeholder="New Home Address">742 Willow Creek Lane<br />Portland, Oregon 97205</div>
+      </div>
+
+      <div class="rsvp-pill" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">RSVP by June 15 to Hannah · (555) 419-8823</div>
+
+      <div class="bottom-spacer"></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contemporary Minimalist Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Raleway:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --warm-ivory: #faf7f2;
+      --beige-soft: #efe9de;
+      --beige-mid: #e2d9ca;
+      --taupe-muted: #8c8175;
+      --taupe-light: #b6ab9e;
+      --charcoal: #22201d;
+      --charcoal-soft: #524d47;
+    }
+
+    html,
+    body {
+      width: 600px;
+      background: transparent;
+      font-family: 'Bodoni Moda', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .minimal-card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: var(--warm-ivory);
+      color: var(--charcoal);
+      padding: 54px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: text;
+    }
+
+    /* Subtle architectural & line-art SVG layer */
+    .arch-art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Editorial Top Bar */
+    .editorial-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(140, 129, 117, 0.28);
+    }
+
+    .header-kicker {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--taupe-muted);
+    }
+
+    .header-index {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--taupe-muted);
+    }
+
+    /* Editorial Couple's Names Layout */
+    .editorial-hero {
+      position: relative;
+      z-index: 2;
+      margin: 28px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .invite-lead {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--charcoal-soft);
+      margin-bottom: 18px;
+    }
+
+    .name-row-left {
+      align-self: flex-start;
+    }
+
+    .name-row-center {
+      align-self: center;
+      margin: -4px 0;
+    }
+
+    .name-row-right {
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .person-name {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--charcoal);
+    }
+
+    .and-editorial {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 28px;
+      color: var(--taupe-muted);
+    }
+
+    /* Generous whitespace spacer with subtle hairline */
+    .editorial-rule-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .rule-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(140, 129, 117, 0.25);
+    }
+
+    .rule-caption {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--taupe-muted);
+    }
+
+    /* Structured Editorial Details Grid */
+    .editorial-details {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 32px;
+      padding-top: 8px;
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-block.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--taupe-muted);
+    }
+
+    .detail-value {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.38;
+      color: var(--charcoal);
+    }
+
+    /* Minimalist Footer */
+    .editorial-footer {
+      position: relative;
+      z-index: 2;
+      padding-top: 18px;
+      border-top: 1px solid rgba(140, 129, 117, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .rsvp-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--taupe-muted);
+      flex-shrink: 0;
+    }
+
+    .rsvp-value {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--charcoal-soft);
+      text-align: right;
+    }
+
+    /* Editable placeholders */
+    [contenteditable='true'] {
+      outline: none;
+      border-radius: 3px;
+      padding: 1px 4px;
+      margin: -1px -4px;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+      cursor: text;
+    }
+
+    [contenteditable='true']:hover {
+      background-color: rgba(140, 129, 117, 0.08);
+      box-shadow: inset 0 -1px 0 rgba(140, 129, 117, 0.45);
+    }
+
+    [contenteditable='true']:focus {
+      background-color: rgba(140, 129, 117, 0.12);
+      box-shadow: 0 0 0 1px rgba(140, 129, 117, 0.6);
+    }
+
+    [contenteditable='true']:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(140, 129, 117, 0.5);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="minimal-card" aria-label="Contemporary Minimalist Wedding Invitation">
+    <!-- Subtle Abstract Architectural Motif & Delicate Line Art -->
+    <svg
+      class="arch-art-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <!-- Soft Warm Beige Architectural Arch Silhouette (Off-center for editorial balance) -->
+      <path
+        d="M 284 520 L 284 260 C 284 166, 356 112, 434 112 C 512 112, 544 166, 544 260 L 544 520 Z"
+        fill="#EFE9DE"
+        fill-opacity="0.78"
+      />
+
+      <!-- Delicate Continuous Line-Art Architectural Arch & Horizon -->
+      <path
+        d="M 248 520 L 248 272 C 248 188, 314 134, 392 134 C 470 134, 520 188, 520 272 L 520 520"
+        stroke="#8C8175"
+        stroke-opacity="0.38"
+        stroke-width="0.9"
+      />
+
+      <!-- Vertical Architectural Plumb Line -->
+      <line
+        x1="392"
+        y1="88"
+        x2="392"
+        y2="134"
+        stroke="#8C8175"
+        stroke-opacity="0.32"
+        stroke-width="0.85"
+      />
+
+      <!-- Subtle Minimalist Line-Art Botanical Stem -->
+      <g transform="translate(88, 430)" stroke="#8C8175" stroke-opacity="0.45" stroke-width="0.9" stroke-linecap="round">
+        <path d="M 0 54 C 4 24, 14 0, 26 -30" />
+        <path d="M 10 22 C -4 14, -8 4, 2 0 C 8 4, 10 14, 10 22 Z" />
+        <path d="M 18 -4 C 30 -8, 36 -18, 26 -22 C 20 -18, 17 -10, 18 -4 Z" />
+        <circle cx="28" cy="-34" r="2.2" fill="#FAF7F2" stroke="#8C8175" stroke-opacity="0.5" />
+      </g>
+
+      <!-- Outer Hairline Border -->
+      <rect
+        x="24"
+        y="24"
+        width="552"
+        height="812"
+        stroke="#8C8175"
+        stroke-opacity="0.22"
+        stroke-width="0.85"
+      />
+    </svg>
+
+    <!-- Editorial Top Bar -->
+    <header class="editorial-header">
+      <span class="header-kicker">Wedding Invitation</span>
+      <span class="header-index">14 · 11 · 2026</span>
+    </header>
+
+    <!-- Editorial Couple's Names -->
+    <section class="editorial-hero">
+      <p class="invite-lead">Together with their families, joyfully invite you to the wedding of</p>
+
+      <div class="name-row-left">
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="First Name"
+          aria-label="First Name"
+        >Elena Vance</div>
+      </div>
+
+      <div class="name-row-center" aria-hidden="true">
+        <span class="and-editorial">&amp;</span>
+      </div>
+
+      <div class="name-row-right">
+        <div
+          class="person-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Second Name"
+          aria-label="Second Name"
+        >Julian Mercer</div>
+      </div>
+    </section>
+
+    <!-- Balanced Rule Divider -->
+    <div class="editorial-rule-wrap" aria-hidden="true">
+      <span class="rule-line"></span>
+      <span class="rule-caption">Ceremony &amp; Reception</span>
+      <span class="rule-line"></span>
+    </div>
+
+    <!-- Date, Time & Venue Grid -->
+    <section class="editorial-details">
+      <div class="detail-block">
+        <span class="detail-label">Date</span>
+        <div
+          class="detail-value"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Wedding Date"
+          aria-label="Wedding Date"
+        >Saturday, November 14, 2026</div>
+      </div>
+
+      <div class="detail-block">
+        <span class="detail-label">Time</span>
+        <div
+          class="detail-value"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Wedding Time"
+          aria-label="Wedding Time"
+        >Four Thirty in the Afternoon</div>
+      </div>
+
+      <div class="detail-block full-span">
+        <span class="detail-label">Venue</span>
+        <div
+          class="detail-value"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Venue Name & Location"
+          aria-label="Venue Name & Location"
+        >The Glass Pavilion · 420 Mercer Street, New York</div>
+      </div>
+    </section>
+
+    <!-- Minimalist RSVP Footer -->
+    <footer class="editorial-footer">
+      <span class="rsvp-label">RSVP</span>
+      <div
+        class="rsvp-value"
+        contenteditable="true"
+        spellcheck="false"
+        data-placeholder="RSVP Details"
+        aria-label="RSVP Details"
+      >Kindly reply by October 1st · rsvp@elenaandjulian.com</div>
+    </footer>
+  </main>
+</body>
+</html>

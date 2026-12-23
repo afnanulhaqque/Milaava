@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise Birthday Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: radial-gradient(circle at 50% 24%, #6D28D9 0%, #4C1D95 56%, #33106B 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 46px 52px 36px;
+    color: #FFFFFF;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    min-width: 24px;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(255, 212, 59, 0.18);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(20, 201, 203, 0.24);
+    box-shadow: 0 0 0 2px rgba(255, 212, 59, 0.72);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(255, 255, 255, 0.45);
+    font-style: italic;
+  }
+
+  .details-card [contenteditable="true"]:empty::before {
+    color: rgba(51, 16, 107, 0.35);
+  }
+
+  .shhh-pill {
+    margin-top: 22px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #33106B;
+    background: #FFD43B;
+    padding: 6px 22px;
+    border-radius: 999px;
+    box-shadow: 0 5px 14px rgba(25, 8, 56, 0.32);
+  }
+
+  .surprise-heading {
+    margin-top: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.02;
+    color: #FFFFFF;
+    text-shadow: 0 4px 0 #FF5A5F, 0 8px 20px rgba(0, 0, 0, 0.28);
+    letter-spacing: 0.01em;
+    padding: 2px 12px;
+  }
+
+  .celebrant-banner {
+    margin-top: 12px;
+    display: inline-block;
+    background: linear-gradient(135deg, #FF5A5F 0%, #FF787D 100%);
+    color: #FFFFFF;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 7px 28px;
+    border-radius: 16px;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 6px 18px rgba(255, 90, 95, 0.38);
+    transform: rotate(-1.2deg);
+  }
+
+  .party-sub {
+    margin-top: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #B6F7F7;
+    max-width: 390px;
+    line-height: 1.38;
+    padding: 2px 8px;
+  }
+
+  .details-card {
+    margin-top: 18px;
+    width: 100%;
+    max-width: 424px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    border: 3px solid #14C9CB;
+    box-shadow: 0 12px 28px rgba(25, 8, 56, 0.36);
+    padding: 18px 22px 16px;
+    color: #3B1373;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .date-time-row {
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vert-sep {
+    width: 2px;
+    height: 40px;
+    background: #E9D8FD;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .detail-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FF5A5F;
+  }
+
+  .detail-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #3B1373;
+    line-height: 1.25;
+    padding: 1px 6px;
+  }
+
+  .horiz-sep {
+    width: 100%;
+    height: 2px;
+    background: #F3E8FF;
+  }
+
+  .venue-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #4C1D95;
+    line-height: 1.35;
+    max-width: 340px;
+    padding: 1px 6px;
+  }
+
+  .rsvp-secret-stack {
+    margin-top: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    max-width: 404px;
+  }
+
+  .rsvp-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.35;
+    padding: 1px 8px;
+  }
+
+  .secret-reminder {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #FFD43B;
+    background: rgba(31, 9, 69, 0.72);
+    border: 1.5px solid rgba(255, 212, 59, 0.6);
+    border-radius: 999px;
+    padding: 5px 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Floating Balloons (Upper Left) -->
+      <g>
+        <path d="M56 176 Q48 228 62 272" stroke="#D8B4FE" stroke-width="1.6" fill="none"/>
+        <ellipse cx="56" cy="148" rx="23" ry="29" fill="#FF5A5F"/>
+        <ellipse cx="48" cy="136" rx="5" ry="9.5" fill="#FFFFFF" opacity="0.4" transform="rotate(-18 48 136)"/>
+        <polygon points="56,177 52,182 60,182" fill="#FF5A5F"/>
+
+        <path d="M96 208 Q92 252 102 288" stroke="#D8B4FE" stroke-width="1.5" fill="none"/>
+        <ellipse cx="96" cy="184" rx="19" ry="24" fill="#FFD43B"/>
+        <ellipse cx="90" cy="174" rx="4.5" ry="8" fill="#FFFFFF" opacity="0.48" transform="rotate(-18 90 174)"/>
+        <polygon points="96,208 92,213 100,213" fill="#FFD43B"/>
+      </g>
+
+      <!-- Floating Balloons (Upper Right) -->
+      <g>
+        <path d="M544 176 Q552 228 538 272" stroke="#D8B4FE" stroke-width="1.6" fill="none"/>
+        <ellipse cx="544" cy="148" rx="23" ry="29" fill="#14C9CB"/>
+        <ellipse cx="536" cy="136" rx="5" ry="9.5" fill="#FFFFFF" opacity="0.4" transform="rotate(-18 536 136)"/>
+        <polygon points="544,177 540,182 548,182" fill="#14C9CB"/>
+
+        <path d="M504 208 Q508 252 498 288" stroke="#D8B4FE" stroke-width="1.5" fill="none"/>
+        <ellipse cx="504" cy="184" rx="19" ry="24" fill="#FF5A5F"/>
+        <ellipse cx="498" cy="174" rx="4.5" ry="8" fill="#FFFFFF" opacity="0.4" transform="rotate(-18 498 174)"/>
+        <polygon points="504,208 500,213 508,213" fill="#FF5A5F"/>
+      </g>
+
+      <!-- Playful Stars & Confetti -->
+      <g>
+        <path d="M168 62 L172 70 L181 71 L174 77 L176 86 L168 82 L160 86 L162 77 L155 71 L164 70 Z" fill="#FFD43B"/>
+        <path d="M432 62 L436 70 L445 71 L438 77 L440 86 L432 82 L424 86 L426 77 L419 71 L428 70 Z" fill="#14C9CB"/>
+        <path d="M52 370 L56 378 L65 379 L58 385 L60 394 L52 390 L44 394 L46 385 L39 379 L48 378 Z" fill="#FFD43B"/>
+        <path d="M548 370 L552 378 L561 379 L554 385 L556 394 L548 390 L540 394 L542 385 L535 379 L544 378 Z" fill="#FF5A5F"/>
+
+        <!-- Confetti Dots & Ribbons -->
+        <circle cx="48" cy="296" r="4.5" fill="#14C9CB"/>
+        <circle cx="552" cy="296" r="4.5" fill="#FFD43B"/>
+        <circle cx="66" cy="512" r="5" fill="#FF5A5F"/>
+        <circle cx="534" cy="512" r="5" fill="#14C9CB"/>
+        <circle cx="132" cy="672" r="4.5" fill="#FFD43B"/>
+        <circle cx="468" cy="672" r="4.5" fill="#FF5A5F"/>
+        <rect x="42" y="440" width="13" height="5" rx="2.5" fill="#FFD43B" transform="rotate(26 42 440)"/>
+        <rect x="545" y="440" width="13" height="5" rx="2.5" fill="#14C9CB" transform="rotate(-26 545 440)"/>
+        <rect x="172" y="692" width="12" height="5" rx="2.5" fill="#14C9CB" transform="rotate(-20 172 692)"/>
+        <rect x="414" y="692" width="12" height="5" rx="2.5" fill="#FFD43B" transform="rotate(20 414 692)"/>
+      </g>
+
+      <!-- Colorful Gift Boxes Scene at Bottom -->
+      <ellipse cx="300" cy="818" rx="190" ry="16" fill="#22084A" opacity="0.5"/>
+
+      <!-- Left Gift Box (Turquoise with Coral Ribbon) -->
+      <g transform="translate(202, 746) rotate(-6)">
+        <rect x="-32" y="-18" width="64" height="54" rx="6" fill="#14C9CB"/>
+        <rect x="-36" y="-26" width="72" height="14" rx="4" fill="#27E0E2"/>
+        <!-- Ribbon -->
+        <rect x="-6" y="-26" width="12" height="62" fill="#FF5A5F"/>
+        <rect x="-32" y="2" width="64" height="10" fill="#FF5A5F"/>
+        <!-- Bow -->
+        <path d="M0 -26 C-14 -40 -26 -32 -16 -24 Z" fill="#FF5A5F"/>
+        <path d="M0 -26 C14 -40 26 -32 16 -24 Z" fill="#FF787D"/>
+        <circle cx="0" cy="-26" r="4.5" fill="#FFD43B"/>
+      </g>
+
+      <!-- Right Gift Box (Yellow with Purple/Coral Ribbon) -->
+      <g transform="translate(396, 750) rotate(6)">
+        <rect x="-30" y="-16" width="60" height="50" rx="6" fill="#FFD43B"/>
+        <rect x="-34" y="-24" width="68" height="13" rx="4" fill="#FFE066"/>
+        <!-- Ribbon -->
+        <rect x="-5.5" y="-24" width="11" height="58" fill="#7C3AED"/>
+        <rect x="-30" y="3" width="60" height="9" fill="#7C3AED"/>
+        <!-- Bow -->
+        <path d="M0 -24 C-13 -37 -24 -30 -15 -22 Z" fill="#7C3AED"/>
+        <path d="M0 -24 C13 -37 24 -30 15 -22 Z" fill="#9333EA"/>
+        <circle cx="0" cy="-24" r="4" fill="#FF5A5F"/>
+      </g>
+
+      <!-- Center Hero Gift Box (Coral with Yellow Ribbon) -->
+      <g transform="translate(300, 754)">
+        <rect x="-42" y="-24" width="84" height="64" rx="7" fill="#FF5A5F"/>
+        <rect x="-46" y="-34" width="92" height="16" rx="5" fill="#FF7478"/>
+        <!-- Ribbon -->
+        <rect x="-7" y="-34" width="14" height="74" fill="#FFD43B"/>
+        <rect x="-42" y="2" width="84" height="12" fill="#FFD43B"/>
+        <!-- Big Bow -->
+        <path d="M0 -34 C-18 -54 -34 -42 -20 -32 Z" fill="#FFD43B"/>
+        <path d="M0 -34 C18 -54 34 -42 20 -32 Z" fill="#FFE066"/>
+        <circle cx="0" cy="-34" r="5.5" fill="#14C9CB"/>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="shhh-pill" contenteditable="true" spellcheck="false" data-placeholder="Shhh... Keep It A Secret!">Shhh... Keep It A Secret!</div>
+
+      <h1 class="surprise-heading" contenteditable="true" spellcheck="false" data-placeholder="SURPRISE PARTY!">SURPRISE PARTY!</h1>
+
+      <div class="celebrant-banner" contenteditable="true" spellcheck="false" data-placeholder="For Maya Chen">For Maya Chen</div>
+
+      <p class="party-sub" contenteditable="true" spellcheck="false" data-placeholder="Let's gather to celebrate and give her the ultimate birthday surprise!">
+        Let's gather to celebrate and give her the ultimate birthday surprise!
+      </p>
+
+      <div class="details-card">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Saturday, Nov 7, 2026">Saturday, Nov 7, 2026</span>
+          </div>
+          <div class="vert-sep" aria-hidden="true"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Arrive 6:30 PM">Arrive 6:30 PM</span>
+          </div>
+        </div>
+
+        <div class="horiz-sep" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <span class="venue-value" contenteditable="true" spellcheck="false" data-placeholder="The Skylight Loft&#10;340 Valencia Street, Suite 2B">The Skylight Loft<br>340 Valencia Street, Suite 2B</span>
+        </div>
+      </div>
+
+      <div class="rsvp-secret-stack">
+        <span class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP to Jordan by Oct 28th at (555) 419-7820">RSVP to Jordan by Oct 28th at (555) 419-7820</span>
+        <span class="secret-reminder" contenteditable="true" spellcheck="false" data-placeholder="Top Secret: Please do not mention this to Maya!">Top Secret: Please do not mention this to Maya!</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

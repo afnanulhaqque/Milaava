@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Couple Celebration Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: linear-gradient(165deg, #fcf9f4 0%, #f6efe6 55%, #efe5d9 100%);
+      color: #463a33;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 150px 76px 128px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(199, 117, 95, 0.08);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(199, 117, 95, 0.14);
+      box-shadow: 0 0 0 1px rgba(199, 117, 95, 0.45);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #b25e48;
+      margin-bottom: 18px;
+      padding: 2px 8px;
+    }
+
+    .couple-names {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 54px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      color: #3d312b;
+      margin-bottom: 10px;
+      padding: 2px 12px;
+      max-width: 450px;
+    }
+
+    .amp-accent {
+      font-style: italic;
+      font-weight: 400;
+      color: #c7755f;
+    }
+
+    .celebration-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 27px;
+      font-weight: 500;
+      color: #7b6a60;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+      padding: 2px 12px;
+    }
+
+    .subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: #8b7a70;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      padding: 2px 10px;
+    }
+
+    .divider-gap {
+      height: 36px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .details-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .detail-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #b25e48;
+    }
+
+    .detail-value {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: #3d312b;
+      line-height: 1.3;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: #7b6a60;
+      padding: 1px 8px;
+    }
+
+    .rsvp-card {
+      margin-top: 22px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      background: rgba(240, 207, 203, 0.28);
+      border: 1px solid rgba(178, 94, 72, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rsvp-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: #b25e48;
+    }
+
+    .rsvp-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #463a33;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="blushWash" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f6dedb" />
+          <stop offset="100%" stop-color="#eabeb9" />
+        </linearGradient>
+
+        <linearGradient id="terracottaWash" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d98c76" />
+          <stop offset="100%" stop-color="#b8604a" />
+        </linearGradient>
+
+        <linearGradient id="taupeLine" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9e8d82" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#6b5b52" stop-opacity="0.7" />
+        </linearGradient>
+      </defs>
+
+      <!-- Abstract Intertwined Organic Shapes (Top & Bottom) -->
+      <!-- Top-right blush pebble -->
+      <path d="M360,-25 C465,-40 585,20 620,120 C645,195 570,275 480,255 C380,235 300,145 315,65 C325,15 330,-20 360,-25 Z" fill="url(#blushWash)" opacity="0.72" />
+      <!-- Top-left muted terracotta intertwined arc -->
+      <path d="M-40,145 C10,45 120,-15 225,20 C315,50 365,155 315,220 C275,270 190,235 120,255 C45,275 -55,215 -40,145 Z" fill="url(#terracottaWash)" opacity="0.16" />
+      <!-- Sweeping intertwined ribbon curves -->
+      <path d="M-20,165 C135,55 280,195 450,85 C515,42 575,30 620,45" stroke="#c7755f" stroke-opacity="0.28" stroke-width="1.4" fill="none" />
+      <path d="M-20,185 C155,75 295,215 470,105 C530,65 585,55 620,70" stroke="#9e8d82" stroke-opacity="0.32" stroke-width="1" fill="none" />
+
+      <!-- Bottom-left blush & terracotta abstract shapes -->
+      <path d="M-35,690 C55,645 170,685 215,765 C245,820 210,885 130,895 C40,905 -60,840 -55,755 C-52,720 -55,700 -35,690 Z" fill="url(#blushWash)" opacity="0.78" />
+      <path d="M355,795 C415,715 525,690 615,735 C655,755 645,855 585,890 C505,935 315,850 355,795 Z" fill="url(#terracottaWash)" opacity="0.18" />
+
+      <!-- Sophisticated Geometric Arch & Hairline Framing -->
+      <rect x="28" y="28" width="544" height="804" rx="4" stroke="url(#taupeLine)" stroke-width="0.9" />
+      <!-- Inner Arch Frame -->
+      <path d="M52,810 L52,240 C52,115 162,48 300,48 C438,48 548,115 548,240 L548,810 Z" stroke="#c7755f" stroke-opacity="0.45" stroke-width="1.1" fill="none" />
+      <!-- Concentric geometric circles behind top crest -->
+      <circle cx="300" cy="96" r="24" stroke="#9e8d82" stroke-opacity="0.45" stroke-width="0.9" />
+      <circle cx="300" cy="96" r="17" stroke="#c7755f" stroke-opacity="0.4" stroke-width="0.8" stroke-dasharray="3 3" />
+
+      <!-- Top-Center Intertwined Minimalist Heart Motif -->
+      <g transform="translate(300, 96)">
+        <path d="M-4,5 C-5,3 -10,0 -10,-3.5 C-10,-6 -8,-7.5 -6,-7.5 C-4.2,-7.5 -4,-6 -4,-6 C-4,-6 -3.8,-7.5 -2,-7.5 C0,-7.5 2,-6 2,-3.5 C2,0 -3,3 -4,5 Z" stroke="#b25e48" stroke-width="1.2" fill="none" />
+        <path d="M4,5 C3,3 -2,0 -2,-3.5 C-2,-6 0,-7.5 2,-7.5 C3.8,-7.5 4,-6 4,-6 C4,-6 4.2,-7.5 6,-7.5 C8,-7.5 10,-6 10,-3.5 C10,0 5,3 4,5 Z" stroke="#7b6a60" stroke-width="1.2" fill="#f0cfcb" fill-opacity="0.55" />
+      </g>
+
+      <!-- Geometric Diamond Ticks on Outer Frame -->
+      <polygon points="300,22 305,28 300,34 295,28" fill="#c7755f" opacity="0.65" />
+      <polygon points="300,826 305,832 300,838 295,832" fill="#c7755f" opacity="0.65" />
+      <circle cx="28" cy="430" r="2.5" fill="#9e8d82" opacity="0.6" />
+      <circle cx="572" cy="430" r="2.5" fill="#9e8d82" opacity="0.6" />
+
+      <!-- Mid-Content Geometric & Heart Divider (aligned with divider-gap) -->
+      <g transform="translate(300, 392)">
+        <line x1="-130" y1="0" x2="-22" y2="0" stroke="#9e8d82" stroke-opacity="0.55" stroke-width="0.9" />
+        <line x1="22" y1="0" x2="130" y2="0" stroke="#9e8d82" stroke-opacity="0.55" stroke-width="0.9" />
+        <circle cx="-134" cy="0" r="1.8" fill="#c7755f" opacity="0.7" />
+        <circle cx="134" cy="0" r="1.8" fill="#c7755f" opacity="0.7" />
+        <path d="M0,5 C-1,3 -6,0 -6,-3.2 C-6,-5.5 -4.2,-7 -2.4,-7 C-0.8,-7 0,-5.5 0,-5.5 C0,-5.5 0.8,-7 2.4,-7 C4.2,-7 6,-5.5 6,-3.2 C6,0 1,3 0,5 Z" fill="#c7755f" opacity="0.82" />
+      </g>
+
+      <!-- Delicate Botanical & Floral Illustration: Left Arch -->
+      <g transform="translate(54, 290)">
+        <path d="M0,90 C-14,45 -10,-15 8,-68" stroke="#6b5b52" stroke-width="1.2" fill="none" />
+        <path d="M-8,35 C-28,25 -32,6 -16,-2 C-4,8 -2,22 -8,35 Z" fill="#f0cfcb" stroke="#7b6a60" stroke-width="0.8" />
+        <path d="M-6,12 C14,6 22,-12 8,-22 C-4,-12 -8,2 -6,12 Z" fill="#e5d8cd" stroke="#7b6a60" stroke-width="0.8" />
+        <path d="M2,-35 C-16,-45 -18,-66 -2,-72 C8,-60 8,-46 2,-35 Z" fill="#d98c76" fill-opacity="0.45" stroke="#7b6a60" stroke-width="0.8" />
+        <!-- Delicate terracotta blossom -->
+        <g transform="translate(8, -72)">
+          <circle cx="0" cy="-7" r="5" fill="#d98c76" fill-opacity="0.75" />
+          <circle cx="7" cy="-2" r="5" fill="#e3b5b0" fill-opacity="0.85" />
+          <circle cx="4" cy="6" r="5" fill="#d98c76" fill-opacity="0.75" />
+          <circle cx="-4" cy="6" r="5" fill="#e3b5b0" fill-opacity="0.85" />
+          <circle cx="-7" cy="-2" r="5" fill="#d98c76" fill-opacity="0.75" />
+          <circle cx="0" cy="0" r="3" fill="#5c4e46" />
+        </g>
+        <!-- Minimalist line-art flower -->
+        <g transform="translate(-14, 58)">
+          <circle cx="0" cy="-5" r="4" stroke="#7b6a60" stroke-width="0.9" fill="#fcf9f4" />
+          <circle cx="5" cy="-1" r="4" stroke="#7b6a60" stroke-width="0.9" fill="#fcf9f4" />
+          <circle cx="3" cy="5" r="4" stroke="#7b6a60" stroke-width="0.9" fill="#fcf9f4" />
+          <circle cx="-3" cy="5" r="4" stroke="#7b6a60" stroke-width="0.9" fill="#fcf9f4" />
+          <circle cx="-5" cy="-1" r="4" stroke="#7b6a60" stroke-width="0.9" fill="#fcf9f4" />
+          <circle cx="0" cy="0" r="2.2" fill="#c7755f" />
+        </g>
+      </g>
+
+      <!-- Delicate Botanical & Floral Illustration: Bottom-Right Corner -->
+      <g transform="translate(505, 765)">
+        <path d="M25,45 C12,8 -10,-28 -38,-56" stroke="#6b5b52" stroke-width="1.2" fill="none" />
+        <path d="M12,15 C32,8 40,-10 24,-20 C12,-10 8,4 12,15 Z" fill="#f0cfcb" stroke="#7b6a60" stroke-width="0.8" />
+        <path d="M-8,-16 C-28,-20 -36,-38 -20,-48 C-8,-38 -4,-24 -8,-16 Z" fill="#e5d8cd" stroke="#7b6a60" stroke-width="0.8" />
+        <path d="M-24,-42 C-12,-60 6,-64 14,-48 C2,-38 -12,-36 -24,-42 Z" fill="#d98c76" fill-opacity="0.45" stroke="#7b6a60" stroke-width="0.8" />
+        <!-- Blush & terracotta flower -->
+        <g transform="translate(-40, -58)">
+          <circle cx="0" cy="-8" r="6" fill="#f0cfcb" stroke="#7b6a60" stroke-width="0.7" />
+          <circle cx="8" cy="-2" r="6" fill="#e3b5b0" stroke="#7b6a60" stroke-width="0.7" />
+          <circle cx="5" cy="7" r="6" fill="#f0cfcb" stroke="#7b6a60" stroke-width="0.7" />
+          <circle cx="-5" cy="7" r="6" fill="#e3b5b0" stroke="#7b6a60" stroke-width="0.7" />
+          <circle cx="-8" cy="-2" r="6" fill="#f0cfcb" stroke="#7b6a60" stroke-width="0.7" />
+          <circle cx="0" cy="0" r="3.2" fill="#b25e48" />
+        </g>
+        <!-- Small accent bud -->
+        <circle cx="24" cy="-32" r="3.5" fill="#c7755f" opacity="0.75" />
+        <circle cx="32" cy="-22" r="2.2" fill="#9e8d82" opacity="0.7" />
+      </g>
+
+      <!-- Bottom-Left Geometric Intertwined Rings Accent -->
+      <g transform="translate(96, 768)" opacity="0.55">
+        <circle cx="-10" cy="0" r="16" stroke="#b25e48" stroke-width="1" />
+        <circle cx="10" cy="0" r="16" stroke="#7b6a60" stroke-width="1" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Occasion">
+        Together in Celebration
+      </div>
+
+      <div class="couple-names" contenteditable="true" spellcheck="false" data-placeholder="Both Names">
+        Maya <span class="amp-accent">&amp;</span> Lucas
+      </div>
+
+      <div class="celebration-title" contenteditable="true" spellcheck="false" data-placeholder="Celebration Title">
+        Our Love &amp; Milestone Soirée
+      </div>
+
+      <div class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Short note">
+        Join us for an evening of cocktails, music, and celebration
+      </div>
+
+      <div class="divider-gap"></div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Date &amp; Time</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Date & Time">
+            Saturday, September 18, 2027 · 6:30 PM
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <div class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Venue Name">
+            Atelier Solis Rooftop
+          </div>
+          <div class="detail-sub" contenteditable="true" spellcheck="false" data-placeholder="Address">
+            88 Olive Court · Austin, Texas
+          </div>
+        </div>
+      </div>
+
+      <div class="rsvp-card">
+        <span class="rsvp-label">R.S.V.P.</span>
+        <div class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="RSVP Details">
+          Kindly reply by September 1st · mayaandlucas@example.com
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

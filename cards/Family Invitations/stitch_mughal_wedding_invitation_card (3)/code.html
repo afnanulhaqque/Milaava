@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grandparents' Celebration Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Lora", serif;
+      color: #3b3432;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #faf6ee 0%, #f6efe2 52%, #efe5d5 100%);
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px rgba(201, 173, 118, 0.42);
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 118px 72px 124px;
+      text-align: center;
+    }
+
+    .vintage-panel {
+      width: 100%;
+      padding: 36px 30px 30px;
+      background: rgba(255, 253, 248, 0.84);
+      backdrop-filter: blur(3px);
+      border-radius: 210px 210px 18px 18px;
+      border: 1.5px solid rgba(201, 173, 118, 0.55);
+      box-shadow:
+        0 12px 30px rgba(89, 73, 66, 0.08),
+        inset 0 0 0 6px rgba(250, 246, 238, 0.78),
+        inset 0 0 0 7px rgba(199, 138, 143, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(221, 170, 176, 0.15);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 0 2px rgba(168, 106, 112, 0.42);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(99, 88, 85, 0.48);
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: "Lora", serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #7f9479;
+      margin-bottom: 10px;
+      padding: 2px 10px;
+    }
+
+    .grandparents-names {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #3b3432;
+      letter-spacing: 0.01em;
+      margin-bottom: 4px;
+      padding: 2px 10px;
+    }
+
+    .celebration-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: #a86a70;
+      margin-bottom: 10px;
+      padding: 2px 12px;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 210px;
+      margin-bottom: 14px;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9ad76, transparent);
+    }
+
+    .sentiment-note {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.46;
+      color: #5e5350;
+      max-width: 348px;
+      margin-bottom: 20px;
+      padding: 3px 8px;
+    }
+
+    .details-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(244, 236, 222, 0.55);
+      border: 1px solid rgba(201, 173, 118, 0.42);
+      margin-bottom: 18px;
+    }
+
+    .detail-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: "Lora", serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9c814b;
+    }
+
+    .detail-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #3b3432;
+      line-height: 1.22;
+      padding: 1px 8px;
+    }
+
+    .detail-sub {
+      font-family: "Lora", serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #635855;
+      line-height: 1.38;
+      padding: 1px 8px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gold-diamond {
+      width: 5px;
+      height: 5px;
+      background: #c9ad76;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .rsvp-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      max-width: 350px;
+    }
+
+    .rsvp-label {
+      font-family: "Lora", serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #a86a70;
+    }
+
+    .rsvp-text {
+      font-family: "Lora", serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: #534947;
+      padding: 2px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Delicate Roses, Vintage Ornamental Borders & Botanical Illustrations -->
+    <svg
+      class="art-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="ivoryGlow" cx="50%" cy="44%" r="54%">
+          <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.92" />
+          <stop offset="65%" stop-color="#F6ECE1" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="roseOuter" cx="42%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#F3D7D9" />
+          <stop offset="55%" stop-color="#DDAAB0" />
+          <stop offset="100%" stop-color="#B5747B" />
+        </radialGradient>
+        <radialGradient id="roseInner" cx="42%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#FCECEE" />
+          <stop offset="58%" stop-color="#C78A8F" />
+          <stop offset="100%" stop-color="#9A5B62" />
+        </radialGradient>
+        <radialGradient id="ivoryRose" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="65%" stop-color="#F7EFE2" />
+          <stop offset="100%" stop-color="#DECBB0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Warm nostalgic glow -->
+      <rect width="600" height="860" fill="url(#ivoryGlow)" />
+
+      <!-- Vintage Ornamental Outer & Inner Frames -->
+      <rect
+        x="18"
+        y="18"
+        width="564"
+        height="824"
+        rx="10"
+        stroke="#C9AD76"
+        stroke-width="1.4"
+        stroke-opacity="0.72"
+      />
+      <rect
+        x="26"
+        y="26"
+        width="548"
+        height="808"
+        rx="6"
+        stroke="#9C814B"
+        stroke-width="0.9"
+        stroke-opacity="0.5"
+      />
+      <rect
+        x="33"
+        y="33"
+        width="534"
+        height="794"
+        rx="4"
+        stroke="#C9AD76"
+        stroke-width="0.8"
+        stroke-dasharray="3 4"
+        stroke-opacity="0.65"
+      />
+
+      <!-- Vintage Corner Filigree Ornaments (Champagne Gold) -->
+      <!-- Top-left corner -->
+      <g stroke="#B8995E" stroke-width="1.2" fill="none" opacity="0.85">
+        <path d="M 26 78 C 26 44, 44 26, 78 26" />
+        <path d="M 34 62 C 38 42, 42 38, 62 34" />
+        <circle cx="42" cy="42" r="2.6" fill="#C9AD76" />
+      </g>
+      <!-- Top-right corner -->
+      <g stroke="#B8995E" stroke-width="1.2" fill="none" opacity="0.85">
+        <path d="M 574 78 C 574 44, 556 26, 522 26" />
+        <path d="M 566 62 C 562 42, 558 38, 538 34" />
+        <circle cx="558" cy="42" r="2.6" fill="#C9AD76" />
+      </g>
+      <!-- Bottom-left corner -->
+      <g stroke="#B8995E" stroke-width="1.2" fill="none" opacity="0.85">
+        <path d="M 26 782 C 26 816, 44 834, 78 834" />
+        <path d="M 34 798 C 38 818, 42 822, 62 826" />
+        <circle cx="42" cy="818" r="2.6" fill="#C9AD76" />
+      </g>
+      <!-- Bottom-right corner -->
+      <g stroke="#B8995E" stroke-width="1.2" fill="none" opacity="0.85">
+        <path d="M 574 782 C 574 816, 556 834, 522 834" />
+        <path d="M 566 798 C 562 818, 558 822, 538 826" />
+        <circle cx="558" cy="818" r="2.6" fill="#C9AD76" />
+      </g>
+
+      <!-- Top Center Vintage Cameo Crest -->
+      <g transform="translate(300, 74)">
+        <path d="M -90 0 C -55 -16, -24 -22, 0 -22 C 24 -22, 55 -16, 90 0" stroke="#C9AD76" stroke-width="1.2" fill="none" />
+        <ellipse cx="0" cy="-4" rx="28" ry="20" fill="#FAF6EE" stroke="#C9AD76" stroke-width="1.4" />
+        <ellipse cx="0" cy="-4" rx="23" ry="15.5" fill="none" stroke="#C78A8F" stroke-width="0.9" stroke-dasharray="2 2" />
+        <!-- Mini rose inside crest -->
+        <circle cx="0" cy="-4" r="9" fill="url(#roseOuter)" />
+        <circle cx="0" cy="-4" r="5" fill="url(#roseInner)" />
+        <path d="M -3 -4 C -1 -7, 3 -7, 4 -4 C 4 -1, -2 0, -3 -4 Z" fill="#F3D7D9" fill-opacity="0.7" />
+        <ellipse cx="-13" cy="-2" rx="6" ry="2.8" transform="rotate(-18 -13 -2)" fill="#7F9479" />
+        <ellipse cx="13" cy="-2" rx="6" ry="2.8" transform="rotate(18 13 -2)" fill="#7F9479" />
+      </g>
+
+      <!-- TOP-LEFT DELICATE ROSES & BOTANICAL SPRAY -->
+      <g>
+        <path d="M 28 118 C 54 90, 88 64, 134 44" stroke="#596D54" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M 48 96 C 46 124, 54 148, 70 166" stroke="#596D54" stroke-width="1.4" stroke-linecap="round" />
+        <!-- Sage rose leaves -->
+        <ellipse cx="44" cy="126" rx="13" ry="5.5" transform="rotate(44 44 126)" fill="#7F9479" />
+        <ellipse cx="74" cy="110" rx="14" ry="6" transform="rotate(-18 74 110)" fill="#A6B8A0" />
+        <ellipse cx="110" cy="56" rx="13" ry="5.5" transform="rotate(-28 110 56)" fill="#596D54" />
+        <ellipse cx="64" cy="64" rx="12" ry="5" transform="rotate(24 64 64)" fill="#7F9479" />
+        <ellipse cx="64" cy="152" rx="11" ry="4.5" transform="rotate(28 64 152)" fill="#A6B8A0" />
+
+        <!-- Dusty Rose (main) -->
+        <g transform="translate(76, 84)">
+          <circle cx="0" cy="0" r="20" fill="url(#roseOuter)" />
+          <path d="M -14 -4 C -10 -15, 10 -15, 14 -4 C 15 8, -15 8, -14 -4 Z" fill="url(#roseInner)" />
+          <path d="M -8 -2 C -4 -9, 6 -9, 8 -2 C 7 6, -7 6, -8 -2 Z" fill="#A86A70" />
+          <path d="M -4 -1 C -1 -5, 4 -5, 4 -1 C 3 3, -3 3, -4 -1 Z" fill="#F3D7D9" fill-opacity="0.85" />
+        </g>
+        <!-- Ivory Rosebud -->
+        <g transform="translate(122, 62) scale(0.75)">
+          <circle cx="0" cy="0" r="16" fill="url(#ivoryRose)" />
+          <path d="M -9 -2 C -5 -10, 6 -10, 9 -2 C 8 6, -8 6, -9 -2 Z" fill="#E8D8C2" />
+          <circle cx="0" cy="-1" r="4" fill="#DDAAB0" />
+        </g>
+        <!-- Small Dusty Rosebud -->
+        <g transform="translate(52, 138) scale(0.65)">
+          <circle cx="0" cy="0" r="16" fill="url(#roseOuter)" />
+          <circle cx="0" cy="0" r="9" fill="url(#roseInner)" />
+        </g>
+        <!-- Champagne gold baby's breath dots -->
+        <circle cx="144" cy="48" r="2.6" fill="#C9AD76" />
+        <circle cx="152" cy="58" r="2" fill="#E3CEA0" />
+        <circle cx="42" cy="168" r="2.4" fill="#C9AD76" />
+      </g>
+
+      <!-- TOP-RIGHT DELICATE ROSES & BOTANICAL SPRAY -->
+      <g>
+        <path d="M 572 118 C 546 90, 512 64, 466 44" stroke="#596D54" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M 552 96 C 554 124, 546 148, 530 166" stroke="#596D54" stroke-width="1.4" stroke-linecap="round" />
+        <ellipse cx="556" cy="126" rx="13" ry="5.5" transform="rotate(-44 556 126)" fill="#7F9479" />
+        <ellipse cx="526" cy="110" rx="14" ry="6" transform="rotate(18 526 110)" fill="#A6B8A0" />
+        <ellipse cx="490" cy="56" rx="13" ry="5.5" transform="rotate(28 490 56)" fill="#596D54" />
+        <ellipse cx="536" cy="64" rx="12" ry="5" transform="rotate(-24 536 64)" fill="#7F9479" />
+        <ellipse cx="536" cy="152" rx="11" ry="4.5" transform="rotate(-28 536 152)" fill="#A6B8A0" />
+
+        <g transform="translate(524, 84)">
+          <circle cx="0" cy="0" r="20" fill="url(#roseOuter)" />
+          <path d="M -14 -4 C -10 -15, 10 -15, 14 -4 C 15 8, -15 8, -14 -4 Z" fill="url(#roseInner)" />
+          <path d="M -8 -2 C -4 -9, 6 -9, 8 -2 C 7 6, -7 6, -8 -2 Z" fill="#A86A70" />
+          <path d="M -4 -1 C -1 -5, 4 -5, 4 -1 C 3 3, -3 3, -4 -1 Z" fill="#F3D7D9" fill-opacity="0.85" />
+        </g>
+        <g transform="translate(478, 62) scale(0.75)">
+          <circle cx="0" cy="0" r="16" fill="url(#ivoryRose)" />
+          <path d="M -9 -2 C -5 -10, 6 -10, 9 -2 C 8 6, -8 6, -9 -2 Z" fill="#E8D8C2" />
+          <circle cx="0" cy="-1" r="4" fill="#DDAAB0" />
+        </g>
+        <g transform="translate(548, 138) scale(0.65)">
+          <circle cx="0" cy="0" r="16" fill="url(#roseOuter)" />
+          <circle cx="0" cy="0" r="9" fill="url(#roseInner)" />
+        </g>
+        <circle cx="456" cy="48" r="2.6" fill="#C9AD76" />
+        <circle cx="448" cy="58" r="2" fill="#E3CEA0" />
+        <circle cx="558" cy="168" r="2.4" fill="#C9AD76" />
+      </g>
+
+      <!-- BOTTOM-LEFT ROSE CLUSTER -->
+      <g>
+        <path d="M 32 738 C 56 772, 92 798, 146 816" stroke="#596D54" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M 58 768 C 54 736, 62 712, 78 696" stroke="#596D54" stroke-width="1.4" stroke-linecap="round" />
+        <ellipse cx="48" cy="730" rx="14" ry="6" transform="rotate(-48 48 730)" fill="#7F9479" />
+        <ellipse cx="90" cy="754" rx="15" ry="6.2" transform="rotate(24 90 754)" fill="#A6B8A0" />
+        <ellipse cx="122" cy="804" rx="14" ry="5.8" transform="rotate(14 122 804)" fill="#596D54" />
+        <ellipse cx="70" cy="804" rx="13" ry="5.5" transform="rotate(-18 70 804)" fill="#7F9479" />
+
+        <g transform="translate(78, 774) scale(1.12)">
+          <circle cx="0" cy="0" r="20" fill="url(#roseOuter)" />
+          <path d="M -14 -4 C -10 -15, 10 -15, 14 -4 C 15 8, -15 8, -14 -4 Z" fill="url(#roseInner)" />
+          <path d="M -8 -2 C -4 -9, 6 -9, 8 -2 C 7 6, -7 6, -8 -2 Z" fill="#A86A70" />
+          <path d="M -4 -1 C -1 -5, 4 -5, 4 -1 C 3 3, -3 3, -4 -1 Z" fill="#F3D7D9" fill-opacity="0.85" />
+        </g>
+        <g transform="translate(128, 792) scale(0.82)">
+          <circle cx="0" cy="0" r="16" fill="url(#ivoryRose)" />
+          <path d="M -9 -2 C -5 -10, 6 -10, 9 -2 C 8 6, -8 6, -9 -2 Z" fill="#E8D8C2" />
+          <circle cx="0" cy="-1" r="4" fill="#DDAAB0" />
+        </g>
+        <g transform="translate(60, 722) scale(0.7)">
+          <circle cx="0" cy="0" r="16" fill="url(#roseOuter)" />
+          <circle cx="0" cy="0" r="9" fill="url(#roseInner)" />
+        </g>
+        <circle cx="158" cy="812" r="2.6" fill="#C9AD76" />
+        <circle cx="168" cy="804" r="2" fill="#E3CEA0" />
+      </g>
+
+      <!-- BOTTOM-RIGHT ROSE CLUSTER -->
+      <g>
+        <path d="M 568 738 C 544 772, 508 798, 454 816" stroke="#596D54" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M 542 768 C 546 736, 538 712, 522 696" stroke="#596D54" stroke-width="1.4" stroke-linecap="round" />
+        <ellipse cx="552" cy="730" rx="14" ry="6" transform="rotate(48 552 730)" fill="#7F9479" />
+        <ellipse cx="510" cy="754" rx="15" ry="6.2" transform="rotate(-24 510 754)" fill="#A6B8A0" />
+        <ellipse cx="478" cy="804" rx="14" ry="5.8" transform="rotate(-14 478 804)" fill="#596D54" />
+        <ellipse cx="530" cy="804" rx="13" ry="5.5" transform="rotate(18 530 804)" fill="#7F9479" />
+
+        <g transform="translate(522, 774) scale(1.12)">
+          <circle cx="0" cy="0" r="20" fill="url(#roseOuter)" />
+          <path d="M -14 -4 C -10 -15, 10 -15, 14 -4 C 15 8, -15 8, -14 -4 Z" fill="url(#roseInner)" />
+          <path d="M -8 -2 C -4 -9, 6 -9, 8 -2 C 7 6, -7 6, -8 -2 Z" fill="#A86A70" />
+          <path d="M -4 -1 C -1 -5, 4 -5, 4 -1 C 3 3, -3 3, -4 -1 Z" fill="#F3D7D9" fill-opacity="0.85" />
+        </g>
+        <g transform="translate(472, 792) scale(0.82)">
+          <circle cx="0" cy="0" r="16" fill="url(#ivoryRose)" />
+          <path d="M -9 -2 C -5 -10, 6 -10, 9 -2 C 8 6, -8 6, -9 -2 Z" fill="#E8D8C2" />
+          <circle cx="0" cy="-1" r="4" fill="#DDAAB0" />
+        </g>
+        <g transform="translate(540, 722) scale(0.7)">
+          <circle cx="0" cy="0" r="16" fill="url(#roseOuter)" />
+          <circle cx="0" cy="0" r="9" fill="url(#roseInner)" />
+        </g>
+        <circle cx="442" cy="812" r="2.6" fill="#C9AD76" />
+        <circle cx="432" cy="804" r="2" fill="#E3CEA0" />
+      </g>
+
+      <!-- Bottom Center Ornamental Flourish -->
+      <g transform="translate(300, 792)" stroke="#C9AD76" stroke-width="1.2" fill="none">
+        <path d="M -84 0 C -45 14, -18 14, 0 0 C 18 14, 45 14, 84 0" />
+        <circle cx="0" cy="0" r="3.2" fill="#C78A8F" stroke="none" />
+        <circle cx="-44" cy="7" r="2" fill="#C9AD76" stroke="none" />
+        <circle cx="44" cy="7" r="2" fill="#C9AD76" stroke="none" />
+      </g>
+    </svg>
+
+    <!-- Editable Invitation Content -->
+    <main class="content-layer">
+      <div class="vintage-panel">
+        <div
+          class="eyebrow"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Honoring a Lifetime of Love"
+        >Honoring a Lifetime of Love</div>
+
+        <h1
+          class="grandparents-names"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Grandparents' Names"
+        >Eleanor &amp; Arthur Bennett</h1>
+
+        <div
+          class="celebration-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Celebration Title"
+        >Grandparents' Celebration</div>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M8 14C8 14 2.5 10.2 2.5 5.8C2.5 3.6 4.2 2 6.2 2C7.4 2 8.4 2.7 9 3.6C9.6 2.7 10.6 2 11.8 2C13.8 2 15.5 3.6 15.5 5.8C15.5 10.2 8 14 8 14Z"
+              transform="translate(-1, 0)"
+              fill="#C78A8F"
+              fill-opacity="0.78"
+            />
+          </svg>
+          <span class="ornament-line"></span>
+        </div>
+
+        <p
+          class="sentiment-note"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Sentimental message"
+        >Join our family in celebrating the wisdom, warmth, and cherished memories of our beloved Nana &amp; Pop.</p>
+
+        <div class="details-box">
+          <div class="detail-group">
+            <span class="detail-label">Date &amp; Time</span>
+            <div class="date-time-row">
+              <span
+                class="detail-main"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Date"
+              >Sunday, October 11, 2026</span>
+              <span class="gold-diamond" aria-hidden="true"></span>
+              <span
+                class="detail-main"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Time"
+              >2:30 PM</span>
+            </div>
+          </div>
+
+          <div class="detail-group">
+            <span class="detail-label">Venue</span>
+            <div
+              class="detail-main"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Name"
+            >The Rosewood Tea Conservatory</div>
+            <div
+              class="detail-sub"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Address"
+            >320 Heritage Lane, Greenfield</div>
+          </div>
+        </div>
+
+        <div class="rsvp-section">
+          <span class="rsvp-label">R.S.V.P.</span>
+          <div
+            class="rsvp-text"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="RSVP details"
+          >Kindly RSVP by September 25 to Claire at (555) 471-9024</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

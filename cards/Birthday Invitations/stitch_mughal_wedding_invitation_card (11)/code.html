@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimalist Birthday Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 600px;
+    height: 860px;
+    background: transparent;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .card {
+    position: relative;
+    width: 600px;
+    height: 860px;
+    background: #FCFBF8;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 74px 78px 66px;
+    color: #2C2A28;
+    font-family: 'Raleway', sans-serif;
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 600px;
+    height: 860px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 4px;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: text;
+    min-width: 24px;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(232, 197, 176, 0.2);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: rgba(232, 197, 176, 0.3);
+    box-shadow: 0 0 0 1.5px rgba(44, 42, 40, 0.4);
+  }
+
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(44, 42, 40, 0.32);
+    font-style: italic;
+  }
+
+  .birthday-title {
+    margin-top: 24px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #7D756D;
+    padding: 2px 10px;
+  }
+
+  .age-display {
+    margin-top: 22px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 96px;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: #2C2A28;
+    padding: 0 14px;
+  }
+
+  .celebrant-name {
+    margin-top: 18px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1.08;
+    color: #262422;
+    letter-spacing: 0.01em;
+    max-width: 410px;
+    padding: 2px 12px;
+  }
+
+  .editorial-note {
+    margin-top: 14px;
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 17.5px;
+    line-height: 1.5;
+    color: #6B645D;
+    max-width: 340px;
+    padding: 2px 8px;
+  }
+
+  .hairline-rule {
+    margin: 30px 0 28px;
+    width: 120px;
+    height: 1px;
+    background: #C9B39B;
+  }
+
+  .details-grid {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .date-time-row {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .vert-line {
+    width: 1px;
+    height: 36px;
+    background: rgba(44, 42, 40, 0.16);
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .detail-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #B48367;
+  }
+
+  .detail-value {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: #2C2A28;
+    line-height: 1.25;
+    padding: 1px 6px;
+  }
+
+  .venue-value {
+    font-family: 'Raleway', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #4A4642;
+    line-height: 1.5;
+    max-width: 320px;
+    padding: 1px 6px;
+  }
+
+  .rsvp-block {
+    margin-top: auto;
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rsvp-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #B48367;
+  }
+
+  .rsvp-text {
+    font-family: 'Raleway', sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #6B645D;
+    line-height: 1.5;
+    max-width: 330px;
+    padding: 2px 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Subtle Abstract Shapes in Beige & Muted Peach -->
+      <path d="M180 280 V185 C180 116 234 68 300 68 C366 68 420 116 420 185 V280 Z" fill="#F1EAE0" opacity="0.72"/>
+      <circle cx="388" cy="148" r="56" fill="#F3D8C7" opacity="0.58"/>
+      <circle cx="148" cy="702" r="44" fill="#F1EAE0" opacity="0.68"/>
+
+      <!-- Fine Minimalist Border -->
+      <rect x="36" y="36" width="528" height="788" stroke="#2C2A28" stroke-width="0.75" stroke-opacity="0.22"/>
+
+      <!-- Fine Line Illustrations -->
+      <!-- Delicate Offset Arch Line -->
+      <path d="M168 268 V185 C168 108 227 56 300 56 C373 56 432 108 432 185 V268"
+            stroke="#2C2A28" stroke-width="0.7" stroke-opacity="0.32" fill="none"/>
+
+      <!-- Minimal Single-Line Botanical Stem (Lower Left) -->
+      <g stroke="#2C2A28" stroke-width="0.85" stroke-opacity="0.42" fill="none">
+        <path d="M76 786 Q94 734 132 698"/>
+        <path d="M96 754 C84 742 84 726 98 730 C102 740 100 748 96 754 Z"/>
+        <path d="M112 724 C124 716 136 722 130 732 C122 734 116 730 112 724 Z"/>
+      </g>
+
+      <!-- Minimal Single-Line Botanical Stem (Upper Right) -->
+      <g stroke="#B48367" stroke-width="0.85" stroke-opacity="0.6" fill="none">
+        <path d="M524 74 Q506 126 468 162"/>
+        <path d="M504 106 C516 118 516 134 502 130 C498 120 500 112 504 106 Z"/>
+        <path d="M488 136 C476 144 464 138 470 128 C478 126 484 130 488 136 Z"/>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="birthday-title" contenteditable="true" spellcheck="false" data-placeholder="Birthday Celebration">Birthday Celebration</div>
+
+      <div class="age-display" contenteditable="true" spellcheck="false" data-placeholder="30">30</div>
+
+      <h1 class="celebrant-name" contenteditable="true" spellcheck="false" data-placeholder="Elena Vance">Elena Vance</h1>
+
+      <p class="editorial-note" contenteditable="true" spellcheck="false" data-placeholder="Join us for an afternoon of warm conversation, wine, and cake.">
+        Join us for an afternoon of warm conversation, wine, and cake.
+      </p>
+
+      <div class="hairline-rule" aria-hidden="true"></div>
+
+      <div class="details-grid">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Sunday, Nov 15, 2026">Sunday, Nov 15, 2026</span>
+          </div>
+          <div class="vert-line" aria-hidden="true"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="3:00 PM – 6:30 PM">3:00 PM – 6:30 PM</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <span class="venue-value" contenteditable="true" spellcheck="false" data-placeholder="The Conservatory Courtyard&#10;118 Olive Street, Portland">The Conservatory Courtyard<br>118 Olive Street, Portland</span>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-text" contenteditable="true" spellcheck="false" data-placeholder="Kindly RSVP by November 4th to elena@celebrate30.com">Kindly RSVP by November 4th to elena@celebrate30.com</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

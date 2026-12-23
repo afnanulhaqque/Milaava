@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cousins' Gathering Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Shrikhand&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Nunito", sans-serif;
+      color: #262338;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: linear-gradient(170deg, #fff8dc 0%, #ffefc2 55%, #f5e9ff 100%);
+      border-radius: 20px;
+      border: 3px solid #262338;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 112px 54px 132px;
+      text-align: center;
+    }
+
+    .retro-panel {
+      width: 100%;
+      padding: 32px 28px 28px;
+      background: #fffdf7;
+      border-radius: 28px;
+      border: 3px solid #262338;
+      box-shadow: 9px 9px 0 #38c9c3, -6px -6px 0 #ff7664;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 8px;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(255, 228, 122, 0.35);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: #ffffff;
+      box-shadow: 0 0 0 2.5px #8e6ce6;
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(74, 68, 99, 0.48);
+      font-style: italic;
+    }
+
+    .vibe-badge {
+      display: inline-block;
+      background: #ffe47a;
+      border: 2.5px solid #262338;
+      box-shadow: 3px 3px 0 #262338;
+      color: #262338;
+      font-family: "Fredoka", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 999px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 12px;
+    }
+
+    .family-name {
+      font-family: "Nunito", sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8e6ce6;
+      margin-bottom: 4px;
+      padding: 2px 10px;
+    }
+
+    .gathering-title {
+      font-family: "Shrikhand", cursive;
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: #ff7664;
+      text-shadow: 3px 3px 0 #ffe47a, 5px 5px 0 rgba(38, 35, 56, 0.16);
+      margin-bottom: 10px;
+      padding: 2px 10px;
+    }
+
+    .fun-note {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: #4a4463;
+      max-width: 370px;
+      margin-bottom: 18px;
+      padding: 3px 8px;
+    }
+
+    .details-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: #f4efff;
+      border: 2.5px solid #262338;
+      box-shadow: 4px 4px 0 #b89af7;
+      margin-bottom: 18px;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .detail-label {
+      font-family: "Fredoka", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #1da29d;
+    }
+
+    .detail-primary {
+      font-family: "Fredoka", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #262338;
+      line-height: 1.24;
+      padding: 1px 8px;
+    }
+
+    .detail-secondary {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #5b5478;
+      line-height: 1.35;
+      padding: 1px 8px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .star-sep {
+      color: #ff7664;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .rsvp-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 18px;
+      border-radius: 16px;
+      background: #e5faf9;
+      border: 2px dashed #1da29d;
+      max-width: 390px;
+    }
+
+    .rsvp-label {
+      font-family: "Fredoka", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ff7664;
+    }
+
+    .rsvp-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #262338;
+      padding: 2px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Playful Retro Illustrations, Doodles, Smiley Faces & Colorful Stars -->
+    <svg
+      class="art-layer"
+      viewBox="0 0 600 860"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <!-- Retro checkered strip top & bottom accents -->
+      <g opacity="0.88">
+        <!-- Top-left mini checkerboard -->
+        <rect x="20" y="18" width="18" height="18" fill="#FF7664" />
+        <rect x="38" y="18" width="18" height="18" fill="#FFFDF7" />
+        <rect x="56" y="18" width="18" height="18" fill="#FF7664" />
+        <rect x="74" y="18" width="18" height="18" fill="#FFFDF7" />
+        <rect x="20" y="36" width="18" height="18" fill="#FFFDF7" />
+        <rect x="38" y="36" width="18" height="18" fill="#FF7664" />
+        <rect x="56" y="36" width="18" height="18" fill="#FFFDF7" />
+        <rect x="74" y="36" width="18" height="18" fill="#FF7664" />
+        <rect x="20" y="18" width="72" height="36" stroke="#262338" stroke-width="2.2" />
+
+        <!-- Bottom-right mini checkerboard -->
+        <rect x="508" y="804" width="18" height="18" fill="#38C9C3" />
+        <rect x="526" y="804" width="18" height="18" fill="#FFFDF7" />
+        <rect x="544" y="804" width="18" height="18" fill="#38C9C3" />
+        <rect x="562" y="804" width="18" height="18" fill="#FFFDF7" />
+        <rect x="508" y="822" width="18" height="18" fill="#FFFDF7" />
+        <rect x="526" y="822" width="18" height="18" fill="#38C9C3" />
+        <rect x="544" y="822" width="18" height="18" fill="#FFFDF7" />
+        <rect x="562" y="822" width="18" height="18" fill="#38C9C3" />
+        <rect x="508" y="804" width="72" height="36" stroke="#262338" stroke-width="2.2" />
+      </g>
+
+      <!-- Retro Rainbow / Groovy Arch top-center -->
+      <g transform="translate(300, 108)">
+        <path d="M -92 0 A 92 66 0 0 1 92 0" stroke="#FF7664" stroke-width="11" stroke-linecap="round" />
+        <path d="M -76 0 A 76 54 0 0 1 76 0" stroke="#FFE47A" stroke-width="11" stroke-linecap="round" />
+        <path d="M -60 0 A 60 42 0 0 1 60 0" stroke="#38C9C3" stroke-width="11" stroke-linecap="round" />
+        <path d="M -44 0 A 44 30 0 0 1 44 0" stroke="#B89AF7" stroke-width="11" stroke-linecap="round" />
+      </g>
+
+      <!-- Big Cheerful Retro Smiley Face (Top-Left) -->
+      <g transform="translate(116, 86) rotate(-10)">
+        <circle cx="3" cy="3" r="34" fill="#262338" />
+        <circle cx="0" cy="0" r="34" fill="#FFE47A" stroke="#262338" stroke-width="2.8" />
+        <!-- Groovy oval eyes -->
+        <ellipse cx="-10" cy="-7" rx="4.2" ry="7.5" fill="#262338" />
+        <ellipse cx="10" cy="-7" rx="4.2" ry="7.5" fill="#262338" />
+        <!-- Rosy coral cheeks -->
+        <circle cx="-18" cy="3" r="4.5" fill="#FF7664" fill-opacity="0.7" />
+        <circle cx="18" cy="3" r="4.5" fill="#FF7664" fill-opacity="0.7" />
+        <!-- Big happy smile -->
+        <path d="M -16 4 C -12 18, 12 18, 16 4" stroke="#262338" stroke-width="3" stroke-linecap="round" fill="none" />
+        <path d="M -19 2 L -13 6 M 19 2 L 13 6" stroke="#262338" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+
+      <!-- Retro Cassette Tape Doodle (Top-Right) -->
+      <g transform="translate(494, 76) rotate(12)">
+        <rect x="-34" y="-21" width="72" height="44" rx="7" fill="#262338" />
+        <rect x="-36" y="-23" width="72" height="44" rx="7" fill="#B89AF7" stroke="#262338" stroke-width="2.5" />
+        <rect x="-28" y="-16" width="56" height="22" rx="4" fill="#FFFDF7" stroke="#262338" stroke-width="2" />
+        <rect x="-28" y="-16" width="56" height="7" rx="2" fill="#FF7664" />
+        <circle cx="-13" cy="-2" r="5.5" fill="#262338" />
+        <circle cx="-13" cy="-2" r="2.2" fill="#FFE47A" />
+        <circle cx="13" cy="-2" r="5.5" fill="#262338" />
+        <circle cx="13" cy="-2" r="2.2" fill="#FFE47A" />
+        <rect x="-5" y="-4" width="10" height="4" fill="#262338" />
+        <polygon points="-22,21 -16,12 16,12 22,21" fill="#38C9C3" stroke="#262338" stroke-width="2" />
+      </g>
+
+      <!-- Retro Smiley Flower (Bottom-Left) -->
+      <g transform="translate(96, 782) rotate(-8)">
+        <!-- Petals -->
+        <circle cx="0" cy="-24" r="14" fill="#FF7664" stroke="#262338" stroke-width="2.5" />
+        <circle cx="23" cy="-8" r="14" fill="#B89AF7" stroke="#262338" stroke-width="2.5" />
+        <circle cx="14" cy="20" r="14" fill="#38C9C3" stroke="#262338" stroke-width="2.5" />
+        <circle cx="-14" cy="20" r="14" fill="#FFE47A" stroke="#262338" stroke-width="2.5" />
+        <circle cx="-23" cy="-8" r="14" fill="#B89AF7" stroke="#262338" stroke-width="2.5" />
+        <!-- Smiley center -->
+        <circle cx="0" cy="0" r="19" fill="#FFE47A" stroke="#262338" stroke-width="2.5" />
+        <circle cx="-6" cy="-4" r="2.5" fill="#262338" />
+        <path d="M 4 -4 Q 7 -7 10 -4" stroke="#262338" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <path d="M -8 4 C -5 11, 5 11, 8 4" stroke="#262338" stroke-width="2.4" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Winking Turquoise Smiley Badge (Bottom-Right) -->
+      <g transform="translate(454, 788) rotate(9)">
+        <circle cx="2.5" cy="2.5" r="26" fill="#262338" />
+        <circle cx="0" cy="0" r="26" fill="#38C9C3" stroke="#262338" stroke-width="2.5" />
+        <ellipse cx="-8" cy="-5" rx="3" ry="5.5" fill="#262338" />
+        <path d="M 4 -5 Q 8 -9 12 -5" stroke="#262338" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M -11 4 C -8 14, 8 14, 11 4" stroke="#262338" stroke-width="2.6" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Retro Lightning Bolt Doodle (Left Margin) -->
+      <g transform="translate(28, 430) rotate(-12)">
+        <polygon points="8,-26 -14,2 0,2 -8,26 16,-2 2,-2" fill="#FFE47A" stroke="#262338" stroke-width="2.5" stroke-linejoin="round" />
+      </g>
+
+      <!-- Retro Peace Sign / Starburst (Right Margin) -->
+      <g transform="translate(570, 420)">
+        <circle cx="0" cy="0" r="18" fill="#FF7664" stroke="#262338" stroke-width="2.4" />
+        <line x1="0" y1="-18" x2="0" y2="18" stroke="#262338" stroke-width="2.4" />
+        <line x1="0" y1="0" x2="-12" y2="13" stroke="#262338" stroke-width="2.4" />
+        <line x1="0" y1="0" x2="12" y2="13" stroke="#262338" stroke-width="2.4" />
+      </g>
+
+      <!-- Colorful Retro 5-Point & 4-Point Stars -->
+      <!-- Coral 5-point star -->
+      <g transform="translate(204, 782) rotate(-14)">
+        <polygon
+          points="0,-18 5,-6 18,-6 7,2 11,15 0,7 -11,15 -7,2 -18,-6 -5,-6"
+          fill="#FF7664"
+          stroke="#262338"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+      </g>
+      <!-- Lavender 4-point sparkle -->
+      <g transform="translate(362, 774)">
+        <path
+          d="M 0 -20 Q 2 -2 20 0 Q 2 2 0 20 Q -2 2 -20 0 Q -2 -2 0 -20 Z"
+          fill="#B89AF7"
+          stroke="#262338"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+      </g>
+      <!-- Butter yellow 4-point sparkle -->
+      <g transform="translate(396, 86)">
+        <path
+          d="M 0 -16 Q 2 -2 16 0 Q 2 2 0 16 Q -2 2 -16 0 Q -2 -2 0 -16 Z"
+          fill="#FFE47A"
+          stroke="#262338"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </g>
+      <!-- Turquoise 5-point star -->
+      <g transform="translate(202, 74) rotate(12) scale(0.78)">
+        <polygon
+          points="0,-18 5,-6 18,-6 7,2 11,15 0,7 -11,15 -7,2 -18,-6 -5,-6"
+          fill="#38C9C3"
+          stroke="#262338"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+        />
+      </g>
+
+      <!-- Playful Squiggles & Doodle Dots -->
+      <path
+        d="M 244 794 Q 258 780 272 794 T 300 794 T 328 794"
+        stroke="#FF7664"
+        stroke-width="4"
+        stroke-linecap="round"
+        fill="none"
+      />
+      <path
+        d="M 28 214 Q 44 202 36 186 Q 28 170 46 160"
+        stroke="#38C9C3"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        fill="none"
+      />
+      <path
+        d="M 556 614 Q 572 602 564 586 Q 556 570 574 560"
+        stroke="#B89AF7"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        fill="none"
+      />
+
+      <!-- Confetti dots -->
+      <circle cx="48" cy="640" r="5" fill="#FF7664" stroke="#262338" stroke-width="1.8" />
+      <circle cx="554" cy="214" r="5" fill="#FFE47A" stroke="#262338" stroke-width="1.8" />
+      <circle cx="152" cy="762" r="4" fill="#38C9C3" />
+      <circle cx="412" cy="756" r="4" fill="#FF7664" />
+      <circle cx="164" cy="116" r="4" fill="#B89AF7" />
+    </svg>
+
+    <!-- Editable Invitation Content -->
+    <main class="content-layer">
+      <div class="retro-panel">
+        <div
+          class="vibe-badge"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Fun Tagline"
+        >Good Vibes &amp; Family Ties</div>
+
+        <div
+          class="family-name"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Family Name"
+        >The Morales Cousins</div>
+
+        <h1
+          class="gathering-title"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Cousins' Gathering Title"
+        >Cousins' Hangout!</h1>
+
+        <p
+          class="fun-note"
+          contenteditable="true"
+          spellcheck="false"
+          data-placeholder="Fun invitation message"
+        >Pizza, board games, throwback playlists, and late-night laughs—let's catch up!</p>
+
+        <div class="details-box">
+          <div class="detail-row">
+            <span class="detail-label">When</span>
+            <div class="date-time-row">
+              <span
+                class="detail-primary"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Date"
+              >Saturday, July 18, 2026</span>
+              <span class="star-sep" aria-hidden="true">★</span>
+              <span
+                class="detail-primary"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Time"
+              >5:00 PM – 11:00 PM</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">Where</span>
+            <div
+              class="detail-primary"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Name"
+            >Aunt Elena's Rooftop &amp; Game Room</div>
+            <div
+              class="detail-secondary"
+              contenteditable="true"
+              spellcheck="false"
+              data-placeholder="Venue Address"
+            >742 Retro Way, Apt 4B</div>
+          </div>
+        </div>
+
+        <div class="rsvp-box">
+          <span class="rsvp-label">R.S.V.P.</span>
+          <div
+            class="rsvp-text"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="RSVP details"
+          >Text or DM Leo at (555) 890-3321 by July 8</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

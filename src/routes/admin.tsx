@@ -37,6 +37,7 @@ import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { clearFallbackAccount, useAccount } from "@/lib/account";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { AnalyticsDashboard } from "@/components/AnalyticsDashboard";
+import { AdminCardEditor } from "@/components/AdminCardEditor";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin Dashboard" }] }),
@@ -174,7 +175,6 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     { label: "Dashboard", icon: LayoutDashboard },
     { label: "Categories", icon: FolderTree },
     { label: "Products", icon: Palette },
-    { label: "Packages", icon: Package },
     { label: "Orders", icon: ShoppingBag },
     { label: "Customers", icon: Users },
     { label: "Payments", icon: CreditCard },
@@ -243,8 +243,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
             />
           )}
           {activeModule === "Categories" && <CategoriesModule />}
-          {activeModule === "Products" && <CardDesignsModule />}
-          {activeModule === "Packages" && <PackagesModule />}
+          {activeModule === "Products" && <AdminCardEditor />}
           {activeModule === "Orders" && (
             <OrdersModule
               order={order}
@@ -269,6 +268,9 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
           {activeModule === "Design Management" && (
             <>
               <CustomizationModule order={order} />
+              <div className="mt-8">
+                <AdminCardEditor />
+              </div>
               <DesignReviewsModule
                 order={order}
                 previewUrl={previewUrl}
@@ -558,9 +560,7 @@ function OrdersModule(props: {
               className="outline-button"
               type="button"
               onClick={() => props.changeStatus("Paid")}
-              disabled={
-                order.status !== "Pending Payment" && order.status !== "Payment Verification"
-              }
+              disabled={order.paymentStatus === "verified" || order.status === "Paid" || order.status === "Completed"}
             >
               <CheckCircle2 /> Confirm payment
             </button>
@@ -820,6 +820,34 @@ function DeliveryModule(props: {
         >
           <Send /> Send final files
         </button>
+        {props.order && (
+          <div className="flex flex-wrap gap-2 pt-2">
+            {props.order.customer.whatsapp && (
+              <a
+                href={`https://wa.me/${props.order.customer.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                  `Assalam-o-Alaikum ${props.order.customer.fullName}! Your Milaava invitation order (${props.order.id}) is ready.${props.finalFilesUrl.trim() ? ` Download link: ${props.finalFilesUrl.trim()}` : ""}`,
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="outline-button"
+              >
+                Send on WhatsApp
+              </a>
+            )}
+            {props.order.customer.email && (
+              <a
+                href={`mailto:${props.order.customer.email}?subject=${encodeURIComponent(
+                  `Your Milaava Invitation is Ready (${props.order.id})`,
+                )}&body=${encodeURIComponent(
+                  `Assalam-o-Alaikum ${props.order.customer.fullName},\n\nYour invitation order (${props.order.id}) is ready for delivery.${props.finalFilesUrl.trim() ? `\n\nDownload your final files here:\n${props.finalFilesUrl.trim()}` : ""}\n\nThank you for choosing Milaava!`,
+                )}`}
+                className="outline-button"
+              >
+                Send via Email
+              </a>
+            )}
+          </div>
+        )}
         {props.message && (
           <p className="production-message" role="status">
             {props.message}

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=600, initial-scale=1.0" />
+  <title>Cocktail Party Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 600px;
+      height: 860px;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 600px;
+      height: 860px;
+      background: radial-gradient(circle at 50% 42%, #0F352A 0%, #0B1915 48%, #070709 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #FBF7EE;
+    }
+
+    .art-layer {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 860px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 76px 64px 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(212, 175, 55, 0.15);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(11, 25, 21, 0.9);
+      box-shadow: 0 0 0 1.5px rgba(230, 197, 122, 0.7);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(251, 247, 238, 0.38);
+      font-style: italic;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #E6C57A;
+      margin-bottom: 12px;
+    }
+
+    .party-title {
+      font-family: 'Cinzel', serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FBF7EE;
+      margin-bottom: 8px;
+      padding: 2px 10px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 500;
+      color: #E6C57A;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .host-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 196px;
+    }
+
+    .host-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #C4D1C9;
+      margin-bottom: 2px;
+    }
+
+    .host-name {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #FBF7EE;
+      padding: 2px 10px;
+    }
+
+    .deco-panel {
+      width: 100%;
+      max-width: 428px;
+      padding: 18px 22px 16px;
+      border: 1px solid rgba(230, 197, 122, 0.45);
+      background: linear-gradient(180deg, rgba(13, 59, 46, 0.35) 0%, rgba(9, 9, 11, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .detail-label {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #E6C57A;
+      margin-bottom: 3px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      color: #FBF7EE;
+      padding: 1px 6px;
+    }
+
+    .deco-diamond {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      background: #D4AF37;
+      flex-shrink: 0;
+    }
+
+    .venue-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #F2EAD8;
+      max-width: 360px;
+      padding: 1px 6px;
+    }
+
+    .dress-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 600;
+      color: #E6C57A;
+      padding: 1px 6px;
+    }
+
+    .rsvp-block {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rsvp-label {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #E6C57A;
+    }
+
+    .rsvp-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #D2CCC0;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="art-layer" viewBox="0 0 600 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldMetallic" x1="0" y1="0" x2="600" y2="860" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F3D999" />
+          <stop offset="45%" stop-color="#C89D45" />
+          <stop offset="100%" stop-color="#F3D999" />
+        </linearGradient>
+        <linearGradient id="cocktailLiquid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F3D999" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#14533F" stop-opacity="0.6" />
+        </linearGradient>
+        <!-- 4-point Sparkle -->
+        <g id="sparkle">
+          <path d="M0 -8 L1.8 -1.8 L8 0 L1.8 1.8 L0 8 L-1.8 1.8 L-8 0 L-1.8 -1.8 Z" fill="#F3D999" />
+        </g>
+      </defs>
+
+      <!-- Art Deco Geometric Outer Frame -->
+      <rect x="18" y="18" width="564" height="824" stroke="url(#goldMetallic)" stroke-width="1.6" />
+      <rect x="28" y="28" width="544" height="804" stroke="url(#goldMetallic)" stroke-width="0.9" opacity="0.65" />
+
+      <!-- Stepped Art Deco Corner Geometry -->
+      <g stroke="url(#goldMetallic)" stroke-width="1.4" fill="none">
+        <!-- Top Left -->
+        <path d="M28 84 L48 84 L48 48 L84 48 L84 28" />
+        <path d="M18 58 L58 58 L58 18" opacity="0.7" />
+        <!-- Top Right -->
+        <path d="M572 84 L552 84 L552 48 L516 48 L516 28" />
+        <path d="M582 58 L542 58 L542 18" opacity="0.7" />
+        <!-- Bottom Left -->
+        <path d="M28 776 L48 776 L48 812 L84 812 L84 832" />
+        <path d="M18 802 L58 802 L58 842" opacity="0.7" />
+        <!-- Bottom Right -->
+        <path d="M572 776 L552 776 L552 812 L516 812 L516 832" />
+        <path d="M582 802 L542 802 L542 842" opacity="0.7" />
+      </g>
+
+      <!-- Art Deco Sunburst Fan Lines behind Cocktail Centerpiece -->
+      <g transform="translate(300, 412)" opacity="0.32" stroke="url(#goldMetallic)" stroke-width="0.9">
+        <line x1="0" y1="0" x2="-150" y2="-70" />
+        <line x1="0" y1="0" x2="-115" y2="-95" />
+        <line x1="0" y1="0" x2="-70" y2="-110" />
+        <line x1="0" y1="0" x2="0" y2="-115" />
+        <line x1="0" y1="0" x2="70" y2="-110" />
+        <line x1="0" y1="0" x2="115" y2="-95" />
+        <line x1="0" y1="0" x2="150" y2="-70" />
+        <line x1="0" y1="0" x2="-165" y2="-30" />
+        <line x1="0" y1="0" x2="165" y2="-30" />
+        <line x1="0" y1="0" x2="-165" y2="30" />
+        <line x1="0" y1="0" x2="165" y2="30" />
+        <!-- Geometric Diamond Halo -->
+        <polygon points="0,-96 112,0 0,76 -112,0" stroke-width="1.2" opacity="0.85" />
+        <polygon points="0,-82 96,0 0,64 -96,0" stroke-width="0.7" opacity="0.65" />
+      </g>
+
+      <!-- ELEGANT COCKTAIL GLASSES CENTERPIECE -->
+      <g transform="translate(300, 414)">
+        <!-- Left Martini Glass (Slightly Tilted) -->
+        <g transform="translate(-38, -2) rotate(-8)">
+          <!-- Glass Bowl -->
+          <polygon points="-32,-38 32,-38 0,4" fill="#FBF7EE" fill-opacity="0.06" stroke="url(#goldMetallic)" stroke-width="1.6" stroke-linejoin="round" />
+          <!-- Cocktail Liquid -->
+          <polygon points="-24,-28 24,-28 0,2" fill="url(#cocktailLiquid)" />
+          <!-- Olive / Garnish Pick -->
+          <line x1="-10" y1="-44" x2="12" y2="-16" stroke="#E6C57A" stroke-width="1.1" />
+          <circle cx="4" cy="-26" r="4.5" fill="#14533F" stroke="#E6C57A" stroke-width="0.9" />
+          <!-- Stem & Base -->
+          <line x1="0" y1="4" x2="0" y2="48" stroke="url(#goldMetallic)" stroke-width="1.6" />
+          <ellipse cx="0" cy="49" rx="18" ry="3.5" fill="none" stroke="url(#goldMetallic)" stroke-width="1.4" />
+        </g>
+
+        <!-- Right Coupe Glass (Slightly Tilted) -->
+        <g transform="translate(38, 2) rotate(8)">
+          <!-- Coupe Bowl -->
+          <path d="M-30 -34 L30 -34 C30 -10 16 -2 0 -2 C-16 -2 -30 -10 -30 -34 Z" fill="#FBF7EE" fill-opacity="0.06" stroke="url(#goldMetallic)" stroke-width="1.6" />
+          <!-- Cocktail Liquid -->
+          <path d="M-26 -24 L26 -24 C25 -9 14 -3 0 -3 C-14 -3 -25 -9 -26 -24 Z" fill="url(#cocktailLiquid)" />
+          <!-- Citrus Twist on Rim -->
+          <path d="M22 -38 C28 -44 34 -34 27 -28" stroke="#F3D999" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <!-- Stem & Base -->
+          <line x1="0" y1="-2" x2="0" y2="44" stroke="url(#goldMetallic)" stroke-width="1.6" />
+          <ellipse cx="0" cy="45" rx="18" ry="3.5" fill="none" stroke="url(#goldMetallic)" stroke-width="1.4" />
+        </g>
+
+        <!-- Effervescent Bubbles & Sparkles -->
+        <circle cx="-24" cy="-46" r="2" fill="#F3D999" opacity="0.8" />
+        <circle cx="-14" cy="-56" r="1.4" fill="#FBF7EE" opacity="0.7" />
+        <circle cx="24" cy="-44" r="2" fill="#F3D999" opacity="0.8" />
+        <circle cx="14" cy="-54" r="1.5" fill="#FBF7EE" opacity="0.75" />
+
+        <use href="#sparkle" transform="translate(0, -56) scale(1.15)" />
+        <use href="#sparkle" transform="translate(-88, -30) scale(0.75)" opacity="0.8" />
+        <use href="#sparkle" transform="translate(88, -30) scale(0.75)" opacity="0.8" />
+        <use href="#sparkle" transform="translate(-68, 36) scale(0.6)" opacity="0.65" />
+        <use href="#sparkle" transform="translate(68, 36) scale(0.6)" opacity="0.65" />
+      </g>
+
+      <!-- Top & Bottom Subtle Sparkles -->
+      <use href="#sparkle" transform="translate(300, 50) scale(0.9)" opacity="0.85" />
+      <use href="#sparkle" transform="translate(300, 810) scale(0.9)" opacity="0.85" />
+    </svg>
+
+    <div class="content">
+      <div class="eyebrow" contenteditable="true" spellcheck="false" data-placeholder="Cocktail Soirée">
+        Cocktails · Music · Evening Glamour
+      </div>
+
+      <h1 class="party-title" contenteditable="true" spellcheck="false" data-placeholder="Midnight Emerald Soirée">
+        Midnight Emerald Soirée
+      </h1>
+
+      <div class="subtitle" contenteditable="true" spellcheck="false" data-placeholder="Raise a glass to an unforgettable evening">
+        Raise a glass to an unforgettable evening
+      </div>
+
+      <div class="host-block">
+        <div class="host-lead" contenteditable="true" spellcheck="false" data-placeholder="Hosted by">
+          Hosted by
+        </div>
+        <div class="host-name" contenteditable="true" spellcheck="false" data-placeholder="Julianna & Marcus Sterling">
+          Julianna &amp; Marcus Sterling
+        </div>
+      </div>
+
+      <div class="deco-panel">
+        <div class="date-time-row">
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="Friday, Nov 20, 2026">
+              Friday, Nov 20, 2026
+            </span>
+          </div>
+          <div class="deco-diamond"></div>
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" contenteditable="true" spellcheck="false" data-placeholder="8:00 PM – Midnight">
+              8:00 PM – Midnight
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Venue</span>
+          <span class="venue-value" contenteditable="true" spellcheck="false" data-placeholder="The Velvet Lounge · 720 Madison Avenue">
+            The Velvet Lounge · 720 Madison Avenue
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Dress Code</span>
+          <span class="dress-value" contenteditable="true" spellcheck="false" data-placeholder="Cocktail Attire · Black, Gold & Emerald">
+            Cocktail Attire · Black, Gold &amp; Emerald
+          </span>
+        </div>
+      </div>
+
+      <div class="rsvp-block">
+        <span class="rsvp-label">RSVP</span>
+        <span class="rsvp-value" contenteditable="true" spellcheck="false" data-placeholder="Kindly reply by Nov 10 · rsvp@sterlingsoiree.com">
+          Kindly reply by Nov 10 · rsvp@sterlingsoiree.com
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
