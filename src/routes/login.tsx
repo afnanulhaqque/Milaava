@@ -69,7 +69,7 @@ function LoginPage() {
           setPendingVerificationEmail(email);
           setMessage("Check your email to confirm your account.");
         } else {
-          const role = result.data.user?.user_metadata?.role ?? result.data.user?.app_metadata?.role;
+          const role = result.data.user?.app_metadata?.role;
           const target =
             role === "platform_admin"
               ? "/admin"

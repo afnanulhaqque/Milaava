@@ -8,8 +8,15 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 
+class PaymentSecretMissingError(RuntimeError):
+    pass
+
+
 def _get_signing_secret() -> str:
-    return os.getenv("PAYMENT_WEBHOOK_SECRET", "dev-insecure-secret-change-in-prod")
+    secret = os.getenv("PAYMENT_WEBHOOK_SECRET", "").strip()
+    if not secret or secret == "dev-insecure-secret-change-in-prod":
+        raise PaymentSecretMissingError("PAYMENT_WEBHOOK_SECRET is not configured.")
+    return secret
 
 
 def verify_payment_signature(

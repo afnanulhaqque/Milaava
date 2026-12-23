@@ -44,6 +44,7 @@ import {
   type EventTask,
   type GuestCategory,
 } from "@/lib/events";
+import { supabase } from "@/lib/supabase";
 import { createGoogleMapsUrl } from "@/lib/invitation";
 import { localeCode, useLocale } from "@/lib/localization";
 
@@ -367,6 +368,8 @@ function EventPageView() {
     );
   }
 
+  // Without Supabase this is a local preview, so the visitor is the host.
+  const canEdit = !supabase || event.isOwner === true;
   const confirmed = countConfirmedGuests(event);
   const availableSeats = Math.max(1, event.capacity - confirmed);
   const start = new Date(event.start);
@@ -791,7 +794,9 @@ function EventPageView() {
                     ))}
                 </div>
               )}
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              {canEdit && (
+<>
+<div className="mt-3 flex flex-wrap items-center gap-2">
                 <label className="secondary-button cursor-pointer text-xs">
                   <ImagePlus /> Upload image
                   <input
@@ -820,6 +825,8 @@ function EventPageView() {
                   <ImagePlus /> Add photo
                 </button>
               </form>
+</>
+)}
             </article>
 
             <article className="event-coordination-card event-task-card">
@@ -832,7 +839,9 @@ function EventPageView() {
                   <h3>Family task board</h3>
                 </div>
               </div>
-              <form onSubmit={addTask} className="event-task-form">
+              {canEdit && (
+<>
+<form onSubmit={addTask} className="event-task-form">
                 <input name="taskTitle" placeholder="What needs doing?" required maxLength={120} />
                 <select name="taskCategory" aria-label="Task category">
                   <option>Food</option>
@@ -845,6 +854,8 @@ function EventPageView() {
                   <ListChecks /> Add task
                 </button>
               </form>
+</>
+)}
               {event.tasks.length > 0 ? (
                 <ul className="event-task-list">
                   {event.tasks.map((task) => (
@@ -852,6 +863,7 @@ function EventPageView() {
                       <button
                         type="button"
                         onClick={() => void completeTask(task.id)}
+                        disabled={!canEdit}
                         aria-label={`${task.completed ? "Reopen" : "Complete"} ${task.title}`}
                       >
                         {task.completed && <Check />}

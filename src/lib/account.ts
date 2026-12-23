@@ -58,7 +58,7 @@ function accountFromUser(user: {
 }): AccountProfile | null {
   if (!user.email) return null;
 
-  const platformRole = resolvePlatformRole(user.app_metadata?.role ?? user.user_metadata?.role);
+  const platformRole = resolvePlatformRole(user.app_metadata?.role);
   return {
     name: String(user.user_metadata?.full_name ?? user.email.split("@")[0]),
     email: user.email,

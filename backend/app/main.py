@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.security import (
+    PaymentSecretMissingError,
     generate_opaque_qr_token,
     is_event_expired_for_retention,
     verify_payment_signature,
@@ -46,13 +47,16 @@ class PaymentVerificationRequest(BaseModel):
 
 @app.post("/api/payments/verify", tags=["payments"])
 def verify_payment(payload: PaymentVerificationRequest) -> dict[str, object]:
-    verified = verify_payment_signature(
-        order_id=payload.order_id,
-        provider_reference=payload.provider_reference,
-        amount_cents=payload.amount_cents,
-        currency=payload.currency,
-        signature=payload.signature,
-    )
+    try:
+        verified = verify_payment_signature(
+            order_id=payload.order_id,
+            provider_reference=payload.provider_reference,
+            amount_cents=payload.amount_cents,
+            currency=payload.currency,
+            signature=payload.signature,
+        )
+    except PaymentSecretMissingError as error:
+        raise HTTPException(status_code=503, detail="Payments are not configured") from error
     if not verified:
         raise HTTPException(status_code=400, detail="Invalid payment signature")
     return {

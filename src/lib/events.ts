@@ -77,6 +77,7 @@ export type EventPage = {
   createdAt: string;
   rsvps: EventRsvp[];
   confirmedGuests?: number;
+  isOwner?: boolean;
   pollOptions: EventPollOption[];
   pollClosed?: boolean;
   finalPollOptionId?: string;
@@ -335,9 +336,9 @@ export async function createEvent(input: NewEvent): Promise<EventPage> {
     if (userError) throw userError;
     if (!user) throw new Error("Sign in before creating an event page.");
 
-    const { data: existing, error: existingError } = await supabase.from("events").select("slug");
-    if (existingError) throw existingError;
-    const slug = createSlug(input.title, existing);
+    // Other hosts' unlisted events are hidden from us, so we can't check for clashes.
+    // A random suffix keeps slugs unique and unlisted links hard to guess.
+    const slug = `${createSlug(input.title, [])}-${crypto.randomUUID().slice(0, 8)}`;
     if (coverImage) {
       const extension = coverImage.type === "image/jpeg" ? "jpg" : coverImage.type.split("/")[1];
       const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
