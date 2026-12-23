@@ -1,4 +1,4 @@
--- Automatically sync new Supabase Auth signups into public.user_profiles and public.platform_roles
+-- Automatically sync new Supabase Auth signups into public.users, public.user_profiles, and public.platform_roles
 create or replace function public.handle_new_auth_user()
 returns trigger
 language plpgsql
@@ -6,8 +6,16 @@ security definer
 set search_path = ''
 as $$
 begin
-  insert into public.user_profiles (user_id, role)
-  values (new.id, 'customer')
+  insert into public.users (id, email)
+  values (new.id, new.email)
+  on conflict (id) do nothing;
+
+  insert into public.user_profiles (user_id, display_name, role)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'full_name', ''),
+    'customer'
+  )
   on conflict (user_id) do nothing;
 
   insert into public.platform_roles (user_id, role)
@@ -24,9 +32,14 @@ create trigger on_auth_user_created
   for each row
   execute function public.handle_new_auth_user();
 
--- Backfill any existing auth users that are missing from profile/role tables
-insert into public.user_profiles (user_id, role)
-select id, 'customer'
+-- Backfill any existing auth users that are missing from public.users / profile / role tables
+insert into public.users (id, email)
+select id, email
+from auth.users
+on conflict (id) do nothing;
+
+insert into public.user_profiles (user_id, display_name, role)
+select id, coalesce(raw_user_meta_data->>'full_name', ''), 'customer'
 from auth.users
 on conflict (user_id) do nothing;
 

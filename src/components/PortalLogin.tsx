@@ -175,7 +175,11 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
         if (result.error) throw result.error;
 
         if (mode === "signup" && !result.data.session) {
-          setMessage("Account created. Please sign in now.");
+          if (result.data.user?.identities?.length === 0) {
+            setMessage("An account with this email already exists. Please sign in instead.");
+          } else {
+            setMessage("Account created. Please sign in now.");
+          }
           setMode("login");
           return;
         }
