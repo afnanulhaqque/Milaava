@@ -108,16 +108,16 @@ export function Footer() {
           <Brand light />
           <p className="footer-about">{t.footerAbout}</p>
           <div className="footer-social" aria-label="Social media">
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/milaava.store/" target="_blank" rel="noreferrer" aria-label="Milaava-Instagram">
               <InstagramIcon />
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <a href="https://www.facebook.com/milaava.store/" target="_blank" rel="noreferrer" aria-label="Milaava-Facebook">
               <FacebookIcon />
             </a>
-            <a href="https://pinterest.com" target="_blank" rel="noreferrer" aria-label="Pinterest">
+            <a href="https://www.pinterest.com/milaavastore/" target="_blank" rel="noreferrer" aria-label="Milaava-Pinterest">
               <PinterestIcon />
             </a>
-          </div>
+          </div>/
         </div>
         <div>
           <h3>{t.explore}</h3>
