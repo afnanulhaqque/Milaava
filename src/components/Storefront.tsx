@@ -117,7 +117,7 @@ export function Footer() {
             <a href="https://www.pinterest.com/milaavastore/" target="_blank" rel="noreferrer" aria-label="Milaava-Pinterest">
               <PinterestIcon />
             </a>
-          </div>/
+          </div>
         </div>
         <div>
           <h3>{t.explore}</h3>
