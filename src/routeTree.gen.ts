@@ -29,7 +29,6 @@ import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
-import { Route as SupabaseTestRouteImport } from './routes/supabase-test'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrackOrderRouteImport } from './routes/track-order'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -168,11 +167,6 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SupabaseTestRoute = SupabaseTestRouteImport.update({
-  id: '/supabase-test',
-  path: '/supabase-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -392,7 +386,6 @@ export interface FileRoutesByFullPath {
   '/payment': typeof PaymentRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
-  '/supabase-test': typeof SupabaseTestRoute
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
@@ -453,7 +446,6 @@ export interface FileRoutesByTo {
   '/payment': typeof PaymentRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
-  '/supabase-test': typeof SupabaseTestRoute
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
@@ -516,7 +508,6 @@ export interface FileRoutesById {
   '/payment': typeof PaymentRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
-  '/supabase-test': typeof SupabaseTestRoute
   '/terms': typeof TermsRoute
   '/track-order': typeof TrackOrderRoute
   '/wishlist': typeof WishlistRoute
@@ -580,7 +571,6 @@ export interface FileRouteTypes {
     | '/payment'
     | '/reset-password'
     | '/shop'
-    | '/supabase-test'
     | '/terms'
     | '/track-order'
     | '/wishlist'
@@ -641,7 +631,6 @@ export interface FileRouteTypes {
     | '/payment'
     | '/reset-password'
     | '/shop'
-    | '/supabase-test'
     | '/terms'
     | '/track-order'
     | '/wishlist'
@@ -703,7 +692,6 @@ export interface FileRouteTypes {
     | '/payment'
     | '/reset-password'
     | '/shop'
-    | '/supabase-test'
     | '/terms'
     | '/track-order'
     | '/wishlist'
@@ -766,7 +754,6 @@ export interface RootRouteChildren {
   PaymentRoute: typeof PaymentRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShopRoute: typeof ShopRouteWithChildren
-  SupabaseTestRoute: typeof SupabaseTestRoute
   TermsRoute: typeof TermsRoute
   TrackOrderRoute: typeof TrackOrderRoute
   WishlistRoute: typeof WishlistRoute
@@ -915,13 +902,6 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/supabase-test': {
-      id: '/supabase-test'
-      path: '/supabase-test'
-      fullPath: '/supabase-test'
-      preLoaderRoute: typeof SupabaseTestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1331,7 +1311,6 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentRoute: PaymentRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ShopRoute: ShopRouteWithChildren,
-  SupabaseTestRoute: SupabaseTestRoute,
   TermsRoute: TermsRoute,
   TrackOrderRoute: TrackOrderRoute,
   WishlistRoute: WishlistRoute,
