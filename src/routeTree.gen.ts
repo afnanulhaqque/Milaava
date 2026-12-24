@@ -27,6 +27,7 @@ import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as OrganizerRouteImport } from './routes/organizer'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PaymentRouteImport } from './routes/payment'
+import { Route as PremiumCardsRouteImport } from './routes/premium-cards'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -47,6 +48,7 @@ import { Route as AdminDesignManagementRouteImport } from './routes/admin.design
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
 import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
+import { Route as AdminPremiumInvitesRouteImport } from './routes/admin.premium-invites'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminRevisionsRouteImport } from './routes/admin.revisions'
@@ -55,6 +57,7 @@ import { Route as DemoPremiumRouteImport } from './routes/demo.premium'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 import { Route as EventsNewRouteImport } from './routes/events.new'
+import { Route as InviteSlugRouteImport } from './routes/invite.$slug'
 import { Route as OrganizerLoginRouteImport } from './routes/organizer_.login'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ShopAllCardsRouteImport } from './routes/shop.all-cards'
@@ -160,6 +163,11 @@ const PaymentRoute = PaymentRouteImport.update({
   path: '/payment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PremiumCardsRoute = PremiumCardsRouteImport.update({
+  id: '/premium-cards',
+  path: '/premium-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -260,6 +268,11 @@ const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
   path: '/payments',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPremiumInvitesRoute = AdminPremiumInvitesRouteImport.update({
+  id: '/premium-invites',
+  path: '/premium-invites',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminProductsRoute = AdminProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -299,6 +312,11 @@ const EventsNewRoute = EventsNewRouteImport.update({
   id: '/new',
   path: '/new',
   getParentRoute: () => EventsRoute,
+} as any)
+const InviteSlugRoute = InviteSlugRouteImport.update({
+  id: '/invite/$slug',
+  path: '/invite/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const OrganizerLoginRoute = OrganizerLoginRouteImport.update({
   id: '/organizer_/login',
@@ -390,6 +408,7 @@ export interface FileRoutesByFullPath {
   '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
+  '/premium-cards': typeof PremiumCardsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
@@ -410,6 +429,7 @@ export interface FileRoutesByFullPath {
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/premium-invites': typeof AdminPremiumInvitesRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
@@ -417,6 +437,7 @@ export interface FileRoutesByFullPath {
   '/demo/premium': typeof DemoPremiumRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
+  '/invite/$slug': typeof InviteSlugRoute
   '/organizer/login': typeof OrganizerLoginRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
@@ -451,6 +472,7 @@ export interface FileRoutesByTo {
   '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
+  '/premium-cards': typeof PremiumCardsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
@@ -471,6 +493,7 @@ export interface FileRoutesByTo {
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/premium-invites': typeof AdminPremiumInvitesRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
@@ -478,6 +501,7 @@ export interface FileRoutesByTo {
   '/demo/premium': typeof DemoPremiumRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
+  '/invite/$slug': typeof InviteSlugRoute
   '/organizer/login': typeof OrganizerLoginRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
@@ -514,6 +538,7 @@ export interface FileRoutesById {
   '/organizer': typeof OrganizerRoute
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
+  '/premium-cards': typeof PremiumCardsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
@@ -534,6 +559,7 @@ export interface FileRoutesById {
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments': typeof AdminPaymentsRoute
+  '/admin/premium-invites': typeof AdminPremiumInvitesRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
@@ -541,6 +567,7 @@ export interface FileRoutesById {
   '/demo/premium': typeof DemoPremiumRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
+  '/invite/$slug': typeof InviteSlugRoute
   '/organizer_/login': typeof OrganizerLoginRoute
   '/product/$id': typeof ProductIdRouteWithChildren
   '/shop/all-cards': typeof ShopAllCardsRoute
@@ -578,6 +605,7 @@ export interface FileRouteTypes {
     | '/organizer'
     | '/packages'
     | '/payment'
+    | '/premium-cards'
     | '/reset-password'
     | '/shop'
     | '/terms'
@@ -598,6 +626,7 @@ export interface FileRouteTypes {
     | '/admin/orders'
     | '/admin/packages'
     | '/admin/payments'
+    | '/admin/premium-invites'
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
@@ -605,6 +634,7 @@ export interface FileRouteTypes {
     | '/demo/premium'
     | '/events/$slug'
     | '/events/new'
+    | '/invite/$slug'
     | '/organizer/login'
     | '/product/$id'
     | '/shop/all-cards'
@@ -639,6 +669,7 @@ export interface FileRouteTypes {
     | '/organizer'
     | '/packages'
     | '/payment'
+    | '/premium-cards'
     | '/reset-password'
     | '/shop'
     | '/terms'
@@ -659,6 +690,7 @@ export interface FileRouteTypes {
     | '/admin/orders'
     | '/admin/packages'
     | '/admin/payments'
+    | '/admin/premium-invites'
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
@@ -666,6 +698,7 @@ export interface FileRouteTypes {
     | '/demo/premium'
     | '/events/$slug'
     | '/events/new'
+    | '/invite/$slug'
     | '/organizer/login'
     | '/product/$id'
     | '/shop/all-cards'
@@ -701,6 +734,7 @@ export interface FileRouteTypes {
     | '/organizer'
     | '/packages'
     | '/payment'
+    | '/premium-cards'
     | '/reset-password'
     | '/shop'
     | '/terms'
@@ -721,6 +755,7 @@ export interface FileRouteTypes {
     | '/admin/orders'
     | '/admin/packages'
     | '/admin/payments'
+    | '/admin/premium-invites'
     | '/admin/products'
     | '/admin/reports'
     | '/admin/revisions'
@@ -728,6 +763,7 @@ export interface FileRouteTypes {
     | '/demo/premium'
     | '/events/$slug'
     | '/events/new'
+    | '/invite/$slug'
     | '/organizer_/login'
     | '/product/$id'
     | '/shop/all-cards'
@@ -764,6 +800,7 @@ export interface RootRouteChildren {
   OrganizerRoute: typeof OrganizerRoute
   PackagesRoute: typeof PackagesRoute
   PaymentRoute: typeof PaymentRoute
+  PremiumCardsRoute: typeof PremiumCardsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShopRoute: typeof ShopRouteWithChildren
   TermsRoute: typeof TermsRoute
@@ -771,6 +808,7 @@ export interface RootRouteChildren {
   WishlistRoute: typeof WishlistRoute
   AdminLoginRoute: typeof AdminLoginRoute
   DemoPremiumRoute: typeof DemoPremiumRoute
+  InviteSlugRoute: typeof InviteSlugRoute
   OrganizerLoginRoute: typeof OrganizerLoginRoute
   ProductIdRoute: typeof ProductIdRouteWithChildren
 }
@@ -901,6 +939,13 @@ declare module '@tanstack/react-router' {
       path: '/payment'
       fullPath: '/payment'
       preLoaderRoute: typeof PaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium-cards': {
+      id: '/premium-cards'
+      path: '/premium-cards'
+      fullPath: '/premium-cards'
+      preLoaderRoute: typeof PremiumCardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1043,6 +1088,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPaymentsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/premium-invites': {
+      id: '/admin/premium-invites'
+      path: '/premium-invites'
+      fullPath: '/admin/premium-invites'
+      preLoaderRoute: typeof AdminPremiumInvitesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/products': {
       id: '/admin/products'
       path: '/products'
@@ -1098,6 +1150,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/events/new'
       preLoaderRoute: typeof EventsNewRouteImport
       parentRoute: typeof EventsRoute
+    }
+    '/invite/$slug': {
+      id: '/invite/$slug'
+      path: '/invite/$slug'
+      fullPath: '/invite/$slug'
+      preLoaderRoute: typeof InviteSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/organizer_/login': {
       id: '/organizer_/login'
@@ -1233,6 +1292,7 @@ interface AdminRouteChildren {
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminPackagesRoute: typeof AdminPackagesRoute
   AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminPremiumInvitesRoute: typeof AdminPremiumInvitesRoute
   AdminProductsRoute: typeof AdminProductsRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AdminRevisionsRoute: typeof AdminRevisionsRoute
@@ -1246,6 +1306,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminOrdersRoute: AdminOrdersRoute,
   AdminPackagesRoute: AdminPackagesRoute,
   AdminPaymentsRoute: AdminPaymentsRoute,
+  AdminPremiumInvitesRoute: AdminPremiumInvitesRoute,
   AdminProductsRoute: AdminProductsRoute,
   AdminReportsRoute: AdminReportsRoute,
   AdminRevisionsRoute: AdminRevisionsRoute,
@@ -1329,6 +1390,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrganizerRoute: OrganizerRoute,
   PackagesRoute: PackagesRoute,
   PaymentRoute: PaymentRoute,
+  PremiumCardsRoute: PremiumCardsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ShopRoute: ShopRouteWithChildren,
   TermsRoute: TermsRoute,
@@ -1336,6 +1398,7 @@ const rootRouteChildren: RootRouteChildren = {
   WishlistRoute: WishlistRoute,
   AdminLoginRoute: AdminLoginRoute,
   DemoPremiumRoute: DemoPremiumRoute,
+  InviteSlugRoute: InviteSlugRoute,
   OrganizerLoginRoute: OrganizerLoginRoute,
   ProductIdRoute: ProductIdRouteWithChildren,
 }

@@ -61,6 +61,7 @@ export function Header() {
         <Brand logoOnly />
         <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
           <Link to="/shop">{t.shop}</Link>
+          <Link to="/premium-cards">Premium Cards</Link>
           <Link to="/account">{t.account}</Link>
         </nav>
         <div className="header-tools">

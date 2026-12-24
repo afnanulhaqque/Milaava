@@ -1,0 +1,283 @@
+import type { InviteData } from "@/components/PremiumInvite";
+
+export type PremiumTheme = {
+  id: string;
+  productId: string;
+  name: string;
+  category: string;
+  price: number;
+  tagline: string;
+  badge: string;
+  palette: {
+    pageBg: string;
+    sectionAlt: string;
+    countdownBg: string;
+    mistBg: string;
+    primaryText: string;
+    accentGold: string;
+    buttonBg: string;
+    envelopeBg: string;
+  };
+  defaultData: InviteData;
+};
+
+export const defaultPremiumThemes: PremiumTheme[] = [
+  {
+    id: "sage-garden",
+    productId: "sage-garden-premium",
+    name: "Sage Garden Premium",
+    category: "Wedding",
+    price: 6999,
+    tagline: "Botanical olive envelope, watercolor floral arch & scratch-to-reveal heart.",
+    badge: "Bestseller",
+    palette: {
+      pageBg: "#f8f8f2",
+      sectionAlt: "#ffffff",
+      countdownBg: "#7f9780",
+      mistBg: "#dde6ef",
+      primaryText: "#233829",
+      accentGold: "#9e8238",
+      buttonBg: "#223f2c",
+      envelopeBg: "#616b45",
+    },
+    defaultData: {
+      couple: ["Saad", "Hira"],
+      parents: ["Son of Mr. & Mrs. Nadeem Qureshi", "Daughter of Mr. & Mrs. Farooq Malik"],
+      date: "2027-01-23T16:00:00+05:00",
+      venue: "Jannat Gardens",
+      address: "Canal Road, Lahore",
+      timeline: [
+        { time: "3:30 PM", title: "Guest Arrival", subtitle: "Tea and welcome in the garden" },
+        { time: "4:00 PM", title: "Nikah", subtitle: "Under the floral arch" },
+        { time: "5:00 PM", title: "Couple Entrance", subtitle: "Walk down the aisle" },
+        { time: "7:00 PM", title: "Walima Dinner", subtitle: "Dinner and celebrations" },
+      ],
+      dressCode: "Formal wear in soft sage, ivory, or pastel tones",
+      phone: "0300 0000000",
+      images: {
+        envelope: "/images/sage-garden/envelope.jpg",
+        hero: "/images/sage-garden/hero.jpg",
+        venue: "/images/sage-garden/venue.jpg",
+        closing: "/images/sage-garden/closing.jpg",
+      },
+    },
+  },
+  {
+    id: "royal-nikah-ivory",
+    productId: "royal-nikah-ivory",
+    name: "Royal Nikah Ivory",
+    category: "Nikkah",
+    price: 6999,
+    tagline: "Pearl ivory elegance with antique gold calligraphy and sacred Nikah framing.",
+    badge: "New",
+    palette: {
+      pageBg: "#fcfaf5",
+      sectionAlt: "#ffffff",
+      countdownBg: "#8a7a5c",
+      mistBg: "#efe9dd",
+      primaryText: "#3a3123",
+      accentGold: "#b08d42",
+      buttonBg: "#4a3f2d",
+      envelopeBg: "#c9bba3",
+    },
+    defaultData: {
+      couple: ["Zain", "Amina"],
+      parents: ["Son of Mr. & Mrs. Tariq Mehmood", "Daughter of Mr. & Mrs. Kamran Siddiqui"],
+      date: "2027-02-14T15:00:00+05:00",
+      venue: "Pearl Continental Ballroom",
+      address: "Mall Road, Lahore",
+      timeline: [
+        { time: "2:30 PM", title: "Guest Arrival", subtitle: "Warm welcome & rose sherbet" },
+        { time: "3:15 PM", title: "Nikah Ceremony", subtitle: "Recitation & prayers" },
+        { time: "4:30 PM", title: "Rukhsati & Photos", subtitle: "Portraits with family" },
+        { time: "6:00 PM", title: "Dinner Reception", subtitle: "Royal Mughlai feast" },
+      ],
+      dressCode: "Ivory, champagne, gold, or soft beige traditional attire",
+      phone: "0301 0000000",
+      images: {
+        venue: "/images/sage-garden/venue.jpg",
+      },
+    },
+  },
+  {
+    id: "mehndi-marigold",
+    productId: "mehndi-marigold-premium",
+    name: "Mehndi Marigold",
+    category: "Mehndi",
+    price: 5999,
+    tagline: "Vibrant emerald green & marigold gold designed for joyful dholki nights.",
+    badge: "Popular",
+    palette: {
+      pageBg: "#fbf8ed",
+      sectionAlt: "#fffdf6",
+      countdownBg: "#2e5c45",
+      mistBg: "#e9eed8",
+      primaryText: "#1f3d2e",
+      accentGold: "#c98b1e",
+      buttonBg: "#1e4b35",
+      envelopeBg: "#2c5b43",
+    },
+    defaultData: {
+      couple: ["Hamza", "Mehak"],
+      parents: ["Son of Mr. & Mrs. Khalid Raza", "Daughter of Mr. & Mrs. Salman Baig"],
+      date: "2027-03-06T19:00:00+05:00",
+      venue: "Royal Palm Lawns",
+      address: "Canal Bank Road, Lahore",
+      timeline: [
+        { time: "7:00 PM", title: "Dhol Welcome", subtitle: "Marigold entry & chai bar" },
+        { time: "8:00 PM", title: "Mehndi Rasam", subtitle: "Traditional songs & blessings" },
+        { time: "9:30 PM", title: "Dance Performances", subtitle: "Friends & family showcase" },
+        { time: "10:30 PM", title: "BBQ Dinner", subtitle: "Live tandoor & desserts" },
+      ],
+      dressCode: "Bright festive yellows, emeralds, oranges, or mirror-work",
+      phone: "0321 0000000",
+    },
+  },
+  {
+    id: "crimson-baraat",
+    productId: "crimson-baraat-premium",
+    name: "Crimson Baraat",
+    category: "Wedding",
+    price: 7499,
+    tagline: "Deep maroon velvet feel with rose gold flourishes for grand Baraat evenings.",
+    badge: "Luxury",
+    palette: {
+      pageBg: "#faf4f2",
+      sectionAlt: "#fffbfa",
+      countdownBg: "#6e2230",
+      mistBg: "#f2e4e4",
+      primaryText: "#3d161e",
+      accentGold: "#b58c44",
+      buttonBg: "#5d1a26",
+      envelopeBg: "#581925",
+    },
+    defaultData: {
+      couple: ["Bilal", "Ayesha"],
+      parents: ["Son of Mr. & Mrs. Arif Hussain", "Daughter of Mr. & Mrs. Waqar Ahmad"],
+      date: "2027-04-10T18:30:00+05:00",
+      venue: "Shalimar Marquee",
+      address: "Gulberg III, Lahore",
+      timeline: [
+        { time: "6:30 PM", title: "Baraat Arrival", subtitle: "Royal welcome with rose petals" },
+        { time: "7:30 PM", title: "Stage Portraits", subtitle: "Family photography" },
+        { time: "9:00 PM", title: "Grand Dinner", subtitle: "Traditional Pakistani banquet" },
+        { time: "10:30 PM", title: "Rukhsati", subtitle: "Duas & farewell" },
+      ],
+      dressCode: "Deep maroon, gold, emerald, or black formal wear",
+      phone: "0333 0000000",
+      images: {
+        closing: "/images/sage-garden/closing.jpg",
+      },
+    },
+  },
+  {
+    id: "midnight-velvet",
+    productId: "midnight-velvet-premium",
+    name: "Midnight Velvet Gold",
+    category: "Walima",
+    price: 7999,
+    tagline: "Starlit navy velvet with brushed champagne gold for formal evening Walimas.",
+    badge: "Exclusive",
+    palette: {
+      pageBg: "#f4f5f8",
+      sectionAlt: "#ffffff",
+      countdownBg: "#1b2845",
+      mistBg: "#e3e8f0",
+      primaryText: "#162038",
+      accentGold: "#c5a255",
+      buttonBg: "#16233d",
+      envelopeBg: "#182542",
+    },
+    defaultData: {
+      couple: ["Usman", "Sara"],
+      parents: ["Son of Mr. & Mrs. Rashid Anwar", "Daughter of Mr. & Mrs. Sohail Javed"],
+      date: "2027-05-08T19:30:00+05:00",
+      venue: "Serena Grand Ballroom",
+      address: "Khayaban-e-Suhrawardy, Islamabad",
+      timeline: [
+        { time: "7:30 PM", title: "Guest Arrival", subtitle: "Evening mocktails & live violin" },
+        { time: "8:30 PM", title: "Couple Entrance", subtitle: "Candlelit grand walkway" },
+        { time: "9:15 PM", title: "Walima Dinner", subtitle: "Continental & Mughlai buffet" },
+        { time: "11:00 PM", title: "Farewell", subtitle: "Thank you & best wishes" },
+      ],
+      dressCode: "Midnight blue, champagne gold, silver, or black tie",
+      phone: "0345 0000000",
+    },
+  },
+];
+
+export type PublishedInvite = {
+  slug: string;
+  themeId: string;
+  createdAt: string;
+  data: InviteData;
+};
+
+const OVERRIDES_KEY = "milaava-premium-overrides";
+const PUBLISHED_KEY = "milaava-published-invites";
+
+export function getPremiumThemes(): PremiumTheme[] {
+  if (typeof window === "undefined") return defaultPremiumThemes;
+  try {
+    const raw = localStorage.getItem(OVERRIDES_KEY);
+    if (!raw) return defaultPremiumThemes;
+    const overrides = JSON.parse(raw) as Record<string, Partial<PremiumTheme>>;
+    return defaultPremiumThemes.map((theme) => {
+      const ov = overrides[theme.id];
+      if (!ov) return theme;
+      return {
+        ...theme,
+        ...ov,
+        defaultData: { ...theme.defaultData, ...(ov.defaultData ?? {}) },
+        palette: { ...theme.palette, ...(ov.palette ?? {}) },
+      };
+    });
+  } catch {
+    return defaultPremiumThemes;
+  }
+}
+
+export function savePremiumThemeOverride(themeId: string, update: Partial<PremiumTheme>) {
+  if (typeof window === "undefined") return;
+  const raw = localStorage.getItem(OVERRIDES_KEY);
+  const overrides = raw ? (JSON.parse(raw) as Record<string, Partial<PremiumTheme>>) : {};
+  overrides[themeId] = { ...(overrides[themeId] ?? {}), ...update };
+  localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+}
+
+export function createInviteSlug(couple: [string, string]): string {
+  const clean = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  const code = Math.random().toString(36).slice(2, 6);
+  return `${clean(couple[0]) || "bride"}-and-${clean(couple[1]) || "groom"}-${code}`;
+}
+
+export function getPublishedInvites(): PublishedInvite[] {
+  if (typeof window === "undefined") return [];
+  try {
+    return JSON.parse(localStorage.getItem(PUBLISHED_KEY) ?? "[]") as PublishedInvite[];
+  } catch {
+    return [];
+  }
+}
+
+export function savePublishedInvite(invite: PublishedInvite) {
+  if (typeof window === "undefined") return;
+  const list = getPublishedInvites().filter((item) => item.slug !== invite.slug);
+  localStorage.setItem(PUBLISHED_KEY, JSON.stringify([invite, ...list]));
+}
+
+export function getInviteBySlug(slug: string): { theme: PremiumTheme; data: InviteData } | null {
+  const themes = getPremiumThemes();
+  const match = getPublishedInvites().find((item) => item.slug === slug);
+  if (match) {
+    const theme = themes.find((t) => t.id === match.themeId) ?? themes[0];
+    return { theme, data: match.data };
+  }
+  const byTheme = themes.find((t) => t.id === slug);
+  if (byTheme) return { theme: byTheme, data: byTheme.defaultData };
+  return null;
+}

@@ -666,3 +666,216 @@
     animation: none;
   }
 }
+
+/* ── Distinct Theme Overrides for All 5 Premium Cards ── */
+
+/* 2. Royal Nikah Ivory — Minimalist Pearl & Antique Gold Arch */
+.pi-theme-royal-nikah-ivory .pi {
+  background: #fcfaf5;
+  color: #3a3123;
+}
+.pi-theme-royal-nikah-ivory .pi-envelope {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 250, 238, 0.7), transparent 60%),
+    linear-gradient(155deg, #e7decb 0%, #cfc0a4 55%, #b5a382 100%) !important;
+}
+.pi-theme-royal-nikah-ivory .pi-seal {
+  background: radial-gradient(circle at 30% 28%, #f3e4b8, #c29e52 60%, #8f7031);
+  border-radius: 50%;
+}
+.pi-theme-royal-nikah-ivory .pi-hero {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%, #ffffff 0%, #f5efe3 70%, #e7ddca 100%) !important;
+  color: #3a3123;
+  justify-content: center;
+  border-bottom: 1px solid #d9cbb0;
+}
+.pi-theme-royal-nikah-ivory .pi-sage {
+  background: #8a7a5c;
+}
+.pi-theme-royal-nikah-ivory .pi-mist {
+  background: #efe9dd;
+}
+.pi-theme-royal-nikah-ivory .pi-frame {
+  border-radius: 160px 160px 10px 10px;
+  border: 2px solid #b08d42;
+  padding-top: 4rem;
+}
+.pi-theme-royal-nikah-ivory .pi-button,
+.pi-theme-royal-nikah-ivory .pi-music {
+  background: #4a3f2d;
+}
+.pi-theme-royal-nikah-ivory .pi-end {
+  background: linear-gradient(180deg, #efe9dd 0%, #dfd3bc 100%) !important;
+  color: #3a3123;
+}
+
+/* 3. Mehndi Marigold — Festive Emerald & Saffron Gold */
+.pi-theme-mehndi-marigold .pi {
+  background: #fbf8ed;
+  color: #1f3d2e;
+}
+.pi-theme-mehndi-marigold .pi-envelope {
+  background:
+    repeating-linear-gradient(45deg, rgba(224, 173, 52, 0.08) 0 18px, transparent 18px 36px),
+    linear-gradient(155deg, #2d6247 0%, #1c4732 100%) !important;
+}
+.pi-theme-mehndi-marigold .pi-seal {
+  border-radius: 18px;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 30% 25%, #ffe08a, #d8961c 70%, #9b640b);
+}
+.pi-theme-mehndi-marigold .pi-seal svg {
+  transform: rotate(-45deg);
+}
+.pi-theme-mehndi-marigold .pi-hero {
+  background:
+    radial-gradient(circle at 50% 42%, #f7e6ad 0%, #4e8061 48%, #1e4b35 100%) !important;
+  color: #fffdf5;
+  text-shadow: 0 2px 14px rgba(10, 28, 18, 0.55);
+  justify-content: center;
+}
+.pi-theme-mehndi-marigold .pi-hero-eyebrow,
+.pi-theme-mehndi-marigold .pi-hero-names,
+.pi-theme-mehndi-marigold .pi-hero-date {
+  color: #fffdf5;
+}
+.pi-theme-mehndi-marigold .pi-amp {
+  color: #f4c14e;
+}
+.pi-theme-mehndi-marigold .pi-sage {
+  background: #c98b1e;
+}
+.pi-theme-mehndi-marigold .pi-mist {
+  background: #e9eed8;
+}
+.pi-theme-mehndi-marigold .pi-frame {
+  border: 3px double #c98b1e;
+  background: #fffdf5;
+}
+.pi-theme-mehndi-marigold .pi-tl-track::before,
+.pi-theme-mehndi-marigold .pi-tl-dot {
+  background: #c98b1e;
+}
+.pi-theme-mehndi-marigold .pi-button,
+.pi-theme-mehndi-marigold .pi-music {
+  background: #1e4b35;
+}
+.pi-theme-mehndi-marigold .pi-end {
+  background: linear-gradient(180deg, #2d6247 0%, #193b2a 100%) !important;
+  color: #fffdf5;
+}
+.pi-theme-mehndi-marigold .pi-end h2,
+.pi-theme-mehndi-marigold .pi-end-names {
+  color: #fffdf5;
+}
+
+/* 4. Crimson Baraat — Deep Velvet Maroon & Rose Gold */
+.pi-theme-crimson-baraat .pi {
+  background: #faf4f2;
+  color: #3d161e;
+}
+.pi-theme-crimson-baraat .pi-envelope {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(186, 138, 66, 0.2), transparent 60%),
+    linear-gradient(160deg, #742031 0%, #4d121f 65%, #340b14 100%) !important;
+}
+.pi-theme-crimson-baraat .pi-seal {
+  background: radial-gradient(circle at 30% 25%, #f0d7a0, #b58c44 65%, #7a5820);
+}
+.pi-theme-crimson-baraat .pi-hero {
+  background:
+    radial-gradient(circle at 50% 45%, #8a2c3d 0%, #5c1926 55%, #360c15 100%) !important;
+  color: #fff7ee;
+  text-shadow: 0 2px 16px rgba(25, 5, 10, 0.65);
+  justify-content: center;
+}
+.pi-theme-crimson-baraat .pi-hero-eyebrow,
+.pi-theme-crimson-baraat .pi-hero-names,
+.pi-theme-crimson-baraat .pi-hero-date {
+  color: #fff7ee;
+}
+.pi-theme-crimson-baraat .pi-amp {
+  color: #e4be73;
+}
+.pi-theme-crimson-baraat .pi-sage {
+  background: #6e2230;
+}
+.pi-theme-crimson-baraat .pi-mist {
+  background: #f2e4e4;
+}
+.pi-theme-crimson-baraat .pi-frame {
+  border: 2px solid #b58c44;
+  outline: 2px solid #6e2230;
+  outline-offset: -8px;
+}
+.pi-theme-crimson-baraat .pi-button,
+.pi-theme-crimson-baraat .pi-music {
+  background: #5d1a26;
+}
+.pi-theme-crimson-baraat .pi-end {
+  color: #fff7ee;
+  text-shadow: 0 2px 14px rgba(35, 8, 14, 0.65);
+}
+.pi-theme-crimson-baraat .pi-end h2,
+.pi-theme-crimson-baraat .pi-end-names {
+  color: #fff7ee;
+}
+
+/* 5. Midnight Velvet Gold — Starlit Navy Walima */
+.pi-theme-midnight-velvet .pi {
+  background: #f4f5f8;
+  color: #162038;
+}
+.pi-theme-midnight-velvet .pi-envelope {
+  background:
+    radial-gradient(2px 2px at 20% 25%, rgba(255, 240, 195, 0.8), transparent),
+    radial-gradient(2px 2px at 78% 18%, rgba(255, 240, 195, 0.7), transparent),
+    radial-gradient(2px 2px at 65% 75%, rgba(255, 240, 195, 0.75), transparent),
+    radial-gradient(2px 2px at 30% 80%, rgba(255, 240, 195, 0.65), transparent),
+    linear-gradient(160deg, #1f3056 0%, #121c33 65%, #0c1324 100%) !important;
+}
+.pi-theme-midnight-velvet .pi-seal {
+  background: radial-gradient(circle at 30% 25%, #f5e2ad, #c5a255 65%, #84682c);
+}
+.pi-theme-midnight-velvet .pi-hero {
+  background:
+    radial-gradient(circle at 50% 45%, #273c68 0%, #16233d 55%, #0c1426 100%) !important;
+  color: #f8f4e8;
+  text-shadow: 0 2px 16px rgba(5, 10, 22, 0.7);
+  justify-content: center;
+}
+.pi-theme-midnight-velvet .pi-hero-eyebrow,
+.pi-theme-midnight-velvet .pi-hero-names,
+.pi-theme-midnight-velvet .pi-hero-date {
+  color: #f8f4e8;
+}
+.pi-theme-midnight-velvet .pi-amp {
+  color: #dfbe72;
+}
+.pi-theme-midnight-velvet .pi-sage {
+  background: #1b2845;
+}
+.pi-theme-midnight-velvet .pi-mist {
+  background: #e3e8f0;
+}
+.pi-theme-midnight-velvet .pi-frame {
+  border: 1.5px solid #c5a255;
+  box-shadow: 0 18px 40px rgba(22, 32, 56, 0.08);
+}
+.pi-theme-midnight-velvet .pi-tl-track::before,
+.pi-theme-midnight-velvet .pi-tl-dot {
+  background: #c5a255;
+}
+.pi-theme-midnight-velvet .pi-button,
+.pi-theme-midnight-velvet .pi-music {
+  background: #16233d;
+}
+.pi-theme-midnight-velvet .pi-end {
+  background: linear-gradient(180deg, #1e2e52 0%, #0e1629 100%) !important;
+  color: #f8f4e8;
+}
+.pi-theme-midnight-velvet .pi-end h2,
+.pi-theme-midnight-velvet .pi-end-names {
+  color: #f8f4e8;
+}

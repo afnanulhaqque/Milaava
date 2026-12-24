@@ -220,6 +220,10 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
                 <span>{label}</span>
               </button>
             ))}
+            <Link to="/admin/premium-invites">
+              <Star />
+              <span>Premium Cards</span>
+            </Link>
           </nav>
           <div className="mt-4 space-y-2 border-t pt-3">
             <button type="button" className="dashboard-login w-full" onClick={() => void logout()}>
