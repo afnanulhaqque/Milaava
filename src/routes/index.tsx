@@ -130,6 +130,64 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="page-width" style={{ paddingBlock: "4.5rem" }}>
+        <div
+          style={{
+            maxWidth: "46rem",
+            marginInline: "auto",
+            textAlign: "center",
+            paddingBlock: "2.75rem",
+            borderTop: "1px solid var(--border)",
+            borderBottom: "1px solid var(--border)",
+          }}
+        >
+          <blockquote
+            style={{
+              margin: 0,
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(1.45rem, 2.8vw, 2.2rem)",
+              fontStyle: "italic",
+              fontWeight: 400,
+              lineHeight: 1.45,
+              color: "var(--foreground)",
+              letterSpacing: "-0.01em",
+            }}
+          >
+            &ldquo;The first memory of your wedding isn&apos;t made on the wedding day.
+            It&apos;s made when someone opens your invitation.&rdquo;
+          </blockquote>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.9rem",
+              marginBlock: "1.4rem",
+              color: "var(--primary)",
+              opacity: 0.65,
+            }}
+            aria-hidden="true"
+          >
+            <span style={{ width: "3rem", height: "1px", background: "currentColor" }} />
+            <span style={{ fontSize: "0.7rem" }}>✦</span>
+            <span style={{ width: "3rem", height: "1px", background: "currentColor" }} />
+          </div>
+          <p
+            dir="rtl"
+            lang="ur"
+            style={{
+              margin: 0,
+              fontFamily: "'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif",
+              fontSize: "clamp(1.05rem, 1.8vw, 1.35rem)",
+              lineHeight: 2.15,
+              color: "var(--muted-foreground)",
+            }}
+          >
+            آپ کی شادی کی پہلی یاد، شادی کے دن نہیں بلکہ دعوت نامہ کھلتے ہی بن جاتی ہے۔
+          </p>
+        </div>
+      </section>
+
       <section className="sage-spotlight page-width">
         <div className="sage-spotlight-visual">
           <Link to="/demo/premium" className="sage-phone-card sage-phone-back" aria-label="Preview Sage Garden envelope cover">
