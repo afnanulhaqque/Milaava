@@ -95,6 +95,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       dressCode: "Ivory, champagne, gold, or soft beige traditional attire",
       phone: "0301 0000000",
       images: {
+        hero: "/images/royal-nikah-ivory/hero.jpg",
         venue: "/images/sage-garden/venue.jpg",
       },
     },
@@ -131,6 +132,9 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       ],
       dressCode: "Bright festive yellows, emeralds, oranges, or mirror-work",
       phone: "0321 0000000",
+      images: {
+        hero: "/images/mehndi-marigold/hero.jpg",
+      },
     },
   },
   {
@@ -166,6 +170,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       dressCode: "Deep maroon, gold, emerald, or black formal wear",
       phone: "0333 0000000",
       images: {
+        hero: "/images/crimson-baraat/hero.jpg",
         closing: "/images/sage-garden/closing.jpg",
       },
     },
@@ -202,6 +207,9 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       ],
       dressCode: "Midnight blue, champagne gold, silver, or black tie",
       phone: "0345 0000000",
+      images: {
+        hero: "/images/midnight-velvet/hero.jpg",
+      },
     },
   },
   {
@@ -236,6 +244,9 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       ],
       dressCode: "Deep maroon, antique gold, ivory, or emerald formal wear",
       phone: "0300 0000000",
+      images: {
+        hero: "/images/royal-baraat-mandala/hero.jpg",
+      },
     },
   },
   {
