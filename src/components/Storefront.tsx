@@ -62,6 +62,7 @@ export function Header() {
         <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
           <Link to="/shop">{t.shop}</Link>
           <Link to="/premium-cards">Premium Cards</Link>
+          <Link to="/how-it-works">How It Works</Link>
           <Link to="/account">{t.account}</Link>
         </nav>
         <div className="header-tools">
@@ -121,6 +122,7 @@ export function Footer() {
         <div>
           <h3>{t.explore}</h3>
           <Link to="/shop">{t.shop}</Link>
+          <Link to="/how-it-works">How It Works</Link>
           <Link to="/track-order">{t.trackOrder}</Link>
         </div>
         <div>

@@ -20,6 +20,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomizeRouteImport } from './routes/customize'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
@@ -126,6 +127,11 @@ const EventsRoute = EventsRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -401,6 +407,7 @@ export interface FileRoutesByFullPath {
   '/customize': typeof CustomizeRoute
   '/events': typeof EventsRouteWithChildren
   '/faq': typeof FaqRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/order-success': typeof OrderSuccessRoute
@@ -465,6 +472,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/customize': typeof CustomizeRoute
   '/faq': typeof FaqRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/order-success': typeof OrderSuccessRoute
@@ -531,6 +539,7 @@ export interface FileRoutesById {
   '/customize': typeof CustomizeRoute
   '/events': typeof EventsRouteWithChildren
   '/faq': typeof FaqRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/order-success': typeof OrderSuccessRoute
@@ -598,6 +607,7 @@ export interface FileRouteTypes {
     | '/customize'
     | '/events'
     | '/faq'
+    | '/how-it-works'
     | '/login'
     | '/order-confirmation'
     | '/order-success'
@@ -662,6 +672,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/customize'
     | '/faq'
+    | '/how-it-works'
     | '/login'
     | '/order-confirmation'
     | '/order-success'
@@ -727,6 +738,7 @@ export interface FileRouteTypes {
     | '/customize'
     | '/events'
     | '/faq'
+    | '/how-it-works'
     | '/login'
     | '/order-confirmation'
     | '/order-success'
@@ -793,6 +805,7 @@ export interface RootRouteChildren {
   CustomizeRoute: typeof CustomizeRoute
   EventsRoute: typeof EventsRouteWithChildren
   FaqRoute: typeof FaqRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   LoginRoute: typeof LoginRoute
   OrderConfirmationRoute: typeof OrderConfirmationRoute
   OrderSuccessRoute: typeof OrderSuccessRoute
@@ -890,6 +903,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1383,6 +1403,7 @@ const rootRouteChildren: RootRouteChildren = {
   CustomizeRoute: CustomizeRoute,
   EventsRoute: EventsRouteWithChildren,
   FaqRoute: FaqRoute,
+  HowItWorksRoute: HowItWorksRoute,
   LoginRoute: LoginRoute,
   OrderConfirmationRoute: OrderConfirmationRoute,
   OrderSuccessRoute: OrderSuccessRoute,
