@@ -280,6 +280,9 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       ],
       dressCode: "Soft blush, cream, champagne, or sage pastel attire",
       phone: "0312 0000000",
+      images: {
+        hero: "/images/swan-lake-arch/hero.jpg",
+      },
     },
   },
   {
@@ -313,6 +316,9 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       ],
       dressCode: "Colours of the coast — ivory, navy, linen, or soft olive",
       phone: "0322 0000000",
+      images: {
+        hero: "/images/coastal-ribbon-bow/hero.jpg",
+      },
     },
   },
 ];
