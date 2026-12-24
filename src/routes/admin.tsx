@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   BarChart3,
   Bell,
@@ -13,13 +13,16 @@ import {
   MoreHorizontal,
   Package,
   Palette,
+  Plus,
   Search,
   Send,
   ShoppingBag,
   SlidersHorizontal,
   Star,
+  Trash2,
   Upload,
   Users,
+  XCircle,
 } from "lucide-react";
 import {
   getRevisionLimit,
@@ -67,6 +70,8 @@ function getStatusBadgeClasses(status: string) {
 
 export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: string }) {
   const navigate = useNavigate();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isPremiumInvitesRoute = pathname.startsWith("/admin/premium-invites");
   const { account, loading: accountLoading } = useAccount();
   const [activeModule, setActiveModule] = useState(initialModule);
   const [searchQuery, setSearchQuery] = useState("");
@@ -154,6 +159,13 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
       status,
       ...(status === "Paid" ? { paymentStatus: "verified" as const } : {}),
     });
+    const labels: Partial<Record<OrderStatus, string>> = {
+      Paid: "Payment confirmed. You can now start designing.",
+      Designing: "Order moved to Designing.",
+      Completed: "Order marked as Completed.",
+      Cancelled: "Order declined.",
+    };
+    if (labels[status]) setMessage(labels[status]!);
   }
 
   function uploadPreview(event: ChangeEvent<HTMLInputElement>) {
@@ -276,12 +288,15 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
 
           <nav className="flex-1 space-y-0.5 overflow-y-auto p-3" aria-label="Admin modules">
             {filteredModules.map(({ label, icon: Icon }) => {
-              const isActive = activeModule === label;
+              const isActive = !isPremiumInvitesRoute && activeModule === label;
               return (
                 <button
                   type="button"
                   key={label}
-                  onClick={() => setActiveModule(label)}
+                  onClick={() => {
+                    setActiveModule(label);
+                    if (isPremiumInvitesRoute) void navigate({ to: "/admin" });
+                  }}
                   className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     isActive
                       ? "bg-primary text-primary-foreground"
@@ -297,7 +312,11 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
             <div className="my-2 border-t border-border/60 pt-2">
               <Link
                 to="/admin/premium-invites"
-                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-amber-700 transition-colors hover:bg-amber-50"
+                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  isPremiumInvitesRoute
+                    ? "bg-primary text-primary-foreground"
+                    : "text-amber-700 hover:bg-amber-50"
+                }`}
               >
                 <Star className="h-4 w-4 shrink-0" />
                 <span>Premium Cards</span>
@@ -333,10 +352,10 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
           <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6 lg:px-8">
             <div className="min-w-0">
               <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
-                Admin / {activeModule}
+                Admin / {isPremiumInvitesRoute ? "Premium Cards" : activeModule}
               </p>
               <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
-                {activeModule}
+                {isPremiumInvitesRoute ? "Premium Cards" : activeModule}
               </h1>
             </div>
             <div className="flex items-center gap-2.5">
@@ -399,70 +418,79 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
 
           {/* Content */}
           <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
-            {activeModule === "Dashboard" && (
-              <DashboardModule
-                order={order}
-                revisionsUsed={revisionsUsed}
-                revisionLimit={revisionLimit}
-                onOpenOrders={() => setActiveModule("Orders")}
-              />
-            )}
-            {activeModule === "Categories" && <CategoriesModule />}
-            {activeModule === "Products" && (
+            {isPremiumInvitesRoute ? (
               <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
-                <AdminCardEditor />
+                <Outlet />
               </div>
-            )}
-            {activeModule === "Orders" && (
-              <OrdersModule
-                order={order}
-                revisionsUsed={revisionsUsed}
-                revisionLimit={revisionLimit}
-                previewUrl={previewUrl}
-                finalFilesUrl={finalFilesUrl}
-                message={message}
-                setPreviewUrl={setPreviewUrl}
-                setFinalFilesUrl={setFinalFilesUrl}
-                uploadPreview={uploadPreview}
-                publishPreview={publishPreview}
-                notifyCustomer={notifyCustomer}
-                prepareFinalFiles={prepareFinalFiles}
-                changeStatus={changeStatus}
-              />
-            )}
-            {activeModule === "Customers" && <CustomersModule />}
-            {activeModule === "Payments" && (
-              <PaymentsModule order={order} changeStatus={changeStatus} />
-            )}
-            {activeModule === "Design Management" && (
-              <div className="space-y-6">
-                <CustomizationModule order={order} />
-                <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
-                  <AdminCardEditor />
-                </div>
-                <DesignReviewsModule
-                  order={order}
-                  previewUrl={previewUrl}
-                  setPreviewUrl={setPreviewUrl}
-                  uploadPreview={uploadPreview}
-                  publishPreview={publishPreview}
-                />
-              </div>
-            )}
-            {activeModule === "Revisions" && <RevisionsModule order={order} />}
-            {activeModule === "Deliveries" && (
-              <DeliveryModule
-                order={order}
-                finalFilesUrl={finalFilesUrl}
-                setFinalFilesUrl={setFinalFilesUrl}
-                prepareFinalFiles={prepareFinalFiles}
-                message={message}
-              />
-            )}
-            {activeModule === "Reports" && (
-              <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
-                <AnalyticsDashboard />
-              </div>
+            ) : (
+              <>
+                {activeModule === "Dashboard" && (
+                  <DashboardModule
+                    order={order}
+                    revisionsUsed={revisionsUsed}
+                    revisionLimit={revisionLimit}
+                    onOpenOrders={() => setActiveModule("Orders")}
+                  />
+                )}
+                {activeModule === "Categories" && <CategoriesModule />}
+                {activeModule === "Products" && (
+                  <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+                    <AdminCardEditor />
+                  </div>
+                )}
+                {activeModule === "Orders" && (
+                  <OrdersModule
+                    order={order}
+                    revisionsUsed={revisionsUsed}
+                    revisionLimit={revisionLimit}
+                    previewUrl={previewUrl}
+                    finalFilesUrl={finalFilesUrl}
+                    message={message}
+                    setPreviewUrl={setPreviewUrl}
+                    setFinalFilesUrl={setFinalFilesUrl}
+                    uploadPreview={uploadPreview}
+                    publishPreview={publishPreview}
+                    notifyCustomer={notifyCustomer}
+                    prepareFinalFiles={prepareFinalFiles}
+                    changeStatus={changeStatus}
+                  />
+                )}
+                {activeModule === "Customers" && <CustomersModule order={order} />}
+                {activeModule === "Payments" && (
+                  <PaymentsModule order={order} changeStatus={changeStatus} />
+                )}
+                {activeModule === "Design Management" && (
+                  <div className="space-y-6">
+                    <CustomizationModule order={order} />
+                    <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+                      <AdminCardEditor />
+                    </div>
+                    <DesignReviewsModule
+                      order={order}
+                      previewUrl={previewUrl}
+                      setPreviewUrl={setPreviewUrl}
+                      uploadPreview={uploadPreview}
+                      publishPreview={publishPreview}
+                    />
+                  </div>
+                )}
+                {activeModule === "Revisions" && <RevisionsModule order={order} />}
+                {activeModule === "Deliveries" && (
+                  <DeliveryModule
+                    order={order}
+                    finalFilesUrl={finalFilesUrl}
+                    setFinalFilesUrl={setFinalFilesUrl}
+                    prepareFinalFiles={prepareFinalFiles}
+                    changeStatus={changeStatus}
+                    message={message}
+                  />
+                )}
+                {activeModule === "Reports" && (
+                  <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+                    <AnalyticsDashboard />
+                  </div>
+                )}
+              </>
             )}
           </main>
         </div>
@@ -694,22 +722,81 @@ function EmptyAdminState({ icon: Icon, text }: { icon: typeof Package; text: str
   );
 }
 
+const DEFAULT_CATEGORIES = [
+  { name: "Wedding", count: 8 },
+  { name: "Mehndi", count: 5 },
+  { name: "Nikkah", count: 4 },
+  { name: "Birthday", count: 3 },
+  { name: "Engagement", count: 6 },
+  { name: "Walima", count: 4 },
+];
+
 function CategoriesModule() {
-  const categories = [
-    { name: "Wedding", count: 8 },
-    { name: "Mehndi", count: 5 },
-    { name: "Nikkah", count: 4 },
-    { name: "Birthday", count: 3 },
-    { name: "Engagement", count: 6 },
-    { name: "Walima", count: 4 },
-  ];
+  const [categories, setCategories] = useState<Array<{ name: string; count: number }>>(() => {
+    try {
+      const saved = window.localStorage.getItem("milaava_admin_categories");
+      if (saved) return JSON.parse(saved) as Array<{ name: string; count: number }>;
+    } catch {
+      // ignore storage errors
+    }
+    return DEFAULT_CATEGORIES;
+  });
+  const [showAdd, setShowAdd] = useState(false);
+  const [newName, setNewName] = useState("");
+
+  function persist(next: Array<{ name: string; count: number }>) {
+    setCategories(next);
+    try {
+      window.localStorage.setItem("milaava_admin_categories", JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function handleAddCategory(event: React.FormEvent) {
+    event.preventDefault();
+    const trimmed = newName.trim();
+    if (!trimmed) return;
+    if (categories.some((c) => c.name.toLowerCase() === trimmed.toLowerCase())) return;
+    persist([...categories, { name: trimmed, count: 0 }]);
+    setNewName("");
+    setShowAdd(false);
+  }
+
+  function handleDeleteCategory(name: string) {
+    persist(categories.filter((c) => c.name !== name));
+  }
+
   return (
-    <PanelCard title="Product categories" action="Add category">
+    <PanelCard
+      title={`Product categories (${categories.length})`}
+      action={showAdd ? "Cancel" : "Add category"}
+      onAction={() => setShowAdd((prev) => !prev)}
+    >
+      {showAdd && (
+        <form onSubmit={handleAddCategory} className="mb-4 flex flex-wrap gap-2">
+          <input
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            placeholder="Category name (e.g. Dholki, Bridal Shower)"
+            autoFocus
+            className="min-w-[220px] flex-1 rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={!newName.trim()}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Save category
+          </button>
+        </form>
+      )}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((category) => (
           <div
             key={category.name}
-            className="flex items-center justify-between rounded-xl border border-border bg-card p-4 hover:border-border"
+            className="flex items-center justify-between rounded-xl border border-border bg-card p-4 hover:border-brand-marigold/60"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground">
@@ -722,10 +809,12 @@ function CategoriesModule() {
             </div>
             <button
               type="button"
-              className="rounded-lg p-1.5 text-muted-foreground/80 hover:bg-accent hover:text-foreground"
-              aria-label={`More options for ${category.name}`}
+              onClick={() => handleDeleteCategory(category.name)}
+              className="rounded-lg p-1.5 text-muted-foreground/80 hover:bg-rose-50 hover:text-rose-600"
+              aria-label={`Delete ${category.name}`}
+              title={`Delete ${category.name}`}
             >
-              <MoreHorizontal className="h-4 w-4" />
+              <Trash2 className="h-4 w-4" />
             </button>
           </div>
         ))}
@@ -808,21 +897,44 @@ function OrdersModule(props: {
               disabled={
                 order.paymentStatus === "verified" ||
                 order.status === "Paid" ||
-                order.status === "Completed"
+                order.status === "Completed" ||
+                order.status === "Cancelled"
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <CheckCircle2 className="h-3.5 w-3.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
               Confirm payment
             </button>
             <button
               type="button"
-              onClick={() => props.changeStatus("Designing")}
-              disabled={order.status !== "Paid" && order.status !== "Revision Requested"}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
+              onClick={() => props.changeStatus("Cancelled")}
+              disabled={
+                order.paymentStatus === "verified" ||
+                order.status === "Completed" ||
+                order.status === "Cancelled"
+              }
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <Palette className="h-3.5 w-3.5" />
+              <XCircle className="h-3.5 w-3.5" />
+              Decline order
+            </button>
+            <button
+              type="button"
+              onClick={() => props.changeStatus("Designing")}
+              disabled={order.status === "Completed" || order.status === "Cancelled"}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Palette className="h-3.5 w-3.5 text-blue-600" />
               Start / continue design
+            </button>
+            <button
+              type="button"
+              onClick={() => props.changeStatus("Completed")}
+              disabled={order.status === "Completed" || order.status === "Cancelled"}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Check className="h-3.5 w-3.5" />
+              Complete order
             </button>
           </div>
 
@@ -926,46 +1038,58 @@ function MetaBox({ label, value }: { label: string; value: string }) {
   );
 }
 
-function CustomersModule() {
-  const customers = [
-    ["Ayesha Khan", "ayesha@example.com", "+92 300 1234567", "3"],
-    ["Hamza Ali", "hamza@example.com", "+92 321 9876543", "2"],
-    ["Sara Ahmed", "sara@example.com", "+92 333 5551212", "1"],
-  ];
+function CustomersModule({ order }: { order: CheckoutOrder | null }) {
+  const customers = order
+    ? [
+        [
+          order.customer.fullName,
+          order.customer.email || "—",
+          order.customer.whatsapp || "—",
+          "1",
+        ],
+      ]
+    : [];
   return (
-    <PanelCard title="Customer management" action="Add customer">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              <th className="pb-3 pr-4">Customer</th>
-              <th className="pb-3 pr-4">Email</th>
-              <th className="pb-3 pr-4">Phone</th>
-              <th className="pb-3 pr-4">Orders</th>
-              <th className="pb-3 text-right" />
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border/60">
-            {customers.map((row) => (
-              <tr key={row[1]} className="hover:bg-muted/50">
-                <td className="py-3 pr-4 font-medium text-foreground">{row[0]}</td>
-                <td className="py-3 pr-4 text-muted-foreground">{row[1]}</td>
-                <td className="py-3 pr-4 text-muted-foreground">{row[2]}</td>
-                <td className="py-3 pr-4 font-medium text-foreground">{row[3]}</td>
-                <td className="py-3 text-right">
-                  <button
-                    type="button"
-                    className="rounded-lg p-1.5 text-muted-foreground/80 hover:bg-accent hover:text-foreground"
-                    aria-label="Customer options"
-                  >
-                    <MoreHorizontal className="h-4 w-4" />
-                  </button>
-                </td>
+    <PanelCard title={`Customer management (${customers.length})`}>
+      {customers.length === 0 ? (
+        <EmptyAdminState
+          icon={Users}
+          text="0 customers yet. Customers will appear here automatically once they place an order."
+        />
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <th className="pb-3 pr-4">Customer</th>
+                <th className="pb-3 pr-4">Email</th>
+                <th className="pb-3 pr-4">Phone</th>
+                <th className="pb-3 pr-4">Orders</th>
+                <th className="pb-3 text-right" />
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody className="divide-y divide-border/60">
+              {customers.map((row) => (
+                <tr key={row[1]} className="hover:bg-muted/50">
+                  <td className="py-3 pr-4 font-medium text-foreground">{row[0]}</td>
+                  <td className="py-3 pr-4 text-muted-foreground">{row[1]}</td>
+                  <td className="py-3 pr-4 text-muted-foreground">{row[2]}</td>
+                  <td className="py-3 pr-4 font-medium text-foreground">{row[3]}</td>
+                  <td className="py-3 text-right">
+                    <button
+                      type="button"
+                      className="rounded-lg p-1.5 text-muted-foreground/80 hover:bg-accent hover:text-foreground"
+                      aria-label="Customer options"
+                    >
+                      <MoreHorizontal className="h-4 w-4" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </PanelCard>
   );
 }
@@ -1145,36 +1269,69 @@ function DeliveryModule(props: {
   finalFilesUrl: string;
   setFinalFilesUrl: (value: string) => void;
   prepareFinalFiles: () => void;
+  changeStatus: (status: OrderStatus) => void;
   message: string;
 }) {
   return (
-    <PanelCard title="Final file delivery" action="Delivery log">
-      <div className="max-w-xl space-y-4">
-        <p className="text-xs text-muted-foreground">
-          Attach the approved final files and mark the order ready for delivery.
-        </p>
-        <label className="block text-xs font-medium text-foreground">
-          Final files URL
-          <input
-            value={props.finalFilesUrl}
-            onChange={(event) => props.setFinalFilesUrl(event.target.value)}
-            placeholder="https://..."
-            disabled={!props.order}
-            className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none disabled:bg-background disabled:text-muted-foreground/80"
-          />
-        </label>
-        <button
-          type="button"
-          onClick={props.prepareFinalFiles}
-          disabled={!props.order || !props.finalFilesUrl.trim()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <Send className="h-3.5 w-3.5" />
-          Send final files
-        </button>
-
-        {props.order && (
-          <div className="flex flex-wrap gap-2 pt-2">
+    <PanelCard title="Final file delivery">
+      {!props.order ? (
+        <EmptyAdminState
+          icon={Send}
+          text="No active order for delivery yet. Final file delivery will appear here when an order is placed."
+        />
+      ) : (
+        <div className="max-w-xl space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/50 px-3.5 py-2.5 text-xs">
+            <span>
+              <strong className="text-foreground">{props.order.id}</strong> ·{" "}
+              <span className="text-muted-foreground">{props.order.customer.fullName}</span>
+            </span>
+            <span
+              className={`inline-flex items-center rounded-full px-2 py-0.5 font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                props.order.status ?? "Pending Payment",
+              )}`}
+            >
+              {props.order.status ?? "Pending Payment"}
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Attach the approved final files URL and mark the order ready for delivery or completed.
+          </p>
+          <label className="block text-xs font-medium text-foreground">
+            Final files URL
+            <input
+              value={props.finalFilesUrl}
+              onChange={(event) => props.setFinalFilesUrl(event.target.value)}
+              placeholder="https://..."
+              className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:outline-none"
+            />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={props.prepareFinalFiles}
+              disabled={!props.finalFilesUrl.trim()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Send className="h-3.5 w-3.5" />
+              Mark ready for delivery
+            </button>
+            <button
+              type="button"
+              onClick={() => props.changeStatus("Completed")}
+              disabled={props.order.status === "Completed"}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+              Complete order
+            </button>
+          </div>
+          {props.order.finalFilesReadyAt && (
+            <p className="text-xs text-muted-foreground">
+              Last updated: {new Date(props.order.finalFilesReadyAt).toLocaleString("en-PK")}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2 pt-1">
             {props.order.customer.whatsapp && (
               <a
                 href={`https://wa.me/${props.order.customer.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
@@ -1182,7 +1339,7 @@ function DeliveryModule(props: {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
+                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70"
               >
                 Send on WhatsApp
               </a>
@@ -1194,23 +1351,22 @@ function DeliveryModule(props: {
                 )}&body=${encodeURIComponent(
                   `Assalam-o-Alaikum ${props.order.customer.fullName},\n\nYour invitation order (${props.order.id}) is ready for delivery.${props.finalFilesUrl.trim() ? `\n\nDownload your final files here:\n${props.finalFilesUrl.trim()}` : ""}\n\nThank you for choosing Milaava!`,
                 )}`}
-                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
+                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70"
               >
                 Send via Email
               </a>
             )}
           </div>
-        )}
-
-        {props.message && (
-          <p
-            className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
-            role="status"
-          >
-            {props.message}
-          </p>
-        )}
-      </div>
+          {props.message && (
+            <p
+              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
+              role="status"
+            >
+              {props.message}
+            </p>
+          )}
+        </div>
+      )}
     </PanelCard>
   );
 }
