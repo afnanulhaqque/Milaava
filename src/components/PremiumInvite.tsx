@@ -219,7 +219,7 @@ export function PremiumInvite({ data }: { data: InviteData }) {
   }
 
   return (
-    <main className="pi">
+    <main className={stage !== "open" ? "pi pi-locked" : "pi"}>
       {data.music && (
         <audio
           ref={audio}

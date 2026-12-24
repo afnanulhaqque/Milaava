@@ -9,6 +9,16 @@
   position: relative;
 }
 
+.pi.pi-locked {
+  height: 100svh;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.pi.pi-locked::-webkit-scrollbar {
+  display: none;
+}
+
 .pi section {
   padding: 3.75rem 1.5rem;
 }
@@ -878,4 +888,158 @@
 .pi-theme-midnight-velvet .pi-end h2,
 .pi-theme-midnight-velvet .pi-end-names {
   color: #f8f4e8;
+}
+
+/* 6. Royal Baraat Mandala — Full-Screen Geometric Maroon & Gold */
+.pi-theme-royal-baraat-mandala .pi {
+  background: #c9ae89;
+  color: #472c18;
+}
+.pi-theme-royal-baraat-mandala .pi-envelope {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(212, 175, 87, 0.22), transparent 55%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(212, 175, 87, 0.14) 0deg 15deg, transparent 15deg 30deg),
+    radial-gradient(circle at 50% 50%, #6d1f2f 0%, #440d19 70%, #2d0710 100%) !important;
+  border: 6px double #d4af57;
+}
+.pi-theme-royal-baraat-mandala .pi-seal {
+  background: radial-gradient(circle at 35% 30%, #f5df98, #c59b3c 65%, #7d5c18);
+  box-shadow: 0 0 0 8px rgba(212, 175, 87, 0.25), 0 0 0 18px rgba(212, 175, 87, 0.12);
+}
+.pi-theme-royal-baraat-mandala .pi-hero {
+  background:
+    radial-gradient(circle at 50% 45%, #d6bc98 0%, #c1a37c 65%, #ad8e66 100%) !important;
+  color: #472c18;
+  justify-content: center;
+  border-top: 10px solid #f6efe2;
+  border-bottom: 10px solid #f6efe2;
+}
+.pi-theme-royal-baraat-mandala .pi-hero-names,
+.pi-theme-royal-baraat-mandala .pi-hero-eyebrow,
+.pi-theme-royal-baraat-mandala .pi-hero-date {
+  color: #472c18;
+}
+.pi-theme-royal-baraat-mandala .pi-sage {
+  background: #5d1828;
+}
+.pi-theme-royal-baraat-mandala .pi-mist {
+  background: #f6efe2;
+}
+.pi-theme-royal-baraat-mandala .pi-frame {
+  border: 2px solid #b58d3d;
+  background: #faf3e6;
+}
+.pi-theme-royal-baraat-mandala .pi-button,
+.pi-theme-royal-baraat-mandala .pi-music {
+  background: #5d1828;
+}
+.pi-theme-royal-baraat-mandala .pi-end {
+  background: linear-gradient(180deg, #5d1828 0%, #340b14 100%) !important;
+  color: #f6e7c2;
+}
+.pi-theme-royal-baraat-mandala .pi-end h2,
+.pi-theme-royal-baraat-mandala .pi-end-names {
+  color: #f6e7c2;
+}
+
+/* 7. Swan Lake Ivory Arch — Embossed Cream & Burgundy Wax Seal */
+.pi-theme-swan-lake-arch .pi {
+  background: #fbf7f2;
+  color: #5a3d35;
+}
+.pi-theme-swan-lake-arch .pi-envelope {
+  background:
+    linear-gradient(62deg, transparent 49.4%, rgba(160, 140, 128, 0.25) 49.8%, rgba(255, 255, 255, 0.65) 50.2%, transparent 50.8%),
+    linear-gradient(-62deg, transparent 49.4%, rgba(160, 140, 128, 0.25) 49.8%, rgba(255, 255, 255, 0.65) 50.2%, transparent 50.8%),
+    linear-gradient(160deg, #f1e9e1 0%, #e5dbd1 60%, #dad0c5 100%) !important;
+}
+.pi-theme-swan-lake-arch .pi-seal {
+  background: radial-gradient(circle at 30% 25%, #9a3543, #6d1f2b 62%, #470f18);
+  box-shadow: 0 12px 28px rgba(71, 15, 24, 0.45), inset 0 2px 5px rgba(255, 220, 225, 0.35);
+}
+.pi-theme-swan-lake-arch .pi-tap {
+  color: #846a5d;
+  text-shadow: none;
+}
+.pi-theme-swan-lake-arch .pi-hero {
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 45%, #fffdf9 0%, #f5ece2 65%, #e8dccf 100%) !important;
+  color: #6b4740;
+  justify-content: center;
+  border-radius: 190px 190px 0 0;
+  margin-top: 1rem;
+  border: 1.5px solid #d9c7b6;
+}
+.pi-theme-swan-lake-arch .pi-sage {
+  background: #6d2934;
+}
+.pi-theme-swan-lake-arch .pi-mist {
+  background: #f2ebe4;
+}
+.pi-theme-swan-lake-arch .pi-frame {
+  border-radius: 170px 170px 12px 12px;
+  border: 1.5px solid #c7a991;
+}
+.pi-theme-swan-lake-arch .pi-button,
+.pi-theme-swan-lake-arch .pi-music {
+  background: #6d2934;
+}
+.pi-theme-swan-lake-arch .pi-end {
+  background: linear-gradient(180deg, #f3ebe3 0%, #e4d6c8 100%) !important;
+  color: #5a3d35;
+}
+
+/* 8. Coastal Ribbon Bow — Full-Screen Illustrated Blue & White Satin Ribbon */
+.pi-theme-coastal-ribbon-bow .pi {
+  background: #f2f1f7;
+  color: #232a48;
+}
+.pi-theme-coastal-ribbon-bow .pi-envelope {
+  background:
+    linear-gradient(90deg, transparent 44%, rgba(255, 255, 255, 0.96) 44%, rgba(242, 244, 250, 0.96) 56%, transparent 56%),
+    linear-gradient(0deg, transparent 46%, rgba(255, 255, 255, 0.96) 46%, rgba(242, 244, 250, 0.96) 54%, transparent 54%),
+    linear-gradient(90deg, #d7b99e 0% 50%, #244a9c 50% 100%) !important;
+}
+.pi-theme-coastal-ribbon-bow .pi-seal {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #e2e6f0 70%, #c6ccda);
+  box-shadow: 0 10px 24px rgba(18, 30, 62, 0.25);
+}
+.pi-theme-coastal-ribbon-bow .pi-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #eeedf6 100%) !important;
+  color: #232a48;
+  justify-content: center;
+}
+.pi-theme-coastal-ribbon-bow .pi-hero-names,
+.pi-theme-coastal-ribbon-bow .pi-hero-eyebrow,
+.pi-theme-coastal-ribbon-bow .pi-hero-date {
+  color: #232a48;
+}
+.pi-theme-coastal-ribbon-bow .pi-amp {
+  color: #254996;
+}
+.pi-theme-coastal-ribbon-bow .pi-sage {
+  background: #254996;
+}
+.pi-theme-coastal-ribbon-bow .pi-mist {
+  background: #e7e5f0;
+}
+.pi-theme-coastal-ribbon-bow .pi-frame {
+  border: 1.5px solid #25499655;
+  background: #fff;
+}
+.pi-theme-coastal-ribbon-bow .pi-tl-track::before,
+.pi-theme-coastal-ribbon-bow .pi-tl-dot {
+  background: #9f3e3e;
+}
+.pi-theme-coastal-ribbon-bow .pi-button,
+.pi-theme-coastal-ribbon-bow .pi-music {
+  background: #254996;
+}
+.pi-theme-coastal-ribbon-bow .pi-end {
+  background: linear-gradient(180deg, #254996 0%, #19316b 100%) !important;
+  color: #fff;
+}
+.pi-theme-coastal-ribbon-bow .pi-end h2,
+.pi-theme-coastal-ribbon-bow .pi-end-names {
+  color: #fff;
 }
