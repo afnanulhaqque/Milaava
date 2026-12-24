@@ -51,6 +51,7 @@ import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminRevisionsRouteImport } from './routes/admin.revisions'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as DemoPremiumRouteImport } from './routes/demo.premium'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 import { Route as EventsNewRouteImport } from './routes/events.new'
@@ -279,6 +280,11 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoPremiumRoute = DemoPremiumRouteImport.update({
+  id: '/demo/premium',
+  path: '/demo/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsIndexRoute = EventsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -408,6 +414,7 @@ export interface FileRoutesByFullPath {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/demo/premium': typeof DemoPremiumRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
   '/organizer/login': typeof OrganizerLoginRoute
@@ -468,6 +475,7 @@ export interface FileRoutesByTo {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/demo/premium': typeof DemoPremiumRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
   '/organizer/login': typeof OrganizerLoginRoute
@@ -530,6 +538,7 @@ export interface FileRoutesById {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/revisions': typeof AdminRevisionsRoute
   '/admin_/login': typeof AdminLoginRoute
+  '/demo/premium': typeof DemoPremiumRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/new': typeof EventsNewRoute
   '/organizer_/login': typeof OrganizerLoginRoute
@@ -593,6 +602,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/revisions'
     | '/admin/login'
+    | '/demo/premium'
     | '/events/$slug'
     | '/events/new'
     | '/organizer/login'
@@ -653,6 +663,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/revisions'
     | '/admin/login'
+    | '/demo/premium'
     | '/events/$slug'
     | '/events/new'
     | '/organizer/login'
@@ -714,6 +725,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/revisions'
     | '/admin_/login'
+    | '/demo/premium'
     | '/events/$slug'
     | '/events/new'
     | '/organizer_/login'
@@ -758,6 +770,7 @@ export interface RootRouteChildren {
   TrackOrderRoute: typeof TrackOrderRoute
   WishlistRoute: typeof WishlistRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  DemoPremiumRoute: typeof DemoPremiumRoute
   OrganizerLoginRoute: typeof OrganizerLoginRoute
   ProductIdRoute: typeof ProductIdRouteWithChildren
 }
@@ -1058,6 +1071,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/premium': {
+      id: '/demo/premium'
+      path: '/demo/premium'
+      fullPath: '/demo/premium'
+      preLoaderRoute: typeof DemoPremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events/': {
       id: '/events/'
       path: '/'
@@ -1315,6 +1335,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrackOrderRoute: TrackOrderRoute,
   WishlistRoute: WishlistRoute,
   AdminLoginRoute: AdminLoginRoute,
+  DemoPremiumRoute: DemoPremiumRoute,
   OrganizerLoginRoute: OrganizerLoginRoute,
   ProductIdRoute: ProductIdRouteWithChildren,
 }

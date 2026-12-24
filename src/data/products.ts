@@ -16,9 +16,26 @@ export type Product = {
   palette: string;
   accent: string;
   description: string;
+  demo?: string;
 };
 
 export const products: Product[] = [
+  {
+    id: "sage-garden-premium",
+    name: "Sage Garden Premium",
+    category: "Wedding",
+    price: 6999,
+    style: "Floral",
+    color: "Green",
+    language: "English",
+    orientation: "Portrait",
+    formats: ["Digital"],
+    badge: "Premium",
+    palette: "#5f6e4c",
+    accent: "#e9dfae",
+    description: "An animated web invitation with envelope opening, countdown and venue map.",
+    demo: "/demo/premium",
+  },
   {
     id: "royal-mehndi",
     name: "Royal Mehndi Garden",

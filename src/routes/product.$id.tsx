@@ -114,6 +114,11 @@ export function ProductPage() {
             </div>
             <strong className="detail-price">PKR {totalPrice.toLocaleString()}</strong>
             <p className="detail-description">{product.description}</p>
+            {product.demo && (
+              <p>
+                <a href={product.demo}>View the live demo</a>
+              </p>
+            )}
 
             <fieldset className="detail-option">
               <legend>Available languages</legend>
