@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Baby,
@@ -29,7 +29,7 @@ import { eventCategories } from "@/data/event-categories";
 import { products } from "@/data/products";
 import inviteCover from "@/assets/riwaayat-cover.png.asset.json";
 import { SampleCard } from "@/components/SampleCard";
-import { readList, writeList } from "@/data/store";
+import { ScrollPhoneDemo } from "@/components/ScrollPhoneDemo";
 
 const categoryIcons: Record<string, LucideIcon> = {
   sparkles: Sparkles,
@@ -62,32 +62,6 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const navigate = useNavigate();
-
-  function orderSageGardenDirect() {
-    const productId = "sage-garden-premium";
-    const list = readList("mim-cart");
-    if (!list.includes(productId)) writeList("mim-cart", [...list, productId]);
-    const selectionKey = "mim-cart-selection";
-    const previous = JSON.parse(localStorage.getItem(selectionKey) ?? "{}") as Record<
-      string,
-      {
-        format: "Digital" | "Printed";
-        packageName: string;
-        language: string;
-        customizations: string[];
-      }
-    >;
-    previous[productId] = {
-      format: "Digital",
-      packageName: "Premium",
-      language: "English",
-      customizations: ["Names & details", "Colours", "Venue map"],
-    };
-    localStorage.setItem(selectionKey, JSON.stringify(previous));
-    void navigate({ to: "/checkout" });
-  }
-
   return (
     <StoreLayout>
       <section className="hero page-width">
@@ -188,51 +162,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="sage-spotlight page-width">
-        <div className="sage-spotlight-visual">
-          <Link to="/demo/premium" className="sage-phone-card sage-phone-back" aria-label="Preview Sage Garden envelope cover">
-            <img src="/images/sage-garden/envelope.jpg" alt="Sage Garden botanical wax-seal envelope" />
-            <span className="sage-phone-seal">S&amp;H</span>
-          </Link>
-          <Link to="/demo/premium" className="sage-phone-card sage-phone-front" aria-label="Open live Sage Garden invitation demo">
-            <img src="/images/sage-garden/hero.jpg" alt="Sage Garden interactive wedding invitation preview" />
-            <div className="sage-phone-overlay">
-              <span>The Wedding Of</span>
-              <strong>Saad <em>&amp;</em> Hira</strong>
-              <small>January 23, 2027</small>
-            </div>
-            <span className="sage-live-pill">Interactive Demo</span>
-          </Link>
-        </div>
-        <div className="sage-spotlight-copy">
-          <p className="sage-kicker">NEW · SIGNATURE DIGITAL INVITE</p>
-          <h2>
-            Sage Garden <em>Collection</em>
-          </h2>
-          <p className="sage-lead">
-            A luxury interactive wedding website card designed for modern Pakistani celebrations —
-            complete with a wax-seal envelope reveal, live countdown, Google Maps venue card, and
-            scratch-to-reveal date.
-          </p>
-          <ul className="sage-features">
-            <li><CheckCircle2 /> Wax-seal envelope opening animation</li>
-            <li><CheckCircle2 /> Scratch-to-reveal heart &amp; calendar save</li>
-            <li><CheckCircle2 /> Bilingual Bismillah card, timeline &amp; music</li>
-          </ul>
-          <div className="sage-price-row">
-            <strong>PKR 6,999</strong>
-            <span>One-time · Shareable link for unlimited guests</span>
-          </div>
-          <div className="sage-actions">
-            <button type="button" onClick={orderSageGardenDirect} className="primary-button sage-btn">
-              Order Now <ArrowRight />
-            </button>
-            <Link to="/demo/premium" className="text-button">
-              Preview Live Card
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ScrollPhoneDemo />
 
       <section className="category-section page-width">
         <div className="section-title">
@@ -285,28 +215,6 @@ function HomePage() {
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="arrivals-section page-width">
-        <div className="section-title">
-          <div>
-            <p>JUST ADDED</p>
-            <h2>New Arrivals</h2>
-          </div>
-          <Link to="/shop">
-            See what's new <ArrowRight />
-          </Link>
-        </div>
-        <div className="product-grid">
-          {products
-            .filter((product) => product.badge === "New")
-            .map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          {products.slice(6, 8).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
         </div>
       </section>
 

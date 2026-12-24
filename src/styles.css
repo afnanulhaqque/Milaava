@@ -1478,7 +1478,7 @@ html[dir="rtl"] .footer-bottom {
 
 body,
 main {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .store-header {
@@ -4427,6 +4427,8 @@ main {
   font-size: 0.82rem;
   font-weight: 500;
   padding-inline: 0.85rem;
+  text-align: left;
+  cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
 }
 .dashboard-nav a:hover,
@@ -4440,9 +4442,6 @@ main {
   color: var(--primary);
   font-weight: 600;
   box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--foreground) 10%, transparent);
-}
-  text-align: left;
-  cursor: pointer;
 }
 .dashboard-nav a:hover,
 .dashboard-nav a.active,
@@ -7457,5 +7456,512 @@ body {
 
   .sage-phone-front {
     transform: translateX(34px) rotate(4deg);
+  }
+}
+
+/* ── Scroll Phone Walkthrough Demo ── */
+.spd-section {
+  position: relative;
+  height: 360vh;
+  background: color-mix(in srgb, var(--background) 96%, #f5efe6);
+}
+
+.spd-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 2rem 4rem;
+  padding-block: 6rem 2rem;
+}
+
+.spd-copy {
+  max-width: 30rem;
+}
+
+.spd-copy-inner {
+  animation: spdFadeUp 360ms ease both;
+}
+
+@keyframes spdFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spd-kicker {
+  margin: 0 0 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.spd-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.spd-sub {
+  margin: 1.15rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.spd-actions {
+  margin-top: 1.65rem;
+}
+
+.spd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  padding-bottom: 0.2rem;
+  transition: gap 180ms ease, border-color 180ms ease;
+}
+
+.spd-link:hover {
+  gap: 0.7rem;
+  border-color: var(--primary);
+}
+
+.spd-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.spd-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spd-phone {
+  position: relative;
+  width: min(280px, 34vh);
+  aspect-ratio: 9 / 19;
+  padding: 9px;
+  border-radius: 2.6rem;
+  background: #17171a;
+  box-shadow:
+    0 32px 70px -24px rgba(18, 22, 18, 0.38),
+    0 12px 24px -14px rgba(18, 22, 18, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.spd-notch {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 18px;
+  border-radius: 999px;
+  background: #17171a;
+  z-index: 6;
+}
+
+.spd-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2.1rem;
+  overflow: hidden;
+  background: #efeae1;
+}
+
+.spd-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 480ms ease, transform 560ms ease;
+  pointer-events: none;
+}
+
+.spd-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.spd-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spd-slide-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 28, 20, 0.08) 0%, rgba(18, 28, 20, 0.45) 100%);
+}
+
+.spd-slide-scrim.is-dark {
+  background: linear-gradient(180deg, rgba(14, 24, 17, 0.22) 0%, rgba(14, 24, 17, 0.72) 100%);
+}
+
+.spd-envelope-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: #fffdf8;
+}
+
+.spd-wax-seal {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, #d8be85, #9c7c3c);
+  color: #1f2d21;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+  animation: spdPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes spdPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.spd-envelope-ui small {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(18, 28, 20, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.spd-hero-ui,
+.spd-venue-ui,
+.spd-share-ui {
+  position: absolute;
+  inset: 0;
+  padding: 2rem 1.35rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  color: #fffdf8;
+}
+
+.spd-mini-kicker {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  opacity: 0.9;
+  margin-bottom: 0.45rem;
+}
+
+.spd-hero-ui strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.spd-hero-ui strong em {
+  font-style: italic;
+  color: #e4d1a3;
+}
+
+.spd-hero-ui > small {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+.spd-countdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 1.1rem;
+}
+
+.spd-countdown span {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.25rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.spd-countdown b {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.spd-countdown i {
+  font-style: normal;
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-top: 0.2rem;
+}
+
+.spd-slide-ivory {
+  background: linear-gradient(160deg, #f7f4ec 0%, #e7ece4 100%);
+}
+
+.spd-card-ui {
+  height: 100%;
+  padding: 3rem 1.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  color: #213726;
+}
+
+.spd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(34, 63, 44, 0.1);
+  color: #223f2c;
+}
+
+.spd-chip.is-light {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fffdf8;
+  backdrop-filter: blur(4px);
+  margin-bottom: 0.65rem;
+}
+
+.spd-chip svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.spd-scratch-heart {
+  width: 100%;
+  padding: 1.15rem 1rem;
+  border-radius: 1rem;
+  background: #fffdf9;
+  border: 1px dashed rgba(34, 63, 44, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  box-shadow: 0 10px 24px -18px rgba(34, 63, 44, 0.35);
+}
+
+.spd-scratch-heart svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  color: #9c7c3c;
+  margin-bottom: 0.2rem;
+}
+
+.spd-scratch-heart strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.spd-scratch-heart small {
+  font-size: 0.68rem;
+  color: #546658;
+}
+
+.spd-timeline {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.spd-timeline div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+}
+
+.spd-timeline b {
+  color: #223f2c;
+}
+
+.spd-timeline span {
+  color: #4f6153;
+}
+
+.spd-venue-ui strong {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.spd-venue-ui p {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  opacity: 0.92;
+}
+
+.spd-dress-box {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.spd-dress-box small {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  opacity: 0.8;
+}
+
+.spd-dress-box span {
+  font-size: 0.72rem;
+}
+
+.spd-share-ui strong {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+}
+
+.spd-share-ui p {
+  margin: 0.45rem 0 1.2rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.spd-whatsapp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #0b2616;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.spd-whatsapp-pill svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.spd-progress-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spd-track {
+  width: min(100%, 14rem);
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 12%, transparent);
+  overflow: hidden;
+}
+
+.spd-track-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 160ms linear;
+}
+
+.spd-dots {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.spd-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 20%, transparent);
+  cursor: pointer;
+  transition: width 200ms ease, background-color 200ms ease;
+}
+
+.spd-dot.is-active {
+  width: 22px;
+  background: var(--primary);
+}
+
+@media (max-width: 860px) {
+  .spd-section {
+    height: auto;
+    padding-block: 3.5rem;
+  }
+
+  .spd-sticky {
+    position: relative;
+    height: auto;
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+    padding-block: 0;
+  }
+
+  .spd-copy {
+    margin-inline: auto;
+  }
+
+  .spd-phone {
+    width: 250px;
   }
 }
