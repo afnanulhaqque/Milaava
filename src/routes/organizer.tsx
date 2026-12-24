@@ -22,7 +22,7 @@ import { countConfirmedGuests, listEvents, type EventPage } from "@/lib/events";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/organizer")({
-  head: () => ({ meta: [{ title: "Customer & Organizer | Milaava" }] }),
+  head: () => ({ meta: [{ title: "Organizer Portal | Milaava" }] }),
   component: EventOrganizerPage,
 });
 
@@ -35,16 +35,6 @@ type OrganizerSection =
   | "My Profile";
 
 function EventOrganizerPage() {
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    void navigate({ to: "/shop", replace: true });
-  }, [navigate]);
-
-  return null;
-}
-
-function _RemovedEventOrganizerPage() {
   const { account, loading, refresh } = useAccount();
   const navigate = useNavigate();
   const [section, setSection] = useState<OrganizerSection>("Overview");

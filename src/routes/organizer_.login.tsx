@@ -1,17 +1,11 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { PortalLogin } from "@/components/PortalLogin";
 
 export const Route = createFileRoute("/organizer_/login")({
-  head: () => ({ meta: [{ title: "Login | Milaava" }] }),
-  component: OrganizerLoginRedirect,
+  head: () => ({ meta: [{ title: "Organizer Login | Milaava" }] }),
+  component: OrganizerLoginPage,
 });
 
-function OrganizerLoginRedirect() {
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    void navigate({ to: "/login", replace: true });
-  }, [navigate]);
-
-  return null;
+function OrganizerLoginPage() {
+  return <PortalLogin portal="organizer" />;
 }

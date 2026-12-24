@@ -1,30 +1,26 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
-  Bell,
   BarChart3,
+  Bell,
   Check,
   CheckCircle2,
   CreditCard,
-  Download,
+  ExternalLink,
   FolderTree,
   LayoutDashboard,
+  LogOut,
   MessageSquareText,
   MoreHorizontal,
   Package,
   Palette,
-  Plus,
   Search,
   Send,
   ShoppingBag,
   SlidersHorizontal,
   Star,
-  Trash2,
   Upload,
   Users,
-  X,
 } from "lucide-react";
-import { StoreLayout } from "@/components/Storefront";
-import { eventPackages } from "@/data/event-packages";
 import {
   getRevisionLimit,
   getRevisionsUsed,
@@ -40,14 +36,40 @@ import { AnalyticsDashboard } from "@/components/AnalyticsDashboard";
 import { AdminCardEditor } from "@/components/AdminCardEditor";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin Dashboard" }] }),
+  head: () => ({ meta: [{ title: "Admin Dashboard | Milaava" }] }),
   component: AdminPage,
 });
+
+function getStatusBadgeClasses(status: string) {
+  switch (status) {
+    case "Completed":
+    case "Ready for Delivery":
+    case "Approved":
+    case "Paid":
+    case "Verified":
+    case "Active":
+      return "bg-emerald-50 text-emerald-700 ring-emerald-200";
+    case "Awaiting Customer Approval":
+    case "Preview Ready":
+    case "Revision Requested":
+    case "Pending":
+    case "Pending Payment":
+      return "bg-amber-50 text-amber-700 ring-amber-200";
+    case "Designing":
+      return "bg-blue-50 text-blue-700 ring-blue-200";
+    case "Cancelled":
+    case "Refunded":
+      return "bg-rose-50 text-rose-700 ring-rose-200";
+    default:
+      return "bg-muted text-foreground ring-border";
+  }
+}
 
 export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: string }) {
   const navigate = useNavigate();
   const { account, loading: accountLoading } = useAccount();
   const [activeModule, setActiveModule] = useState(initialModule);
+  const [searchQuery, setSearchQuery] = useState("");
   const [order, setOrder] = useState<CheckoutOrder | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [finalFilesUrl, setFinalFilesUrl] = useState("");
@@ -81,28 +103,43 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
 
   if (accountLoading) {
     return (
-      <StoreLayout>
-        <section className="page-width" aria-busy="true">
-          <p>Checking administrator access...</p>
-        </section>
-      </StoreLayout>
+      <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">
+        Checking administrator access...
+      </div>
     );
   }
 
   if (!account) return null;
+
   if (account.role !== "admin") {
     return (
-      <StoreLayout>
-        <section className="page-width event-not-found">
-          <p className="page-kicker">ACCESS RESTRICTED</p>
-          <h1>Administrator access required</h1>
-          <p>Your account does not have permission to manage the Milaava workspace.</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link to="/admin/login" className="primary-button">Admin login</Link>
-            <Link to="/account" className="outline-button">Go to my account</Link>
+      <div className="flex min-h-screen items-center justify-center bg-background p-6">
+        <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-rose-600">
+            Access Restricted
+          </p>
+          <h1 className="mt-2 text-xl font-semibold text-foreground">
+            Administrator access required
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Your account does not have permission to manage the Milaava workspace.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/admin/login"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            >
+              Admin login
+            </Link>
+            <Link
+              to="/account"
+              className="rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-background"
+            >
+              Go to my account
+            </Link>
           </div>
-        </section>
-      </StoreLayout>
+        </div>
+      </div>
     );
   }
 
@@ -122,7 +159,6 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
   function uploadPreview(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
-
     const reader = new FileReader();
     reader.onload = () => setPreviewUrl(String(reader.result));
     reader.readAsDataURL(file);
@@ -197,120 +233,271 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     { label: "Reports", icon: BarChart3 },
   ];
 
+  const filteredModules = modules.filter(({ label }) =>
+    searchQuery.trim() ? label.toLowerCase().includes(searchQuery.trim().toLowerCase()) : true,
+  );
+
   return (
-    <StoreLayout>
-      <section className="admin-page page-width">
-        <aside>
-          <div className="admin-brand">
-            <div>M</div>
-            <span>
-              <strong>Milaava</strong>
-              <small>Studio Admin</small>
-            </span>
-          </div>
-          <nav aria-label="Admin modules">
-            {modules.map(({ label, icon: Icon }) => (
-              <button
-                type="button"
-                key={label}
-                className={activeModule === label ? "active" : ""}
-                onClick={() => setActiveModule(label)}
-              >
-                <Icon />
-                <span>{label}</span>
-              </button>
-            ))}
-            <Link to="/admin/premium-invites">
-              <Star />
-              <span>Premium Cards</span>
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="flex min-h-screen">
+        {/* Sidebar */}
+        <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+          <div className="flex h-16 items-center justify-between border-b border-border px-5">
+            <Link to="/" className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+                M
+              </div>
+              <div className="leading-tight">
+                <p className="text-sm font-semibold text-foreground">Milaava</p>
+                <p className="text-[11px] text-muted-foreground">Studio Admin</p>
+              </div>
             </Link>
+            <Link
+              to="/"
+              title="Open storefront"
+              className="rounded-md p-1.5 text-muted-foreground/80 hover:bg-accent hover:text-foreground"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="border-b border-border/60 p-3">
+            <label className="relative flex items-center">
+              <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground/80" />
+              <input
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Filter modules..."
+                aria-label="Filter admin modules"
+                className="w-full rounded-lg border border-border bg-background py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:bg-card focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <nav className="flex-1 space-y-0.5 overflow-y-auto p-3" aria-label="Admin modules">
+            {filteredModules.map(({ label, icon: Icon }) => {
+              const isActive = activeModule === label;
+              return (
+                <button
+                  type="button"
+                  key={label}
+                  onClick={() => setActiveModule(label)}
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+
+            <div className="my-2 border-t border-border/60 pt-2">
+              <Link
+                to="/admin/premium-invites"
+                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-amber-700 transition-colors hover:bg-amber-50"
+              >
+                <Star className="h-4 w-4 shrink-0" />
+                <span>Premium Cards</span>
+              </Link>
+            </div>
           </nav>
-          <div className="mt-4 space-y-2 border-t pt-3">
-            <button type="button" className="dashboard-login w-full" onClick={() => void logout()}>
-              Sign out
+
+          <div className="border-t border-border p-3">
+            <div className="mb-2 flex items-center gap-2.5 rounded-lg bg-background p-2 ring-1 ring-border/70">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                {adminInitials}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-foreground">
+                  {account.name || "Admin"}
+                </p>
+                <p className="truncate text-[11px] text-muted-foreground">{account.email}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => void logout()}
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-700"
+            >
+              <LogOut className="h-4 w-4" />
+              <span>Sign out</span>
             </button>
           </div>
         </aside>
-        <div className="admin-content">
-          <header className="admin-topbar">
-            <div>
-              <p className="page-kicker">ADMIN / {activeModule.toUpperCase()}</p>
-              <h1>{activeModule}</h1>
+
+        {/* Main Column */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6 lg:px-8">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+                Admin / {activeModule}
+              </p>
+              <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
+                {activeModule}
+              </h1>
             </div>
-            <div className="admin-top-actions">
-              <label className="admin-search">
-                <Search />
-                <input placeholder="Search..." />
-              </label>
-              <button type="button" className="admin-icon-button" aria-label="Notifications">
-                <Bell />
-                <span />
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                aria-label="Notifications"
+                className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-background"
+              >
+                <Bell className="h-4 w-4" />
+                {order && (
+                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-card" />
+                )}
               </button>
-              <div className="admin-avatar" title={account.name || account.email}>
+              <div
+                className="hidden h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground sm:flex"
+                title={account.name || account.email}
+              >
                 {adminInitials}
               </div>
+              <button
+                type="button"
+                onClick={() => void logout()}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground hover:bg-rose-50 hover:text-rose-700 lg:hidden"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Sign out</span>
+              </button>
             </div>
           </header>
 
-          {activeModule === "Dashboard" && (
-            <DashboardModule
-              order={order}
-              revisionsUsed={revisionsUsed}
-              revisionLimit={revisionLimit}
-            />
-          )}
-          {activeModule === "Categories" && <CategoriesModule />}
-          {activeModule === "Products" && <AdminCardEditor />}
-          {activeModule === "Orders" && (
-            <OrdersModule
-              order={order}
-              revisionsUsed={revisionsUsed}
-              revisionLimit={revisionLimit}
-              previewUrl={previewUrl}
-              finalFilesUrl={finalFilesUrl}
-              message={message}
-              setPreviewUrl={setPreviewUrl}
-              setFinalFilesUrl={setFinalFilesUrl}
-              uploadPreview={uploadPreview}
-              publishPreview={publishPreview}
-              notifyCustomer={notifyCustomer}
-              prepareFinalFiles={prepareFinalFiles}
-              changeStatus={changeStatus}
-            />
-          )}
-          {activeModule === "Customers" && <CustomersModule />}
-          {activeModule === "Payments" && (
-            <PaymentsModule order={order} changeStatus={changeStatus} />
-          )}
-          {activeModule === "Design Management" && (
-            <>
-              <CustomizationModule order={order} />
-              <div className="mt-8">
+          {/* Mobile Nav */}
+          <nav
+            className="flex gap-1.5 overflow-x-auto border-b border-border bg-card px-4 py-2 lg:hidden"
+            aria-label="Admin modules mobile"
+          >
+            {modules.map(({ label }) => {
+              const isActive = activeModule === label;
+              return (
+                <button
+                  type="button"
+                  key={label}
+                  onClick={() => setActiveModule(label)}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+            <Link
+              to="/admin/premium-invites"
+              className="shrink-0 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700"
+            >
+              Premium Cards
+            </Link>
+          </nav>
+
+          {/* Content */}
+          <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
+            {activeModule === "Dashboard" && (
+              <DashboardModule
+                order={order}
+                revisionsUsed={revisionsUsed}
+                revisionLimit={revisionLimit}
+                onOpenOrders={() => setActiveModule("Orders")}
+              />
+            )}
+            {activeModule === "Categories" && <CategoriesModule />}
+            {activeModule === "Products" && (
+              <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                 <AdminCardEditor />
               </div>
-              <DesignReviewsModule
+            )}
+            {activeModule === "Orders" && (
+              <OrdersModule
                 order={order}
+                revisionsUsed={revisionsUsed}
+                revisionLimit={revisionLimit}
                 previewUrl={previewUrl}
+                finalFilesUrl={finalFilesUrl}
+                message={message}
                 setPreviewUrl={setPreviewUrl}
+                setFinalFilesUrl={setFinalFilesUrl}
                 uploadPreview={uploadPreview}
                 publishPreview={publishPreview}
+                notifyCustomer={notifyCustomer}
+                prepareFinalFiles={prepareFinalFiles}
+                changeStatus={changeStatus}
               />
-            </>
-          )}
-          {activeModule === "Revisions" && <RevisionsModule order={order} />}
-          {activeModule === "Deliveries" && (
-            <DeliveryModule
-              order={order}
-              finalFilesUrl={finalFilesUrl}
-              setFinalFilesUrl={setFinalFilesUrl}
-              prepareFinalFiles={prepareFinalFiles}
-              message={message}
-            />
-          )}
-          {activeModule === "Reports" && <ReportsModule />}
+            )}
+            {activeModule === "Customers" && <CustomersModule />}
+            {activeModule === "Payments" && (
+              <PaymentsModule order={order} changeStatus={changeStatus} />
+            )}
+            {activeModule === "Design Management" && (
+              <div className="space-y-6">
+                <CustomizationModule order={order} />
+                <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+                  <AdminCardEditor />
+                </div>
+                <DesignReviewsModule
+                  order={order}
+                  previewUrl={previewUrl}
+                  setPreviewUrl={setPreviewUrl}
+                  uploadPreview={uploadPreview}
+                  publishPreview={publishPreview}
+                />
+              </div>
+            )}
+            {activeModule === "Revisions" && <RevisionsModule order={order} />}
+            {activeModule === "Deliveries" && (
+              <DeliveryModule
+                order={order}
+                finalFilesUrl={finalFilesUrl}
+                setFinalFilesUrl={setFinalFilesUrl}
+                prepareFinalFiles={prepareFinalFiles}
+                message={message}
+              />
+            )}
+            {activeModule === "Reports" && (
+              <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+                <AnalyticsDashboard />
+              </div>
+            )}
+          </main>
         </div>
-      </section>
-    </StoreLayout>
+      </div>
+    </div>
+  );
+}
+
+function PanelCard({
+  title,
+  action,
+  onAction,
+  children,
+}: {
+  title: string;
+  action?: string;
+  onAction?: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <section className="rounded-xl border border-border bg-card shadow-sm">
+      <div className="flex items-center justify-between border-b border-border px-5 py-4">
+        <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+        {action && (
+          <button
+            type="button"
+            onClick={onAction}
+            className="text-xs font-medium text-muted-foreground hover:text-foreground"
+          >
+            {action}
+          </button>
+        )}
+      </div>
+      <div className="p-5">{children}</div>
+    </section>
   );
 }
 
@@ -318,195 +505,232 @@ function DashboardModule({
   order,
   revisionsUsed,
   revisionLimit,
+  onOpenOrders,
 }: {
   order: CheckoutOrder | null;
   revisionsUsed: number;
   revisionLimit: number;
+  onOpenOrders: () => void;
 }) {
   const stats = [
-    ["Revenue", "PKR 84,500", "+12.5%", BarChart3],
-    ["Orders", "24", "+8.2%", ShoppingBag],
-    ["Customers", "18", "+4.1%", Users],
-    ["Pending", "6", "Needs attention", MessageSquareText],
-  ] as const;
+    { label: "Revenue", value: "PKR 84,500", note: "+12.5%", positive: true, icon: BarChart3 },
+    { label: "Orders", value: "24", note: "+8.2%", positive: true, icon: ShoppingBag },
+    { label: "Customers", value: "18", note: "+4.1%", positive: true, icon: Users },
+    { label: "Pending", value: "6", note: "Needs attention", positive: false, icon: MessageSquareText },
+  ];
+
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const heights = [42, 58, 46, 72, 64, 88, 76, 94, 68, 82, 91, 100];
+
   return (
-    <>
-      <div className="admin-stats">
-        {stats.map(([label, value, note, Icon]) => (
-          <div key={label}>
-            <span className="admin-stat-icon">
-              <Icon />
-            </span>
-            <span>{label}</span>
-            <strong>{value}</strong>
-            <small className={note.startsWith("+") ? "positive" : ""}>{note}</small>
+    <div className="space-y-6">
+      {/* KPI Grid */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map(({ label, value, note, positive, icon: Icon }) => (
+          <div
+            key={label}
+            className="rounded-xl border border-border bg-card p-4 shadow-sm"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-muted-foreground">{label}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                <Icon className="h-4 w-4" />
+              </span>
+            </div>
+            <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground">{value}</p>
+            <p
+              className={`mt-1 text-xs font-medium ${
+                positive ? "text-emerald-600" : "text-amber-600"
+              }`}
+            >
+              {note}
+            </p>
           </div>
         ))}
       </div>
-      <div className="admin-dashboard-grid">
-        <section className="admin-panel revenue-panel">
-          <PanelHeading title="Revenue overview" action="This month" />
-          <div className="revenue-total">
-            <strong>PKR 84,500</strong>
-            <span>+12.5% from last month</span>
-          </div>
-          <div className="chart-bars" aria-label="Monthly revenue chart">
-            {[42, 58, 46, 72, 64, 88, 76, 94, 68, 82, 91, 100].map((height, index) => (
-              <div key={index}>
-                <span style={{ height: `${height}%` }} />
-              </div>
-            ))}
-          </div>
-          <div className="chart-labels">
-            <span>Jan</span>
-            <span>Mar</span>
-            <span>May</span>
-            <span>Jul</span>
-            <span>Sep</span>
-            <span>Nov</span>
-          </div>
-        </section>
-        <section className="admin-panel status-panel">
-          <PanelHeading title="Order status" action="View all" />
-          <StatusRow label="Designing" value={5} color="gold" />
-          <StatusRow label="Awaiting approval" value={3} color="rose" />
-          <StatusRow label="Ready for delivery" value={4} color="green" />
-          <StatusRow label="Completed" value={12} color="blue" />
-        </section>
-      </div>
-      <section className="admin-panel recent-panel">
-        <PanelHeading title="Recent orders" action="View all" />
-        {order ? (
-          <div className="admin-recent-order">
-            <div className="order-avatar">{order.customer.fullName.slice(0, 1)}</div>
-            <div>
-              <strong>{order.customer.fullName}</strong>
-              <span>{order.id}</span>
-            </div>
-            <div>
-              <strong>{order.items.map((item) => item.name).join(", ")}</strong>
-              <span>{order.items[0]?.packageName ?? "Premium"} package</span>
-            </div>
-            <div>
-              <strong>PKR {order.total.toLocaleString()}</strong>
-              <span>
-                {revisionsUsed}/{revisionLimit} revisions
+
+      {/* Charts & Status */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <PanelCard title="Revenue overview" action="This month">
+            <div className="mb-5 flex items-baseline gap-2.5">
+              <span className="text-2xl font-semibold text-foreground">PKR 84,500</span>
+              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                +12.5% from last month
               </span>
             </div>
-            <span className="status">{order.status ?? "Pending Payment"}</span>
-            <button type="button" className="admin-icon-button">
-              <MoreHorizontal />
-            </button>
+            <div
+              className="flex h-44 items-end gap-2 sm:gap-3"
+              aria-label="Monthly revenue chart"
+            >
+              {heights.map((height, index) => (
+                <div key={months[index]} className="flex flex-1 flex-col items-center gap-2">
+                  <div className="flex h-36 w-full items-end rounded-t-md bg-muted">
+                    <span
+                      className="w-full rounded-t-md bg-primary transition-all hover:bg-primary/80"
+                      style={{ height: `${height}%` }}
+                    />
+                  </div>
+                  <span className="text-[10px] text-muted-foreground/80">{months[index]}</span>
+                </div>
+              ))}
+            </div>
+          </PanelCard>
+        </div>
+
+        <PanelCard title="Order status" action="View all" onAction={onOpenOrders}>
+          <div className="space-y-3">
+            <StatusRow label="Designing" value={5} dotClass="bg-blue-500" />
+            <StatusRow label="Awaiting approval" value={3} dotClass="bg-amber-500" />
+            <StatusRow label="Ready for delivery" value={4} dotClass="bg-emerald-500" />
+            <StatusRow label="Completed" value={12} dotClass="bg-primary" />
+          </div>
+        </PanelCard>
+      </div>
+
+      {/* Recent Order Table */}
+      <PanelCard title="Recent orders" action="Manage orders" onAction={onOpenOrders}>
+        {order ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <th className="pb-3 pr-4">Customer</th>
+                  <th className="pb-3 pr-4">Order</th>
+                  <th className="pb-3 pr-4">Total</th>
+                  <th className="pb-3 pr-4">Revisions</th>
+                  <th className="pb-3 pr-4">Status</th>
+                  <th className="pb-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="py-3 pr-4">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground">
+                        {order.customer.fullName.slice(0, 1)}
+                      </div>
+                      <div>
+                        <p className="font-medium text-foreground">{order.customer.fullName}</p>
+                        <p className="text-xs text-muted-foreground">{order.id}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="py-3 pr-4">
+                    <p className="font-medium text-foreground">
+                      {order.items.map((item) => item.name).join(", ")}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {order.items[0]?.packageName ?? "Premium"} package
+                    </p>
+                  </td>
+                  <td className="py-3 pr-4 font-medium text-foreground">
+                    PKR {order.total.toLocaleString()}
+                  </td>
+                  <td className="py-3 pr-4 text-muted-foreground">
+                    {revisionsUsed}/{revisionLimit}
+                  </td>
+                  <td className="py-3 pr-4">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                        order.status ?? "Pending Payment",
+                      )}`}
+                    >
+                      {order.status ?? "Pending Payment"}
+                    </span>
+                  </td>
+                  <td className="py-3 text-right">
+                    <button
+                      type="button"
+                      onClick={onOpenOrders}
+                      className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-background"
+                    >
+                      Manage
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         ) : (
-          <div className="admin-empty">
-            <Package />
-            <p>No recent order yet. Checkout orders will appear here.</p>
-          </div>
+          <EmptyAdminState
+            icon={Package}
+            text="No recent order yet. Checkout orders will appear here."
+          />
         )}
-      </section>
-    </>
-  );
-}
-
-function PanelHeading({ title, action }: { title: string; action: string }) {
-  return (
-    <div className="panel-heading">
-      <h2>{title}</h2>
-      <button type="button">{action}</button>
+      </PanelCard>
     </div>
   );
 }
 
-function StatusRow({ label, value, color }: { label: string; value: number; color: string }) {
+function StatusRow({
+  label,
+  value,
+  dotClass,
+}: {
+  label: string;
+  value: number;
+  dotClass: string;
+}) {
   return (
-    <div className="status-row">
-      <span className={`status-dot ${color}`} />
-      <span>{label}</span>
-      <strong>{value}</strong>
+    <div className="flex items-center justify-between rounded-lg bg-background px-3.5 py-2.5 ring-1 ring-border/60">
+      <div className="flex items-center gap-2.5">
+        <span className={`h-2.5 w-2.5 rounded-full ${dotClass}`} />
+        <span className="text-sm text-foreground">{label}</span>
+      </div>
+      <span className="text-sm font-semibold text-foreground">{value}</span>
+    </div>
+  );
+}
+
+function EmptyAdminState({ icon: Icon, text }: { icon: typeof Package; text: string }) {
+  return (
+    <div className="flex flex-col items-center justify-center py-10 text-center">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        <Icon className="h-5 w-5" />
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">{text}</p>
     </div>
   );
 }
 
 function CategoriesModule() {
-  const categories = ["Wedding", "Mehndi", "Nikkah", "Birthday", "Engagement", "Walima"];
+  const categories = [
+    { name: "Wedding", count: 8 },
+    { name: "Mehndi", count: 5 },
+    { name: "Nikkah", count: 4 },
+    { name: "Birthday", count: 3 },
+    { name: "Engagement", count: 6 },
+    { name: "Walima", count: 4 },
+  ];
   return (
-    <section className="admin-panel">
-      <PanelHeading title="Product categories" action="Add category" />
-      <div className="category-grid">
-        {categories.map((category, index) => (
-          <article key={category}>
-            <div className={`category-thumbnail category-${index % 3}`}>
-              <FolderTree />
-            </div>
-            <div>
-              <strong>{category}</strong>
-              <span>{[8, 5, 4, 3, 6, 4][index]} designs</span>
+    <PanelCard title="Product categories" action="Add category">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.map((category) => (
+          <div
+            key={category.name}
+            className="flex items-center justify-between rounded-xl border border-border bg-card p-4 hover:border-border"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground">
+                <FolderTree className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-foreground">{category.name}</p>
+                <p className="text-xs text-muted-foreground">{category.count} designs</p>
+              </div>
             </div>
             <button
               type="button"
-              className="admin-icon-button"
-              aria-label={`More options for ${category}`}
+              className="rounded-lg p-1.5 text-muted-foreground/80 hover:bg-accent hover:text-foreground"
+              aria-label={`More options for ${category.name}`}
             >
-              <MoreHorizontal />
+              <MoreHorizontal className="h-4 w-4" />
             </button>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function CardDesignsModule() {
-  return (
-    <section className="admin-panel">
-      <div className="panel-toolbar">
-        <PanelHeading title="Card design library" action="Upload design" />
-        <button type="button" className="primary-button">
-          <Plus /> Add design
-        </button>
-      </div>
-      <div className="design-grid">
-        {["Royal Mehndi", "Noor Nikkah", "Gulnaar Wedding", "Blush Birthday"].map((name, index) => (
-          <article key={name}>
-            <div className={`design-preview design-preview-${index}`}>
-              <Palette />
-              <span>Preview</span>
-            </div>
-            <div className="design-card-info">
-              <div>
-                <strong>{name}</strong>
-                <span>PKR {[3499, 2999, 3999, 2499][index]}</span>
-              </div>
-              <button type="button" className="admin-icon-button">
-                <MoreHorizontal />
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function PackagesModule() {
-  return (
-    <section className="package-admin-grid">
-      {eventPackages.map((item) => (
-        <article className="admin-panel" key={item.slug}>
-          <div className="package-admin-icon">
-            <Package />
           </div>
-          <h2>{item.name}</h2>
-          <strong className="package-price">PKR {item.price.toLocaleString("en-IN")}</strong>
-          <p>Up to {item.guestLimit.toLocaleString("en-IN")} guests</p>
-          <p>Active for {item.activeDays} days</p>
-          <button type="button" className="outline-button">
-            Edit package
-          </button>
-        </article>
-      ))}
-    </section>
+        ))}
+      </div>
+    </PanelCard>
   );
 }
 
@@ -527,131 +751,178 @@ function OrdersModule(props: {
 }) {
   const { order } = props;
   return (
-    <section className="admin-panel">
-      <PanelHeading title="Order management" action="Export" />
+    <PanelCard title="Order management" action="Export">
       {!order ? (
-        <div className="admin-empty">
-          <Package />
-          <p>No recent order is available. Create an order from checkout to begin production.</p>
-        </div>
+        <EmptyAdminState
+          icon={Package}
+          text="No recent order is available. Create an order from checkout to begin production."
+        />
       ) : (
-        <div className="production-order">
-          <div className="production-order-heading">
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-background p-4 ring-1 ring-border/70">
             <div>
-              <span>ORDER {order.id}</span>
-              <h3>{order.customer.fullName}</h3>
-              <p>{order.items.map((item) => item.name).join(", ")}</p>
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
+                Order {order.id}
+              </p>
+              <h3 className="mt-0.5 text-base font-semibold text-foreground">
+                {order.customer.fullName}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {order.items.map((item) => item.name).join(", ")}
+              </p>
             </div>
-            <span className="status">{order.status ?? "Pending Payment"}</span>
-          </div>
-          <div className="production-meta">
-            <span>
-              <b>Package</b>
-              {order.items[0]?.packageName ?? "Premium"}
-            </span>
-            <span>
-              <b>Revisions</b>
-              {props.revisionsUsed} / {props.revisionLimit} used
-            </span>
-            <span>
-              <b>Customer</b>
-              {order.customer.whatsapp}
-            </span>
-            <span>
-              <b>Event</b>
-              {order.event?.names ?? "Not provided"}
+            <span
+              className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                order.status ?? "Pending Payment",
+              )}`}
+            >
+              {order.status ?? "Pending Payment"}
             </span>
           </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <MetaBox label="Package" value={order.items[0]?.packageName ?? "Premium"} />
+            <MetaBox label="Revisions" value={`${props.revisionsUsed} / ${props.revisionLimit} used`} />
+            <MetaBox label="Customer" value={order.customer.whatsapp || order.customer.email} />
+            <MetaBox label="Event" value={order.event?.names ?? "Not provided"} />
+          </div>
+
           {order.revisionRequests?.length ? (
-            <div className="revision-history">
-              <h4>Revision requests</h4>
+            <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+                Revision requests
+              </h4>
               {order.revisionRequests.map((request) => (
-                <p key={request.number}>
-                  <b>Revision {request.number}</b> {request.message}
+                <p key={request.number} className="text-sm text-amber-900">
+                  <strong className="font-semibold">Revision {request.number}:</strong>{" "}
+                  {request.message}
                 </p>
               ))}
             </div>
           ) : null}
-          <div className="production-actions">
+
+          <div className="flex flex-wrap gap-2.5">
             <button
-              className="outline-button"
               type="button"
               onClick={() => props.changeStatus("Paid")}
-              disabled={order.paymentStatus === "verified" || order.status === "Paid" || order.status === "Completed"}
+              disabled={
+                order.paymentStatus === "verified" ||
+                order.status === "Paid" ||
+                order.status === "Completed"
+              }
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <CheckCircle2 /> Confirm payment
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Confirm payment
             </button>
             <button
-              className="outline-button"
               type="button"
               onClick={() => props.changeStatus("Designing")}
               disabled={order.status !== "Paid" && order.status !== "Revision Requested"}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <Palette /> Start / continue design
+              <Palette className="h-3.5 w-3.5" />
+              Start / continue design
             </button>
           </div>
-          <div className="production-form">
-            <h4>Watermarked preview</h4>
-            <p>
-              Upload a preview or paste a secure preview URL. The customer-facing view adds a
-              watermark overlay.
-            </p>
-            <label>
-              Preview image
-              <input type="file" accept="image/*" onChange={props.uploadPreview} />
-            </label>
-            <label>
-              Preview URL
-              <input
-                value={props.previewUrl}
-                onChange={(event) => props.setPreviewUrl(event.target.value)}
-                placeholder="https://..."
-              />
-            </label>
-            <button
-              className="primary-button"
-              type="button"
-              onClick={props.publishPreview}
-              disabled={!props.previewUrl.trim()}
-            >
-              <Upload /> Upload preview & notify
-            </button>
-            {order.preview && (
-              <button className="outline-button" type="button" onClick={props.notifyCustomer}>
-                <Bell /> Resend notification
-              </button>
-            )}
-          </div>
-          {order.status === "Approved" && (
-            <div className="production-form">
-              <h4>Final files</h4>
-              <p>Prepare the approved artwork and add the final delivery URL.</p>
-              <label>
-                Final files URL
+
+          <div className="space-y-4 rounded-xl border border-border p-4">
+            <div>
+              <h4 className="text-sm font-semibold text-foreground">Watermarked preview</h4>
+              <p className="text-xs text-muted-foreground">
+                Upload a preview or paste a secure preview URL. The customer-facing view adds a
+                watermark overlay.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block text-xs font-medium text-foreground">
+                Preview image
                 <input
-                  value={props.finalFilesUrl}
-                  onChange={(event) => props.setFinalFilesUrl(event.target.value)}
-                  placeholder="https://..."
+                  type="file"
+                  accept="image/*"
+                  onChange={props.uploadPreview}
+                  className="mt-1.5 block w-full rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-foreground"
                 />
               </label>
+              <label className="block text-xs font-medium text-foreground">
+                Preview URL
+                <input
+                  value={props.previewUrl}
+                  onChange={(event) => props.setPreviewUrl(event.target.value)}
+                  placeholder="https://..."
+                  className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none"
+                />
+              </label>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
               <button
-                className="primary-button"
+                type="button"
+                onClick={props.publishPreview}
+                disabled={!props.previewUrl.trim()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                Upload preview & notify
+              </button>
+              {order.preview && (
+                <button
+                  type="button"
+                  onClick={props.notifyCustomer}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
+                >
+                  <Bell className="h-3.5 w-3.5" />
+                  Resend notification
+                </button>
+              )}
+            </div>
+          </div>
+
+          {order.status === "Approved" && (
+            <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
+              <div>
+                <h4 className="text-sm font-semibold text-foreground">Final files</h4>
+                <p className="text-xs text-muted-foreground">
+                  Prepare the approved artwork and add the final delivery URL.
+                </p>
+              </div>
+              <input
+                value={props.finalFilesUrl}
+                onChange={(event) => props.setFinalFilesUrl(event.target.value)}
+                placeholder="https://..."
+                className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:border-ring focus:outline-none"
+              />
+              <button
                 type="button"
                 onClick={props.prepareFinalFiles}
                 disabled={!props.finalFilesUrl.trim()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <Package /> Mark final files ready
+                <Package className="h-3.5 w-3.5" />
+                Mark final files ready
               </button>
             </div>
           )}
+
           {props.message && (
-            <p className="production-message" role="status">
+            <p
+              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
+              role="status"
+            >
               {props.message}
             </p>
           )}
         </div>
       )}
-    </section>
+    </PanelCard>
+  );
+}
+
+function MetaBox({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-border bg-card p-3">
+      <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">{label}</p>
+      <p className="mt-1 truncate text-sm font-semibold text-foreground">{value}</p>
+    </div>
   );
 }
 
@@ -662,12 +933,40 @@ function CustomersModule() {
     ["Sara Ahmed", "sara@example.com", "+92 333 5551212", "1"],
   ];
   return (
-    <DataTable
-      title="Customer management"
-      action="Add customer"
-      headers={["Customer", "Email", "Phone", "Orders", ""]}
-      rows={customers}
-    />
+    <PanelCard title="Customer management" action="Add customer">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="pb-3 pr-4">Customer</th>
+              <th className="pb-3 pr-4">Email</th>
+              <th className="pb-3 pr-4">Phone</th>
+              <th className="pb-3 pr-4">Orders</th>
+              <th className="pb-3 text-right" />
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border/60">
+            {customers.map((row) => (
+              <tr key={row[1]} className="hover:bg-muted/50">
+                <td className="py-3 pr-4 font-medium text-foreground">{row[0]}</td>
+                <td className="py-3 pr-4 text-muted-foreground">{row[1]}</td>
+                <td className="py-3 pr-4 text-muted-foreground">{row[2]}</td>
+                <td className="py-3 pr-4 font-medium text-foreground">{row[3]}</td>
+                <td className="py-3 text-right">
+                  <button
+                    type="button"
+                    className="rounded-lg p-1.5 text-muted-foreground/80 hover:bg-accent hover:text-foreground"
+                    aria-label="Customer options"
+                  >
+                    <MoreHorizontal className="h-4 w-4" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </PanelCard>
   );
 }
 
@@ -679,66 +978,80 @@ function PaymentsModule({
   changeStatus: (status: OrderStatus) => void;
 }) {
   return (
-    <section className="admin-panel">
-      <PanelHeading title="Payment verification" action="Export" />
+    <PanelCard title="Payment verification" action="Export">
       {order ? (
-        <div className="payment-row">
-          <div>
-            <strong>{order.customer.fullName}</strong>
-            <span>
-              {order.paymentMethod} · {order.id}
-            </span>
-          </div>
-          <strong>PKR {order.total.toLocaleString()}</strong>
-          <span className="status">
-            {order.paymentStatus === "verified" ? "Verified" : "Pending"}
-          </span>
-          <button
-            type="button"
-            className="primary-button"
-            onClick={() => changeStatus("Paid")}
-            disabled={order.paymentStatus === "verified"}
-          >
-            <Check /> Verify payment
-          </button>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <th className="pb-3 pr-4">Customer</th>
+                <th className="pb-3 pr-4">Method</th>
+                <th className="pb-3 pr-4">Amount</th>
+                <th className="pb-3 pr-4">Status</th>
+                <th className="pb-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="py-3 pr-4">
+                  <p className="font-medium text-foreground">{order.customer.fullName}</p>
+                  <p className="text-xs text-muted-foreground">{order.id}</p>
+                </td>
+                <td className="py-3 pr-4 text-muted-foreground">{order.paymentMethod}</td>
+                <td className="py-3 pr-4 font-semibold text-foreground">
+                  PKR {order.total.toLocaleString()}
+                </td>
+                <td className="py-3 pr-4">
+                  <span
+                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                      order.paymentStatus === "verified" ? "Verified" : "Pending",
+                    )}`}
+                  >
+                    {order.paymentStatus === "verified" ? "Verified" : "Pending"}
+                  </span>
+                </td>
+                <td className="py-3 text-right">
+                  <button
+                    type="button"
+                    onClick={() => changeStatus("Paid")}
+                    disabled={order.paymentStatus === "verified"}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                    Verify
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       ) : (
-        <div className="admin-empty">
-          <CreditCard />
-          <p>No transactions available for verification.</p>
-        </div>
+        <EmptyAdminState
+          icon={CreditCard}
+          text="No transactions available for verification."
+        />
       )}
-    </section>
+    </PanelCard>
   );
 }
 
 function CustomizationModule({ order }: { order: CheckoutOrder | null }) {
   return (
-    <section className="admin-panel">
-      <PanelHeading title="Submitted customization" action="Export" />
+    <PanelCard title="Submitted customization" action="Export">
       {order?.event ? (
-        <div className="customization-details">
-          <Detail label="Names" value={order.event.names} />
-          <Detail label="Event type" value={order.event.eventType} />
-          <Detail label="Date" value={order.event.date} />
-          <Detail label="Venue" value={order.event.venue} />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <MetaBox label="Names" value={order.event.names || "Not provided"} />
+          <MetaBox label="Event type" value={order.event.eventType || "Not provided"} />
+          <MetaBox label="Date" value={order.event.date || "Not provided"} />
+          <MetaBox label="Venue" value={order.event.venue || "Not provided"} />
         </div>
       ) : (
-        <div className="admin-empty">
-          <SlidersHorizontal />
-          <p>No submitted customization details yet.</p>
-        </div>
+        <EmptyAdminState
+          icon={SlidersHorizontal}
+          text="No submitted customization details yet."
+        />
       )}
-    </section>
-  );
-}
-
-function Detail({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <span>{label}</span>
-      <strong>{value || "Not provided"}</strong>
-    </div>
+    </PanelCard>
   );
 }
 
@@ -750,60 +1063,80 @@ function DesignReviewsModule(props: {
   publishPreview: () => void;
 }) {
   return (
-    <section className="admin-panel">
-      <PanelHeading title="Design review uploads" action="View history" />
-      <div className="production-form">
-        <h4>Upload customer preview</h4>
-        <p>Add a preview image or URL for customer approval.</p>
-        <label>
-          Preview image
-          <input type="file" accept="image/*" onChange={props.uploadPreview} />
-        </label>
-        <label>
-          Preview URL
-          <input
-            value={props.previewUrl}
-            onChange={(event) => props.setPreviewUrl(event.target.value)}
-            placeholder="https://..."
-          />
-        </label>
+    <PanelCard title="Design review uploads" action="View history">
+      <div className="space-y-4">
+        <p className="text-xs text-muted-foreground">
+          Add a preview image or URL for customer approval.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-xs font-medium text-foreground">
+            Preview image
+            <input
+              type="file"
+              accept="image/*"
+              onChange={props.uploadPreview}
+              className="mt-1.5 block w-full rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-foreground"
+            />
+          </label>
+          <label className="block text-xs font-medium text-foreground">
+            Preview URL
+            <input
+              value={props.previewUrl}
+              onChange={(event) => props.setPreviewUrl(event.target.value)}
+              placeholder="https://..."
+              className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none"
+            />
+          </label>
+        </div>
         <button
-          className="primary-button"
           type="button"
           onClick={props.publishPreview}
           disabled={!props.previewUrl.trim()}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Upload /> Publish preview
+          <Upload className="h-3.5 w-3.5" />
+          Publish preview
         </button>
       </div>
-    </section>
+    </PanelCard>
   );
 }
 
 function RevisionsModule({ order }: { order: CheckoutOrder | null }) {
   return (
-    <section className="admin-panel">
-      <PanelHeading title="Revision requests" action="Revision limits" />
+    <PanelCard title="Revision requests" action="Revision limits">
       {order?.revisionRequests?.length ? (
-        order.revisionRequests.map((request) => (
-          <div className="revision-request" key={request.number}>
-            <div>
-              <strong>Revision {request.number}</strong>
-              <span>{request.requestedAt}</span>
+        <div className="space-y-3">
+          {order.revisionRequests.map((request) => (
+            <div
+              key={request.number}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4"
+            >
+              <div>
+                <p className="text-sm font-semibold text-foreground">
+                  Revision {request.number}
+                  <span className="ml-2 text-xs font-normal text-muted-foreground/80">
+                    {request.requestedAt}
+                  </span>
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">{request.message}</p>
+              </div>
+              <button
+                type="button"
+                className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-background"
+              >
+                Mark resolved
+              </button>
             </div>
-            <p>{request.message}</p>
-            <button type="button" className="outline-button">
-              Mark resolved
-            </button>
-          </div>
-        ))
-      ) : (
-        <div className="admin-empty">
-          <MessageSquareText />
-          <p>No revision requests are currently pending.</p>
+          ))}
         </div>
+      ) : (
+        <EmptyAdminState
+          icon={MessageSquareText}
+          text="No revision requests are currently pending."
+        />
       )}
-    </section>
+    </PanelCard>
   );
 }
 
@@ -815,28 +1148,31 @@ function DeliveryModule(props: {
   message: string;
 }) {
   return (
-    <section className="admin-panel">
-      <PanelHeading title="Final file delivery" action="Delivery log" />
-      <div className="production-form">
-        <h4>Send final artwork</h4>
-        <p>Attach the approved final files and mark the order ready for delivery.</p>
-        <label>
+    <PanelCard title="Final file delivery" action="Delivery log">
+      <div className="max-w-xl space-y-4">
+        <p className="text-xs text-muted-foreground">
+          Attach the approved final files and mark the order ready for delivery.
+        </p>
+        <label className="block text-xs font-medium text-foreground">
           Final files URL
           <input
             value={props.finalFilesUrl}
             onChange={(event) => props.setFinalFilesUrl(event.target.value)}
             placeholder="https://..."
             disabled={!props.order}
+            className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none disabled:bg-background disabled:text-muted-foreground/80"
           />
         </label>
         <button
-          className="primary-button"
           type="button"
           onClick={props.prepareFinalFiles}
           disabled={!props.order || !props.finalFilesUrl.trim()}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Send /> Send final files
+          <Send className="h-3.5 w-3.5" />
+          Send final files
         </button>
+
         {props.order && (
           <div className="flex flex-wrap gap-2 pt-2">
             {props.order.customer.whatsapp && (
@@ -846,7 +1182,7 @@ function DeliveryModule(props: {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="outline-button"
+                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
               >
                 Send on WhatsApp
               </a>
@@ -858,149 +1194,23 @@ function DeliveryModule(props: {
                 )}&body=${encodeURIComponent(
                   `Assalam-o-Alaikum ${props.order.customer.fullName},\n\nYour invitation order (${props.order.id}) is ready for delivery.${props.finalFilesUrl.trim() ? `\n\nDownload your final files here:\n${props.finalFilesUrl.trim()}` : ""}\n\nThank you for choosing Milaava!`,
                 )}`}
-                className="outline-button"
+                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
               >
                 Send via Email
               </a>
             )}
           </div>
         )}
+
         {props.message && (
-          <p className="production-message" role="status">
+          <p
+            className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
+            role="status"
+          >
             {props.message}
           </p>
         )}
       </div>
-    </section>
-  );
-}
-
-function DataTable({
-  title,
-  action,
-  headers,
-  rows,
-}: {
-  title: string;
-  action: string;
-  headers: string[];
-  rows: string[][];
-}) {
-  return (
-    <section className="admin-panel">
-      <PanelHeading title={title} action={action} />
-      <div className="admin-table">
-        <table>
-          <thead>
-            <tr>
-              {headers.map((header) => (
-                <th key={header}>{header}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, rowIndex) => (
-              <tr key={rowIndex}>
-                {row.map((cell, cellIndex) => (
-                  <td key={cellIndex}>{cellIndex === 0 ? <strong>{cell}</strong> : cell}</td>
-                ))}
-                <td>
-                  <button type="button" className="admin-icon-button">
-                    <MoreHorizontal />
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
-function CouponsModule() {
-  const coupons = [
-    ["WELCOME10", "10%", "31 Dec 2026", "Active"],
-    ["MEHNDI15", "15%", "30 Sep 2026", "Active"],
-    ["SUMMER20", "20%", "30 Jun 2026", "Expired"],
-  ];
-  return (
-    <DataTable
-      title="Discount coupons"
-      action="Create coupon"
-      headers={["Code", "Discount", "Expiry", "Status"]}
-      rows={coupons}
-    />
-  );
-}
-
-function ReviewsModule() {
-  const reviews = [
-    ["Ayesha K.", "Royal Mehndi Garden", "Excellent quality and fast delivery.", "5.0"],
-    ["Hamza A.", "Noor Nikkah", "Beautiful design and very easy to customize.", "4.8"],
-    ["Sara A.", "Gulnaar Wedding", "The team handled our revisions perfectly.", "5.0"],
-  ];
-  return (
-    <section className="admin-panel">
-      <PanelHeading title="Customer reviews" action="Moderate" />
-      <div className="review-list">
-        {reviews.map(([customer, product, text, rating]) => (
-          <article key={customer}>
-            <div className="review-avatar">{customer.slice(0, 1)}</div>
-            <div>
-              <strong>{customer}</strong>
-              <span>{product}</span>
-              <p>{text}</p>
-            </div>
-            <div className="review-rating">
-              <Star /> {rating}
-            </div>
-            <button type="button" className="admin-icon-button">
-              <MoreHorizontal />
-            </button>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ReportsModule() {
-  return <AnalyticsDashboard />;
-}
-
-function SettingsModule() {
-  return (
-    <section className="admin-panel settings-panel">
-      <PanelHeading title="Website settings" action="Save changes" />
-      <div className="settings-grid">
-        <label>
-          Store name
-          <input defaultValue="Milaava" />
-        </label>
-        <label>
-          Support email
-          <input type="email" defaultValue="hello@milaava.pk" />
-        </label>
-        <label>
-          WhatsApp number
-          <input defaultValue="+92 300 1234567" />
-        </label>
-        <label>
-          Currency
-          <select defaultValue="PKR">
-            <option>PKR</option>
-            <option>USD</option>
-          </select>
-        </label>
-        <label className="settings-wide">
-          Store announcement
-          <input defaultValue="Free digital delivery on orders above PKR 5,000" />
-        </label>
-      </div>
-      <button type="button" className="primary-button">
-        Save settings
-      </button>
-    </section>
+    </PanelCard>
   );
 }

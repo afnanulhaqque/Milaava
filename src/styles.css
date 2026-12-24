@@ -3671,81 +3671,131 @@ main {
 .admin-page {
   min-height: 44rem;
   display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 2rem;
-  padding-block: 3.5rem 6rem;
+  grid-template-columns: 15rem 1fr;
+  gap: 2.25rem;
+  padding-block: 3rem 6rem;
+  align-items: start;
 }
 .admin-page aside {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.2rem;
-  border-right: 1px solid var(--border);
+  gap: 0.3rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 12px 32px -24px color-mix(in srgb, var(--foreground) 16%, transparent);
 }
 .admin-page aside h2 {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.1rem;
+  padding-inline: 0.65rem;
   font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
 }
 .admin-page aside button {
-  height: 2.7rem;
+  height: 2.65rem;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
+  padding-inline: 0.75rem;
   border: 0;
+  border-radius: 0.5rem;
   background: transparent;
   color: var(--muted-foreground);
+  font-size: 0.82rem;
+  font-weight: 500;
   text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.admin-page aside button:hover {
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+  color: var(--foreground);
 }
 .admin-page aside button.active {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
   color: var(--primary);
+  font-weight: 600;
 }
 .admin-page aside button svg {
   width: 1rem;
+  flex-shrink: 0;
 }
 .admin-content h1 {
-  margin: 0 0 2rem;
+  margin: 0 0 1.75rem;
   font-family: var(--font-display);
-  font-size: 3.5rem;
+  font-size: clamp(2.2rem, 3.5vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.1;
 }
 .admin-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.8rem;
+  gap: 1rem;
 }
 .admin-stats div {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1.2rem;
+  gap: 0.55rem;
+  padding: 1.35rem 1.4rem;
   border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 10px 28px -24px color-mix(in srgb, var(--foreground) 16%, transparent);
 }
 .admin-stats span {
   color: var(--muted-foreground);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 .admin-stats strong {
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: 1.95rem;
+  font-weight: 500;
 }
 .admin-table {
   margin-top: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  overflow-x: auto;
 }
 .admin-table table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
+}
+.admin-table th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
 }
 .admin-table th,
 .admin-table td {
-  padding: 1rem 0.7rem;
+  padding: 0.95rem 1rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.admin-table tbody tr:hover {
+  background: color-mix(in srgb, var(--muted) 30%, transparent);
+}
 .status {
-  padding: 0.3rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
   border-radius: 999px;
   background: var(--secondary);
   color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 .status.done {
   background: color-mix(in oklch, var(--brand-leaf) 15%, transparent);
@@ -3753,8 +3803,9 @@ main {
 }
 .admin-empty,
 .production-order {
-  padding: 1.4rem;
+  padding: 1.5rem;
   border: 1px solid var(--border);
+  border-radius: 0.75rem;
   background: var(--card);
 }
 .admin-empty {
@@ -4207,14 +4258,18 @@ main {
 }
 .account-grid {
   display: grid;
-  grid-template-columns: 17rem 1fr;
-  gap: 2.5rem;
-  margin-top: 2.5rem;
+  grid-template-columns: 17.5rem 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+  align-items: start;
 }
 .account-grid aside,
 .account-content {
   border: 1px solid var(--border);
-  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--card);
+  padding: 1.65rem;
+  box-shadow: 0 12px 32px -24px color-mix(in srgb, var(--foreground) 16%, transparent);
 }
 .account-avatar {
   width: 4.5rem;
@@ -4222,11 +4277,14 @@ main {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--secondary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--secondary));
+  color: var(--primary);
+  font-weight: 600;
 }
 .account-grid h2 {
   margin: 1rem 0 0.35rem;
   font-family: var(--font-display);
+  font-weight: 500;
 }
 .account-grid aside p,
 .account-order p {
@@ -4294,30 +4352,36 @@ main {
 }
 .customer-dashboard {
   display: grid;
-  grid-template-columns: 16.5rem minmax(0, 1fr);
-  min-height: 36rem;
-  margin-top: 2.5rem;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  min-height: 38rem;
+  margin-top: 2rem;
   border: 1px solid var(--border);
+  border-radius: 0.85rem;
   background: var(--card);
+  overflow: hidden;
+  box-shadow: 0 18px 48px -30px color-mix(in srgb, var(--foreground) 18%, transparent);
 }
 .dashboard-sidebar {
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--border);
-  background: color-mix(in oklch, var(--secondary) 55%, var(--card));
+  background: color-mix(in oklch, var(--secondary) 48%, var(--card));
 }
 .dashboard-profile {
-  min-height: 7.2rem;
+  min-height: 7rem;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 1.2rem;
+  gap: 0.9rem;
+  padding: 1.35rem 1.25rem;
   border-bottom: 1px solid var(--border);
 }
 .dashboard-profile .account-avatar {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 3.25rem;
+  height: 3.25rem;
   flex: 0 0 auto;
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+  color: var(--primary);
+  font-weight: 600;
 }
 .dashboard-profile .account-avatar svg {
   width: 1.25rem;
@@ -4331,22 +4395,23 @@ main {
 }
 .dashboard-profile strong {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  font-weight: 500;
 }
 .dashboard-profile span {
-  max-width: 10rem;
+  max-width: 10.5rem;
   overflow: hidden;
-  margin-top: 0.2rem;
+  margin-top: 0.15rem;
   color: var(--muted-foreground);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   text-overflow: ellipsis;
 }
 .dashboard-nav {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.75rem;
+  gap: 0.25rem;
+  padding: 0.9rem;
 }
 .dashboard-nav a,
 .dashboard-nav button {
@@ -4356,10 +4421,26 @@ main {
   align-items: center;
   gap: 0.7rem;
   border: 0;
-  border-radius: 0.25rem;
+  border-radius: 0.5rem;
   background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding-inline: 0.85rem;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.dashboard-nav a:hover,
+.dashboard-nav button:hover {
+  background: color-mix(in srgb, var(--card) 85%, transparent);
   color: var(--foreground);
-  padding-inline: 0.75rem;
+}
+.dashboard-nav a.active,
+.dashboard-nav button.active {
+  background: var(--card);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
   text-align: left;
   cursor: pointer;
 }
@@ -4652,39 +4733,47 @@ main {
   color: var(--foreground);
 }
 .auth-page {
-  min-height: 42rem;
+  min-height: 44rem;
   display: grid;
   place-items: center;
-  padding-block: 4.5rem 6rem;
+  padding-block: 4rem 6rem;
 }
 .auth-card {
-  width: min(100%, 31rem);
+  width: min(100%, 32rem);
   border: 1px solid var(--border);
+  border-radius: 0.75rem;
   background: var(--card);
-  padding: 2.2rem;
+  padding: 2rem 2.25rem;
+  box-shadow: 0 18px 48px -28px color-mix(in srgb, var(--foreground) 18%, transparent);
 }
 .auth-card h1 {
-  margin: 0.35rem 0 0.5rem;
+  margin: 0.25rem 0 0.45rem;
   font-family: var(--font-display);
-  font-size: 3.2rem;
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  line-height: 1.1;
   font-weight: 500;
 }
 .auth-intro {
   color: var(--muted-foreground);
-  line-height: 1.65;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
 }
 .auth-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin: 1.5rem 0;
+  margin: 1.25rem 0;
   border-bottom: 1px solid var(--border);
 }
 .auth-tabs button {
-  height: 3rem;
+  height: 2.85rem;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--muted-foreground);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 .auth-tabs button.active {
   border-bottom-color: var(--primary);
@@ -4698,21 +4787,28 @@ main {
 .auth-form label {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.72rem;
-  font-weight: 700;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 .auth-input {
-  height: 3.1rem;
+  height: 3rem;
   display: flex;
   align-items: center;
   gap: 0.65rem;
   border: 1px solid var(--border);
-  border-radius: 0.25rem;
+  border-radius: 0.4rem;
   padding-inline: 0.8rem;
+  background: var(--background);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.auth-input:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
 }
 .auth-input > svg {
   width: 1rem;
+  flex-shrink: 0;
   color: var(--muted-foreground);
 }
 .auth-input input {
@@ -4721,6 +4817,8 @@ main {
   height: 100%;
   border: 0;
   background: transparent;
+  font-size: 0.875rem;
+  outline: none;
 }
 .password-toggle {
   width: 2rem;
@@ -4730,28 +4828,34 @@ main {
   border: 0;
   background: transparent;
   color: var(--muted-foreground);
+  cursor: pointer;
 }
 .password-toggle svg {
   width: 1rem;
 }
-.auth-form .primary-button {
+.auth-form .primary-button,
+.auth-form .secondary-button {
   width: 100%;
 }
 .auth-message {
   margin: 0;
   border: 1px solid var(--border);
-  padding: 0.75rem;
-  color: var(--muted-foreground);
-  font-size: 0.72rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+  padding: 0.7rem 0.85rem;
+  color: var(--foreground);
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
 .auth-order-link {
-  margin: 1.2rem 0 0;
+  margin: 1.25rem 0 0;
   color: var(--muted-foreground);
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
 }
 .auth-order-link a {
   color: var(--primary);
+  font-weight: 600;
 }
 .contact-grid {
   display: grid;
@@ -5416,21 +5520,21 @@ main {
 }
 .admin-panel {
   border: 1px solid var(--border);
-  border-radius: 0.35rem;
+  border-radius: 0.85rem;
   background: var(--card);
-  box-shadow: 0 6px 24px rgba(65, 56, 43, 0.04);
+  box-shadow: 0 14px 36px -26px color-mix(in srgb, var(--foreground) 16%, transparent);
 }
 .admin-dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.7fr);
-  gap: 1.2rem;
-  margin-bottom: 1.2rem;
+  grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 0.75fr);
+  gap: 1.35rem;
+  margin-bottom: 1.35rem;
 }
 .revenue-panel,
 .status-panel,
 .recent-panel,
 .admin-panel.settings-panel {
-  padding: 1.2rem;
+  padding: 1.5rem;
 }
 .panel-heading {
   display: flex;
