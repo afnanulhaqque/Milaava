@@ -10,6 +10,7 @@ import {
   LifeBuoy,
   LogOut,
   Mail,
+  Menu,
   MessageCircle,
   PackageCheck,
   PackageSearch,
@@ -17,6 +18,7 @@ import {
   ShoppingBag,
   Trash2,
   UserRound,
+  X,
 } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { readList, writeList } from "@/data/store";
@@ -88,6 +90,7 @@ function getStatusBadgeClasses(status: string) {
 }
 
 function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: string }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileSaved, setProfileSaved] = useState(false);
   const [profileError, setProfileError] = useState("");
   const [logoutError, setLogoutError] = useState("");
@@ -381,19 +384,131 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
           </div>
         </aside>
 
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Account navigation menu">
+            <div
+              className="absolute inset-0 bg-black/45 backdrop-blur-[1px]"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <aside className="relative flex h-full w-72 max-w-[85vw] flex-col bg-sidebar shadow-2xl">
+              <div className="flex h-16 items-center justify-between border-b border-border px-4">
+                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+                    M
+                  </div>
+                  <div className="leading-tight">
+                    <p className="text-sm font-semibold text-foreground">Milaava</p>
+                    <p className="text-[11px] text-muted-foreground">Customer Portal</p>
+                  </div>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="border-b border-border/60 p-4">
+                <div className="flex items-center gap-3 rounded-lg bg-background p-2.5 ring-1 ring-border/70">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                    {initials}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-foreground">
+                      {account?.name || "Customer"}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">{account?.email}</p>
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between px-1">
+                  <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    {roleLabel}
+                  </span>
+                  <Link
+                    to="/shop"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+                  >
+                    Storefront <ExternalLink className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+              <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Customer mobile navigation">
+                {sections.map(({ label, icon: Icon, to, badge }) => {
+                  const isActive = activeSection === label;
+                  return (
+                    <Link
+                      key={label}
+                      to={to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span>{label}</span>
+                      </span>
+                      {badge !== undefined && (
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            isActive ? "bg-card/20 text-primary-foreground" : "bg-muted text-foreground"
+                          }`}
+                        >
+                          {badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+              <div className="border-t border-border p-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    void logout();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-700"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Sign out</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        )}
+
         {/* Main Column */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Top Bar */}
           <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
-                Account / {activeSection}
-              </p>
-              <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
-                {activeSection === "Overview"
-                  ? `Welcome back, ${account?.name?.split(" ")[0] || "Guest"}`
-                  : activeSection}
-              </h1>
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open account menu"
+                aria-expanded={mobileMenuOpen}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-accent lg:hidden"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+                  Account / {activeSection}
+                </p>
+                <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
+                  {activeSection === "Overview"
+                    ? `Welcome back, ${account?.name?.split(" ")[0] || "Guest"}`
+                    : activeSection}
+                </h1>
+              </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
               <Link

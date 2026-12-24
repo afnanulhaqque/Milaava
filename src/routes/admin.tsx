@@ -9,6 +9,7 @@ import {
   FolderTree,
   LayoutDashboard,
   LogOut,
+  Menu,
   MessageSquareText,
   MoreHorizontal,
   Package,
@@ -22,6 +23,7 @@ import {
   Trash2,
   Upload,
   Users,
+  X,
   XCircle,
 } from "lucide-react";
 import {
@@ -74,6 +76,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
   const isPremiumInvitesRoute = pathname.startsWith("/admin/premium-invites");
   const { account, loading: accountLoading } = useAccount();
   const [activeModule, setActiveModule] = useState(initialModule);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [order, setOrder] = useState<CheckoutOrder | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -347,16 +350,133 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
           </div>
         </aside>
 
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation menu">
+            <div
+              className="absolute inset-0 bg-black/45 backdrop-blur-[1px]"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <aside className="relative flex h-full w-72 max-w-[85vw] flex-col bg-sidebar shadow-2xl">
+              <div className="flex h-16 items-center justify-between border-b border-border px-4">
+                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+                    M
+                  </div>
+                  <div className="leading-tight">
+                    <p className="text-sm font-semibold text-foreground">Milaava</p>
+                    <p className="text-[11px] text-muted-foreground">Studio Admin</p>
+                  </div>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="border-b border-border/60 p-3">
+                <label className="relative flex items-center">
+                  <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground/80" />
+                  <input
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder="Filter modules..."
+                    aria-label="Filter admin modules"
+                    className="w-full rounded-lg border border-border bg-background py-2 pl-8 pr-3 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:bg-card focus:outline-none"
+                  />
+                </label>
+              </div>
+              <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Admin mobile modules">
+                {filteredModules.map(({ label, icon: Icon }) => {
+                  const isActive = !isPremiumInvitesRoute && activeModule === label;
+                  return (
+                    <button
+                      type="button"
+                      key={label}
+                      onClick={() => {
+                        setActiveModule(label);
+                        setMobileMenuOpen(false);
+                        if (isPremiumInvitesRoute) void navigate({ to: "/admin" });
+                      }}
+                      className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+                <div className="my-2 border-t border-border/60 pt-2">
+                  <Link
+                    to="/admin/premium-invites"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                      isPremiumInvitesRoute
+                        ? "bg-primary text-primary-foreground"
+                        : "text-amber-700 hover:bg-amber-50"
+                    }`}
+                  >
+                    <Star className="h-4 w-4 shrink-0" />
+                    <span>Premium Cards</span>
+                  </Link>
+                </div>
+              </nav>
+              <div className="border-t border-border p-3">
+                <div className="mb-2 flex items-center gap-2.5 rounded-lg bg-background p-2 ring-1 ring-border/70">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                    {adminInitials}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-semibold text-foreground">
+                      {account.name || "Admin"}
+                    </p>
+                    <p className="truncate text-[11px] text-muted-foreground">{account.email}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    void logout();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-700"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Sign out</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        )}
+
         {/* Main Column */}
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
-                Admin / {isPremiumInvitesRoute ? "Premium Cards" : activeModule}
-              </p>
-              <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
-                {isPremiumInvitesRoute ? "Premium Cards" : activeModule}
-              </h1>
+            <div className="flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open admin menu"
+                aria-expanded={mobileMenuOpen}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-accent lg:hidden"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+                  Admin / {isPremiumInvitesRoute ? "Premium Cards" : activeModule}
+                </p>
+                <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
+                  {isPremiumInvitesRoute ? "Premium Cards" : activeModule}
+                </h1>
+              </div>
             </div>
             <div className="flex items-center gap-2.5">
               <button
