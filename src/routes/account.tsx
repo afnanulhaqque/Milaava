@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
+  CalendarDays,
   CheckCircle2,
   Clock3,
   Download,
@@ -38,6 +39,7 @@ import {
   type AccountProfile,
 } from "@/lib/account";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
+import { StoreLayout } from "@/components/Storefront";
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [{ title: "My Account | Milaava" }] }),
@@ -278,6 +280,7 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
     { label: "Active Orders", icon: PackageSearch, to: "/account/active-orders", badge: activeOrdersCount || undefined },
     { label: "Pending Approval", icon: Clock3, to: "/account/pending-approvals", badge: pendingApprovalCount || undefined },
     { label: "Completed Orders", icon: CheckCircle2, to: "/account/completed-orders" },
+    { label: "My Events", icon: CalendarDays, to: "/events" },
     { label: "My Downloads", icon: Download, to: "/account/downloads" },
     { label: "Wishlist", icon: Heart, to: "/account/wishlist", badge: wishlistCount || undefined },
     { label: "My Profile", icon: UserRound, to: "/account/profile" },
@@ -295,274 +298,85 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
           : 0;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="flex min-h-screen">
-        {/* Sidebar */}
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
-          <div className="flex h-16 items-center justify-between border-b border-border px-5">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
-                M
-              </div>
-              <div className="leading-tight">
-                <p className="text-sm font-semibold text-foreground">Milaava</p>
-                <p className="text-[11px] text-muted-foreground">Customer Portal</p>
-              </div>
+    <StoreLayout>
+      <div className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 xl:px-14 text-foreground">
+        {/* Clean Website-Native Account Hero */}
+        <div className="flex flex-col gap-5 border-b border-border/70 pb-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-semibold text-primary-foreground shadow-sm">
+              {initials}
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                My Account
+              </p>
+              <h1 className="truncate text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Welcome back, {account?.name?.split(" ")[0] || "Guest"}
+              </h1>
+              <p className="truncate text-sm text-muted-foreground">{account?.email}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/events/new"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              <CalendarDays className="h-4 w-4" />
+              <span>Create Event</span>
             </Link>
-          </div>
-
-          <div className="border-b border-border/60 p-4">
-            <div className="flex items-center gap-3 rounded-lg bg-background p-2.5 ring-1 ring-border/70">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-                {initials}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-foreground">
-                  {account?.name || "Customer"}
-                </p>
-                <p className="truncate text-xs text-muted-foreground">{account?.email}</p>
-              </div>
-            </div>
-            <div className="mt-2.5 flex items-center justify-between px-1">
-              <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-                {roleLabel}
-              </span>
-              <Link
-                to="/shop"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
-              >
-                Storefront <ExternalLink className="h-3 w-3" />
-              </Link>
-            </div>
-          </div>
-
-          <nav className="flex-1 space-y-0.5 overflow-y-auto p-3" aria-label="Customer dashboard">
-            {sections.map(({ label, icon: Icon, to, badge }) => {
-              const isActive = activeSection === label;
-              return (
-                <Link
-                  key={label}
-                  to={to}
-                  className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:bg-accent hover:text-foreground"
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span>{label}</span>
-                  </span>
-                  {badge !== undefined && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                        isActive ? "bg-card/20 text-primary-foreground" : "bg-muted text-foreground"
-                      }`}
-                    >
-                      {badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="border-t border-border p-3">
+            <Link
+              to="/shop"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span>Browse Designs</span>
+            </Link>
             <button
               type="button"
               onClick={() => void logout()}
-              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-700"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
             >
               <LogOut className="h-4 w-4" />
               <span>Sign out</span>
             </button>
-            {logoutError && (
-              <p className="mt-1 px-3 text-xs text-rose-600" role="alert">
-                {logoutError}
-              </p>
-            )}
           </div>
-        </aside>
+        </div>
 
-        {/* Mobile Drawer */}
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Account navigation menu">
-            <div
-              className="absolute inset-0 bg-black/45 backdrop-blur-[1px]"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-hidden="true"
-            />
-            <aside className="relative flex h-full w-72 max-w-[85vw] flex-col bg-sidebar shadow-2xl">
-              <div className="flex h-16 items-center justify-between border-b border-border px-4">
-                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
-                    M
-                  </div>
-                  <div className="leading-tight">
-                    <p className="text-sm font-semibold text-foreground">Milaava</p>
-                    <p className="text-[11px] text-muted-foreground">Customer Portal</p>
-                  </div>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Close menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="border-b border-border/60 p-4">
-                <div className="flex items-center gap-3 rounded-lg bg-background p-2.5 ring-1 ring-border/70">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-                    {initials}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-foreground">
-                      {account?.name || "Customer"}
-                    </p>
-                    <p className="truncate text-xs text-muted-foreground">{account?.email}</p>
-                  </div>
-                </div>
-                <div className="mt-2.5 flex items-center justify-between px-1">
-                  <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-                    {roleLabel}
-                  </span>
-                  <Link
-                    to="/shop"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
-                  >
-                    Storefront <ExternalLink className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-              <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Customer mobile navigation">
-                {sections.map(({ label, icon: Icon, to, badge }) => {
-                  const isActive = activeSection === label;
-                  return (
-                    <Link
-                      key={label}
-                      to={to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
-                      }`}
-                    >
-                      <span className="flex items-center gap-3">
-                        <Icon className="h-4 w-4 shrink-0" />
-                        <span>{label}</span>
-                      </span>
-                      {badge !== undefined && (
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                            isActive ? "bg-card/20 text-primary-foreground" : "bg-muted text-foreground"
-                          }`}
-                        >
-                          {badge}
-                        </span>
-                      )}
-                    </Link>
-                  );
-                })}
-              </nav>
-              <div className="border-t border-border p-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    void logout();
-                  }}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-700"
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>Sign out</span>
-                </button>
-              </div>
-            </aside>
-          </div>
-        )}
-
-        {/* Main Column */}
-        <div className="flex min-w-0 flex-1 flex-col">
-          {/* Top Bar */}
-          <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-            <div className="flex min-w-0 items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(true)}
-                aria-label="Open account menu"
-                aria-expanded={mobileMenuOpen}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-accent lg:hidden"
-              >
-                <Menu className="h-4 w-4" />
-              </button>
-              <div className="min-w-0">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
-                  Account / {activeSection}
-                </p>
-                <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
-                  {activeSection === "Overview"
-                    ? `Welcome back, ${account?.name?.split(" ")[0] || "Guest"}`
-                    : activeSection}
-                </h1>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 sm:gap-3">
+        {/* Horizontal Pill Navigation */}
+        <nav
+          className="flex flex-wrap gap-2 py-5"
+          aria-label="Customer account sections"
+        >
+          {sections.map(({ label, icon: Icon, to, badge }) => {
+            const isActive = activeSection === label;
+            return (
               <Link
-                to="/shop"
-                className="hidden items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-sm hover:bg-background sm:inline-flex"
+                key={label}
+                to={to}
+                className={`inline-flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-full px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-medium transition-all ${
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "border border-border/80 bg-card text-muted-foreground hover:border-primary/30 hover:bg-accent/60 hover:text-foreground"
+                }`}
               >
-                Browse designs
-              </Link>
-              <button
-                type="button"
-                aria-label="Notifications"
-                className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-background"
-              >
-                <Bell className="h-4 w-4" />
-                {pendingApprovalCount > 0 && (
-                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-card" />
+                <Icon className="h-4 w-4 shrink-0" />
+                <span>{label}</span>
+                {badge !== undefined && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      isActive ? "bg-card/20 text-primary-foreground" : "bg-muted text-foreground"
+                    }`}
+                  >
+                    {badge}
+                  </span>
                 )}
-              </button>
-              <button
-                type="button"
-                onClick={() => void logout()}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground hover:bg-rose-50 hover:text-rose-700 lg:hidden"
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                <span>Sign out</span>
-              </button>
-            </div>
-          </header>
+              </Link>
+            );
+          })}
+        </nav>
 
-          {/* Mobile Nav */}
-          <nav
-            className="flex gap-1.5 overflow-x-auto border-b border-border bg-card px-4 py-2 lg:hidden"
-            aria-label="Customer dashboard mobile"
-          >
-            {sections.map(({ label, to }) => {
-              const isActive = activeSection === label;
-              return (
-                <Link
-                  key={label}
-                  to={to}
-                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                    isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Content */}
-          <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
+        {/* Content */}
+        <main className="pb-8">
             {activeSection === "Overview" && (
               <div className="space-y-6">
                 {/* KPI Cards */}
@@ -1035,10 +849,9 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
                 </div>
               </SectionCard>
             )}
-          </main>
-        </div>
+        </main>
       </div>
-    </div>
+    </StoreLayout>
   );
 }
 

@@ -900,3 +900,15 @@ export async function toggleEventTask(slug: string, taskId: string): Promise<Eve
   writeStoredEvents(events);
   return updated;
 }
+
+export async function deleteEvent(slug: string): Promise<void> {
+  if (supabase) {
+    const { error } = await supabase.from("events").delete().eq("slug", slug);
+    if (error) throw error;
+    return;
+  }
+
+  const events = readStoredEvents();
+  const next = events.filter((event) => event.slug !== slug);
+  writeStoredEvents(next);
+}

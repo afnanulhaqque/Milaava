@@ -2,6 +2,7 @@ import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tan
 import {
   BarChart3,
   Bell,
+  CalendarDays,
   Check,
   CheckCircle2,
   CreditCard,
@@ -39,6 +40,7 @@ import { clearFallbackAccount, useAccount } from "@/lib/account";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { AnalyticsDashboard } from "@/components/AnalyticsDashboard";
 import { AdminCardEditor } from "@/components/AdminCardEditor";
+import { AdminEventsManager } from "@/components/AdminEventsManager";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin Dashboard | Milaava" }] }),
@@ -245,6 +247,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     { label: "Design Management", icon: SlidersHorizontal },
     { label: "Revisions", icon: MessageSquareText },
     { label: "Deliveries", icon: Send },
+    { label: "Events", icon: CalendarDays },
     { label: "Reports", icon: BarChart3 },
   ];
 
@@ -604,6 +607,11 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
                     changeStatus={changeStatus}
                     message={message}
                   />
+                )}
+                {activeModule === "Events" && (
+                  <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+                    <AdminEventsManager />
+                  </div>
                 )}
                 {activeModule === "Reports" && (
                   <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
