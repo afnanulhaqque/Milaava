@@ -340,6 +340,62 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       },
     },
   },
+  {
+    id: "doctors-royal-emerald",
+    productId: "doctors-royal-emerald-premium",
+    name: "Two Hearts, One Pulse",
+    category: "Wedding",
+    price: 8000,
+    tagline:
+      "Bespoke Doctors' Wedding suite in deep royal teal & champagne gold with full Mehndi, Barat & Waleema itinerary.",
+    badge: "Doctors' Edition",
+    palette: {
+      pageBg: "#f4f7f6",
+      sectionAlt: "#ffffff",
+      countdownBg: "#0f4c4c",
+      mistBg: "#e1ecea",
+      primaryText: "#113232",
+      accentGold: "#c8a252",
+      buttonBg: "#0f4c4c",
+      envelopeBg: "#0b3939",
+    },
+    defaultData: {
+      couple: ["Dr. Arham", "Dr. Zoya"],
+      parents: [
+        "Dr. Arham Raza (MBBS, FCPS) — Son of Dr. & Mrs. Nadeem Raza",
+        "Dr. Zoya Malik (MBBS, MD) — Daughter of Mr. & Mrs. Salman Malik",
+      ],
+      date: "2027-02-12T19:00:00+05:00",
+      dateLabel: "February 12, 13 & 14, 2027",
+      venue: "Pearl Continental Ballroom",
+      address: "Mall Road, Lahore",
+      timeline: [
+        {
+          time: "12 Feb · 7:00 PM",
+          title: "Mehndi Night",
+          subtitle: "Royal Palm Lawns, Canal Road — Dhol, floral decor & festive dinner",
+        },
+        {
+          time: "13 Feb · 6:30 PM",
+          title: "Baraat & Nikah",
+          subtitle: "Pearl Continental Ballroom, Mall Road — Grand procession, Nikah & banquet",
+        },
+        {
+          time: "14 Feb · 7:30 PM",
+          title: "Waleema Reception",
+          subtitle: "Serena Grand Marquee, Gulberg — Evening reception & candlelight dinner",
+        },
+      ],
+      dressCode: "Mehndi: Mustard & Emerald\nBarat: Maroon & Gold\nWaleema: Teal, Ivory & Champagne",
+      phone: "0300 0000000",
+      images: {
+        envelope: "/images/doctors-edition/envelope.jpg",
+        hero: "/images/doctors-edition/hero.jpg",
+        venue: "/images/doctors-edition/venue.jpg",
+        closing: "/images/doctors-edition/closing.jpg",
+      },
+    },
+  },
 ];
 
 export type PublishedInvite = {

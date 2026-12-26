@@ -1043,3 +1043,105 @@
 .pi-theme-coastal-ribbon-bow .pi-end-names {
   color: #fff;
 }
+
+/* ── Doctors' Edition: Two Hearts, One Pulse ── */
+.pi-theme-doctors-royal-emerald .pi-envelope {
+  background-color: #0b3939;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.pi-theme-doctors-royal-emerald .pi-seal {
+  background: radial-gradient(circle at 35% 30%, #e6cb85 0%, #c8a252 62%, #8e6d29 100%);
+  border-color: rgba(255, 244, 214, 0.7);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.pi-theme-doctors-royal-emerald .pi-hero {
+  justify-content: flex-start;
+  padding: 13.5rem 2rem 2rem;
+  background-color: #faf7f2;
+  background-size: cover !important;
+  background-position: center top !important;
+  text-align: center;
+}
+
+.pi-theme-doctors-royal-emerald .pi-hero-eyebrow {
+  color: #0f4c4c;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 1px 10px rgba(250, 247, 242, 0.95);
+}
+
+.pi-theme-doctors-royal-emerald .pi-hero-names {
+  font-size: clamp(2.15rem, 6.2vw, 2.85rem);
+  line-height: 1.08;
+  color: #0f4c4c;
+  letter-spacing: 0.01em;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  text-shadow: 0 2px 12px rgba(250, 247, 242, 0.95);
+}
+
+.pi-theme-doctors-royal-emerald .pi-amp {
+  font-family: "Great Vibes", cursive;
+  color: #c8a252;
+  font-size: 2.6rem;
+  line-height: 0.85;
+  margin: -0.05rem 0;
+  text-shadow: 0 1px 10px rgba(250, 247, 242, 0.95);
+}
+
+.pi-theme-doctors-royal-emerald .pi-hero-date {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  color: #2f5858;
+  text-shadow: 0 1px 10px rgba(250, 247, 242, 0.95);
+}
+
+.pi-theme-doctors-royal-emerald .pi-scroll-cue {
+  margin-top: auto;
+  color: #0f4c4c;
+}
+
+.pi-theme-doctors-royal-emerald .pi-sage {
+  background: linear-gradient(180deg, #0f4c4c 0%, #0b3939 100%);
+}
+
+.pi-theme-doctors-royal-emerald .pi-mist {
+  background: #e1ecea;
+}
+
+.pi-theme-doctors-royal-emerald .pi-frame {
+  border: 1.5px solid rgba(200, 162, 82, 0.55);
+  background: #ffffff;
+}
+
+.pi-theme-doctors-royal-emerald .pi-tl-track::before,
+.pi-theme-doctors-royal-emerald .pi-tl-dot {
+  background: #c8a252;
+}
+
+.pi-theme-doctors-royal-emerald .pi-button,
+.pi-theme-doctors-royal-emerald .pi-music {
+  background: #0f4c4c;
+}
+
+.pi-theme-doctors-royal-emerald .pi-end {
+  color: #113232;
+}
+
+.pi-theme-doctors-royal-emerald .pi-end h2,
+.pi-theme-doctors-royal-emerald .pi-end-names {
+  color: #0f4c4c;
+}
+
+.pi-theme-doctors-royal-emerald .pi-details-block p {
+  white-space: pre-line;
+  line-height: 1.9;
+}

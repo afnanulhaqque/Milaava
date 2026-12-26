@@ -12,6 +12,7 @@ export type InviteData = {
   couple: [string, string];
   parents: [string, string];
   date: string; // ISO with offset
+  dateLabel?: string; // Optional multi-day display label (e.g. "February 12, 13 & 14, 2027")
   venue: string;
   address: string;
   timeline: ([string, string] | InviteTimelineItem)[];
@@ -254,7 +255,7 @@ export function PremiumInvite({ data }: { data: InviteData }) {
               <span className="pi-amp">&amp;</span>
               <span>{data.couple[1]}</span>
             </h1>
-            <p className="pi-hero-date">{day}</p>
+            <p className="pi-hero-date">{data.dateLabel ?? day}</p>
             <div className="pi-scroll-cue" aria-hidden="true">
               <span>Scroll</span>
               <ChevronDown size={16} />
@@ -284,7 +285,7 @@ export function PremiumInvite({ data }: { data: InviteData }) {
               <p className="pi-invite-copy">
                 cordially invite you to join the wedding ceremony on
               </p>
-              <p className="pi-invite-date">{day}</p>
+              <p className="pi-invite-date">{data.dateLabel ?? day}</p>
             </div>
           </section>
 
