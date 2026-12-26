@@ -367,6 +367,29 @@ export const defaultPremiumThemes: PremiumTheme[] = [
       ],
       date: "2027-02-12T19:00:00+05:00",
       dateLabel: "February 12, 13 & 14, 2027",
+      events: [
+        {
+          title: "Mehndi Night",
+          date: "2027-02-12T19:00:00+05:00",
+          venue: "Royal Palm Lawns",
+          address: "Canal Road, Lahore",
+          description: "Dhol, floral decor & festive dinner. Dress Code: Mustard & Emerald.",
+        },
+        {
+          title: "Baraat & Nikah",
+          date: "2027-02-13T18:30:00+05:00",
+          venue: "Pearl Continental Ballroom",
+          address: "Mall Road, Lahore",
+          description: "Grand procession, Nikah & banquet. Dress Code: Maroon & Gold.",
+        },
+        {
+          title: "Waleema Reception",
+          date: "2027-02-14T19:30:00+05:00",
+          venue: "Serena Grand Marquee",
+          address: "Gulberg, Lahore",
+          description: "Evening reception & candlelight dinner. Dress Code: Teal, Ivory & Champagne.",
+        },
+      ],
       venue: "Pearl Continental Ballroom",
       address: "Mall Road, Lahore",
       timeline: [

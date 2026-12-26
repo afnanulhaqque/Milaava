@@ -8,11 +8,20 @@ export type InviteTimelineItem = {
   subtitle?: string;
 };
 
+export type InviteCalendarEvent = {
+  title: string;
+  date: string; // ISO with offset
+  venue: string;
+  address: string;
+  description?: string;
+};
+
 export type InviteData = {
   couple: [string, string];
   parents: [string, string];
   date: string; // ISO with offset
   dateLabel?: string; // Optional multi-day display label (e.g. "February 12, 13 & 14, 2027")
+  events?: InviteCalendarEvent[]; // Optional multi-day calendar events
   venue: string;
   address: string;
   timeline: ([string, string] | InviteTimelineItem)[];
@@ -161,18 +170,37 @@ function Scratch({ text }: { text: string }) {
 }
 
 function saveDate(data: InviteData) {
-  const stamp = new Date(data.date).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const esc = (s: string) => s.replaceAll(",", "\\,");
+  const nowStamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const toStamp = (iso: string) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
+
+  const eventBlocks =
+    data.events && data.events.length > 0
+      ? data.events.flatMap((ev, idx) => [
+          "BEGIN:VEVENT",
+          `UID:${toStamp(ev.date)}-${idx}@milaava`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART:${toStamp(ev.date)}`,
+          `SUMMARY:${esc(`${data.couple.join(" & ")} — ${ev.title}`)}`,
+          `LOCATION:${esc(`${ev.venue}, ${ev.address}`)}`,
+          ...(ev.description ? [`DESCRIPTION:${esc(ev.description)}`] : []),
+          "END:VEVENT",
+        ])
+      : [
+          "BEGIN:VEVENT",
+          `UID:${toStamp(data.date)}@milaava`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART:${toStamp(data.date)}`,
+          `SUMMARY:${esc(`${data.couple.join(" & ")} wedding`)}`,
+          `LOCATION:${esc(`${data.venue}, ${data.address}`)}`,
+          "END:VEVENT",
+        ];
+
   const file = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Milaava//Invite//EN",
-    "BEGIN:VEVENT",
-    `UID:${stamp}@milaava`,
-    `DTSTAMP:${stamp}`,
-    `DTSTART:${stamp}`,
-    `SUMMARY:${data.couple.join(" & ")} wedding`,
-    `LOCATION:${data.venue}\\, ${data.address.replaceAll(",", "\\,")}`,
-    "END:VEVENT",
+    ...eventBlocks,
     "END:VCALENDAR",
   ].join("\r\n");
   const link = document.createElement("a");
