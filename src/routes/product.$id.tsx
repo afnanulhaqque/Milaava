@@ -6,6 +6,7 @@ import { packageOfferings } from "@/data/packages";
 import { products } from "@/data/products";
 import { readList, writeList } from "@/data/store";
 import { SampleCard } from "@/components/SampleCard";
+import { SalePrice } from "@/components/SaleBanner";
 
 export const Route = createFileRoute("/product/$id")({
   head: () => ({ meta: [{ title: "Card Details | Milaava" }] }),
@@ -112,7 +113,7 @@ export function ProductPage() {
               <strong>4.9</strong>
               <a href="#reviews">24 reviews</a>
             </div>
-            <strong className="detail-price">PKR {totalPrice.toLocaleString()}</strong>
+            <SalePrice price={totalPrice} className="detail-price" />
             <p className="detail-description">{product.description}</p>
             {product.demo && (
               <p>

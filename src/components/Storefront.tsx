@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Globe2, Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { LocalizedTree, useLocale } from "@/lib/localization";
+import { SaleBanner } from "@/components/SaleBanner";
 
 function InstagramIcon() {
   return (
@@ -56,47 +57,50 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { locale, toggleLocale, t } = useLocale();
   return (
-    <header className="store-header">
-      <div className="store-header-inner">
-        <Brand logoOnly />
-        <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
-          <Link to="/shop">{t.shop}</Link>
-          <Link to="/premium-cards">Premium Cards</Link>
-          <Link to="/events">Events</Link>
-          <Link to="/how-it-works">How It Works</Link>
-          <Link to="/account">{t.account}</Link>
-        </nav>
-        <div className="header-tools">
-          <button
-            type="button"
-            className="icon-link locale-toggle"
-            onClick={toggleLocale}
-            aria-label={`${t.switchLanguage}: ${locale === "en" ? "English" : "Urdu"}`}
-            title={locale === "en" ? "اردو" : "English"}
-          >
-            <Globe2 />
-            <span>{locale === "en" ? "EN" : "اردو"}</span>
-          </button>
-          <Link to="/shop" className="icon-link" aria-label={t.search}>
-            <Search />
-          </Link>
-          <Link to="/wishlist" className="icon-link" aria-label={t.wishlist}>
-            <Heart />
-          </Link>
-          <Link to="/cart" className="icon-link" aria-label={t.cart}>
-            <ShoppingBag />
-          </Link>
-          <button
-            type="button"
-            className="menu-button"
-            onClick={() => setOpen(!open)}
-            aria-label={locale === "ur" ? "مینو کھولیں یا بند کریں" : "Toggle menu"}
-          >
-            <Menu />
-          </button>
+    <>
+      <SaleBanner />
+      <header className="store-header">
+        <div className="store-header-inner">
+          <Brand logoOnly />
+          <nav className={open ? "store-nav is-open" : "store-nav"} aria-label="Main navigation">
+            <Link to="/shop">{t.shop}</Link>
+            <Link to="/premium-cards">Premium Cards</Link>
+            <Link to="/events">Events</Link>
+            <Link to="/how-it-works">How It Works</Link>
+            <Link to="/account">{t.account}</Link>
+          </nav>
+          <div className="header-tools">
+            <button
+              type="button"
+              className="icon-link locale-toggle"
+              onClick={toggleLocale}
+              aria-label={`${t.switchLanguage}: ${locale === "en" ? "English" : "Urdu"}`}
+              title={locale === "en" ? "اردو" : "English"}
+            >
+              <Globe2 />
+              <span>{locale === "en" ? "EN" : "اردو"}</span>
+            </button>
+            <Link to="/shop" className="icon-link" aria-label={t.search}>
+              <Search />
+            </Link>
+            <Link to="/wishlist" className="icon-link" aria-label={t.wishlist}>
+              <Heart />
+            </Link>
+            <Link to="/cart" className="icon-link" aria-label={t.cart}>
+              <ShoppingBag />
+            </Link>
+            <button
+              type="button"
+              className="menu-button"
+              onClick={() => setOpen(!open)}
+              aria-label={locale === "ur" ? "مینو کھولیں یا بند کریں" : "Toggle menu"}
+            >
+              <Menu />
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
 

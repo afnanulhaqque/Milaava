@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 import { StoreLayout } from "@/components/Storefront";
+import { SalePrice } from "@/components/SaleBanner";
 import { getPremiumThemes, type PremiumTheme } from "@/data/premium-invites";
 import { readList, writeList } from "@/data/store";
 
@@ -156,9 +157,9 @@ function PremiumCardsPage() {
               <div style={{ padding: "1.35rem 1.4rem 1.5rem", display: "flex", flexDirection: "column", flex: 1 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" }}>
                   <h2 style={{ margin: 0, fontSize: "1.28rem", color: "#213627" }}>{theme.name}</h2>
-                  <strong style={{ color: theme.palette.buttonBg, fontSize: "1.05rem", whiteSpace: "nowrap" }}>
-                    PKR {theme.price.toLocaleString()}
-                  </strong>
+                  <div style={{ color: theme.palette.buttonBg, fontSize: "1.05rem", whiteSpace: "nowrap" }}>
+                    <SalePrice price={theme.price} />
+                  </div>
                 </div>
                 <p style={{ margin: "0.55rem 0 1.25rem", color: "#58685b", fontSize: "0.92rem", lineHeight: 1.55, flex: 1 }}>
                   {theme.tagline}

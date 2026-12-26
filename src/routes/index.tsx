@@ -29,6 +29,7 @@ import { eventCategories } from "@/data/event-categories";
 import { products } from "@/data/products";
 import inviteCover from "@/assets/riwaayat-cover.png.asset.json";
 import { SampleCard } from "@/components/SampleCard";
+import { SalePrice } from "@/components/SaleBanner";
 import { ScrollPhoneDemo } from "@/components/ScrollPhoneDemo";
 
 const categoryIcons: Record<string, LucideIcon> = {
@@ -365,7 +366,7 @@ function ProductCard({ product }: { product: (typeof products)[number] }) {
           </Link>
           <p>{product.category} Collection</p>
         </div>
-        <strong>PKR {product.price.toLocaleString()}</strong>
+        <SalePrice price={product.price} />
       </div>
       <button
         type="button"

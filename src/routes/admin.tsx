@@ -21,6 +21,7 @@ import {
   ShoppingBag,
   SlidersHorizontal,
   Star,
+  Tag,
   Trash2,
   Upload,
   Users,
@@ -41,6 +42,7 @@ import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { AnalyticsDashboard } from "@/components/AnalyticsDashboard";
 import { AdminCardEditor } from "@/components/AdminCardEditor";
 import { AdminEventsManager } from "@/components/AdminEventsManager";
+import { AdminSaleSettings } from "@/components/AdminSaleSettings";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin Dashboard | Milaava" }] }),
@@ -248,6 +250,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     { label: "Revisions", icon: MessageSquareText },
     { label: "Deliveries", icon: Send },
     { label: "Events", icon: CalendarDays },
+    { label: "Sale Settings", icon: Tag },
     { label: "Reports", icon: BarChart3 },
   ];
 
@@ -556,6 +559,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
                   />
                 )}
                 {activeModule === "Categories" && <CategoriesModule />}
+                {activeModule === "Sale Settings" && <AdminSaleSettings />}
                 {activeModule === "Products" && (
                   <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                     <AdminCardEditor />

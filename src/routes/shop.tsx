@@ -6,6 +6,7 @@ import { eventCategories } from "@/data/event-categories";
 import { products, type ProductFormat } from "@/data/products";
 import { readList, writeList } from "@/data/store";
 import { SampleCard } from "@/components/SampleCard";
+import { SalePrice } from "@/components/SaleBanner";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -275,7 +276,7 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
                     <p>{product.category} Collection</p>
                     <p className="design-id">Design ID: {product.id}</p>
                   </div>
-                  <strong>Starting at PKR {product.price.toLocaleString()}</strong>
+                  <SalePrice price={product.price} prefix="Starting at " />
                 </div>
                 <div className="shop-card-actions">
                   <Link to="/product/$id" params={{ id: product.id }} className="view-details">

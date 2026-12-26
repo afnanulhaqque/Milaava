@@ -5,10 +5,13 @@ import { StoreLayout } from "@/components/Storefront";
 import { products } from "@/data/products";
 import { readList, writeList } from "@/data/store";
 import { getPackagePrice } from "@/data/order-options";
+import { SalePrice } from "@/components/SaleBanner";
+import { getDiscountedPrice, useSaleSettings } from "@/data/sale";
 
 export const Route = createFileRoute("/cart")({ component: CartPage });
 
 function CartPage() {
+  const sale = useSaleSettings();
   const [ids, setIds] = useState(() => readList("mim-cart"));
   const items = products.filter((p) => ids.includes(p.id));
   const selection = (() => {
@@ -23,12 +26,11 @@ function CartPage() {
   })();
   const total = items.reduce((sum, item) => {
     const choice = selection[item.id];
-    return (
-      sum +
+    const itemTotal =
       item.price +
       getPackagePrice(choice?.packageName) +
-      (choice?.format === "Printed" ? 1800 : 0)
-    );
+      (choice?.format === "Printed" ? 1800 : 0);
+    return sum + getDiscountedPrice(itemTotal, sale);
   }, 0);
   function remove(id: string) {
     const next = ids.filter((item) => item !== id);
@@ -55,7 +57,7 @@ function CartPage() {
                     <h3>{item.name}</h3>
                     <p>{item.category} · Customisation service</p>
                   </div>
-                  <strong>PKR {item.price.toLocaleString()}</strong>
+                  <SalePrice price={item.price} />
                   <button type="button" onClick={() => remove(item.id)} aria-label="Remove">
                     <Trash2 />
                   </button>
