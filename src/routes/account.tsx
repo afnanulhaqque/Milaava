@@ -40,6 +40,7 @@ import {
 } from "@/lib/account";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { StoreLayout } from "@/components/Storefront";
+import { MyEventsSection } from "@/components/MyEventsSection";
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [{ title: "My Account | Milaava" }] }),
@@ -108,7 +109,9 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
         ? "Pending Approval"
         : pathname.startsWith("/account/completed-orders")
           ? "Completed Orders"
-          : pathname.startsWith("/account/downloads")
+          : pathname.startsWith("/account/events")
+            ? "My Events"
+            : pathname.startsWith("/account/downloads")
             ? "My Downloads"
             : pathname.startsWith("/account/wishlist")
               ? "Wishlist"
@@ -269,6 +272,7 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
       | "/account/active-orders"
       | "/account/pending-approvals"
       | "/account/completed-orders"
+      | "/account/events"
       | "/account/downloads"
       | "/account/wishlist"
       | "/account/profile"
@@ -280,7 +284,7 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
     { label: "Active Orders", icon: PackageSearch, to: "/account/active-orders", badge: activeOrdersCount || undefined },
     { label: "Pending Approval", icon: Clock3, to: "/account/pending-approvals", badge: pendingApprovalCount || undefined },
     { label: "Completed Orders", icon: CheckCircle2, to: "/account/completed-orders" },
-    { label: "My Events", icon: CalendarDays, to: "/events" },
+    { label: "My Events", icon: CalendarDays, to: "/account/events" },
     { label: "My Downloads", icon: Download, to: "/account/downloads" },
     { label: "Wishlist", icon: Heart, to: "/account/wishlist", badge: wishlistCount || undefined },
     { label: "My Profile", icon: UserRound, to: "/account/profile" },
@@ -627,6 +631,8 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
                 emptyText="No completed orders yet. Finished orders will appear here."
               />
             )}
+
+            {activeSection === "My Events" && <MyEventsSection />}
 
             {activeSection === "My Downloads" && (
               <SectionCard title="My Downloads" subtitle="Access your purchased digital card files.">

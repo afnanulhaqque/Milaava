@@ -37,6 +37,7 @@ import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AccountActiveOrdersRouteImport } from './routes/account.active-orders'
 import { Route as AccountCompletedOrdersRouteImport } from './routes/account.completed-orders'
 import { Route as AccountDownloadsRouteImport } from './routes/account.downloads'
+import { Route as AccountEventsRouteImport } from './routes/account.events'
 import { Route as AccountOrdersRouteImport } from './routes/account.orders'
 import { Route as AccountPendingApprovalsRouteImport } from './routes/account.pending-approvals'
 import { Route as AccountProfileRouteImport } from './routes/account.profile'
@@ -212,6 +213,11 @@ const AccountCompletedOrdersRoute = AccountCompletedOrdersRouteImport.update({
 const AccountDownloadsRoute = AccountDownloadsRouteImport.update({
   id: '/downloads',
   path: '/downloads',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountEventsRoute = AccountEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => AccountRoute,
 } as any)
 const AccountOrdersRoute = AccountOrdersRouteImport.update({
@@ -424,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/account/active-orders': typeof AccountActiveOrdersRoute
   '/account/completed-orders': typeof AccountCompletedOrdersRoute
   '/account/downloads': typeof AccountDownloadsRoute
+  '/account/events': typeof AccountEventsRoute
   '/account/orders': typeof AccountOrdersRoute
   '/account/pending-approvals': typeof AccountPendingApprovalsRoute
   '/account/profile': typeof AccountProfileRoute
@@ -489,6 +496,7 @@ export interface FileRoutesByTo {
   '/account/active-orders': typeof AccountActiveOrdersRoute
   '/account/completed-orders': typeof AccountCompletedOrdersRoute
   '/account/downloads': typeof AccountDownloadsRoute
+  '/account/events': typeof AccountEventsRoute
   '/account/orders': typeof AccountOrdersRoute
   '/account/pending-approvals': typeof AccountPendingApprovalsRoute
   '/account/profile': typeof AccountProfileRoute
@@ -556,6 +564,7 @@ export interface FileRoutesById {
   '/account/active-orders': typeof AccountActiveOrdersRoute
   '/account/completed-orders': typeof AccountCompletedOrdersRoute
   '/account/downloads': typeof AccountDownloadsRoute
+  '/account/events': typeof AccountEventsRoute
   '/account/orders': typeof AccountOrdersRoute
   '/account/pending-approvals': typeof AccountPendingApprovalsRoute
   '/account/profile': typeof AccountProfileRoute
@@ -624,6 +633,7 @@ export interface FileRouteTypes {
     | '/account/active-orders'
     | '/account/completed-orders'
     | '/account/downloads'
+    | '/account/events'
     | '/account/orders'
     | '/account/pending-approvals'
     | '/account/profile'
@@ -689,6 +699,7 @@ export interface FileRouteTypes {
     | '/account/active-orders'
     | '/account/completed-orders'
     | '/account/downloads'
+    | '/account/events'
     | '/account/orders'
     | '/account/pending-approvals'
     | '/account/profile'
@@ -755,6 +766,7 @@ export interface FileRouteTypes {
     | '/account/active-orders'
     | '/account/completed-orders'
     | '/account/downloads'
+    | '/account/events'
     | '/account/orders'
     | '/account/pending-approvals'
     | '/account/profile'
@@ -1024,6 +1036,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountDownloadsRouteImport
       parentRoute: typeof AccountRoute
     }
+    '/account/events': {
+      id: '/account/events'
+      path: '/events'
+      fullPath: '/account/events'
+      preLoaderRoute: typeof AccountEventsRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/account/orders': {
       id: '/account/orders'
       path: '/orders'
@@ -1283,6 +1302,7 @@ interface AccountRouteChildren {
   AccountActiveOrdersRoute: typeof AccountActiveOrdersRoute
   AccountCompletedOrdersRoute: typeof AccountCompletedOrdersRoute
   AccountDownloadsRoute: typeof AccountDownloadsRoute
+  AccountEventsRoute: typeof AccountEventsRoute
   AccountOrdersRoute: typeof AccountOrdersRoute
   AccountPendingApprovalsRoute: typeof AccountPendingApprovalsRoute
   AccountProfileRoute: typeof AccountProfileRoute
@@ -1294,6 +1314,7 @@ const AccountRouteChildren: AccountRouteChildren = {
   AccountActiveOrdersRoute: AccountActiveOrdersRoute,
   AccountCompletedOrdersRoute: AccountCompletedOrdersRoute,
   AccountDownloadsRoute: AccountDownloadsRoute,
+  AccountEventsRoute: AccountEventsRoute,
   AccountOrdersRoute: AccountOrdersRoute,
   AccountPendingApprovalsRoute: AccountPendingApprovalsRoute,
   AccountProfileRoute: AccountProfileRoute,

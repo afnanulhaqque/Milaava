@@ -27,7 +27,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "sage-garden-premium",
     name: "Sage Garden Premium",
     category: "Wedding",
-    price: 6999,
+    price: 5999,
     tagline: "Botanical olive envelope, watercolor floral arch & scratch-to-reveal heart.",
     badge: "Bestseller",
     palette: {
@@ -67,7 +67,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "royal-nikah-ivory",
     name: "Royal Nikah Ivory",
     category: "Nikkah",
-    price: 6999,
+    price: 5999,
     tagline: "Pearl ivory elegance with antique gold calligraphy and sacred Nikah framing.",
     badge: "New",
     palette: {
@@ -107,7 +107,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "mehndi-marigold-premium",
     name: "Mehndi Marigold",
     category: "Mehndi",
-    price: 5999,
+    price: 4999,
     tagline: "Vibrant emerald green & marigold gold designed for joyful dholki nights.",
     badge: "Popular",
     palette: {
@@ -147,7 +147,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "crimson-baraat-premium",
     name: "Crimson Baraat",
     category: "Wedding",
-    price: 7499,
+    price: 6499,
     tagline: "Deep maroon velvet feel with rose gold flourishes for grand Baraat evenings.",
     badge: "Luxury",
     palette: {
@@ -187,7 +187,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "midnight-velvet-premium",
     name: "Midnight Velvet Gold",
     category: "Walima",
-    price: 7999,
+    price: 6999,
     tagline: "Starlit navy velvet with brushed champagne gold for formal evening Walimas.",
     badge: "Exclusive",
     palette: {
@@ -227,7 +227,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "royal-baraat-mandala",
     name: "Royal Baraat Mandala",
     category: "Baraat",
-    price: 8499,
+    price: 7499,
     tagline: "Full-screen velvet maroon geometric star pattern with gold mandala reveal.",
     badge: "Full Screen",
     palette: {
@@ -267,7 +267,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "swan-lake-arch",
     name: "Swan Lake Ivory Arch",
     category: "Wedding",
-    price: 8999,
+    price: 7999,
     tagline: "Embossed cream floral envelope with burgundy wax seal opening to a serene swan lake arch.",
     badge: "Full Screen",
     palette: {
@@ -306,7 +306,7 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     productId: "coastal-ribbon-bow",
     name: "Coastal Ribbon Bow",
     category: "Destination",
-    price: 7999,
+    price: 6999,
     tagline: "Illustrated Mediterranean coast & white satin ribbon bow opening to an airy editorial invite.",
     badge: "Full Screen",
     palette: {

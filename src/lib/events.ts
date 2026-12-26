@@ -245,8 +245,9 @@ export async function listEvents(): Promise<EventPage[]> {
       data: { user },
       error: userError,
     } = await supabase.auth.getUser();
-    if (userError) throw userError;
-    if (!user) throw new Error("Sign in to see the events in your account.");
+    if (userError || !user) {
+      return [];
+    }
 
     const { data, error } = await supabase
       .from("events")
@@ -333,7 +334,9 @@ export async function createEvent(input: NewEvent): Promise<EventPage> {
       data: { user },
       error: userError,
     } = await supabase.auth.getUser();
-    if (userError) throw userError;
+    if (userError && !userError.message.toLowerCase().includes("auth session missing")) {
+      throw userError;
+    }
     if (!user) throw new Error("Sign in before creating an event page.");
 
     // Other hosts' unlisted events are hidden from us, so we can't check for clashes.
@@ -432,7 +435,9 @@ export async function publishEvent(slug: string): Promise<EventPage> {
       data: { user },
       error: userError,
     } = await supabase.auth.getUser();
-    if (userError) throw userError;
+    if (userError && !userError.message.toLowerCase().includes("auth session missing")) {
+      throw userError;
+    }
     if (!user) throw new Error("Sign in before publishing an event.");
 
     const { data, error } = await supabase

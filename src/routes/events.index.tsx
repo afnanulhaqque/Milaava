@@ -1,294 +1,352 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays, CheckCircle2, Plus, QrCode, Trash2, Users } from "lucide-react";
-import { useEffect, useState } from "react";
-import { StoreLayout } from "@/components/Storefront";
-import { QrScanner } from "@/components/QrScanner";
-import { supabase } from "@/lib/supabase";
 import {
-  checkInByQrToken,
-  countConfirmedGuests,
-  deleteEvent,
-  listEvents,
-  publishEvent,
-  toggleGuestCheckIn,
-  type EventPage,
-} from "@/lib/events";
-import { localeCode, useLocale } from "@/lib/localization";
+  ArrowRight,
+  ArrowUpRight,
+  Baby,
+  Cake,
+  CalendarHeart,
+  GraduationCap,
+  Heart,
+  Home,
+  Moon,
+  Music,
+  Plus,
+  QrCode,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { StoreLayout } from "@/components/Storefront";
+import { eventCategories } from "@/data/event-categories";
 
 export const Route = createFileRoute("/events/")({
-  head: () => ({ meta: [{ title: "My Events | Milaava" }] }),
+  head: () => ({ meta: [{ title: "Events & Occasions | Milaava" }] }),
   component: EventsPage,
 });
 
+const categoryStyles: Record<
+  string,
+  {
+    bg: string;
+    iconBg: string;
+    tagline: string;
+  }
+> = {
+  Wedding: {
+    bg: "from-rose-50 via-amber-50/60 to-background",
+    iconBg: "bg-rose-100 text-rose-700",
+    tagline: "From intimate engagements to grand walima receptions.",
+  },
+  Religious: {
+    bg: "from-emerald-50 via-teal-50/50 to-background",
+    iconBg: "bg-emerald-100 text-emerald-700",
+    tagline: "Graceful gatherings steeped in faith and tradition.",
+  },
+  Birthday: {
+    bg: "from-amber-50 to-background",
+    iconBg: "bg-amber-100 text-amber-700",
+    tagline: "Playful parties, milestone dinners, and joyful toasts.",
+  },
+  Family: {
+    bg: "from-orange-50 to-background",
+    iconBg: "bg-orange-100 text-orange-700",
+    tagline: "Warm reunions and dinners that bring everyone home.",
+  },
+  Anniversary: {
+    bg: "from-pink-50 to-background",
+    iconBg: "bg-pink-100 text-pink-700",
+    tagline: "Honoring every year and every silver or golden chapter.",
+  },
+  Baby: {
+    bg: "from-sky-50 to-background",
+    iconBg: "bg-sky-100 text-sky-700",
+    tagline: "Sweet beginnings, showers, and welcome celebrations.",
+  },
+  Graduation: {
+    bg: "from-indigo-50 to-background",
+    iconBg: "bg-indigo-100 text-indigo-700",
+    tagline: "Celebrating proud achievements and new journeys ahead.",
+  },
+  "House Events": {
+    bg: "from-stone-100 to-background",
+    iconBg: "bg-stone-200 text-stone-700",
+    tagline: "Open your doors to warmth, blessings, and new memories.",
+  },
+  Parties: {
+    bg: "from-violet-50 to-background",
+    iconBg: "bg-violet-100 text-violet-700",
+    tagline: "Bridal showers, farewells, and nights worth remembering.",
+  },
+  Other: {
+    bg: "from-muted/80 to-background",
+    iconBg: "bg-primary/10 text-primary",
+    tagline: "Something one-of-a-kind? Design an event page your way.",
+  },
+};
+
+function CategoryIcon({ name, className = "h-5 w-5" }: { name: string; className?: string }) {
+  switch (name) {
+    case "moon":
+      return <Moon className={className} />;
+    case "cake":
+      return <Cake className={className} />;
+    case "users":
+      return <Users className={className} />;
+    case "heart":
+      return <Heart className={className} />;
+    case "baby":
+      return <Baby className={className} />;
+    case "graduation":
+      return <GraduationCap className={className} />;
+    case "home":
+      return <Home className={className} />;
+    case "music":
+      return <Music className={className} />;
+    default:
+      return <Sparkles className={className} />;
+  }
+}
+
 function EventsPage() {
-  const { locale } = useLocale();
-  const [events, setEvents] = useState<EventPage[]>([]);
-  const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [publishingSlug, setPublishingSlug] = useState("");
-  const [deletingSlug, setDeletingSlug] = useState("");
-  const [scannerSlug, setScannerSlug] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    void listEvents()
-      .then((savedEvents) => {
-        if (active) setEvents(savedEvents);
-      })
-      .catch((loadError: unknown) => {
-        if (active) {
-          setError(
-            loadError instanceof Error ? loadError.message : "Your events could not be loaded.",
-          );
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  async function publishDraft(slug: string) {
-    setError("");
-    setNotice("");
-    setPublishingSlug(slug);
-    try {
-      const published = await publishEvent(slug);
-      setEvents((current) => current.map((event) => (event.slug === slug ? published : event)));
-      setNotice(`"${published.title}" published successfully.`);
-    } catch (publishError) {
-      setError(
-        publishError instanceof Error ? publishError.message : "The event could not be published.",
-      );
-    } finally {
-      setPublishingSlug("");
-    }
-  }
-
-  async function handleDelete(slug: string, title: string) {
-    if (!window.confirm(`Delete "${title}"? This will remove the event page permanently.`)) return;
-    setError("");
-    setNotice("");
-    setDeletingSlug(slug);
-    try {
-      await deleteEvent(slug);
-      setEvents((current) => current.filter((event) => event.slug !== slug));
-      if (scannerSlug === slug) setScannerSlug(null);
-      setNotice(`"${title}" has been deleted.`);
-    } catch (deleteError) {
-      setError(
-        deleteError instanceof Error ? deleteError.message : "The event could not be deleted.",
-      );
-    } finally {
-      setDeletingSlug("");
-    }
-  }
-
-  async function handleQrCheckIn(slug: string, rawToken: string) {
-    setError("");
-    setNotice("");
-    setBusy(true);
-    try {
-      const result = await checkInByQrToken(slug, rawToken);
-      setEvents((current) => current.map((event) => (event.slug === slug ? result.event : event)));
-      setNotice(
-        result.alreadyCheckedIn
-          ? `${result.guest.guestName} is already checked in.`
-          : `${result.guest.guestName} checked in via QR!`,
-      );
-    } catch (scanError) {
-      setError(scanError instanceof Error ? scanError.message : "Invalid QR code.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleToggleCheckIn(slug: string, rsvpId: string) {
-    setError("");
-    setNotice("");
-    setBusy(true);
-    try {
-      const result = await toggleGuestCheckIn(slug, rsvpId);
-      setEvents((current) => current.map((event) => (event.slug === slug ? result.event : event)));
-      setNotice(
-        result.checkedIn
-          ? `${result.guest.guestName} marked as checked in.`
-          : `${result.guest.guestName} check-in removed.`,
-      );
-    } catch (toggleError) {
-      setError(toggleError instanceof Error ? toggleError.message : "Could not update check-in.");
-    } finally {
-      setBusy(false);
-    }
-  }
+  const featured = eventCategories.slice(0, 2);
+  const moreCategories = eventCategories.slice(2);
 
   return (
     <StoreLayout>
-      <section className="events-dashboard page-width">
-        <div className="events-heading">
-          <div>
-            <p className="page-kicker">YOUR CELEBRATIONS</p>
-            <h1>My events</h1>
-            <p>Keep your event details and guest responses together.</p>
-          </div>
-          <Link to="/events/new" className="primary-button">
-            <Plus /> Create event
-          </Link>
-        </div>
-
-        {notice && (
-          <p
-            className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800"
-            role="status"
-          >
-            {notice}
-          </p>
-        )}
-        {error && (
-          <div className="event-load-error">
-            <p className="event-error" role="alert">
-              {error}
+      <div className="page-width py-10 sm:py-14 lg:py-16">
+        {/* Editorial Hero */}
+        <section className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              Kinds of Events
             </p>
-            {error.includes("Sign in") && (
-              <Link to="/login" className="outline-button">
-                Sign in
+            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+              Every gathering deserves its own stage.
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Pick an occasion below to explore matching invitations or launch a shareable event
+              page with RSVPs and QR check-in.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link to="/events/new" className="primary-button">
+                <Plus /> Create an event
               </Link>
-            )}
+              <Link to="/shop" search={{ category: "All" }} className="outline-button">
+                Explore all cards <ArrowRight />
+              </Link>
+            </div>
           </div>
-        )}
-        {!error && events.length === 0 && (
-          <div className="events-empty">
-            <span>
-              <CalendarDays />
-            </span>
-            <h2>Your next moment starts here</h2>
-            <p>Create an event page, then share it with everyone you want there.</p>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl border border-border/70 bg-foreground p-7 text-background shadow-sm sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-background/60">
+                Built for hosts
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+                Plan, invite &amp; welcome guests effortlessly.
+              </h2>
+              <div className="mt-6 space-y-4">
+                <div className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10">
+                    <CalendarHeart className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium">Custom event pages</p>
+                    <p className="text-xs text-background/70">
+                      Dates, venue details, and schedules in one link.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10">
+                    <Users className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium">Live RSVP tracking</p>
+                    <p className="text-xs text-background/70">
+                      See who is attending and manage guest counts anytime.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10">
+                    <QrCode className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium">Instant QR check-in</p>
+                    <p className="text-xs text-background/70">
+                      Welcome guests smoothly right from your account.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Occasions */}
+        <section className="mt-14 sm:mt-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                Most Popular
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Signature celebrations
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {featured.map((category) => {
+              const style = categoryStyles[category.name] ?? categoryStyles.Other;
+              return (
+                <article
+                  key={category.name}
+                  className={`group flex flex-col justify-between rounded-3xl border border-border/80 bg-gradient-to-br ${style.bg} p-7 transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-8`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4">
+                      <span
+                        className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${style.iconBg}`}
+                      >
+                        <CategoryIcon name={category.icon} className="h-6 w-6" />
+                      </span>
+                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                        {category.events.length} occasions
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                      {category.name}
+                    </h3>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+                      {style.tagline}
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {category.events.map((item) => (
+                        <Link
+                          key={item}
+                          to="/shop"
+                          search={{ category: item }}
+                          className="rounded-full border border-border/80 bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                        >
+                          {item}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-border/60 pt-5">
+                    <Link
+                      to="/shop"
+                      search={{ category: category.name }}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                    >
+                      Browse {category.name.toLowerCase()} cards <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      to="/events/new"
+                      className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <Plus className="h-4 w-4" /> Create event
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* All Other Occasions */}
+        <section className="mt-14 sm:mt-16">
+          <div className="mb-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Browse All
+            </p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              More moments to celebrate
+            </h2>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {moreCategories.map((category) => {
+              const style = categoryStyles[category.name] ?? categoryStyles.Other;
+              return (
+                <article
+                  key={category.name}
+                  className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${style.iconBg}`}
+                      >
+                        <CategoryIcon name={category.icon} />
+                      </span>
+                      <Link
+                        to="/events/new"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                        title={`Create ${category.name} event`}
+                        aria-label={`Create ${category.name} event`}
+                      >
+                        <Plus className="h-4 w-4" />
+                      </Link>
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold text-foreground">{category.name}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                      {style.tagline}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {category.events.map((item) => (
+                        <Link
+                          key={item}
+                          to="/shop"
+                          search={{ category: item }}
+                          className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-foreground/80 transition-colors hover:bg-primary/10 hover:text-primary"
+                        >
+                          {item}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-5 border-t border-border/50 pt-4">
+                    <Link
+                      to="/shop"
+                      search={{ category: category.name }}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-foreground transition-colors hover:text-primary"
+                    >
+                      View cards <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Bottom Host Banner */}
+        <section className="mt-14 rounded-3xl border border-border/80 bg-muted/60 px-7 py-10 text-center sm:mt-16 sm:px-12 sm:py-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Ready to host?
+          </p>
+          <h2 className="mx-auto mt-2 max-w-lg text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Manage all your created events inside your account.
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
+            Create a new celebration page in minutes, or view RSVPs and QR check-ins from your
+            personal dashboard.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link to="/events/new" className="primary-button">
-              Create your first event <ArrowRight />
+              <Plus /> Create event
+            </Link>
+            <Link to="/account/events" className="outline-button">
+              Go to My Events <ArrowRight />
             </Link>
           </div>
-        )}
-        {events.length > 0 && (
-          <div className="events-list">
-            {events.map((event) => (
-              <article className="event-list-card" key={event.id}>
-                <div className="event-list-date">
-                  <CalendarDays />
-                  <span>
-                    {new Date(event.start).toLocaleDateString(localeCode(locale), {
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </span>
-                </div>
-                <div className="event-list-info">
-                  <span className="event-list-category">
-                    {event.category}
-                    {event.status === "draft" && <span className="event-status-badge">Draft</span>}
-                  </span>
-                  <h2>{event.title}</h2>
-                  <p>
-                    {event.venue} · {new Date(event.start).toLocaleDateString(localeCode(locale))}
-                  </p>
-                </div>
-                <div className="event-list-guests">
-                  <Users />
-                  {countConfirmedGuests(event)} attending
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {event.status === "draft" ? (
-                    <button
-                      type="button"
-                      className="primary-button"
-                      onClick={() => void publishDraft(event.slug)}
-                      disabled={publishingSlug === event.slug}
-                    >
-                      {publishingSlug === event.slug ? "Publishing..." : "Publish event"}
-                      <ArrowRight />
-                    </button>
-                  ) : (
-                    <Link
-                      to="/events/$slug"
-                      params={{ slug: event.slug }}
-                      className="outline-button"
-                    >
-                      View event <ArrowRight />
-                    </Link>
-                  )}
-                  <button
-                    type="button"
-                    className="outline-button"
-                    onClick={() =>
-                      setScannerSlug((current) => (current === event.slug ? null : event.slug))
-                    }
-                  >
-                    <QrCode /> QR Scan
-                  </button>
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-50"
-                    onClick={() => void handleDelete(event.slug, event.title)}
-                    disabled={deletingSlug === event.slug}
-                    aria-label={`Delete ${event.title}`}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                    {deletingSlug === event.slug ? "Deleting..." : "Delete"}
-                  </button>
-                </div>
-                {scannerSlug === event.slug && (
-                  <div className="mt-3 w-full basis-full">
-                    <QrScanner
-                      busy={busy}
-                      onScan={(value) => void handleQrCheckIn(event.slug, value)}
-                      placeholder="Scan or paste guest QR token..."
-                      buttonLabel="Check In"
-                    />
-                  </div>
-                )}
-                {event.rsvps.length > 0 && (
-                  <details className="event-rsvp-summary">
-                    <summary>Manage responses ({event.rsvps.length})</summary>
-                    <ul>
-                      {event.rsvps.map((rsvp) => {
-                        const isCheckedIn = Boolean(rsvp.checkedInAt);
-                        return (
-                          <li key={rsvp.id}>
-                            <span>
-                              <strong>{rsvp.guestName}</strong>
-                              {rsvp.message && <small>{rsvp.message}</small>}
-                            </span>
-                            <span className="flex flex-wrap items-center gap-2">
-                              {rsvp.attending ? `Attending · ${rsvp.partySize}` : "Declined"}
-                              {isCheckedIn && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
-                                  <CheckCircle2 className="h-3 w-3" /> Checked in
-                                </span>
-                              )}
-                              <button
-                                type="button"
-                                disabled={busy}
-                                onClick={() => void handleToggleCheckIn(event.slug, rsvp.id)}
-                                className="rounded-md border border-border bg-card px-2 py-0.5 text-xs font-medium hover:bg-accent disabled:opacity-50"
-                              >
-                                {isCheckedIn ? "Undo" : "Check in"}
-                              </button>
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </details>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
-        {!supabase && (
-          <p className="event-storage-note">
-            Without a configured Supabase project, events are saved in this browser only.
-          </p>
-        )}
-      </section>
+        </section>
+      </div>
     </StoreLayout>
   );
 }
