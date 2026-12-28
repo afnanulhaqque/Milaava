@@ -171,12 +171,13 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     saveOrderUpdate({
       status,
       ...(status === "Paid" ? { paymentStatus: "verified" as const } : {}),
+      ...(status === "Cancelled" ? { notificationSentAt: new Date().toISOString() } : {}),
     });
     const labels: Partial<Record<OrderStatus, string>> = {
       Paid: "Payment confirmed. You can now start designing.",
       Designing: "Order moved to Designing.",
       Completed: "Order marked as Completed.",
-      Cancelled: "Order declined.",
+      Cancelled: "Order cancelled. Customer notified in the portal.",
     };
     if (labels[status]) setMessage(labels[status]!);
   }
@@ -984,6 +985,27 @@ function OrdersModule(props: {
           icon={Package}
           text="No recent order is available. Create an order from checkout to begin production."
         />
+      ) : order.status === "Cancelled" ? (
+        <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-background p-4 ring-1 ring-border/70">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
+              Order {order.id}
+            </p>
+            <h3 className="mt-0.5 text-base font-semibold text-foreground">
+              {order.customer.fullName}
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              {order.items.map((item) => item.name).join(", ")}
+            </p>
+          </div>
+          <span
+            className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+              "Cancelled",
+            )}`}
+          >
+            Cancelled
+          </span>
+        </div>
       ) : (
         <div className="space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-background p-4 ring-1 ring-border/70">

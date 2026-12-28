@@ -346,6 +346,23 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
           </div>
         </div>
 
+        {/* In-portal notification when order is cancelled */}
+        {latestOrder && latestStatus === "Cancelled" && (
+          <div
+            role="status"
+            className="mt-5 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          >
+            <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+            <div>
+              <p className="font-semibold">Order cancelled</p>
+              <p className="mt-0.5 text-rose-700">
+                Your order <span className="font-medium">{latestOrder.id}</span> has been cancelled.
+                Please contact support if you have any questions.
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Horizontal Pill Navigation */}
         <nav
           className="flex flex-wrap gap-2 py-5"
