@@ -46,6 +46,34 @@ export type RevisionRequest = {
   requestedAt: string;
 };
 
+export type PremiumOrderTimelineItem = {
+  time: string;
+  title: string;
+  subtitle: string;
+};
+
+export type PremiumOrderDetails = {
+  cardTitle: string;
+  badgeLabel: string;
+  price: number;
+  tagline: string;
+  partner1Name: string;
+  partner2Name: string;
+  partner1Parents: string;
+  partner2Parents: string;
+  occasionHeading: string;
+  invitationCopy: string;
+  eventDateTime: string;
+  venueName: string;
+  address: string;
+  contactPhone: string;
+  dressCode: string;
+  countdownColor: string;
+  buttonColor: string;
+  goldAccentColor: string;
+  timeline: PremiumOrderTimelineItem[];
+};
+
 export type CheckoutOrder = {
   id: string;
   createdAt: string;
@@ -61,6 +89,7 @@ export type CheckoutOrder = {
     date: string;
     venue: string;
   };
+  premiumDetails?: PremiumOrderDetails;
   additionalServices?: string[];
   paymentMethod: PaymentMethod;
   items: Array<{

@@ -1,8 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Plus, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
-import { createOrderId, saveOrderRemote, type PaymentMethod } from "@/data/orders";
+import {
+  createOrderId,
+  saveOrderRemote,
+  type PaymentMethod,
+  type PremiumOrderTimelineItem,
+} from "@/data/orders";
 import { products } from "@/data/products";
+import { getPremiumThemes } from "@/data/premium-invites";
 import { readList, writeList } from "@/data/store";
 import {
   additionalServices,
@@ -39,6 +46,66 @@ function CheckoutPage() {
   });
   const ids = readList("mim-cart");
   const items = products.filter((product) => ids.includes(product.id));
+  const premiumThemes = getPremiumThemes();
+  const activePremiumTheme = items
+    .map((item) => premiumThemes.find((theme) => theme.productId === item.id))
+    .find((theme): theme is NonNullable<typeof theme> => Boolean(theme));
+  const isPremiumOrder = Boolean(activePremiumTheme);
+
+  const [premiumDetails, setPremiumDetails] = useState(() => {
+    const theme = activePremiumTheme;
+    return {
+      cardTitle: theme?.name ?? "",
+      badgeLabel: theme?.badge ?? "",
+      price: theme ? String(theme.price) : "",
+      tagline: theme?.tagline ?? "",
+      partner1Name: theme?.defaultData.couple[0] ?? "",
+      partner2Name: theme?.defaultData.couple[1] ?? "",
+      partner1Parents: theme?.defaultData.parents[0] ?? "",
+      partner2Parents: theme?.defaultData.parents[1] ?? "",
+      occasionHeading: theme?.defaultData.occasionHeading ?? "The Wedding Of",
+      invitationCopy:
+        theme?.defaultData.occasionCopy ??
+        "cordially invite you to join the wedding ceremony on",
+      eventDateTime: theme?.defaultData.date
+        ? theme.defaultData.date.slice(0, 16)
+        : "",
+      venueName: theme?.defaultData.venue ?? "",
+      address: theme?.defaultData.address ?? "",
+      contactPhone: theme?.defaultData.phone ?? "",
+      dressCode: theme?.defaultData.dressCode ?? "",
+      countdownColor: theme?.palette.countdownBg ?? "#254996",
+      buttonColor: theme?.palette.buttonBg ?? "#254996",
+      goldAccentColor: theme?.palette.accentGold ?? "#c47d64",
+    };
+  });
+
+  const [premiumTimeline, setPremiumTimeline] = useState<PremiumOrderTimelineItem[]>(() => {
+    if (!activePremiumTheme) return [];
+    return activePremiumTheme.defaultData.timeline.map((item) =>
+      Array.isArray(item)
+        ? { time: item[0], title: item[1], subtitle: "" }
+        : { time: item.time, title: item.title, subtitle: item.subtitle ?? "" },
+    );
+  });
+
+  function updateTimelineRow(
+    index: number,
+    field: keyof PremiumOrderTimelineItem,
+    value: string,
+  ) {
+    setPremiumTimeline((prev) =>
+      prev.map((row, i) => (i === index ? { ...row, [field]: value } : row)),
+    );
+  }
+
+  function addTimelineRow() {
+    setPremiumTimeline((prev) => [...prev, { time: "", title: "", subtitle: "" }]);
+  }
+
+  function removeTimelineRow(index: number) {
+    setPremiumTimeline((prev) => prev.filter((_, i) => i !== index));
+  }
   const selection = (() => {
     try {
       return JSON.parse(localStorage.getItem("mim-cart-selection") ?? "{}") as Record<
@@ -94,12 +161,28 @@ function CheckoutPage() {
         phone: String(formData.get("phone")),
         whatsapp: String(formData.get("whatsapp")),
       },
-      event: {
-        names: String(formData.get("eventNames")),
-        eventType: String(formData.get("eventType")),
-        date: String(formData.get("eventDate")),
-        venue: String(formData.get("venue")),
-      },
+      event: isPremiumOrder
+        ? {
+            names: `${premiumDetails.partner1Name} & ${premiumDetails.partner2Name}`.trim(),
+            eventType: activePremiumTheme?.category ?? "Wedding",
+            date: premiumDetails.eventDateTime,
+            venue: `${premiumDetails.venueName}${premiumDetails.address ? `, ${premiumDetails.address}` : ""}`,
+          }
+        : {
+            names: String(formData.get("eventNames")),
+            eventType: String(formData.get("eventType")),
+            date: String(formData.get("eventDate")),
+            venue: String(formData.get("venue")),
+          },
+      premiumDetails: isPremiumOrder
+        ? {
+            ...premiumDetails,
+            price: Number(premiumDetails.price) || activePremiumTheme?.price || 0,
+            timeline: premiumTimeline.filter(
+              (row) => row.time.trim() || row.title.trim() || row.subtitle.trim(),
+            ),
+          }
+        : undefined,
       additionalServices: selectedServices,
       paymentMethod,
       items: items.map(({ id, name, price }) => ({
@@ -202,63 +285,357 @@ function CheckoutPage() {
                   }
                 />
               </label>
-              <h2 className="checkout-section-title">Event information</h2>
-              <label>
-                Names or title
-                <input
-                  name="eventNames"
-                  required
-                  placeholder="Ayesha & Hamza"
-                  value={eventDetails.names}
-                  onChange={(e) =>
-                    setEventDetails((current) => ({ ...current, names: e.target.value }))
-                  }
-                />
-              </label>
-              <div className="checkout-event-grid">
-                <label>
-                  Event type
-                  <select
-                    name="eventType"
-                    value={eventDetails.eventType}
-                    onChange={(e) =>
-                      setEventDetails((current) => ({ ...current, eventType: e.target.value }))
-                    }
+              {isPremiumOrder ? (
+                <>
+                  <h2 className="checkout-section-title">Premium card details</h2>
+                  <div className="checkout-event-grid">
+                    <label>
+                      Card Title
+                      <input
+                        name="cardTitle"
+                        required
+                        value={premiumDetails.cardTitle}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, cardTitle: e.target.value }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Badge Label
+                      <input
+                        name="badgeLabel"
+                        value={premiumDetails.badgeLabel}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, badgeLabel: e.target.value }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <div className="checkout-event-grid">
+                    <label>
+                      Price (PKR)
+                      <input
+                        name="cardPrice"
+                        type="number"
+                        value={premiumDetails.price}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, price: e.target.value }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Contact Phone
+                      <input
+                        name="contactPhone"
+                        value={premiumDetails.contactPhone}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, contactPhone: e.target.value }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <label>
+                    Card Tagline
+                    <input
+                      name="cardTagline"
+                      value={premiumDetails.tagline}
+                      onChange={(e) =>
+                        setPremiumDetails((current) => ({ ...current, tagline: e.target.value }))
+                      }
+                    />
+                  </label>
+                  <div className="checkout-event-grid">
+                    <label>
+                      Partner 1 Name
+                      <input
+                        name="partner1Name"
+                        required
+                        value={premiumDetails.partner1Name}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, partner1Name: e.target.value }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Partner 2 Name
+                      <input
+                        name="partner2Name"
+                        required
+                        value={premiumDetails.partner2Name}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, partner2Name: e.target.value }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <div className="checkout-event-grid">
+                    <label>
+                      Partner 1 Parents
+                      <input
+                        name="partner1Parents"
+                        value={premiumDetails.partner1Parents}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, partner1Parents: e.target.value }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Partner 2 Parents
+                      <input
+                        name="partner2Parents"
+                        value={premiumDetails.partner2Parents}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, partner2Parents: e.target.value }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <div className="checkout-event-grid">
+                    <label>
+                      Occasion Heading
+                      <input
+                        name="occasionHeading"
+                        value={premiumDetails.occasionHeading}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, occasionHeading: e.target.value }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Event Date &amp; Time
+                      <input
+                        name="eventDateTime"
+                        type="datetime-local"
+                        required
+                        value={premiumDetails.eventDateTime}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, eventDateTime: e.target.value }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <label>
+                    Invitation Copy
+                    <input
+                      name="invitationCopy"
+                      value={premiumDetails.invitationCopy}
+                      onChange={(e) =>
+                        setPremiumDetails((current) => ({ ...current, invitationCopy: e.target.value }))
+                      }
+                    />
+                  </label>
+                  <div className="checkout-event-grid">
+                    <label>
+                      Venue Name
+                      <input
+                        name="venueName"
+                        required
+                        value={premiumDetails.venueName}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, venueName: e.target.value }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Address
+                      <input
+                        name="address"
+                        value={premiumDetails.address}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({ ...current, address: e.target.value }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <label>
+                    Dress Code
+                    <input
+                      name="dressCode"
+                      value={premiumDetails.dressCode}
+                      onChange={(e) =>
+                        setPremiumDetails((current) => ({ ...current, dressCode: e.target.value }))
+                      }
+                    />
+                  </label>
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+                      gap: "0.75rem",
+                      margin: "0.75rem 0 1rem",
+                    }}
                   >
-                    {eventCategories.map((category) => (
-                      <optgroup key={category.name} label={category.name}>
-                        {category.events.map((eventName) => (
-                          <option key={eventName}>{eventName}</option>
+                    <label>
+                      Countdown Section Color
+                      <input
+                        name="countdownColor"
+                        type="color"
+                        style={{ width: "100%", height: 42, padding: 3, borderRadius: 8 }}
+                        value={premiumDetails.countdownColor}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({
+                            ...current,
+                            countdownColor: e.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Button Color
+                      <input
+                        name="buttonColor"
+                        type="color"
+                        style={{ width: "100%", height: 42, padding: 3, borderRadius: 8 }}
+                        value={premiumDetails.buttonColor}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({
+                            ...current,
+                            buttonColor: e.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                    <label>
+                      Gold Accent Color
+                      <input
+                        name="goldAccentColor"
+                        type="color"
+                        style={{ width: "100%", height: 42, padding: 3, borderRadius: 8 }}
+                        value={premiumDetails.goldAccentColor}
+                        onChange={(e) =>
+                          setPremiumDetails((current) => ({
+                            ...current,
+                            goldAccentColor: e.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <div style={{ margin: "1rem 0" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        marginBottom: "0.6rem",
+                      }}
+                    >
+                      <strong>Event Timeline</strong>
+                      <button
+                        type="button"
+                        onClick={addTimelineRow}
+                        className="outline-button"
+                        style={{ padding: "0.35rem 0.75rem", fontSize: "0.82rem" }}
+                      >
+                        <Plus size={14} /> Add Event
+                      </button>
+                    </div>
+                    <div style={{ display: "grid", gap: "0.55rem" }}>
+                      {premiumTimeline.map((row, idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: "110px 1fr 1.3fr auto",
+                            gap: "0.5rem",
+                            alignItems: "center",
+                          }}
+                        >
+                          <input
+                            placeholder="5:30 PM"
+                            value={row.time}
+                            onChange={(e) => updateTimelineRow(idx, "time", e.target.value)}
+                          />
+                          <input
+                            placeholder="Event title"
+                            value={row.title}
+                            onChange={(e) => updateTimelineRow(idx, "title", e.target.value)}
+                          />
+                          <input
+                            placeholder="Description"
+                            value={row.subtitle}
+                            onChange={(e) => updateTimelineRow(idx, "subtitle", e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeTimelineRow(idx)}
+                            aria-label="Remove event"
+                            style={{
+                              border: "none",
+                              background: "transparent",
+                              cursor: "pointer",
+                              color: "#a33",
+                              padding: "0.3rem",
+                            }}
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="checkout-section-title">Event information</h2>
+                  <label>
+                    Names or title
+                    <input
+                      name="eventNames"
+                      required
+                      placeholder="Ayesha & Hamza"
+                      value={eventDetails.names}
+                      onChange={(e) =>
+                        setEventDetails((current) => ({ ...current, names: e.target.value }))
+                      }
+                    />
+                  </label>
+                  <div className="checkout-event-grid">
+                    <label>
+                      Event type
+                      <select
+                        name="eventType"
+                        value={eventDetails.eventType}
+                        onChange={(e) =>
+                          setEventDetails((current) => ({ ...current, eventType: e.target.value }))
+                        }
+                      >
+                        {eventCategories.map((category) => (
+                          <optgroup key={category.name} label={category.name}>
+                            {category.events.map((eventName) => (
+                              <option key={eventName}>{eventName}</option>
+                            ))}
+                          </optgroup>
                         ))}
-                      </optgroup>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Event date
-                  <input
-                    name="eventDate"
-                    required
-                    placeholder="22 October 2027"
-                    value={eventDetails.date}
-                    onChange={(e) =>
-                      setEventDetails((current) => ({ ...current, date: e.target.value }))
-                    }
-                  />
-                </label>
-              </div>
-              <label>
-                Venue
-                <input
-                  name="venue"
-                  required
-                  placeholder="The Garden Courtyard"
-                  value={eventDetails.venue}
-                  onChange={(e) =>
-                    setEventDetails((current) => ({ ...current, venue: e.target.value }))
-                  }
-                />
-              </label>
+                      </select>
+                    </label>
+                    <label>
+                      Event date
+                      <input
+                        name="eventDate"
+                        required
+                        placeholder="22 October 2027"
+                        value={eventDetails.date}
+                        onChange={(e) =>
+                          setEventDetails((current) => ({ ...current, date: e.target.value }))
+                        }
+                      />
+                    </label>
+                  </div>
+                  <label>
+                    Venue
+                    <input
+                      name="venue"
+                      required
+                      placeholder="The Garden Courtyard"
+                      value={eventDetails.venue}
+                      onChange={(e) =>
+                        setEventDetails((current) => ({ ...current, venue: e.target.value }))
+                      }
+                    />
+                  </label>
+                </>
+              )}
               <h2 className="checkout-section-title">Additional services</h2>
               <div className="checkout-services">
                 {additionalServices.map((service) => (
