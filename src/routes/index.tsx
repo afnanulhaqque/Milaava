@@ -58,7 +58,6 @@ export const Route = createFileRoute("/")({
         "Design and customize stunning digital and printed invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every celebration.",
       path: "/",
     }),
-}),
   component: HomePage,
 });
 
