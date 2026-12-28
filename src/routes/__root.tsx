@@ -8,6 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { useEffect, type ReactNode } from "react";
 
 import "../styles.css";
@@ -130,6 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         {children}
+        <Analytics />
         <Scripts />
       </body>
     </html>
