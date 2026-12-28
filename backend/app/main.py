@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from app.cache import cache_get, cache_set, get_cache_status
 from app.security import (
     PaymentSecretMissingError,
     generate_opaque_qr_token,
@@ -34,7 +35,7 @@ app.add_middleware(
 
 @app.get("/api/health", tags=["health"])
 def health_check() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok", "cache": get_cache_status()}
 
 
 class PaymentVerificationRequest(BaseModel):
@@ -80,9 +81,15 @@ class RetentionCheckRequest(BaseModel):
 
 @app.post("/api/retention/evaluate", tags=["retention"])
 def evaluate_retention(payload: RetentionCheckRequest) -> dict[str, bool]:
-    return {
+    cache_key = f"retention:{payload.end_at}:{payload.retention_days_after_expiry}"
+    cached = cache_get(cache_key)
+    if isinstance(cached, dict) and isinstance(cached.get("should_purge"), bool):
+        return cached
+    result = {
         "should_purge": is_event_expired_for_retention(
             end_at_iso=payload.end_at,
             retention_days_after_expiry=payload.retention_days_after_expiry,
         )
     }
+    cache_set(cache_key, result)
+    return result

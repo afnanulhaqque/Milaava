@@ -19,6 +19,8 @@ export type InviteCalendarEvent = {
 export type InviteData = {
   couple: [string, string];
   parents: [string, string];
+  occasionHeading?: string; // e.g. "The Wedding Of", "Nikah Ceremony Of", "Mehndi Night Of"
+  occasionCopy?: string; // e.g. "cordially invite you to join the wedding ceremony on"
   date: string; // ISO with offset
   dateLabel?: string; // Optional multi-day display label (e.g. "February 12, 13 & 14, 2027")
   events?: InviteCalendarEvent[]; // Optional multi-day calendar events
@@ -277,7 +279,7 @@ export function PremiumInvite({ data }: { data: InviteData }) {
       ) : (
         <>
           <header className="pi-hero" style={bg(data.images?.hero)}>
-            <p className="pi-hero-eyebrow">The Wedding Of</p>
+            <p className="pi-hero-eyebrow">{data.occasionHeading || "The Wedding Of"}</p>
             <h1 className="pi-hero-names">
               <span>{data.couple[0]}</span>
               <span className="pi-amp">&amp;</span>
@@ -311,7 +313,7 @@ export function PremiumInvite({ data }: { data: InviteData }) {
               <h3>{data.couple[1]}</h3>
               <small className="pi-parent">{data.parents[1]}</small>
               <p className="pi-invite-copy">
-                cordially invite you to join the wedding ceremony on
+                {data.occasionCopy || "cordially invite you to join the wedding ceremony on"}
               </p>
               <p className="pi-invite-date">{data.dateLabel ?? day}</p>
             </div>

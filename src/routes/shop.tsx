@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { StoreLayout } from "@/components/Storefront";
 import { eventCategories } from "@/data/event-categories";
 import { products, type ProductFormat } from "@/data/products";
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/shop")({
 export function ShopPage({ initialCategory = "All" }: { initialCategory?: string }) {
   const { category } = Route.useSearch();
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, 250);
   const [active, setActive] = useState(category === "All" ? initialCategory : category);
   const [expandedCategory, setExpandedCategory] = useState(
     () =>
@@ -63,9 +65,11 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
           (filters.format === "All" || p.formats.some((format) => format === filters.format)) &&
           (!filters.minPrice || p.price >= Number(filters.minPrice)) &&
           (!filters.maxPrice || p.price <= Number(filters.maxPrice)) &&
-          `${p.name} ${p.category} ${p.id}`.toLowerCase().includes(query.trim().toLowerCase()),
+          `${p.name} ${p.category} ${p.id}`
+            .toLowerCase()
+            .includes(debouncedQuery.trim().toLowerCase()),
       ),
-    [active, filters, query],
+    [active, filters, debouncedQuery],
   );
 
   function toggleWishlist(id: string) {

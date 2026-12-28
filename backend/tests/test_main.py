@@ -10,4 +10,6 @@ class HealthCheckTests(unittest.TestCase):
         response = TestClient(app).get("/api/health")
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"status": "ok"})
+        body = response.json()
+        self.assertEqual(body.get("status"), "ok")
+        self.assertIn(body.get("cache"), {"disabled", "connected", "unavailable"})

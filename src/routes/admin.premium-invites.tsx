@@ -39,6 +39,12 @@ function AdminPremiumInvitesPage() {
   const [partner2, setPartner2] = useState(active.defaultData.couple[1]);
   const [parent1, setParent1] = useState(active.defaultData.parents[0]);
   const [parent2, setParent2] = useState(active.defaultData.parents[1]);
+  const [occasionHeading, setOccasionHeading] = useState(
+    active.defaultData.occasionHeading ?? "The Wedding Of",
+  );
+  const [occasionCopy, setOccasionCopy] = useState(
+    active.defaultData.occasionCopy ?? "cordially invite you to join the wedding ceremony on",
+  );
   const [date, setDate] = useState(active.defaultData.date.slice(0, 16));
   const [venue, setVenue] = useState(active.defaultData.venue);
   const [address, setAddress] = useState(active.defaultData.address);
@@ -64,6 +70,10 @@ function AdminPremiumInvitesPage() {
     setPartner2(theme.defaultData.couple[1]);
     setParent1(theme.defaultData.parents[0]);
     setParent2(theme.defaultData.parents[1]);
+    setOccasionHeading(theme.defaultData.occasionHeading ?? "The Wedding Of");
+    setOccasionCopy(
+      theme.defaultData.occasionCopy ?? "cordially invite you to join the wedding ceremony on",
+    );
     setDate(theme.defaultData.date.slice(0, 16));
     setVenue(theme.defaultData.venue);
     setAddress(theme.defaultData.address);
@@ -92,6 +102,9 @@ function AdminPremiumInvitesPage() {
         ...active.defaultData,
         couple: [partner1, partner2],
         parents: [parent1, parent2],
+        occasionHeading: occasionHeading.trim() || "The Wedding Of",
+        occasionCopy:
+          occasionCopy.trim() || "cordially invite you to join the wedding ceremony on",
         date: `${date}:00+05:00`,
         venue,
         address,
@@ -132,6 +145,9 @@ function AdminPremiumInvitesPage() {
         ...active.defaultData,
         couple: [partner1, partner2],
         parents: [parent1, parent2],
+        occasionHeading: occasionHeading.trim() || "The Wedding Of",
+        occasionCopy:
+          occasionCopy.trim() || "cordially invite you to join the wedding ceremony on",
         date: `${date}:00+05:00`,
         venue,
         address,
@@ -264,6 +280,24 @@ function AdminPremiumInvitesPage() {
         <label>
           Partner 2 Parents
           <input style={inputStyle} value={parent2} onChange={(e) => setParent2(e.target.value)} />
+        </label>
+        <label>
+          Occasion Heading
+          <input
+            style={inputStyle}
+            placeholder="The Wedding Of"
+            value={occasionHeading}
+            onChange={(e) => setOccasionHeading(e.target.value)}
+          />
+        </label>
+        <label>
+          Invitation Copy
+          <input
+            style={inputStyle}
+            placeholder="cordially invite you to join the wedding ceremony on"
+            value={occasionCopy}
+            onChange={(e) => setOccasionCopy(e.target.value)}
+          />
         </label>
         <label>
           Event Date &amp; Time
