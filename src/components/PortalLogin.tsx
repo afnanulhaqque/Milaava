@@ -184,7 +184,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
           return;
         }
 
-        const role = result.data.user?.app_metadata?.role;
+        const role = result.data.user?.app_metadata?.["role"];
         if (portal === "admin" && role !== "platform_admin" && role !== "admin") {
           setMessage("This account does not have administrator permissions.");
           return;
@@ -209,7 +209,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
           name: isAdminEmail ? "Milaava Studio Admin" : name || email.split("@")[0] || "Customer",
           email: email.trim(),
           role: isAdminEmail ? "admin" : "customer",
-          platformRole: isAdminEmail ? "platform_admin" : "customer",
+          platformRole: isAdminEmail ? "platform_admin" : "guest",
         });
         await navigate({ to: isAdminEmail ? "/admin" : "/account" });
       }
@@ -247,7 +247,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
               <Icon className="h-3.5 w-3.5" />
               {config.badge}
             </span>
-            <p className="page-kicker !m-0">{config.kicker}</p>
+            <p className="page-kicker m-0!">{config.kicker}</p>
           </div>
 
           <h1>

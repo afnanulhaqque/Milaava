@@ -679,15 +679,112 @@ function DashboardModule({
   revisionLimit: number;
   onOpenOrders: () => void;
 }) {
+  const [ordersData, setOrdersData] = useState<
+    Array<{ total: number; status: string; created_at: string }>
+  >([]);
+  const [customerCount, setCustomerCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    async function loadDashboard() {
+      if (!supabase) return;
+      try {
+        const [{ data: orders }, { count: customers }] = await Promise.all([
+          supabase.from("orders").select("total, status, created_at"),
+          supabase
+            .from("user_profiles")
+            .select("user_id", { count: "exact", head: true })
+            .eq("role", "customer"),
+        ]);
+        if (!active) return;
+        setOrdersData(
+          ((orders ?? []) as Array<{ total: number; status: string; created_at: string }>).map(
+            (row) => ({
+              total: Number(row.total ?? 0),
+              status: row.status ?? "Pending Payment",
+              created_at: row.created_at,
+            }),
+          ),
+        );
+        setCustomerCount(customers ?? 0);
+      } catch (err) {
+        console.error("Failed to load dashboard metrics:", err);
+      }
+    }
+    void loadDashboard();
+    return () => {
+      active = false;
+    };
+  }, [order?.id, order?.status, order?.paymentStatus]);
+
+  const activeOrders = ordersData.filter(
+    (o) => o.status !== "Cancelled" && o.status !== "Refunded",
+  );
+  const totalRevenue = activeOrders.reduce((sum, o) => sum + o.total, 0);
+  const totalOrders = ordersData.length;
+  const pendingCount = ordersData.filter((o) =>
+    [
+      "Pending Payment",
+      "Payment Verification",
+      "Awaiting Customer Approval",
+      "Preview Ready",
+      "Revision Requested",
+    ].includes(o.status),
+  ).length;
+
+  const designingCount = ordersData.filter(
+    (o) => o.status === "Designing" || o.status === "Revision Requested",
+  ).length;
+  const awaitingCount = ordersData.filter(
+    (o) => o.status === "Awaiting Customer Approval" || o.status === "Preview Ready",
+  ).length;
+  const readyCount = ordersData.filter((o) => o.status === "Ready for Delivery").length;
+  const completedCount = ordersData.filter((o) => o.status === "Completed").length;
+  const cancelledCount = ordersData.filter((o) => o.status === "Cancelled").length;
+
   const stats = [
-    { label: "Revenue", value: "PKR 84,500", note: "+12.5%", positive: true, icon: BarChart3 },
-    { label: "Orders", value: "24", note: "+8.2%", positive: true, icon: ShoppingBag },
-    { label: "Customers", value: "18", note: "+4.1%", positive: true, icon: Users },
-    { label: "Pending", value: "6", note: "Needs attention", positive: false, icon: MessageSquareText },
+    {
+      label: "Revenue",
+      value: `PKR ${totalRevenue.toLocaleString()}`,
+      note: `${activeOrders.length} active order${activeOrders.length === 1 ? "" : "s"}`,
+      positive: true,
+      icon: BarChart3,
+    },
+    {
+      label: "Orders",
+      value: String(totalOrders),
+      note: cancelledCount > 0 ? `${cancelledCount} cancelled` : "Live from database",
+      positive: cancelledCount === 0,
+      icon: ShoppingBag,
+    },
+    {
+      label: "Customers",
+      value: String(customerCount),
+      note: "Registered customers",
+      positive: true,
+      icon: Users,
+    },
+    {
+      label: "Pending",
+      value: String(pendingCount),
+      note: pendingCount > 0 ? "Needs attention" : "All caught up",
+      positive: pendingCount === 0,
+      icon: MessageSquareText,
+    },
   ];
 
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const heights = [42, 58, 46, 72, 64, 88, 76, 94, 68, 82, 91, 100];
+  const monthlyTotals = Array.from({ length: 12 }, () => 0);
+  for (const o of activeOrders) {
+    const d = new Date(o.created_at);
+    if (!Number.isNaN(d.getTime())) {
+      monthlyTotals[d.getMonth()] = (monthlyTotals[d.getMonth()] ?? 0) + o.total;
+    }
+  }
+  const maxMonthTotal = Math.max(...monthlyTotals, 0);
+  const heights = monthlyTotals.map((val) =>
+    maxMonthTotal > 0 ? Math.max(Math.round((val / maxMonthTotal) * 100), val > 0 ? 6 : 0) : 0,
+  );
 
   return (
     <div className="space-y-6">
@@ -719,11 +816,13 @@ function DashboardModule({
       {/* Charts & Status */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <PanelCard title="Revenue overview" action="This month">
+          <PanelCard title="Revenue overview" action="This year">
             <div className="mb-5 flex items-baseline gap-2.5">
-              <span className="text-2xl font-semibold text-foreground">PKR 84,500</span>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
-                +12.5% from last month
+              <span className="text-2xl font-semibold text-foreground">
+                PKR {totalRevenue.toLocaleString()}
+              </span>
+              <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                Live total
               </span>
             </div>
             <div
@@ -736,6 +835,7 @@ function DashboardModule({
                     <span
                       className="w-full rounded-t-md bg-primary transition-all hover:bg-primary/80"
                       style={{ height: `${height}%` }}
+                      title={`${months[index]}: PKR ${(monthlyTotals[index] ?? 0).toLocaleString()}`}
                     />
                   </div>
                   <span className="text-[10px] text-muted-foreground/80">{months[index]}</span>
@@ -747,10 +847,11 @@ function DashboardModule({
 
         <PanelCard title="Order status" action="View all" onAction={onOpenOrders}>
           <div className="space-y-3">
-            <StatusRow label="Designing" value={5} dotClass="bg-blue-500" />
-            <StatusRow label="Awaiting approval" value={3} dotClass="bg-amber-500" />
-            <StatusRow label="Ready for delivery" value={4} dotClass="bg-emerald-500" />
-            <StatusRow label="Completed" value={12} dotClass="bg-primary" />
+            <StatusRow label="Designing" value={designingCount} dotClass="bg-blue-500" />
+            <StatusRow label="Awaiting approval" value={awaitingCount} dotClass="bg-amber-500" />
+            <StatusRow label="Ready for delivery" value={readyCount} dotClass="bg-emerald-500" />
+            <StatusRow label="Completed" value={completedCount} dotClass="bg-primary" />
+            <StatusRow label="Cancelled" value={cancelledCount} dotClass="bg-rose-500" />
           </div>
         </PanelCard>
       </div>
@@ -919,7 +1020,7 @@ function CategoriesModule() {
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Category name (e.g. Dholki, Bridal Shower)"
             autoFocus
-            className="min-w-[220px] flex-1 rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:outline-none"
+            className="min-w-55 flex-1 rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:outline-none"
           />
           <button
             type="submit"
@@ -1057,8 +1158,7 @@ function OrdersModule(props: {
               disabled={
                 order.paymentStatus === "verified" ||
                 order.status === "Paid" ||
-                order.status === "Completed" ||
-                order.status === "Cancelled"
+                order.status === "Completed"
               }
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
             >
@@ -1070,8 +1170,7 @@ function OrdersModule(props: {
               onClick={() => props.changeStatus("Cancelled")}
               disabled={
                 order.paymentStatus === "verified" ||
-                order.status === "Completed" ||
-                order.status === "Cancelled"
+                order.status === "Completed"
               }
               className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
@@ -1081,7 +1180,7 @@ function OrdersModule(props: {
             <button
               type="button"
               onClick={() => props.changeStatus("Designing")}
-              disabled={order.status === "Completed" || order.status === "Cancelled"}
+              disabled={order.status === "Completed"}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Palette className="h-3.5 w-3.5 text-blue-600" />
@@ -1090,7 +1189,7 @@ function OrdersModule(props: {
             <button
               type="button"
               onClick={() => props.changeStatus("Completed")}
-              disabled={order.status === "Completed" || order.status === "Cancelled"}
+              disabled={order.status === "Completed"}
               className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Check className="h-3.5 w-3.5" />
@@ -1313,51 +1412,135 @@ function PaymentsModule({
   order: CheckoutOrder | null;
   changeStatus: (status: OrderStatus) => void;
 }) {
+  const [rows, setRows] = useState<
+    Array<{
+      id: string;
+      customer_name: string;
+      payment_method: string;
+      total: number;
+      payment_status: "pending" | "verified";
+      status: string;
+      transaction_reference: string | null;
+    }>
+  >([]);
+  const [loading, setLoading] = useState(true);
+  const [verifyingId, setVerifyingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function loadPayments() {
+      if (!supabase) {
+        if (active) setLoading(false);
+        return;
+      }
+      try {
+        const { data, error } = await supabase
+          .from("orders")
+          .select(
+            "id, customer_name, payment_method, total, payment_status, status, transaction_reference",
+          )
+          .not("status", "in", "(Cancelled,Refunded)")
+          .order("created_at", { ascending: false });
+        if (error) throw error;
+        if (!active) return;
+        setRows(
+          ((data ?? []) as Array<{
+            id: string;
+            customer_name: string;
+            payment_method: string;
+            total: number;
+            payment_status: "pending" | "verified";
+            status: string;
+            transaction_reference: string | null;
+          }>).map((r) => ({ ...r, total: Number(r.total ?? 0) })),
+        );
+      } catch (err) {
+        console.error("Failed to load payment verifications:", err);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadPayments();
+    return () => {
+      active = false;
+    };
+  }, [order?.id, order?.status, order?.paymentStatus]);
+
+  async function handleVerify(orderId: string) {
+    setVerifyingId(orderId);
+    try {
+      await updateOrderRemote(orderId, {
+        status: "Paid",
+        paymentStatus: "verified",
+      });
+      setRows((prev) =>
+        prev.map((row) =>
+          row.id === orderId ? { ...row, payment_status: "verified", status: "Paid" } : row,
+        ),
+      );
+      if (order?.id === orderId) {
+        changeStatus("Paid");
+      }
+    } catch (err) {
+      console.error("Failed to verify payment:", err);
+    } finally {
+      setVerifyingId(null);
+    }
+  }
+
   return (
-    <PanelCard title="Payment verification" action="Export">
-      {order ? (
+    <PanelCard title={`Payment verification (${rows.length})`} action="Export">
+      {loading ? (
+        <EmptyAdminState icon={CreditCard} text="Loading transactions..." />
+      ) : rows.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-border text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 <th className="pb-3 pr-4">Customer</th>
                 <th className="pb-3 pr-4">Method</th>
+                <th className="pb-3 pr-4">Reference</th>
                 <th className="pb-3 pr-4">Amount</th>
                 <th className="pb-3 pr-4">Status</th>
                 <th className="pb-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td className="py-3 pr-4">
-                  <p className="font-medium text-foreground">{order.customer.fullName}</p>
-                  <p className="text-xs text-muted-foreground">{order.id}</p>
-                </td>
-                <td className="py-3 pr-4 text-muted-foreground">{order.paymentMethod}</td>
-                <td className="py-3 pr-4 font-semibold text-foreground">
-                  PKR {order.total.toLocaleString()}
-                </td>
-                <td className="py-3 pr-4">
-                  <span
-                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
-                      order.paymentStatus === "verified" ? "Verified" : "Pending",
-                    )}`}
-                  >
-                    {order.paymentStatus === "verified" ? "Verified" : "Pending"}
-                  </span>
-                </td>
-                <td className="py-3 text-right">
-                  <button
-                    type="button"
-                    onClick={() => changeStatus("Paid")}
-                    disabled={order.paymentStatus === "verified"}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                    Verify
-                  </button>
-                </td>
-              </tr>
+            <tbody className="divide-y divide-border/60">
+              {rows.map((row) => (
+                <tr key={row.id} className="hover:bg-muted/50">
+                  <td className="py-3 pr-4">
+                    <p className="font-medium text-foreground">{row.customer_name || "Customer"}</p>
+                    <p className="text-xs text-muted-foreground">{row.id}</p>
+                  </td>
+                  <td className="py-3 pr-4 text-muted-foreground">{row.payment_method}</td>
+                  <td className="py-3 pr-4 text-xs text-muted-foreground">
+                    {row.transaction_reference || "—"}
+                  </td>
+                  <td className="py-3 pr-4 font-semibold text-foreground">
+                    PKR {row.total.toLocaleString()}
+                  </td>
+                  <td className="py-3 pr-4">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                        row.payment_status === "verified" ? "Verified" : "Pending",
+                      )}`}
+                    >
+                      {row.payment_status === "verified" ? "Verified" : "Pending"}
+                    </span>
+                  </td>
+                  <td className="py-3 text-right">
+                    <button
+                      type="button"
+                      onClick={() => void handleVerify(row.id)}
+                      disabled={row.payment_status === "verified" || verifyingId === row.id}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      {verifyingId === row.id ? "Verifying..." : "Verify"}
+                    </button>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
