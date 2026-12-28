@@ -140,6 +140,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const pathname = router.state.location.pathname;
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
@@ -154,7 +156,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div id="main-content">
+      <div
+        id="main-content"
+        key={pathname}
+        className="animate-in fade-in duration-300"
+      >
         <Outlet />
       </div>
     </QueryClientProvider>
