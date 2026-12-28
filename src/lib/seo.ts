@@ -99,3 +99,62 @@ export function getWebsiteJsonLd() {
     },
   };
 }
+
+export function getBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: buildCanonicalUrl(item.path),
+    })),
+  };
+}
+
+export function getFaqJsonLd(faqs: Array<{ question: string; answer: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function getProductJsonLd(product: {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  price: number;
+  currency?: string;
+}) {
+  const url = buildCanonicalUrl(`/product/${product.id}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    category: product.category,
+    image: buildImageUrl(DEFAULT_OG_IMAGE),
+    url,
+    brand: {
+      "@type": "Brand",
+      name: SITE_NAME,
+    },
+    offers: {
+      "@type": "Offer",
+      url,
+      priceCurrency: product.currency ?? "PKR",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+    },
+  };
+}

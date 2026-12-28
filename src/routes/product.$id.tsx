@@ -7,12 +7,12 @@ import { products } from "@/data/products";
 import { readList, writeList } from "@/data/store";
 import { SampleCard } from "@/components/SampleCard";
 import { SalePrice } from "@/components/SaleBanner";
-import { createPageHead } from "@/lib/seo";
+import { createPageHead, getBreadcrumbJsonLd, getProductJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/product/$id")({
   head: ({ params }) => {
     const product = products.find((item) => item.id === params.id);
-    return createPageHead({
+    const baseHead = createPageHead({
       title: product ? product.name : "Card Details",
       description: product
         ? `Customize the ${product.name} ${product.category.toLowerCase()} invitation card in digital or printed format on Milaava.`
@@ -20,6 +20,25 @@ export const Route = createFileRoute("/product/$id")({
       path: `/product/${params.id}`,
       type: "product",
     });
+    const scripts = [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          getBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Shop", path: "/shop" },
+            { name: product ? product.name : "Card Details", path: `/product/${params.id}` },
+          ]),
+        ),
+      },
+    ];
+    if (product) {
+      scripts.push({
+        type: "application/ld+json",
+        children: JSON.stringify(getProductJsonLd(product)),
+      });
+    }
+    return { ...baseHead, scripts };
   },
   component: ProductPage,
 });

@@ -50,8 +50,15 @@ const ORDER_PROGRESS: OrderStatus[] = [
   "Completed",
 ];
 
+import { createPageHead } from "@/lib/seo";
+
 export const Route = createFileRoute("/track-order")({
-  head: () => ({ meta: [{ title: "Track Your Order | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Track Your Order",
+      path: "/track-order",
+      noindex: true,
+    }),
   component: TrackOrderPage,
 });
 

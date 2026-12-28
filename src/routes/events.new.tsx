@@ -11,9 +11,15 @@ import {
 } from "@/data/event-packages";
 import { createEvent, type EventFunction } from "@/lib/events";
 import { supabase } from "@/lib/supabase";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/events/new")({
-  head: () => ({ meta: [{ title: "Create an Event | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Create an Event",
+      path: "/events/new",
+      noindex: true,
+    }),
   validateSearch: (search: Record<string, unknown>) => ({
     package:
       typeof search.package === "string" &&
