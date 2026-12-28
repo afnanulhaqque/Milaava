@@ -1,7 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { StoreLayout } from "@/components/Storefront";
+import { createPageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/faq")({ component: FAQPage });
+export const Route = createFileRoute("/faq")({
+  head: () =>
+    createPageHead({
+      title: "Frequently Asked Questions | Milaava",
+      description:
+        "Find answers about personalizing invitation cards, WhatsApp sharing, revisions, delivery timelines, and pricing.",
+      path: "/faq",
+    }),
+  component: FAQPage,
+});
 function FAQPage() {
   const faqs = [
     [

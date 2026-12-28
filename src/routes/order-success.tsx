@@ -3,9 +3,15 @@ import { AlertCircle, CheckCircle2, Clock3, Download, MessageCircle } from "luci
 import { useEffect, useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { getOrderStatus, readOrder, type CheckoutOrder } from "@/data/orders";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/order-success")({
-  head: () => ({ meta: [{ title: "Order Confirmed | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Order Confirmed | Milaava",
+      path: "/order-success",
+      noindex: true,
+    }),
   component: OrderSuccessPage,
 });
 

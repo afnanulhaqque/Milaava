@@ -13,6 +13,14 @@ import { useEffect, type ReactNode } from "react";
 
 import "../styles.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  buildImageUrl,
+  getOrganizationJsonLd,
+  getWebsiteJsonLd,
+} from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -85,20 +93,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "Beautiful digital invitations that bring everyone together.",
       },
-      { name: "author", content: "Milaava" },
+      { name: "author", content: SITE_NAME },
       { name: "theme-color", content: "#111827" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "Milaava" },
+      { name: "apple-mobile-web-app-title", content: SITE_NAME },
+      { property: "og:site_name", content: SITE_NAME },
       { property: "og:title", content: "Milaava | Bring Everyone Together" },
       {
         property: "og:description",
-        content: "Make a beautiful, scrollable invitation for every reason to gather.",
+        content: DEFAULT_DESCRIPTION,
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:image", content: buildImageUrl(DEFAULT_OG_IMAGE) },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Milaava | Bring Everyone Together" },
+      { name: "twitter:description", content: DEFAULT_DESCRIPTION },
+      { name: "twitter:image", content: buildImageUrl(DEFAULT_OG_IMAGE) },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(getOrganizationJsonLd()),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(getWebsiteJsonLd()),
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

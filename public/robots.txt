@@ -12,3 +12,17 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /organizer
+Disallow: /co-organizer
+Disallow: /account
+Disallow: /login
+Disallow: /reset-password
+Disallow: /checkout
+Disallow: /payment
+Disallow: /order-confirmation
+Disallow: /order-success
+Disallow: /cart
+Disallow: /wishlist
+
+Sitemap: https://milaava.com/sitemap.xml

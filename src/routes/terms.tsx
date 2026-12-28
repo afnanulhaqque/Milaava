@@ -1,8 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StoreLayout } from "@/components/Storefront";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms & Conditions | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Terms & Conditions | Milaava",
+      description:
+        "Read Milaava's terms and conditions covering custom invitation orders, revisions, payments, delivery, and privacy.",
+      path: "/terms",
+    }),
   component: TermsPage,
 });
 

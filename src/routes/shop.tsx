@@ -8,12 +8,19 @@ import { products, type ProductFormat } from "@/data/products";
 import { readList, writeList } from "@/data/store";
 import { SampleCard } from "@/components/SampleCard";
 import { SalePrice } from "@/components/SaleBanner";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>) => ({
     category: typeof search.category === "string" ? search.category : "All",
   }),
-  head: () => ({ meta: [{ title: "Card Gallery | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Card Gallery | Milaava",
+      description:
+        "Browse our curated gallery of digital and printed invitation cards. Filter by event type, style, color, language, and format.",
+      path: "/shop",
+    }),
   component: ShopPage,
 });
 

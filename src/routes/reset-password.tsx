@@ -3,9 +3,15 @@ import { Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { getSupabaseClient } from "@/lib/supabase";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Reset Password | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Reset Password | Milaava",
+      path: "/reset-password",
+      noindex: true,
+    }),
   component: ResetPasswordPage,
 });
 

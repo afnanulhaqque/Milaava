@@ -10,9 +10,15 @@ import {
   getPackagePrice,
 } from "@/data/order-options";
 import { eventCategories } from "@/data/event-categories";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Checkout | Milaava",
+      path: "/checkout",
+      noindex: true,
+    }),
   component: CheckoutPage,
 });
 

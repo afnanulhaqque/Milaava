@@ -3,9 +3,15 @@ import { AlertCircle, CreditCard, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { readOrder, updateOrderRemote, type CheckoutOrder } from "@/data/orders";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/payment")({
-  head: () => ({ meta: [{ title: "Payment | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Payment | Milaava",
+      path: "/payment",
+      noindex: true,
+    }),
   component: PaymentPage,
 });
 

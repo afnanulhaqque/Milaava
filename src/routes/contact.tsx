@@ -2,9 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MessageCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [{ title: "Contact Us | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Contact Us | Milaava",
+      description:
+        "Get in touch with Milaava for custom invitation designs, order support, revisions, or event questions.",
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 

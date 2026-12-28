@@ -4,18 +4,16 @@ import { StoreLayout } from "@/components/Storefront";
 import { SalePrice } from "@/components/SaleBanner";
 import { getPremiumThemes, type PremiumTheme } from "@/data/premium-invites";
 import { readList, writeList } from "@/data/store";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/premium-cards")({
-  head: () => ({
-    meta: [
-      { title: "Premium Interactive Cards | Milaava" },
-      {
-        name: "description",
-        content:
-          "Explore 5 luxury animated digital wedding invitation cards with wax-seal reveals, countdowns, and shareable links.",
-      },
-    ],
-  }),
+  head: () =>
+    createPageHead({
+      title: "Premium Interactive Cards | Milaava",
+      description:
+        "Explore luxury animated digital wedding invitation cards with wax-seal reveals, countdowns, and shareable links.",
+      path: "/premium-cards",
+    }),
   component: PremiumCardsPage,
 });
 

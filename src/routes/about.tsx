@@ -10,9 +10,16 @@ import {
   Users,
 } from "lucide-react";
 import { StoreLayout } from "@/components/Storefront";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "Our Story | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Our Story | Milaava",
+      description:
+        "Learn how Milaava crafts custom digital and printed invitation cards with thoughtful design, clear process, and personal care.",
+      path: "/about",
+    }),
   component: AboutPage,
 });
 

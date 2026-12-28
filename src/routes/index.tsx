@@ -31,6 +31,7 @@ import inviteCover from "@/assets/riwaayat-cover.png.asset.json";
 import { SampleCard } from "@/components/SampleCard";
 import { SalePrice } from "@/components/SaleBanner";
 import { ScrollPhoneDemo } from "@/components/ScrollPhoneDemo";
+import { createPageHead } from "@/lib/seo";
 
 const categoryIcons: Record<string, LucideIcon> = {
   sparkles: Sparkles,
@@ -50,15 +51,13 @@ const categoryIcons: Record<string, LucideIcon> = {
 };
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Milaava | Invitation Cards" },
-      {
-        name: "description",
-        content: "Beautiful invitation cards for weddings and every special occasion.",
-      },
-    ],
-  }),
+  head: () =>
+    createPageHead({
+      title: "Milaava | Digital & Printed Invitation Cards",
+      description:
+        "Design and customize stunning digital and printed invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every celebration.",
+      path: "/",
+    }),
   component: HomePage,
 });
 
