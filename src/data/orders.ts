@@ -1,3 +1,5 @@
+import { supabase } from "@/lib/supabase";
+
 export type PaymentMethod = "bank-transfer" | "easypaisa" | "jazzcash";
 export type OrderFormat = "Digital" | "Printed";
 export type OrderStatus =
@@ -70,6 +72,7 @@ export type CheckoutOrder = {
   }>;
   total: number;
   paymentStatus: "pending" | "verified";
+  transactionReference?: string;
   format?: OrderFormat;
   status?: OrderStatus;
   revisionLimit?: number;
@@ -85,6 +88,108 @@ export type CheckoutOrder = {
 };
 
 const latestOrderKey = "mim-latest-order";
+const ordersListKey = "mim-orders";
+
+type OrderRow = {
+  id: string;
+  created_at: string;
+  customer_name: string;
+  customer_email: string;
+  customer_phone: string;
+  customer_whatsapp: string;
+  payment_method: PaymentMethod;
+  payment_status: "pending" | "verified";
+  transaction_reference?: string | null;
+  format?: OrderFormat | null;
+  status?: OrderStatus | null;
+  total: number;
+  items: CheckoutOrder["items"];
+  event?: CheckoutOrder["event"] | null;
+  additional_services?: string[] | null;
+  revision_limit?: number | null;
+  revisions_used?: number | null;
+  revision_requests?: RevisionRequest[] | null;
+  preview?: DesignPreview | null;
+  notification_sent_at?: string | null;
+  final_files_url?: string | null;
+  final_files_ready_at?: string | null;
+  tracking_number?: string | null;
+};
+
+function orderToRow(order: CheckoutOrder): Record<string, unknown> {
+  return {
+    id: order.id,
+    created_at: order.createdAt,
+    customer_name: order.customer.fullName,
+    customer_email: order.customer.email,
+    customer_phone: order.customer.phone,
+    customer_whatsapp: order.customer.whatsapp,
+    payment_method: order.paymentMethod,
+    payment_status: order.paymentStatus,
+    transaction_reference: order.transactionReference ?? null,
+    format: order.format ?? null,
+    status: order.status ?? "Pending Payment",
+    total: order.total,
+    items: order.items,
+    event: order.event ?? null,
+    additional_services: order.additionalServices ?? [],
+    revision_limit: order.revisionLimit ?? null,
+    revisions_used: order.revisionsUsed ?? 0,
+    revision_requests: order.revisionRequests ?? [],
+    preview: order.preview ?? null,
+    notification_sent_at: order.notificationSentAt ?? null,
+    final_files_url: order.finalFilesUrl ?? null,
+    final_files_ready_at: order.finalFilesReadyAt ?? null,
+    tracking_number: order.trackingNumber ?? null,
+  };
+}
+
+function rowToOrder(row: OrderRow): CheckoutOrder {
+  return {
+    id: row.id,
+    createdAt: row.created_at,
+    customer: {
+      fullName: row.customer_name,
+      email: row.customer_email,
+      phone: row.customer_phone,
+      whatsapp: row.customer_whatsapp,
+    },
+    ...(row.event ? { event: row.event } : {}),
+    additionalServices: row.additional_services ?? [],
+    paymentMethod: row.payment_method,
+    items: row.items ?? [],
+    total: Number(row.total ?? 0),
+    paymentStatus: row.payment_status,
+    ...(row.transaction_reference ? { transactionReference: row.transaction_reference } : {}),
+    ...(row.format ? { format: row.format } : {}),
+    status: row.status ?? "Pending Payment",
+    ...(typeof row.revision_limit === "number" ? { revisionLimit: row.revision_limit } : {}),
+    revisionsUsed: row.revisions_used ?? 0,
+    revisionRequests: row.revision_requests ?? [],
+    ...(row.preview ? { preview: row.preview } : {}),
+    ...(row.notification_sent_at ? { notificationSentAt: row.notification_sent_at } : {}),
+    ...(row.final_files_url ? { finalFilesUrl: row.final_files_url } : {}),
+    ...(row.final_files_ready_at ? { finalFilesReadyAt: row.final_files_ready_at } : {}),
+    ...(row.tracking_number ? { trackingNumber: row.tracking_number } : {}),
+  };
+}
+
+function upsertLocalOrdersList(order: CheckoutOrder): void {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(ordersListKey);
+    const list: CheckoutOrder[] = raw ? JSON.parse(raw) : [];
+    const index = list.findIndex((item) => item.id === order.id);
+    if (index >= 0) {
+      list[index] = order;
+    } else {
+      list.unshift(order);
+    }
+    window.localStorage.setItem(ordersListKey, JSON.stringify(list));
+  } catch {
+    // Ignore storage quota / parse errors
+  }
+}
 
 export function createOrderId(): string {
   const suffix = Math.random().toString(36).slice(2, 7).toUpperCase();
@@ -94,7 +199,28 @@ export function createOrderId(): string {
 export function saveOrder(order: CheckoutOrder): void {
   if (typeof window !== "undefined") {
     window.localStorage.setItem(latestOrderKey, JSON.stringify(order));
+    upsertLocalOrdersList(order);
   }
+}
+
+export async function saveOrderRemote(order: CheckoutOrder): Promise<CheckoutOrder> {
+  saveOrder(order);
+  if (!supabase) return order;
+
+  const { data, error } = await supabase
+    .from("orders")
+    .upsert(orderToRow(order), { onConflict: "id" })
+    .select("*")
+    .single();
+
+  if (error) {
+    console.error("Failed to save order to Supabase:", error);
+    return order;
+  }
+
+  const saved = rowToOrder(data as OrderRow);
+  saveOrder(saved);
+  return saved;
 }
 
 export function updateOrder(orderId: string, update: Partial<CheckoutOrder>): CheckoutOrder | null {
@@ -106,6 +232,97 @@ export function updateOrder(orderId: string, update: Partial<CheckoutOrder>): Ch
   const updatedOrder = { ...order, ...update };
   saveOrder(updatedOrder);
   return updatedOrder;
+}
+
+export async function updateOrderRemote(
+  orderId: string,
+  update: Partial<CheckoutOrder>,
+): Promise<CheckoutOrder | null> {
+  const localUpdated = updateOrder(orderId, update);
+  if (!supabase) return localUpdated;
+
+  const patch: Record<string, unknown> = {
+    updated_at: new Date().toISOString(),
+  };
+  if (update.status !== undefined) patch["status"] = update.status;
+  if (update.paymentStatus !== undefined) patch["payment_status"] = update.paymentStatus;
+  if (update.transactionReference !== undefined) patch["transaction_reference"] = update.transactionReference;
+  if (update.preview !== undefined) patch["preview"] = update.preview;
+  if (update.notificationSentAt !== undefined) patch["notification_sent_at"] = update.notificationSentAt;
+  if (update.finalFilesUrl !== undefined) patch["final_files_url"] = update.finalFilesUrl;
+  if (update.finalFilesReadyAt !== undefined) patch["final_files_ready_at"] = update.finalFilesReadyAt;
+  if (update.revisionRequests !== undefined) patch["revision_requests"] = update.revisionRequests;
+  if (update.revisionsUsed !== undefined) patch["revisions_used"] = update.revisionsUsed;
+  if (update.trackingNumber !== undefined) patch["tracking_number"] = update.trackingNumber;
+
+  const { data, error } = await supabase
+    .from("orders")
+    .update(patch)
+    .eq("id", orderId)
+    .select("*")
+    .maybeSingle();
+
+  if (error) {
+    console.error("Failed to update order in Supabase:", error);
+    return localUpdated;
+  }
+
+  if (data) {
+    const saved = rowToOrder(data as OrderRow);
+    saveOrder(saved);
+    return saved;
+  }
+
+  return localUpdated;
+}
+
+export async function fetchOrderRemote(orderIdOrPhone: string): Promise<CheckoutOrder | null> {
+  const query = orderIdOrPhone.trim();
+  if (!query) return readOrder();
+
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("orders")
+      .select("*")
+      .or(`id.eq.${query},customer_phone.eq.${query},customer_whatsapp.eq.${query}`)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (!error && data) {
+      return rowToOrder(data as OrderRow);
+    }
+  }
+
+  return readOrder(query);
+}
+
+export async function listOrdersRemote(): Promise<CheckoutOrder[]> {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("orders")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (!error && Array.isArray(data)) {
+      return data.map((row) => rowToOrder(row as OrderRow));
+    }
+    if (error) {
+      console.error("Failed to list orders from Supabase:", error);
+    }
+  }
+
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(ordersListKey);
+    const list: CheckoutOrder[] = raw ? JSON.parse(raw) : [];
+    if (list.length > 0) return list;
+  } catch {
+    // Ignore parse errors
+  }
+
+  const latest = readOrder();
+  return latest ? [latest] : [];
 }
 
 export function getRevisionLimit(order: CheckoutOrder): number {

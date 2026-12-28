@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
-import { createOrderId, saveOrder, type PaymentMethod } from "@/data/orders";
+import { createOrderId, saveOrderRemote, type PaymentMethod } from "@/data/orders";
 import { products } from "@/data/products";
 import { readList, writeList } from "@/data/store";
 import {
@@ -76,7 +76,7 @@ function CheckoutPage() {
     );
   }
 
-  function submitOrder(event: FormEvent<HTMLFormElement>) {
+  async function submitOrder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const order = {
@@ -120,7 +120,7 @@ function CheckoutPage() {
       revisionRequests: [],
     };
 
-    saveOrder(order);
+    await saveOrderRemote(order);
     writeList("mim-cart", []);
     localStorage.removeItem("mim-cart-selection");
     void navigate({ to: "/payment" });

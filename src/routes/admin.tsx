@@ -31,8 +31,10 @@ import {
 import {
   getRevisionLimit,
   getRevisionsUsed,
+  listOrdersRemote,
   readOrder,
   updateOrder,
+  updateOrderRemote,
   type CheckoutOrder,
   type OrderStatus,
 } from "@/data/orders";
@@ -88,17 +90,18 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const syncOrder = () => {
-      const storedOrder = readOrder();
+    const syncOrder = async () => {
+      const remoteOrders = await listOrdersRemote();
+      const storedOrder = remoteOrders[0] ?? readOrder();
       setOrder(storedOrder);
       setPreviewUrl((prev) => prev || storedOrder?.preview?.url || "");
       setFinalFilesUrl((prev) => prev || storedOrder?.finalFilesUrl || "");
     };
-    syncOrder();
+    void syncOrder();
     window.addEventListener("storage", syncOrder);
     window.addEventListener("focus", syncOrder);
     document.addEventListener("visibilitychange", syncOrder);
-    const interval = window.setInterval(syncOrder, 2000);
+    const interval = window.setInterval(() => void syncOrder(), 5000);
     return () => {
       window.removeEventListener("storage", syncOrder);
       window.removeEventListener("focus", syncOrder);
@@ -159,6 +162,9 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     if (!order) return;
     const updated = updateOrder(order.id, update);
     if (updated) setOrder(updated);
+    void updateOrderRemote(order.id, update).then((remote) => {
+      if (remote) setOrder(remote);
+    });
   }
 
   function changeStatus(status: OrderStatus) {

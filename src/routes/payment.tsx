@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AlertCircle, CreditCard, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
-import { readOrder, updateOrder, type CheckoutOrder } from "@/data/orders";
+import { readOrder, updateOrderRemote, type CheckoutOrder } from "@/data/orders";
 
 export const Route = createFileRoute("/payment")({
   head: () => ({ meta: [{ title: "Payment | Milaava" }] }),
@@ -20,9 +20,12 @@ function PaymentPage() {
     setLoaded(true);
   }, []);
 
-  function confirmPayment() {
+  async function confirmPayment() {
     if (!order) return;
-    const updated = updateOrder(order.id, { status: "Payment Verification" });
+    const updated = await updateOrderRemote(order.id, {
+      status: "Payment Verification",
+      transactionReference: transactionReference.trim(),
+    });
     if (updated) {
       void navigate({ to: "/order-confirmation" });
     }
