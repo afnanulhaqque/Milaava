@@ -1199,22 +1199,74 @@ function MetaBox({ label, value }: { label: string; value: string }) {
 }
 
 function CustomersModule({ order }: { order: CheckoutOrder | null }) {
-  const customers = order
-    ? [
-        [
-          order.customer.fullName,
-          order.customer.email || "—",
-          order.customer.whatsapp || "—",
-          "1",
-        ],
-      ]
-    : [];
+  const [dbCustomers, setDbCustomers] = useState<
+    Array<{ id: string; name: string; email: string; phone: string; orders: number }>
+  >([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    async function loadCustomers() {
+      if (!supabase) {
+        if (active) setLoading(false);
+        return;
+      }
+      try {
+        const [{ data: profiles }, { data: users }] = await Promise.all([
+          supabase
+            .from("user_profiles")
+            .select("user_id, display_name, phone, role")
+            .eq("role", "customer"),
+          supabase.from("users").select("id, email"),
+        ]);
+
+        if (!active) return;
+
+        const emailById = new Map<string, string>();
+        for (const u of (users ?? []) as Array<{ id: string; email: string }>) {
+          emailById.set(u.id, u.email ?? "");
+        }
+
+        const orderEmail = order?.customer.email?.trim().toLowerCase() ?? "";
+        const rows = ((profiles ?? []) as Array<{
+          user_id: string;
+          display_name: string | null;
+          phone: string | null;
+          role: string;
+        }>).map((p) => {
+          const email = emailById.get(p.user_id) ?? "";
+          const orderCount =
+            orderEmail && email.trim().toLowerCase() === orderEmail ? 1 : 0;
+          return {
+            id: p.user_id,
+            name: p.display_name?.trim() || email.split("@")[0] || "Customer",
+            email: email || "—",
+            phone: p.phone?.trim() || "—",
+            orders: orderCount,
+          };
+        });
+
+        setDbCustomers(rows);
+      } catch (err) {
+        console.error("Failed to load customers from Supabase:", err);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadCustomers();
+    return () => {
+      active = false;
+    };
+  }, [order?.customer.email]);
+
   return (
-    <PanelCard title={`Customer management (${customers.length})`}>
-      {customers.length === 0 ? (
+    <PanelCard title={`Customer management (${dbCustomers.length})`}>
+      {loading ? (
+        <EmptyAdminState icon={Users} text="Loading customers..." />
+      ) : dbCustomers.length === 0 ? (
         <EmptyAdminState
           icon={Users}
-          text="0 customers yet. Customers will appear here automatically once they place an order."
+          text="0 customers yet. Customers will appear here automatically once they sign up and log in as a customer."
         />
       ) : (
         <div className="overflow-x-auto">
@@ -1229,12 +1281,12 @@ function CustomersModule({ order }: { order: CheckoutOrder | null }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/60">
-              {customers.map((row) => (
-                <tr key={row[1]} className="hover:bg-muted/50">
-                  <td className="py-3 pr-4 font-medium text-foreground">{row[0]}</td>
-                  <td className="py-3 pr-4 text-muted-foreground">{row[1]}</td>
-                  <td className="py-3 pr-4 text-muted-foreground">{row[2]}</td>
-                  <td className="py-3 pr-4 font-medium text-foreground">{row[3]}</td>
+              {dbCustomers.map((row) => (
+                <tr key={row.id} className="hover:bg-muted/50">
+                  <td className="py-3 pr-4 font-medium text-foreground">{row.name}</td>
+                  <td className="py-3 pr-4 text-muted-foreground">{row.email}</td>
+                  <td className="py-3 pr-4 text-muted-foreground">{row.phone}</td>
+                  <td className="py-3 pr-4 font-medium text-foreground">{row.orders}</td>
                   <td className="py-3 text-right">
                     <button
                       type="button"
