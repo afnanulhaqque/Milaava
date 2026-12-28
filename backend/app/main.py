@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from app.cache import cache_get, cache_set, get_cache_status
+from app.cache import cache_get, cache_set, get_cache_status, get_redis_client
 from app.security import (
     PaymentSecretMissingError,
     generate_opaque_qr_token,
@@ -36,6 +36,19 @@ app.add_middleware(
 @app.get("/api/health", tags=["health"])
 def health_check() -> dict[str, str]:
     return {"status": "ok", "cache": get_cache_status()}
+
+
+@app.get("/api/redis-test", tags=["health"])
+def redis_test() -> dict[str, object]:
+    client = get_redis_client()
+    if client is None:
+        return {"status": "disabled", "value": None}
+    try:
+        client.set("foo", "bar")
+        value = client.get("foo")
+        return {"status": "connected", "value": value}
+    except Exception as error:
+        raise HTTPException(status_code=503, detail=f"Redis error: {error}") from error
 
 
 class PaymentVerificationRequest(BaseModel):
