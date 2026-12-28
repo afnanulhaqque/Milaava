@@ -400,17 +400,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
                     ? "Create account"
                     : "Send reset link"}
             </button>
-
-            {supabase && config.allowGoogle && mode !== "forgot" && (
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={handleGoogleSignIn}
-                disabled={loading || checkingSession}
-              >
-                Continue with Google
-              </button>
-            )}
           </form>
 
           {portal === "customer" && (
