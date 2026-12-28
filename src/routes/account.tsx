@@ -28,8 +28,9 @@ import {
   getOrderStatus,
   getRevisionLimit,
   getRevisionsUsed,
+  listOrdersRemote,
   readOrder,
-  updateOrder,
+  updateOrderRemote,
   type CheckoutOrder,
 } from "@/data/orders";
 import {
@@ -137,21 +138,44 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
       : null;
   };
 
-  const [latestOrder, setLatestOrder] = useState<CheckoutOrder | null>(() => getCustomerOrder());
+  const [customerOrders, setCustomerOrders] = useState<CheckoutOrder[]>(() => {
+    const local = getCustomerOrder();
+    return local ? [local] : [];
+  });
   const [revisionNote, setRevisionNote] = useState("");
   const [approvalMessage, setApprovalMessage] = useState("");
 
   useEffect(() => {
+    let active = true;
+    const customerEmail = account?.email?.trim().toLowerCase();
+
     const syncLiveState = () => {
-      setLatestOrder(getCustomerOrder());
       setWishlistIds(readList("mim-wishlist"));
+      if (!customerEmail) {
+        setCustomerOrders([]);
+        return;
+      }
+      void listOrdersRemote().then((allOrders) => {
+        if (!active) return;
+        const matched = allOrders.filter(
+          (order) => order.customer.email.trim().toLowerCase() === customerEmail,
+        );
+        if (matched.length > 0) {
+          setCustomerOrders(matched);
+        } else {
+          const local = getCustomerOrder();
+          setCustomerOrders(local ? [local] : []);
+        }
+      });
     };
+
     syncLiveState();
     window.addEventListener("storage", syncLiveState);
     window.addEventListener("focus", syncLiveState);
     document.addEventListener("visibilitychange", syncLiveState);
-    const interval = window.setInterval(syncLiveState, 2000);
+    const interval = window.setInterval(syncLiveState, 10000);
     return () => {
+      active = false;
       window.removeEventListener("storage", syncLiveState);
       window.removeEventListener("focus", syncLiveState);
       document.removeEventListener("visibilitychange", syncLiveState);
@@ -159,6 +183,7 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
     };
   }, [account?.email]);
 
+  const latestOrder = customerOrders[0] ?? null;
   const wishlistItems = products.filter((item) => wishlistIds.includes(item.id));
   const wishlistCount = wishlistIds.length;
   const latestStatus = latestOrder ? getOrderStatus(latestOrder) : null;
@@ -168,9 +193,15 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
   );
   const isPendingApproval =
     latestStatus === "Awaiting Customer Approval" || latestStatus === "Preview Ready";
-  const totalOrdersCount = latestOrder ? 1 : 0;
-  const activeOrdersCount = isActiveOrder ? 1 : 0;
-  const pendingApprovalCount = isPendingApproval ? 1 : 0;
+  const totalOrdersCount = customerOrders.length;
+  const activeOrdersCount = customerOrders.filter((order) => {
+    const status = getOrderStatus(order);
+    return !["Completed", "Cancelled", "Refunded"].includes(status);
+  }).length;
+  const pendingApprovalCount = customerOrders.filter((order) => {
+    const status = getOrderStatus(order);
+    return status === "Awaiting Customer Approval" || status === "Preview Ready";
+  }).length;
 
   const initials =
     account?.name
@@ -195,16 +226,16 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
     setWishlistIds(next);
   }
 
-  function handleApproveDesign() {
+  async function handleApproveDesign() {
     if (!latestOrder) return;
-    const updated = updateOrder(latestOrder.id, { status: "Approved" });
+    const updated = await updateOrderRemote(latestOrder.id, { status: "Approved" });
     if (updated) {
-      setLatestOrder(updated);
+      setCustomerOrders((prev) => prev.map((o) => (o.id === updated.id ? updated : o)));
       setApprovalMessage("Design approved! Our studio will prepare your final files shortly.");
     }
   }
 
-  function handleRequestRevision(event: FormEvent<HTMLFormElement>) {
+  async function handleRequestRevision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!latestOrder || !revisionNote.trim()) return;
     const currentRequests = latestOrder.revisionRequests ?? [];
@@ -213,12 +244,12 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
       message: revisionNote.trim(),
       requestedAt: new Date().toISOString(),
     };
-    const updated = updateOrder(latestOrder.id, {
+    const updated = await updateOrderRemote(latestOrder.id, {
       status: "Revision Requested",
       revisionRequests: [...currentRequests, nextRequest],
     });
     if (updated) {
-      setLatestOrder(updated);
+      setCustomerOrders((prev) => prev.map((o) => (o.id === updated.id ? updated : o)));
       setRevisionNote("");
       setApprovalMessage("Revision request sent to our designer.");
     }
