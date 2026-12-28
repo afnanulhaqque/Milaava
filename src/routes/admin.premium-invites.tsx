@@ -12,9 +12,15 @@ import {
   type PublishedInvite,
 } from "@/data/premium-invites";
 import type { InviteTimelineItem } from "@/components/PremiumInvite";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/admin/premium-invites")({
-  head: () => ({ meta: [{ title: "Manage Premium Cards | Milaava Admin" }] }),
+  head: () =>
+    createPageHead({
+      title: "Manage Premium Cards | Milaava Admin",
+      path: "/admin/premium-invites",
+      noindex: true,
+    }),
   component: AdminPremiumInvitesPage,
 });
 

@@ -1,8 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/packages")({
-  head: () => ({ meta: [{ title: "Packages | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Packages",
+      path: "/shop",
+      noindex: true,
+    }),
   component: PackagesPage,
 });
 

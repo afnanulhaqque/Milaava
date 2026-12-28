@@ -7,9 +7,20 @@ import { products } from "@/data/products";
 import { readList, writeList } from "@/data/store";
 import { SampleCard } from "@/components/SampleCard";
 import { SalePrice } from "@/components/SaleBanner";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/product/$id")({
-  head: () => ({ meta: [{ title: "Card Details | Milaava" }] }),
+  head: ({ params }) => {
+    const product = products.find((item) => item.id === params.id);
+    return createPageHead({
+      title: product ? product.name : "Card Details",
+      description: product
+        ? `Customize the ${product.name} ${product.category.toLowerCase()} invitation card in digital or printed format on Milaava.`
+        : "Customize digital and printed invitation cards on Milaava.",
+      path: `/product/${params.id}`,
+      type: "product",
+    });
+  },
   component: ProductPage,
 });
 

@@ -45,9 +45,15 @@ import { AnalyticsDashboard } from "@/components/AnalyticsDashboard";
 import { AdminCardEditor } from "@/components/AdminCardEditor";
 import { AdminEventsManager } from "@/components/AdminEventsManager";
 import { AdminSaleSettings } from "@/components/AdminSaleSettings";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin Dashboard | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Admin Dashboard",
+      path: "/admin",
+      noindex: true,
+    }),
   component: AdminPage,
 });
 

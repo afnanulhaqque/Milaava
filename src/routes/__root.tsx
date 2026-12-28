@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Milaava | Bring Everyone Together" },
       {
         name: "description",
-        content: "Beautiful digital invitations that bring everyone together.",
+        content: DEFAULT_DESCRIPTION,
       },
       { name: "author", content: SITE_NAME },
       { name: "theme-color", content: "#111827" },

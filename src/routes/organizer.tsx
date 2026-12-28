@@ -20,9 +20,15 @@ import {
 } from "@/lib/account";
 import { countConfirmedGuests, listEvents, type EventPage } from "@/lib/events";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/organizer")({
-  head: () => ({ meta: [{ title: "Organizer Portal | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Organizer Portal",
+      path: "/organizer",
+      noindex: true,
+    }),
   component: EventOrganizerPage,
 });
 

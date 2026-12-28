@@ -4,9 +4,15 @@ import { useEffect, useState } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { useAccount } from "@/lib/account";
 import { countConfirmedGuests, listEvents, type EventPage } from "@/lib/events";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/co-organizer")({
-  head: () => ({ meta: [{ title: "Co-Organizer | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "Co-Organizer",
+      path: "/co-organizer",
+      noindex: true,
+    }),
   component: CoOrganizerPage,
 });
 

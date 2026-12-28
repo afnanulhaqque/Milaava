@@ -41,9 +41,15 @@ import {
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { StoreLayout } from "@/components/Storefront";
 import { MyEventsSection } from "@/components/MyEventsSection";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/account")({
-  head: () => ({ meta: [{ title: "My Account | Milaava" }] }),
+  head: () =>
+    createPageHead({
+      title: "My Account",
+      path: "/account",
+      noindex: true,
+    }),
   component: AccountPage,
 });
 

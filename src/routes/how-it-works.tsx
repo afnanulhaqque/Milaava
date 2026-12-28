@@ -10,18 +10,16 @@ import {
   Wand2,
 } from "lucide-react";
 import { StoreLayout } from "@/components/Storefront";
+import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/how-it-works")({
-  head: () => ({
-    meta: [
-      { title: "How It Works | Milaava" },
-      {
-        name: "description",
-        content:
-          "See how Milaava creates your personalised digital and interactive invitation cards from design selection to WhatsApp-ready delivery.",
-      },
-    ],
-  }),
+  head: () =>
+    createPageHead({
+      title: "How It Works",
+      description:
+        "See how Milaava creates your personalised digital and interactive invitation cards from design selection to WhatsApp-ready delivery.",
+      path: "/how-it-works",
+    }),
   component: HowItWorksPage,
 });
 
