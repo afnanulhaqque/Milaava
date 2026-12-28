@@ -39,10 +39,9 @@ export interface EventSecurityTarget {
 /**
  * Rule 1: Private (and unlisted/draft) events must not appear in public search results.
  */
-export function filterPublicSearchEvents<T extends Pick<EventSecurityTarget, "status" | "visibility" | "title">>(
-  events: T[],
-  query = "",
-): T[] {
+export function filterPublicSearchEvents<
+  T extends Pick<EventSecurityTarget, "status" | "visibility" | "title">,
+>(events: T[], query = ""): T[] {
   const normalizedQuery = query.trim().toLowerCase();
   return events.filter((event) => {
     if (event.status !== "published" || event.visibility !== "public") {
@@ -76,7 +75,10 @@ export function canUploadToAlbum(
   event: Pick<EventSecurityTarget, "ownerId" | "albumUploadPolicy">,
   actor: EventActor,
 ): boolean {
-  if (actor.role === "organizer" || (actor.userId && event.ownerId && actor.userId === event.ownerId)) {
+  if (
+    actor.role === "organizer" ||
+    (actor.userId && event.ownerId && actor.userId === event.ownerId)
+  ) {
     return true;
   }
   const policy: AlbumUploadPolicy = event.albumUploadPolicy ?? "organizer_only";
@@ -97,7 +99,10 @@ export function canAccessEvent(
   actor: EventActor,
   providedAccessCode?: string,
 ): boolean {
-  if (actor.role === "organizer" || (actor.userId && event.ownerId && actor.userId === event.ownerId)) {
+  if (
+    actor.role === "organizer" ||
+    (actor.userId && event.ownerId && actor.userId === event.ownerId)
+  ) {
     return true;
   }
   if (event.status !== "published") {
@@ -139,7 +144,11 @@ export async function verifyPaymentServerSide(
   verifier: (payload: ServerPaymentVerificationInput) => Promise<ServerPaymentVerificationResult>,
 ): Promise<ServerPaymentVerificationResult> {
   if (!input.orderId || !input.providerReference || !input.signature) {
-    return { verified: false, verifiedByServer: false, reason: "Missing server verification fields" };
+    return {
+      verified: false,
+      verifiedByServer: false,
+      reason: "Missing server verification fields",
+    };
   }
   const result = await verifier(input);
   if (!result.verifiedByServer || !result.verified) {
@@ -177,10 +186,7 @@ export function isQrTokenPiiFree(
 /**
  * Rule 7: Provide event deletion and data export options (organizer-only).
  */
-export function exportEventData(
-  event: EventSecurityTarget,
-  actor: EventActor,
-): string {
+export function exportEventData(event: EventSecurityTarget, actor: EventActor): string {
   const isOrganizer =
     actor.role === "organizer" || (Boolean(actor.userId) && actor.userId === event.ownerId);
   if (!isOrganizer) {
@@ -227,7 +233,10 @@ export function isEventPastRetentionWindow(
   if (Number.isNaN(endMs)) {
     return false;
   }
-  const retentionDays = Math.max(0, event.retentionDaysAfterExpiry ?? DEFAULT_RETENTION_DAYS_AFTER_EXPIRY);
+  const retentionDays = Math.max(
+    0,
+    event.retentionDaysAfterExpiry ?? DEFAULT_RETENTION_DAYS_AFTER_EXPIRY,
+  );
   const purgeAtMs = endMs + retentionDays * 24 * 60 * 60 * 1000;
   return now.getTime() >= purgeAtMs;
 }

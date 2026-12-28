@@ -30,7 +30,13 @@ function PinterestIcon() {
   );
 }
 
-export function Brand({ light = false, logoOnly = false }: { light?: boolean; logoOnly?: boolean }) {
+export function Brand({
+  light = false,
+  logoOnly = false,
+}: {
+  light?: boolean;
+  logoOnly?: boolean;
+}) {
   const { locale } = useLocale();
   return (
     <Link
@@ -113,13 +119,28 @@ export function Footer() {
           <Brand light />
           <p className="footer-about">{t.footerAbout}</p>
           <div className="footer-social" aria-label="Social media">
-            <a href="https://www.instagram.com/milaava.store/" target="_blank" rel="noreferrer" aria-label="Milaava-Instagram">
+            <a
+              href="https://www.instagram.com/milaava.store/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Milaava-Instagram"
+            >
               <InstagramIcon />
             </a>
-            <a href="https://www.facebook.com/milaava.store/" target="_blank" rel="noreferrer" aria-label="Milaava-Facebook">
+            <a
+              href="https://www.facebook.com/milaava.store/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Milaava-Facebook"
+            >
               <FacebookIcon />
             </a>
-            <a href="https://www.pinterest.com/milaavastore/" target="_blank" rel="noreferrer" aria-label="Milaava-Pinterest">
+            <a
+              href="https://www.pinterest.com/milaavastore/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Milaava-Pinterest"
+            >
               <PinterestIcon />
             </a>
           </div>

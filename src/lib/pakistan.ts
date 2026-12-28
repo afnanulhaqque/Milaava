@@ -1,9 +1,4 @@
-export const LAUNCH_CITIES = [
-  "Islamabad",
-  "Rawalpindi",
-  "Lahore",
-  "Karachi",
-] as const;
+export const LAUNCH_CITIES = ["Islamabad", "Rawalpindi", "Lahore", "Karachi"] as const;
 
 export type LaunchCity = (typeof LAUNCH_CITIES)[number];
 

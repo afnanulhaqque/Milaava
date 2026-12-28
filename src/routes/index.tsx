@@ -128,8 +128,8 @@ function HomePage() {
               letterSpacing: "-0.01em",
             }}
           >
-            &ldquo;The first memory of your wedding isn&apos;t made on the wedding day.
-            It&apos;s made when someone opens your invitation.&rdquo;
+            &ldquo;The first memory of your wedding isn&apos;t made on the wedding day. It&apos;s
+            made when someone opens your invitation.&rdquo;
           </blockquote>
           <div
             style={{

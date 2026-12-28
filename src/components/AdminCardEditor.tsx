@@ -9,10 +9,7 @@ import {
   type CardTemplate,
 } from "@/data/card-templates";
 
-const CATEGORIES = [
-  "All",
-  ...Array.from(new Set(cardTemplates.map((t) => t.category))).sort(),
-];
+const CATEGORIES = ["All", ...Array.from(new Set(cardTemplates.map((t) => t.category))).sort()];
 
 export function AdminCardEditor() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -67,7 +64,9 @@ export function AdminCardEditor() {
     const serialized = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
     saveAdminCardEdit(editing.id, serialized);
     setSavedIds((prev) => ({ ...prev, [editing.id]: true }));
-    setStatusMessage(`Saved changes to "${editing.title}". Customers will see the updated card as read-only.`);
+    setStatusMessage(
+      `Saved changes to "${editing.title}". Customers will see the updated card as read-only.`,
+    );
   }
 
   async function handleReset() {
@@ -115,7 +114,9 @@ export function AdminCardEditor() {
       return;
     }
     const pdfStyle = `<style>@page { size: 600px 860px; margin: 0; } body { margin: 0; }</style>`;
-    const html = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML.replace(/<\/head>/i, `${pdfStyle}</head>`);
+    const html =
+      "<!DOCTYPE html>\n" +
+      doc.documentElement.outerHTML.replace(/<\/head>/i, `${pdfStyle}</head>`);
     printWin.document.open();
     printWin.document.write(html);
     printWin.document.close();
@@ -178,7 +179,8 @@ export function AdminCardEditor() {
         <div>
           <h2 className="text-xl font-semibold">Card Templates Library ({cardTemplates.length})</h2>
           <p className="text-sm text-muted-foreground">
-            Admin only: click any template to edit name, city, date, venue, and all card details. Customers can only view and choose templates.
+            Admin only: click any template to edit name, city, date, venue, and all card details.
+            Customers can only view and choose templates.
           </p>
         </div>
         <div className="relative w-full max-w-xs">

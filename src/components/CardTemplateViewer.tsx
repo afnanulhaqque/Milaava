@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  makeCardHtmlReadOnly,
-  readAdminCardEdits,
-  type CardTemplate,
-} from "@/data/card-templates";
+import { makeCardHtmlReadOnly, readAdminCardEdits, type CardTemplate } from "@/data/card-templates";
 
 const CARD_WIDTH = 600;
 const CARD_HEIGHT = 860;

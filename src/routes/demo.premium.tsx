@@ -4,10 +4,7 @@ import { readList, writeList } from "@/data/store";
 
 const sample: InviteData = {
   couple: ["Saad", "Hira"],
-  parents: [
-    "Son of Mr. & Mrs. Nadeem Qureshi",
-    "Daughter of Mr. & Mrs. Farooq Malik",
-  ],
+  parents: ["Son of Mr. & Mrs. Nadeem Qureshi", "Daughter of Mr. & Mrs. Farooq Malik"],
   date: "2027-01-23T16:00:00+05:00",
   venue: "Jannat Gardens",
   address: "Canal Road, Lahore",

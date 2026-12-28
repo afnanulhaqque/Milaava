@@ -32,7 +32,11 @@ const steps = [
     subtitle: "Browse occasions that fit your celebration",
     description:
       "Explore curated cards for Weddings, Nikkah, Mehndi, Engagement, Birthdays, Family Events, and Religious gatherings. Choose between Classic Digital cards or interactive Premium Invite links.",
-    highlights: ["Filter by occasion & style", "Preview live card layouts", "English & Urdu support"],
+    highlights: [
+      "Filter by occasion & style",
+      "Preview live card layouts",
+      "English & Urdu support",
+    ],
     icon: Sparkles,
     cta: { label: "Browse Shop", to: "/shop" as const },
   },
@@ -52,7 +56,11 @@ const steps = [
     subtitle: "Simple checkout with revision rounds",
     description:
       "Complete your order securely in minutes. Our design team prepares your first preview and shares it in your account for approval. Standard cards include two revision rounds to make sure every word is perfect.",
-    highlights: ["Track progress in Account", "2 included revision rounds", "Quick designer turnaround"],
+    highlights: [
+      "Track progress in Account",
+      "2 included revision rounds",
+      "Quick designer turnaround",
+    ],
     icon: CreditCard,
     cta: { label: "Track an Order", to: "/track-order" as const },
   },
@@ -122,7 +130,11 @@ const formats = [
     title: "Custom Design Requests",
     description:
       "Have a specific theme, colour palette, or wording in mind? Send your details and our designers will craft a bespoke digital invitation for your occasion.",
-    perks: ["Matched to your event theme", "English, Urdu or bilingual text", "Direct designer approval flow"],
+    perks: [
+      "Matched to your event theme",
+      "English, Urdu or bilingual text",
+      "Direct designer approval flow",
+    ],
   },
 ];
 
@@ -157,9 +169,8 @@ function HowItWorksPage() {
               <em className="font-normal italic text-[var(--brand-rose)]">ready to share</em>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-              Creating a personal invitation for your wedding, nikkah, mehndi, or family
-              gathering takes just four simple steps — guided by our design team from start
-              to finish.
+              Creating a personal invitation for your wedding, nikkah, mehndi, or family gathering
+              takes just four simple steps — guided by our design team from start to finish.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -414,8 +425,8 @@ function HowItWorksPage() {
                 Let’s design your invitation together.
               </h3>
               <p className="mt-3 text-sm leading-relaxed opacity-80">
-                Browse our ready-to-personalise designs or message us directly on WhatsApp if
-                you’d like help picking a package.
+                Browse our ready-to-personalise designs or message us directly on WhatsApp if you’d
+                like help picking a package.
               </p>
               <div className="mt-7 flex flex-col gap-3">
                 <Link

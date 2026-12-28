@@ -204,8 +204,13 @@
 }
 
 @keyframes pi-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
 }
 
 /* ── Countdown ── */
@@ -272,10 +277,25 @@
   pointer-events: none;
 }
 
-.pi-corner.tl { top: 4px; left: 4px; }
-.pi-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
-.pi-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
-.pi-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+.pi-corner.tl {
+  top: 4px;
+  left: 4px;
+}
+.pi-corner.tr {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+.pi-corner.bl {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+.pi-corner.br {
+  bottom: 4px;
+  right: 4px;
+  transform: scale(-1, -1);
+}
 
 .pi-arabic {
   font-size: 1.85rem;
@@ -372,7 +392,10 @@
   left: 10px;
   background: #fff;
   color: #1f5c99;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
   padding: 0.45rem 0.75rem;
@@ -441,7 +464,9 @@
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(34, 63, 44, 0.25);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
 
 .pi-button:hover {
@@ -641,8 +666,12 @@
     transform: translateY(0) rotate(0deg) translateX(0);
     opacity: 0;
   }
-  15% { opacity: 0.85; }
-  85% { opacity: 0.7; }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
   100% {
     transform: translateY(72svh) rotate(260deg) translateX(32px);
     opacity: 0;
@@ -694,8 +723,12 @@
   border-radius: 50%;
 }
 .pi-theme-royal-nikah-ivory .pi-hero {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 50%, #ffffff 0%, #f5efe3 70%, #e7ddca 100%) !important;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 50%,
+    #ffffff 0%,
+    #f5efe3 70%,
+    #e7ddca 100%
+  ) !important;
   color: #3a3123;
   justify-content: center;
   border-bottom: 1px solid #d9cbb0;
@@ -739,8 +772,7 @@
   transform: rotate(-45deg);
 }
 .pi-theme-mehndi-marigold .pi-hero {
-  background:
-    radial-gradient(circle at 50% 42%, #f7e6ad 0%, #4e8061 48%, #1e4b35 100%) !important;
+  background: radial-gradient(circle at 50% 42%, #f7e6ad 0%, #4e8061 48%, #1e4b35 100%) !important;
   color: #fffdf5;
   text-shadow: 0 2px 14px rgba(10, 28, 18, 0.55);
   justify-content: center;
@@ -794,8 +826,7 @@
   background: radial-gradient(circle at 30% 25%, #f0d7a0, #b58c44 65%, #7a5820);
 }
 .pi-theme-crimson-baraat .pi-hero {
-  background:
-    radial-gradient(circle at 50% 45%, #8a2c3d 0%, #5c1926 55%, #360c15 100%) !important;
+  background: radial-gradient(circle at 50% 45%, #8a2c3d 0%, #5c1926 55%, #360c15 100%) !important;
   color: #fff7ee;
   text-shadow: 0 2px 16px rgba(25, 5, 10, 0.65);
   justify-content: center;
@@ -849,8 +880,7 @@
   background: radial-gradient(circle at 30% 25%, #f5e2ad, #c5a255 65%, #84682c);
 }
 .pi-theme-midnight-velvet .pi-hero {
-  background:
-    radial-gradient(circle at 50% 45%, #273c68 0%, #16233d 55%, #0c1426 100%) !important;
+  background: radial-gradient(circle at 50% 45%, #273c68 0%, #16233d 55%, #0c1426 100%) !important;
   color: #f8f4e8;
   text-shadow: 0 2px 16px rgba(5, 10, 22, 0.7);
   justify-content: center;
@@ -898,17 +928,22 @@
 .pi-theme-royal-baraat-mandala .pi-envelope {
   background:
     radial-gradient(circle at 50% 50%, rgba(212, 175, 87, 0.22), transparent 55%),
-    repeating-conic-gradient(from 0deg at 50% 50%, rgba(212, 175, 87, 0.14) 0deg 15deg, transparent 15deg 30deg),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(212, 175, 87, 0.14) 0deg 15deg,
+      transparent 15deg 30deg
+    ),
     radial-gradient(circle at 50% 50%, #6d1f2f 0%, #440d19 70%, #2d0710 100%) !important;
   border: 6px double #d4af57;
 }
 .pi-theme-royal-baraat-mandala .pi-seal {
   background: radial-gradient(circle at 35% 30%, #f5df98, #c59b3c 65%, #7d5c18);
-  box-shadow: 0 0 0 8px rgba(212, 175, 87, 0.25), 0 0 0 18px rgba(212, 175, 87, 0.12);
+  box-shadow:
+    0 0 0 8px rgba(212, 175, 87, 0.25),
+    0 0 0 18px rgba(212, 175, 87, 0.12);
 }
 .pi-theme-royal-baraat-mandala .pi-hero {
-  background:
-    radial-gradient(circle at 50% 45%, #d6bc98 0%, #c1a37c 65%, #ad8e66 100%) !important;
+  background: radial-gradient(circle at 50% 45%, #d6bc98 0%, #c1a37c 65%, #ad8e66 100%) !important;
   color: #472c18;
   justify-content: center;
   border-top: 10px solid #f6efe2;
@@ -949,21 +984,39 @@
 }
 .pi-theme-swan-lake-arch .pi-envelope {
   background:
-    linear-gradient(62deg, transparent 49.4%, rgba(160, 140, 128, 0.25) 49.8%, rgba(255, 255, 255, 0.65) 50.2%, transparent 50.8%),
-    linear-gradient(-62deg, transparent 49.4%, rgba(160, 140, 128, 0.25) 49.8%, rgba(255, 255, 255, 0.65) 50.2%, transparent 50.8%),
+    linear-gradient(
+      62deg,
+      transparent 49.4%,
+      rgba(160, 140, 128, 0.25) 49.8%,
+      rgba(255, 255, 255, 0.65) 50.2%,
+      transparent 50.8%
+    ),
+    linear-gradient(
+      -62deg,
+      transparent 49.4%,
+      rgba(160, 140, 128, 0.25) 49.8%,
+      rgba(255, 255, 255, 0.65) 50.2%,
+      transparent 50.8%
+    ),
     linear-gradient(160deg, #f1e9e1 0%, #e5dbd1 60%, #dad0c5 100%) !important;
 }
 .pi-theme-swan-lake-arch .pi-seal {
   background: radial-gradient(circle at 30% 25%, #9a3543, #6d1f2b 62%, #470f18);
-  box-shadow: 0 12px 28px rgba(71, 15, 24, 0.45), inset 0 2px 5px rgba(255, 220, 225, 0.35);
+  box-shadow:
+    0 12px 28px rgba(71, 15, 24, 0.45),
+    inset 0 2px 5px rgba(255, 220, 225, 0.35);
 }
 .pi-theme-swan-lake-arch .pi-tap {
   color: #846a5d;
   text-shadow: none;
 }
 .pi-theme-swan-lake-arch .pi-hero {
-  background:
-    radial-gradient(ellipse 75% 58% at 50% 45%, #fffdf9 0%, #f5ece2 65%, #e8dccf 100%) !important;
+  background: radial-gradient(
+    ellipse 75% 58% at 50% 45%,
+    #fffdf9 0%,
+    #f5ece2 65%,
+    #e8dccf 100%
+  ) !important;
   color: #6b4740;
   justify-content: center;
   border-radius: 190px 190px 0 0;
@@ -996,8 +1049,20 @@
 }
 .pi-theme-coastal-ribbon-bow .pi-envelope {
   background:
-    linear-gradient(90deg, transparent 44%, rgba(255, 255, 255, 0.96) 44%, rgba(242, 244, 250, 0.96) 56%, transparent 56%),
-    linear-gradient(0deg, transparent 46%, rgba(255, 255, 255, 0.96) 46%, rgba(242, 244, 250, 0.96) 54%, transparent 54%),
+    linear-gradient(
+      90deg,
+      transparent 44%,
+      rgba(255, 255, 255, 0.96) 44%,
+      rgba(242, 244, 250, 0.96) 56%,
+      transparent 56%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 46%,
+      rgba(255, 255, 255, 0.96) 46%,
+      rgba(242, 244, 250, 0.96) 54%,
+      transparent 54%
+    ),
     linear-gradient(90deg, #d7b99e 0% 50%, #244a9c 50% 100%) !important;
 }
 .pi-theme-coastal-ribbon-bow .pi-seal {

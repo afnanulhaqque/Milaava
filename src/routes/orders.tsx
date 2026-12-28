@@ -40,7 +40,11 @@ function OrdersPage() {
             <PackageCheck />
             <div>
               <strong>{status ?? "Order not found"}</strong>
-              <p>{order ? `Order ${order.id} · Latest status` : "Check the order number or phone number and try again."}</p>
+              <p>
+                {order
+                  ? `Order ${order.id} · Latest status`
+                  : "Check the order number or phone number and try again."}
+              </p>
             </div>
           </div>
         )}

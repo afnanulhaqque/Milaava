@@ -200,11 +200,7 @@ export function MyEventsSection() {
                     <ArrowRight />
                   </button>
                 ) : (
-                  <Link
-                    to="/events/$slug"
-                    params={{ slug: event.slug }}
-                    className="outline-button"
-                  >
+                  <Link to="/events/$slug" params={{ slug: event.slug }} className="outline-button">
                     View event <ArrowRight />
                   </Link>
                 )}

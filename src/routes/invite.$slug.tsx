@@ -31,7 +31,11 @@ function InviteSlugPage() {
       <main style={{ maxWidth: 480, margin: "4rem auto", textAlign: "center", padding: "1.5rem" }}>
         <h1>Invitation not found</h1>
         <p>This personalized invite link may have been removed or mistyped.</p>
-        <Link to="/" className="primary-button" style={{ marginTop: "1rem", display: "inline-block" }}>
+        <Link
+          to="/"
+          className="primary-button"
+          style={{ marginTop: "1rem", display: "inline-block" }}
+        >
           Back to Milaava
         </Link>
       </main>

@@ -49,7 +49,9 @@ function ResetPasswordPage() {
         <div className="auth-card">
           <p className="page-kicker">ACCOUNT RECOVERY</p>
           <h1>Set a new password</h1>
-          <p className="auth-intro">Enter your new password below to regain access to your account.</p>
+          <p className="auth-intro">
+            Enter your new password below to regain access to your account.
+          </p>
           <form className="auth-form" onSubmit={submit}>
             <label>
               New password

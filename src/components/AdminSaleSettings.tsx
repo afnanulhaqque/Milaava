@@ -194,7 +194,8 @@ export function AdminSaleSettings() {
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-ring focus:outline-none"
             />
             <span className="block text-[11px] text-muted-foreground">
-              Sale banner &amp; discounted rates automatically activate on Start Date and stop after End Date.
+              Sale banner &amp; discounted rates automatically activate on Start Date and stop after
+              End Date.
             </span>
           </label>
 

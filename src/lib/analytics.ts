@@ -99,18 +99,13 @@ export function computeSuccessMetrics(
   const guestEngagementPct = safePercent(guestLinksOpened, totalLinksSent);
   const rsvpRatePct = safePercent(rsvpsSubmitted, guestLinksOpened);
   const completionPct = safePercent(completedEvents, eventCreation);
-  const revenuePerEventPkr =
-    eventCreation > 0 ? Math.round(totalRevenuePkr / eventCreation) : 0;
+  const revenuePerEventPkr = eventCreation > 0 ? Math.round(totalRevenuePkr / eventCreation) : 0;
   const repeatUsagePct = safePercent(repeatOrganizers, totalOrganizers);
 
   const feedbackCount = feedback.length;
   const satisfactionAvg =
     feedbackCount > 0
-      ? Math.round(
-          (feedback.reduce((sum, item) => sum + item.rating, 0) /
-            feedbackCount) *
-            10,
-        ) / 10
+      ? Math.round((feedback.reduce((sum, item) => sum + item.rating, 0) / feedbackCount) * 10) / 10
       : 0;
 
   return {
@@ -143,11 +138,8 @@ export function filterEventsByRange(
   return events.filter((ev) => new Date(ev.createdAt).getTime() >= cutoff);
 }
 
-export function getDefaultAnalyticsDataset(
-  now: Date = new Date(),
-): AnalyticsDataset {
-  const daysAgo = (d: number) =>
-    new Date(now.getTime() - d * 24 * 60 * 60 * 1000).toISOString();
+export function getDefaultAnalyticsDataset(now: Date = new Date()): AnalyticsDataset {
+  const daysAgo = (d: number) => new Date(now.getTime() - d * 24 * 60 * 60 * 1000).toISOString();
 
   const events: EventRecord[] = [
     {
@@ -326,18 +318,11 @@ export function getDefaultAnalyticsDataset(
   return { events, feedback, trends };
 }
 
-export function exportMetricsCsv(
-  summary: SuccessMetricsSummary,
-  range: TimeRange,
-): string {
+export function exportMetricsCsv(summary: SuccessMetricsSummary, range: TimeRange): string {
   const rows: Array<[string, string, string]> = [
     ["Metric", "What to measure", `Value (${range})`],
     ["Event creation", "Number of events created", String(summary.eventCreation)],
-    [
-      "Paid conversion",
-      "Percentage of organizers purchasing",
-      `${summary.paidConversionPct}%`,
-    ],
+    ["Paid conversion", "Percentage of organizers purchasing", `${summary.paidConversionPct}%`],
     [
       "Guest engagement",
       "Guests opening event links",
@@ -353,11 +338,7 @@ export function exportMetricsCsv(
       "Events reaching completed status",
       `${summary.completionPct}% (${summary.completedEvents} completed)`,
     ],
-    [
-      "Revenue",
-      "Revenue per event",
-      `PKR ${summary.revenuePerEventPkr.toLocaleString("en-US")}`,
-    ],
+    ["Revenue", "Revenue per event", `PKR ${summary.revenuePerEventPkr.toLocaleString("en-US")}`],
     [
       "Repeat usage",
       "Organizers creating another event",
@@ -370,9 +351,5 @@ export function exportMetricsCsv(
     ],
   ];
 
-  return rows
-    .map((row) =>
-      row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(","),
-    )
-    .join("\n");
+  return rows.map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(",")).join("\n");
 }

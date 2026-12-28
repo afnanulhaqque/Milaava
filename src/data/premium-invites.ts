@@ -268,7 +268,8 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     name: "Swan Lake Ivory Arch",
     category: "Wedding",
     price: 7999,
-    tagline: "Embossed cream floral envelope with burgundy wax seal opening to a serene swan lake arch.",
+    tagline:
+      "Embossed cream floral envelope with burgundy wax seal opening to a serene swan lake arch.",
     badge: "Full Screen",
     palette: {
       pageBg: "#fbf7f2",
@@ -307,7 +308,8 @@ export const defaultPremiumThemes: PremiumTheme[] = [
     name: "Coastal Ribbon Bow",
     category: "Destination",
     price: 6999,
-    tagline: "Illustrated Mediterranean coast & white satin ribbon bow opening to an airy editorial invite.",
+    tagline:
+      "Illustrated Mediterranean coast & white satin ribbon bow opening to an airy editorial invite.",
     badge: "Full Screen",
     palette: {
       pageBg: "#f2f1f7",
@@ -387,7 +389,8 @@ export const defaultPremiumThemes: PremiumTheme[] = [
           date: "2027-02-14T19:30:00+05:00",
           venue: "Serena Grand Marquee",
           address: "Gulberg, Lahore",
-          description: "Evening reception & candlelight dinner. Dress Code: Teal, Ivory & Champagne.",
+          description:
+            "Evening reception & candlelight dinner. Dress Code: Teal, Ivory & Champagne.",
         },
       ],
       venue: "Pearl Continental Ballroom",
@@ -409,7 +412,8 @@ export const defaultPremiumThemes: PremiumTheme[] = [
           subtitle: "Serena Grand Marquee, Gulberg — Evening reception & candlelight dinner",
         },
       ],
-      dressCode: "Mehndi: Mustard & Emerald\nBarat: Maroon & Gold\nWaleema: Teal, Ivory & Champagne",
+      dressCode:
+        "Mehndi: Mustard & Emerald\nBarat: Maroon & Gold\nWaleema: Teal, Ivory & Champagne",
       phone: "0300 0000000",
       images: {
         envelope: "/images/doctors-edition/envelope.jpg",

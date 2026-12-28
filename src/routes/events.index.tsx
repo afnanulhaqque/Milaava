@@ -242,7 +242,8 @@ function EventsPage() {
                       search={{ category: category.name }}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-primary"
                     >
-                      Browse {category.name.toLowerCase()} cards <ArrowUpRight className="h-4 w-4" />
+                      Browse {category.name.toLowerCase()} cards{" "}
+                      <ArrowUpRight className="h-4 w-4" />
                     </Link>
                     <Link
                       to="/events/new"

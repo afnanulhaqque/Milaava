@@ -328,9 +328,7 @@ export function AdminEventsManager() {
                           <button
                             type="button"
                             onClick={() =>
-                              setSelectedSlug((prev) =>
-                                prev === event.slug ? null : event.slug,
-                              )
+                              setSelectedSlug((prev) => (prev === event.slug ? null : event.slug))
                             }
                             className="rounded-md border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-accent"
                           >

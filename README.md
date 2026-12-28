@@ -3,6 +3,7 @@
 a website who provide a service of - Digital Wedding cards that scroll and having all the detail of the events - like mehndi function on X/X/20XX date at xyz location with a direct add event details to calender and a google maps location.
 
 Main Categories and Subcategories:
+
 1. Wedding - Engagement, Mayun, Mehndi, Baraat, Rukhsati, Walima
 2. Religious - Nikkah, Aqiqah, Milad, Quran Khwani, Eid
 3. Birthday - Kids, Adults, Milestone

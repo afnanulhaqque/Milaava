@@ -112,14 +112,14 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
           : pathname.startsWith("/account/events")
             ? "My Events"
             : pathname.startsWith("/account/downloads")
-            ? "My Downloads"
-            : pathname.startsWith("/account/wishlist")
-              ? "Wishlist"
-              : pathname.startsWith("/account/profile")
-                ? "My Profile"
-                : pathname.startsWith("/account/support")
-                  ? "Support"
-                  : initialSection;
+              ? "My Downloads"
+              : pathname.startsWith("/account/wishlist")
+                ? "Wishlist"
+                : pathname.startsWith("/account/profile")
+                  ? "My Profile"
+                  : pathname.startsWith("/account/support")
+                    ? "Support"
+                    : initialSection;
 
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => readList("mim-wishlist"));
 
@@ -280,9 +280,24 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
     badge?: number | undefined;
   }> = [
     { label: "Overview", icon: LayoutDashboard, to: "/account" },
-    { label: "My Orders", icon: ShoppingBag, to: "/account/orders", badge: totalOrdersCount || undefined },
-    { label: "Active Orders", icon: PackageSearch, to: "/account/active-orders", badge: activeOrdersCount || undefined },
-    { label: "Pending Approval", icon: Clock3, to: "/account/pending-approvals", badge: pendingApprovalCount || undefined },
+    {
+      label: "My Orders",
+      icon: ShoppingBag,
+      to: "/account/orders",
+      badge: totalOrdersCount || undefined,
+    },
+    {
+      label: "Active Orders",
+      icon: PackageSearch,
+      to: "/account/active-orders",
+      badge: activeOrdersCount || undefined,
+    },
+    {
+      label: "Pending Approval",
+      icon: Clock3,
+      to: "/account/pending-approvals",
+      badge: pendingApprovalCount || undefined,
+    },
     { label: "Completed Orders", icon: CheckCircle2, to: "/account/completed-orders" },
     { label: "My Events", icon: CalendarDays, to: "/account/events" },
     { label: "My Downloads", icon: Download, to: "/account/downloads" },
@@ -347,10 +362,7 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
         </div>
 
         {/* Horizontal Pill Navigation */}
-        <nav
-          className="flex flex-wrap gap-2 py-5"
-          aria-label="Customer account sections"
-        >
+        <nav className="flex flex-wrap gap-2 py-5" aria-label="Customer account sections">
           {sections.map(({ label, icon: Icon, to, badge }) => {
             const isActive = activeSection === label;
             return (
@@ -381,480 +393,481 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
 
         {/* Content */}
         <main className="pb-8">
-            {activeSection === "Overview" && (
-              <div className="space-y-6">
-                {/* KPI Cards */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                  <KpiCard
-                    label="My Orders"
-                    value={String(totalOrdersCount)}
-                    icon={ShoppingBag}
-                    to="/account/orders"
-                    hint="Total placed"
-                  />
-                  <KpiCard
-                    label="Active Orders"
-                    value={String(activeOrdersCount)}
-                    icon={PackageSearch}
-                    to="/account/active-orders"
-                    hint="In progress"
-                  />
-                  <KpiCard
-                    label="Pending Approval"
-                    value={String(pendingApprovalCount)}
-                    icon={Clock3}
-                    to="/account/pending-approvals"
-                    hint={pendingApprovalCount > 0 ? "Action required" : "All caught up"}
-                  />
-                  <KpiCard
-                    label="Wishlist"
-                    value={String(wishlistCount)}
-                    icon={Heart}
-                    to="/account/wishlist"
-                    hint="Saved designs"
-                  />
-                </div>
+          {activeSection === "Overview" && (
+            <div className="space-y-6">
+              {/* KPI Cards */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <KpiCard
+                  label="My Orders"
+                  value={String(totalOrdersCount)}
+                  icon={ShoppingBag}
+                  to="/account/orders"
+                  hint="Total placed"
+                />
+                <KpiCard
+                  label="Active Orders"
+                  value={String(activeOrdersCount)}
+                  icon={PackageSearch}
+                  to="/account/active-orders"
+                  hint="In progress"
+                />
+                <KpiCard
+                  label="Pending Approval"
+                  value={String(pendingApprovalCount)}
+                  icon={Clock3}
+                  to="/account/pending-approvals"
+                  hint={pendingApprovalCount > 0 ? "Action required" : "All caught up"}
+                />
+                <KpiCard
+                  label="Wishlist"
+                  value={String(wishlistCount)}
+                  icon={Heart}
+                  to="/account/wishlist"
+                  hint="Saved designs"
+                />
+              </div>
 
-                {/* Recent Order Tracker */}
-                <div className="rounded-xl border border-border bg-card shadow-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
-                        Recent order
-                      </p>
-                      <h2 className="text-base font-semibold text-foreground">
-                        {latestOrder ? latestOrder.id : "No orders yet"}
-                      </h2>
-                    </div>
-                    {latestOrder && (
-                      <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
-                          latestStatus || "Pending Payment",
-                        )}`}
-                      >
-                        {latestStatus || "Pending Payment"}
-                      </span>
-                    )}
+              {/* Recent Order Tracker */}
+              <div className="rounded-xl border border-border bg-card shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
+                      Recent order
+                    </p>
+                    <h2 className="text-base font-semibold text-foreground">
+                      {latestOrder ? latestOrder.id : "No orders yet"}
+                    </h2>
                   </div>
-
-                  {latestOrder ? (
-                    <div className="space-y-6 p-5">
-                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                        {[
-                          { label: "Received", icon: CheckCircle2 },
-                          { label: "Designing", icon: PencilLine },
-                          { label: "Approval", icon: Clock3 },
-                          { label: "Complete", icon: Download },
-                        ].map((step, idx) => {
-                          const Icon = step.icon;
-                          const done = idx <= stepIndex;
-                          const current = idx === stepIndex;
-                          return (
-                            <div
-                              key={step.label}
-                              className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm ${
-                                current
-                                  ? "border-primary bg-primary text-primary-foreground"
-                                  : done
-                                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                                    : "border-border bg-background text-muted-foreground/80"
-                              }`}
-                            >
-                              <Icon className="h-4 w-4 shrink-0" />
-                              <span className="font-medium">{step.label}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4 text-sm">
-                        <div className="text-muted-foreground">
-                          <span className="font-medium text-foreground">
-                            {latestOrder.items.map((i) => i.name).join(", ") || "Invitation suite"}
-                          </span>
-                          {" · "}
-                          PKR {latestOrder.total.toLocaleString()}
-                        </div>
-                        <Link
-                          to="/orders"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
-                        >
-                          View order details
-                        </Link>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                        <ShoppingBag className="h-5 w-5" />
-                      </div>
-                      <p className="mt-3 text-sm font-medium text-foreground">
-                        You haven't placed an order yet
-                      </p>
-                      <p className="mt-1 max-w-sm text-xs text-muted-foreground">
-                        Browse our wedding, mehndi, and nikkah invitation suites to get started.
-                      </p>
-                      <Link
-                        to="/shop"
-                        className="mt-4 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90"
-                      >
-                        Explore designs
-                      </Link>
-                    </div>
+                  {latestOrder && (
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                        latestStatus || "Pending Payment",
+                      )}`}
+                    >
+                      {latestStatus || "Pending Payment"}
+                    </span>
                   )}
                 </div>
-              </div>
-            )}
 
-            {activeSection === "My Orders" && (
-              <OrderSection
-                title="My Orders"
-                subtitle="All purchased invitations and order history."
-                order={latestOrder}
-                emptyText="You have not placed any orders yet. All purchased invitations will appear here."
-              />
-            )}
-
-            {activeSection === "Active Orders" && (
-              <OrderSection
-                title="Active Orders"
-                subtitle="Orders currently being designed or awaiting approval."
-                order={isActiveOrder ? latestOrder : null}
-                emptyText="No active orders right now. Orders currently being designed appear here."
-              />
-            )}
-
-            {activeSection === "Pending Approval" && (
-              <SectionCard
-                title="Pending Approval"
-                subtitle="Review your latest design preview and approve or request revisions."
-              >
-                {latestOrder && isPendingApproval ? (
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-background p-4 ring-1 ring-border/70">
-                      <div>
-                        <p className="text-xs font-medium text-muted-foreground">
-                          {latestOrder.items.map((i) => i.name).join(", ") || "Invitation suite"}
-                        </p>
-                        <p className="text-base font-semibold text-foreground">{latestOrder.id}</p>
-                      </div>
-                      <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
-                          latestStatus || "",
-                        )}`}
-                      >
-                        {latestStatus}
-                      </span>
+                {latestOrder ? (
+                  <div className="space-y-6 p-5">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {[
+                        { label: "Received", icon: CheckCircle2 },
+                        { label: "Designing", icon: PencilLine },
+                        { label: "Approval", icon: Clock3 },
+                        { label: "Complete", icon: Download },
+                      ].map((step, idx) => {
+                        const Icon = step.icon;
+                        const done = idx <= stepIndex;
+                        const current = idx === stepIndex;
+                        return (
+                          <div
+                            key={step.label}
+                            className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm ${
+                              current
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : done
+                                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                                  : "border-border bg-background text-muted-foreground/80"
+                            }`}
+                          >
+                            <Icon className="h-4 w-4 shrink-0" />
+                            <span className="font-medium">{step.label}</span>
+                          </div>
+                        );
+                      })}
                     </div>
 
-                    {latestOrder.preview?.url && (
-                      <div className="overflow-hidden rounded-xl border border-border bg-background p-4">
-                        <img
-                          src={latestOrder.preview.url}
-                          alt={`Preview v${latestOrder.preview.version}`}
-                          className="mx-auto max-h-80 rounded-lg object-contain shadow-sm"
-                        />
-                        <p className="mt-3 text-center text-xs text-muted-foreground">
-                          Preview v{latestOrder.preview.version} ·{" "}
-                          {getRevisionsUsed(latestOrder)}/{getRevisionLimit(latestOrder)} revisions
-                          used
-                        </p>
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4 text-sm">
+                      <div className="text-muted-foreground">
+                        <span className="font-medium text-foreground">
+                          {latestOrder.items.map((i) => i.name).join(", ") || "Invitation suite"}
+                        </span>
+                        {" · "}
+                        PKR {latestOrder.total.toLocaleString()}
                       </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-3">
-                      <button
-                        type="button"
-                        onClick={handleApproveDesign}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-                      >
-                        <CheckCircle2 className="h-4 w-4" />
-                        Approve Design
-                      </button>
                       <Link
                         to="/orders"
-                        className="inline-flex items-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-background"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
                       >
-                        View Full Details
+                        View order details
                       </Link>
                     </div>
-
-                    <form
-                      className="space-y-3 border-t border-border pt-5"
-                      onSubmit={handleRequestRevision}
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                      <ShoppingBag className="h-5 w-5" />
+                    </div>
+                    <p className="mt-3 text-sm font-medium text-foreground">
+                      You haven't placed an order yet
+                    </p>
+                    <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+                      Browse our wedding, mehndi, and nikkah invitation suites to get started.
+                    </p>
+                    <Link
+                      to="/shop"
+                      className="mt-4 inline-flex items-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90"
                     >
-                      <label className="block text-sm font-medium text-foreground">
-                        Need changes? Request a revision
-                      </label>
-                      <textarea
-                        className="w-full rounded-lg border border-border bg-card p-3 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
-                        rows={3}
-                        placeholder="Describe the changes you'd like (names, date, colors, wording)..."
-                        value={revisionNote}
-                        onChange={(e) => setRevisionNote(e.target.value)}
+                      Explore designs
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeSection === "My Orders" && (
+            <OrderSection
+              title="My Orders"
+              subtitle="All purchased invitations and order history."
+              order={latestOrder}
+              emptyText="You have not placed any orders yet. All purchased invitations will appear here."
+            />
+          )}
+
+          {activeSection === "Active Orders" && (
+            <OrderSection
+              title="Active Orders"
+              subtitle="Orders currently being designed or awaiting approval."
+              order={isActiveOrder ? latestOrder : null}
+              emptyText="No active orders right now. Orders currently being designed appear here."
+            />
+          )}
+
+          {activeSection === "Pending Approval" && (
+            <SectionCard
+              title="Pending Approval"
+              subtitle="Review your latest design preview and approve or request revisions."
+            >
+              {latestOrder && isPendingApproval ? (
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-background p-4 ring-1 ring-border/70">
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground">
+                        {latestOrder.items.map((i) => i.name).join(", ") || "Invitation suite"}
+                      </p>
+                      <p className="text-base font-semibold text-foreground">{latestOrder.id}</p>
+                    </div>
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                        latestStatus || "",
+                      )}`}
+                    >
+                      {latestStatus}
+                    </span>
+                  </div>
+
+                  {latestOrder.preview?.url && (
+                    <div className="overflow-hidden rounded-xl border border-border bg-background p-4">
+                      <img
+                        src={latestOrder.preview.url}
+                        alt={`Preview v${latestOrder.preview.version}`}
+                        className="mx-auto max-h-80 rounded-lg object-contain shadow-sm"
                       />
-                      <button
-                        type="submit"
-                        disabled={!revisionNote.trim()}
-                        className="inline-flex items-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        Submit Revision Request
-                      </button>
-                    </form>
-
-                    {approvalMessage && (
-                      <p
-                        className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
-                        role="status"
-                      >
-                        {approvalMessage}
+                      <p className="mt-3 text-center text-xs text-muted-foreground">
+                        Preview v{latestOrder.preview.version} · {getRevisionsUsed(latestOrder)}/
+                        {getRevisionLimit(latestOrder)} revisions used
                       </p>
-                    )}
-                  </div>
-                ) : (
-                  <EmptyState
-                    icon={Clock3}
-                    title="No previews waiting for your approval"
-                    description="When our designer uploads your invitation preview, you can review and approve it here."
-                    actionLabel="View my orders"
-                    actionTo="/account/orders"
-                  />
-                )}
-              </SectionCard>
-            )}
-
-            {activeSection === "Completed Orders" && (
-              <OrderSection
-                title="Completed Orders"
-                subtitle="Finished invitations ready for download or delivery."
-                order={isCompletedOrder ? latestOrder : null}
-                emptyText="No completed orders yet. Finished orders will appear here."
-              />
-            )}
-
-            {activeSection === "My Events" && <MyEventsSection />}
-
-            {activeSection === "My Downloads" && (
-              <SectionCard title="My Downloads" subtitle="Access your purchased digital card files.">
-                {latestOrder?.format !== "Printed" ? (
-                  <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
-                      <Download className="h-6 w-6" />
                     </div>
-                    <div className="flex-1 space-y-2">
-                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
-                        Digital Delivery
-                      </p>
-                      <h3 className="text-base font-semibold text-foreground">
-                        {latestOrder
-                          ? (latestOrder.items[0]?.name ?? "Invitation card")
-                          : "Your invitation files"}
-                      </h3>
-                      <p className="text-sm text-muted-foreground">
-                        {latestOrder
-                          ? "Final files will become available after payment verification and design approval."
-                          : "Completed digital card files will appear here."}
-                      </p>
-                      <div className="flex flex-wrap gap-2.5 pt-2">
-                        {latestOrder && (
-                          <a
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground hover:bg-background"
-                            href="/__l5e/assets-v1/ad8c711f-6585-4c70-9182-c95eb2f14de7/riwaayat-cover.png"
-                            download
-                          >
-                            <Download className="h-3.5 w-3.5" />
-                            Download preview
-                          </a>
-                        )}
-                        <Link
-                          to="/shop"
-                          className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90"
-                        >
-                          Browse designs
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <EmptyState
-                    icon={PackageCheck}
-                    title="Printed order"
-                    description="Tracking, production and courier delivery are available from order details."
-                    actionLabel="Track order"
-                    actionTo="/track-order"
-                  />
-                )}
-              </SectionCard>
-            )}
+                  )}
 
-            {activeSection === "Wishlist" && (
-              <SectionCard title="Wishlist" subtitle="Saved invitation designs for later.">
-                {wishlistItems.length > 0 ? (
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {wishlistItems.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-sm"
-                      >
-                        <div>
-                          <span className="inline-flex rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                            {item.category}
-                          </span>
-                          <h3 className="mt-2.5 text-sm font-semibold text-foreground">
-                            {item.name}
-                          </h3>
-                          <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-                            {item.description}
-                          </p>
-                          <p className="mt-3 text-sm font-semibold text-foreground">
-                            PKR {item.price.toLocaleString()}
-                          </p>
-                        </div>
-                        <div className="mt-4 flex items-center gap-2 border-t border-border/60 pt-3">
-                          <Link
-                            to="/product/$id"
-                            params={{ id: item.id }}
-                            className="flex-1 rounded-lg bg-primary px-3 py-1.5 text-center text-xs font-medium text-primary-foreground hover:bg-primary/90"
-                          >
-                            View design
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => removeFromWishlist(item.id)}
-                            aria-label={`Remove ${item.name} from wishlist`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-rose-50 hover:text-rose-600"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={handleApproveDesign}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      Approve Design
+                    </button>
+                    <Link
+                      to="/orders"
+                      className="inline-flex items-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-background"
+                    >
+                      View Full Details
+                    </Link>
                   </div>
-                ) : (
-                  <EmptyState
-                    icon={Heart}
-                    title="No saved designs yet"
-                    description="Save invitations you love for later."
-                    actionLabel="Explore designs"
-                    actionTo="/shop"
-                  />
-                )}
-              </SectionCard>
-            )}
 
-            {activeSection === "My Profile" && (
-              <SectionCard title="My Profile" subtitle="Update your personal contact details.">
-                <form className="max-w-lg space-y-4" onSubmit={saveProfile}>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-foreground">
-                      Full name
+                  <form
+                    className="space-y-3 border-t border-border pt-5"
+                    onSubmit={handleRequestRevision}
+                  >
+                    <label className="block text-sm font-medium text-foreground">
+                      Need changes? Request a revision
                     </label>
-                    <input
-                      name="name"
-                      defaultValue={account?.name || ""}
-                      required
-                      className="w-full rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
+                    <textarea
+                      className="w-full rounded-lg border border-border bg-card p-3 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
+                      rows={3}
+                      placeholder="Describe the changes you'd like (names, date, colors, wording)..."
+                      value={revisionNote}
+                      onChange={(e) => setRevisionNote(e.target.value)}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-foreground">
-                      Email address
-                    </label>
-                    <input
-                      name="email"
-                      type="email"
-                      defaultValue={account?.email || ""}
-                      required
-                      className="w-full rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-foreground">
-                      Phone number
-                    </label>
-                    <input
-                      name="phone"
-                      type="tel"
-                      defaultValue={account?.phone || ""}
-                      placeholder="03XX XXX XXXX"
-                      className="w-full rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
-                    />
-                  </div>
-                  <div className="pt-1">
                     <button
                       type="submit"
-                      className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                      disabled={!revisionNote.trim()}
+                      className="inline-flex items-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      Save changes
+                      Submit Revision Request
                     </button>
-                  </div>
-                  {profileSaved && (
+                  </form>
+
+                  {approvalMessage && (
                     <p
-                      className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-sm text-emerald-700"
+                      className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
                       role="status"
                     >
-                      Your profile has been updated.
+                      {approvalMessage}
                     </p>
                   )}
-                  {profileError && (
-                    <p
-                      className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm text-rose-700"
-                      role="alert"
-                    >
-                      {profileError}
-                    </p>
-                  )}
-                </form>
-              </SectionCard>
-            )}
-
-            {activeSection === "Support" && (
-              <SectionCard
-                title="Customer Support"
-                subtitle="Get help with your order, customization, or delivery."
-              >
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <a
-                    href="https://wa.me/923001234567"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-border hover:bg-background"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-                      <MessageCircle className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">WhatsApp support</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">Mon–Sat, 10am–6pm</p>
-                    </div>
-                  </a>
-                  <a
-                    href="mailto:hello@milaava.pk"
-                    className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-border hover:bg-background"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-                      <Mail className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">Email us</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">hello@milaava.pk</p>
-                    </div>
-                  </a>
-                  <Link
-                    to="/orders"
-                    className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-border hover:bg-background"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground">
-                      <PackageCheck className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">Track an order</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">Check progress by order ID</p>
-                    </div>
-                  </Link>
                 </div>
-              </SectionCard>
-            )}
+              ) : (
+                <EmptyState
+                  icon={Clock3}
+                  title="No previews waiting for your approval"
+                  description="When our designer uploads your invitation preview, you can review and approve it here."
+                  actionLabel="View my orders"
+                  actionTo="/account/orders"
+                />
+              )}
+            </SectionCard>
+          )}
+
+          {activeSection === "Completed Orders" && (
+            <OrderSection
+              title="Completed Orders"
+              subtitle="Finished invitations ready for download or delivery."
+              order={isCompletedOrder ? latestOrder : null}
+              emptyText="No completed orders yet. Finished orders will appear here."
+            />
+          )}
+
+          {activeSection === "My Events" && <MyEventsSection />}
+
+          {activeSection === "My Downloads" && (
+            <SectionCard title="My Downloads" subtitle="Access your purchased digital card files.">
+              {latestOrder?.format !== "Printed" ? (
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+                    <Download className="h-6 w-6" />
+                  </div>
+                  <div className="flex-1 space-y-2">
+                    <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
+                      Digital Delivery
+                    </p>
+                    <h3 className="text-base font-semibold text-foreground">
+                      {latestOrder
+                        ? (latestOrder.items[0]?.name ?? "Invitation card")
+                        : "Your invitation files"}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {latestOrder
+                        ? "Final files will become available after payment verification and design approval."
+                        : "Completed digital card files will appear here."}
+                    </p>
+                    <div className="flex flex-wrap gap-2.5 pt-2">
+                      {latestOrder && (
+                        <a
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground hover:bg-background"
+                          href="/__l5e/assets-v1/ad8c711f-6585-4c70-9182-c95eb2f14de7/riwaayat-cover.png"
+                          download
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          Download preview
+                        </a>
+                      )}
+                      <Link
+                        to="/shop"
+                        className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+                      >
+                        Browse designs
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <EmptyState
+                  icon={PackageCheck}
+                  title="Printed order"
+                  description="Tracking, production and courier delivery are available from order details."
+                  actionLabel="Track order"
+                  actionTo="/track-order"
+                />
+              )}
+            </SectionCard>
+          )}
+
+          {activeSection === "Wishlist" && (
+            <SectionCard title="Wishlist" subtitle="Saved invitation designs for later.">
+              {wishlistItems.length > 0 ? (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {wishlistItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-sm"
+                    >
+                      <div>
+                        <span className="inline-flex rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                          {item.category}
+                        </span>
+                        <h3 className="mt-2.5 text-sm font-semibold text-foreground">
+                          {item.name}
+                        </h3>
+                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                          {item.description}
+                        </p>
+                        <p className="mt-3 text-sm font-semibold text-foreground">
+                          PKR {item.price.toLocaleString()}
+                        </p>
+                      </div>
+                      <div className="mt-4 flex items-center gap-2 border-t border-border/60 pt-3">
+                        <Link
+                          to="/product/$id"
+                          params={{ id: item.id }}
+                          className="flex-1 rounded-lg bg-primary px-3 py-1.5 text-center text-xs font-medium text-primary-foreground hover:bg-primary/90"
+                        >
+                          View design
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => removeFromWishlist(item.id)}
+                          aria-label={`Remove ${item.name} from wishlist`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-rose-50 hover:text-rose-600"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState
+                  icon={Heart}
+                  title="No saved designs yet"
+                  description="Save invitations you love for later."
+                  actionLabel="Explore designs"
+                  actionTo="/shop"
+                />
+              )}
+            </SectionCard>
+          )}
+
+          {activeSection === "My Profile" && (
+            <SectionCard title="My Profile" subtitle="Update your personal contact details.">
+              <form className="max-w-lg space-y-4" onSubmit={saveProfile}>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-foreground">
+                    Full name
+                  </label>
+                  <input
+                    name="name"
+                    defaultValue={account?.name || ""}
+                    required
+                    className="w-full rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-foreground">
+                    Email address
+                  </label>
+                  <input
+                    name="email"
+                    type="email"
+                    defaultValue={account?.email || ""}
+                    required
+                    className="w-full rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-foreground">
+                    Phone number
+                  </label>
+                  <input
+                    name="phone"
+                    type="tel"
+                    defaultValue={account?.phone || ""}
+                    placeholder="03XX XXX XXXX"
+                    className="w-full rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
+                  />
+                </div>
+                <div className="pt-1">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                  >
+                    Save changes
+                  </button>
+                </div>
+                {profileSaved && (
+                  <p
+                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-sm text-emerald-700"
+                    role="status"
+                  >
+                    Your profile has been updated.
+                  </p>
+                )}
+                {profileError && (
+                  <p
+                    className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm text-rose-700"
+                    role="alert"
+                  >
+                    {profileError}
+                  </p>
+                )}
+              </form>
+            </SectionCard>
+          )}
+
+          {activeSection === "Support" && (
+            <SectionCard
+              title="Customer Support"
+              subtitle="Get help with your order, customization, or delivery."
+            >
+              <div className="grid gap-4 sm:grid-cols-3">
+                <a
+                  href="https://wa.me/923001234567"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-border hover:bg-background"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                    <MessageCircle className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">WhatsApp support</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">Mon–Sat, 10am–6pm</p>
+                  </div>
+                </a>
+                <a
+                  href="mailto:hello@milaava.pk"
+                  className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-border hover:bg-background"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Email us</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">hello@milaava.pk</p>
+                  </div>
+                </a>
+                <Link
+                  to="/orders"
+                  className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-border hover:bg-background"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground">
+                    <PackageCheck className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Track an order</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Check progress by order ID
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            </SectionCard>
+          )}
         </main>
       </div>
     </StoreLayout>

@@ -46,9 +46,7 @@ export function filterVendorsByCity(
   city: LaunchCity,
   category?: VendorCategory,
 ) {
-  return vendors.filter(
-    (v) => v.city === city && (category ? v.category === category : true),
-  );
+  return vendors.filter((v) => v.city === city && (category ? v.category === category : true));
 }
 
 // Mobile Application Config

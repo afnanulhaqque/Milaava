@@ -103,8 +103,7 @@ function AdminPremiumInvitesPage() {
         couple: [partner1, partner2],
         parents: [parent1, parent2],
         occasionHeading: occasionHeading.trim() || "The Wedding Of",
-        occasionCopy:
-          occasionCopy.trim() || "cordially invite you to join the wedding ceremony on",
+        occasionCopy: occasionCopy.trim() || "cordially invite you to join the wedding ceremony on",
         date: `${date}:00+05:00`,
         venue,
         address,
@@ -146,8 +145,7 @@ function AdminPremiumInvitesPage() {
         couple: [partner1, partner2],
         parents: [parent1, parent2],
         occasionHeading: occasionHeading.trim() || "The Wedding Of",
-        occasionCopy:
-          occasionCopy.trim() || "cordially invite you to join the wedding ceremony on",
+        occasionCopy: occasionCopy.trim() || "cordially invite you to join the wedding ceremony on",
         date: `${date}:00+05:00`,
         venue,
         address,
@@ -259,7 +257,12 @@ function AdminPremiumInvitesPage() {
         </label>
         <label>
           Price (PKR)
-          <input style={inputStyle} type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+          <input
+            style={inputStyle}
+            type="number"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+          />
         </label>
         <label style={{ gridColumn: "1 / -1" }}>
           Card Tagline
@@ -267,11 +270,19 @@ function AdminPremiumInvitesPage() {
         </label>
         <label>
           Partner 1 Name
-          <input style={inputStyle} value={partner1} onChange={(e) => setPartner1(e.target.value)} />
+          <input
+            style={inputStyle}
+            value={partner1}
+            onChange={(e) => setPartner1(e.target.value)}
+          />
         </label>
         <label>
           Partner 2 Name
-          <input style={inputStyle} value={partner2} onChange={(e) => setPartner2(e.target.value)} />
+          <input
+            style={inputStyle}
+            value={partner2}
+            onChange={(e) => setPartner2(e.target.value)}
+          />
         </label>
         <label>
           Partner 1 Parents
@@ -301,7 +312,12 @@ function AdminPremiumInvitesPage() {
         </label>
         <label>
           Event Date &amp; Time
-          <input style={inputStyle} type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input
+            style={inputStyle}
+            type="datetime-local"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
         </label>
         <label>
           Venue Name
@@ -317,7 +333,11 @@ function AdminPremiumInvitesPage() {
         </label>
         <label style={{ gridColumn: "1 / -1" }}>
           Dress Code
-          <input style={inputStyle} value={dressCode} onChange={(e) => setDressCode(e.target.value)} />
+          <input
+            style={inputStyle}
+            value={dressCode}
+            onChange={(e) => setDressCode(e.target.value)}
+          />
         </label>
 
         {/* Theme Colors */}
@@ -350,12 +370,28 @@ function AdminPremiumInvitesPage() {
         </label>
 
         {/* Timeline Events */}
-        <div style={{ gridColumn: "1 / -1", borderTop: "1px solid #e6ece6", paddingTop: "1rem", marginTop: "0.5rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.65rem" }}>
+        <div
+          style={{
+            gridColumn: "1 / -1",
+            borderTop: "1px solid #e6ece6",
+            paddingTop: "1rem",
+            marginTop: "0.5rem",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "0.65rem",
+            }}
+          >
             <strong>Event Timeline</strong>
             <button
               type="button"
-              onClick={() => setTimeline((prev) => [...prev, { time: "", title: "", subtitle: "" }])}
+              onClick={() =>
+                setTimeline((prev) => [...prev, { time: "", title: "", subtitle: "" }])
+              }
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -492,10 +528,14 @@ function AdminPremiumInvitesPage() {
       <section style={{ marginTop: "2.25rem" }}>
         <h2 style={{ marginBottom: "0.35rem" }}>Client Invite Links ({published.length})</h2>
         <p style={{ margin: "0 0 1rem", color: "#5f6e60", fontSize: "0.9rem" }}>
-          Send the <strong>Client Owner Link</strong> (<code>?owner=1</code>) only to the customer who ordered — only they will see the Copy Link &amp; WhatsApp Share buttons. Guests receive the clean link without share buttons.
+          Send the <strong>Client Owner Link</strong> (<code>?owner=1</code>) only to the customer
+          who ordered — only they will see the Copy Link &amp; WhatsApp Share buttons. Guests
+          receive the clean link without share buttons.
         </p>
         {published.length === 0 ? (
-          <p style={{ color: "#5f6e60" }}>No personalized links yet. Click “Create Client Link” above to generate one.</p>
+          <p style={{ color: "#5f6e60" }}>
+            No personalized links yet. Click “Create Client Link” above to generate one.
+          </p>
         ) : (
           <div style={{ display: "grid", gap: "0.65rem" }}>
             {published.map((item) => (
@@ -516,7 +556,9 @@ function AdminPremiumInvitesPage() {
                 <div>
                   <strong>{item.data.couple.join(" & ")}</strong>{" "}
                   <span style={{ color: "#687869", fontSize: "0.86rem" }}>({item.themeId})</span>
-                  <div style={{ fontSize: "0.8rem", color: "#3b5941" }}>Guest: /invite/{item.slug}</div>
+                  <div style={{ fontSize: "0.8rem", color: "#3b5941" }}>
+                    Guest: /invite/{item.slug}
+                  </div>
                 </div>
                 <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}>
                   <button

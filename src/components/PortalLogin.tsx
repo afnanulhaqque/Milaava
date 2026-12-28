@@ -57,7 +57,11 @@ const PORTAL_CONFIG: Record<
     emailPlaceholder: "you@example.com",
     accentClass: "border-rose-200 bg-rose-50/70 text-rose-800",
     icon: UserRound,
-    features: ["Track orders & previews", "Approve designs & request revisions", "Download final files"],
+    features: [
+      "Track orders & previews",
+      "Approve designs & request revisions",
+      "Download final files",
+    ],
   },
   organizer: {
     kicker: "EVENT ORGANIZER PORTAL",
@@ -77,14 +81,19 @@ const PORTAL_CONFIG: Record<
     emailPlaceholder: "organizer@example.com",
     accentClass: "border-amber-200 bg-amber-50/70 text-amber-900",
     icon: CalendarDays,
-    features: ["Create & manage event pages", "Track RSVPs & guest lists", "On-site QR check-in scanner"],
+    features: [
+      "Create & manage event pages",
+      "Track RSVPs & guest lists",
+      "On-site QR check-in scanner",
+    ],
   },
   admin: {
     kicker: "STUDIO ADMIN PORTAL",
     title: "Admin Sign In",
     signupTitle: "Admin Sign In",
     forgotTitle: "Reset admin password",
-    intro: "Restricted access for Milaava Studio administrators to manage orders, payments, and catalog.",
+    intro:
+      "Restricted access for Milaava Studio administrators to manage orders, payments, and catalog.",
     signupIntro: "Admin accounts are provisioned by the studio.",
     forgotIntro: "Enter your administrator email address to receive a password reset link.",
     badge: "Restricted Access",
@@ -97,7 +106,11 @@ const PORTAL_CONFIG: Record<
     emailPlaceholder: "admin@milaava.pk",
     accentClass: "border-slate-300 bg-slate-100 text-slate-900",
     icon: ShieldCheck,
-    features: ["Verify payments & manage orders", "Upload previews & final files", "Catalog, packages & reports"],
+    features: [
+      "Verify payments & manage orders",
+      "Upload previews & final files",
+      "Catalog, packages & reports",
+    ],
   },
 };
 
@@ -317,12 +330,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
               Email address
               <span className="auth-input">
                 <Mail />
-                <input
-                  name="email"
-                  type="email"
-                  placeholder={config.emailPlaceholder}
-                  required
-                />
+                <input name="email" type="email" placeholder={config.emailPlaceholder} required />
               </span>
             </label>
             {mode !== "forgot" && (

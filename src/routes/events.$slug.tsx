@@ -67,7 +67,10 @@ function EventPageView() {
   >("all");
   const [categoryFilter, setCategoryFilter] = useState<"all" | GuestCategory>("all");
   const [qrInput, setQrInput] = useState("");
-  const [checkInFeedback, setCheckInFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [checkInFeedback, setCheckInFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
   const [coordinationError, setCoordinationError] = useState("");
@@ -101,10 +104,19 @@ function EventPageView() {
               }
               element.content = content;
             };
-            setMeta("description", savedEvent.description || `Celebrate ${savedEvent.title} with Milaava.`);
-            setMeta("robots", savedEvent.visibility === "public" ? "index,follow" : "noindex,nofollow");
+            setMeta(
+              "description",
+              savedEvent.description || `Celebrate ${savedEvent.title} with Milaava.`,
+            );
+            setMeta(
+              "robots",
+              savedEvent.visibility === "public" ? "index,follow" : "noindex,nofollow",
+            );
             setPropertyMeta("og:title", savedEvent.title);
-            setPropertyMeta("og:description", savedEvent.description || "View this Milaava event invitation.");
+            setPropertyMeta(
+              "og:description",
+              savedEvent.description || "View this Milaava event invitation.",
+            );
             setPropertyMeta("og:url", window.location.href);
           }
         }
@@ -139,9 +151,8 @@ function EventPageView() {
       });
       setEvent(updated);
       const saved =
-        updated.rsvps.find(
-          (r) => r.guestName.trim().toLowerCase() === guestName.toLowerCase(),
-        ) ?? updated.rsvps[updated.rsvps.length - 1];
+        updated.rsvps.find((r) => r.guestName.trim().toLowerCase() === guestName.toLowerCase()) ??
+        updated.rsvps[updated.rsvps.length - 1];
       setLatestRsvp(saved ?? null);
       setSubmitted(true);
     } catch (error) {
@@ -427,8 +438,15 @@ function EventPageView() {
               <div>
                 <strong>When</strong>
                 <p>
-                  {start.toLocaleTimeString(localeCode(locale), { hour: "numeric", minute: "2-digit" })} –{" "}
-                  {end.toLocaleTimeString(localeCode(locale), { hour: "numeric", minute: "2-digit" })}
+                  {start.toLocaleTimeString(localeCode(locale), {
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })}{" "}
+                  –{" "}
+                  {end.toLocaleTimeString(localeCode(locale), {
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })}
                 </p>
               </div>
             </div>
@@ -795,38 +813,38 @@ function EventPageView() {
                 </div>
               )}
               {canEdit && (
-<>
-<div className="mt-3 flex flex-wrap items-center gap-2">
-                <label className="secondary-button cursor-pointer text-xs">
-                  <ImagePlus /> Upload image
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handlePhotoFileUpload}
-                    className="hidden"
-                  />
-                </label>
-              </div>
-              <form onSubmit={addPhoto} className="event-inline-form">
-                <input
-                  name="photoUrl"
-                  type="url"
-                  placeholder="Photo URL"
-                  aria-label="Photo URL"
-                  required
-                />
-                <input
-                  name="photoCaption"
-                  placeholder="Caption (optional)"
-                  aria-label="Photo caption"
-                  maxLength={120}
-                />
-                <button type="submit" className="outline-button">
-                  <ImagePlus /> Add photo
-                </button>
-              </form>
-</>
-)}
+                <>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <label className="secondary-button cursor-pointer text-xs">
+                      <ImagePlus /> Upload image
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handlePhotoFileUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                  <form onSubmit={addPhoto} className="event-inline-form">
+                    <input
+                      name="photoUrl"
+                      type="url"
+                      placeholder="Photo URL"
+                      aria-label="Photo URL"
+                      required
+                    />
+                    <input
+                      name="photoCaption"
+                      placeholder="Caption (optional)"
+                      aria-label="Photo caption"
+                      maxLength={120}
+                    />
+                    <button type="submit" className="outline-button">
+                      <ImagePlus /> Add photo
+                    </button>
+                  </form>
+                </>
+              )}
             </article>
 
             <article className="event-coordination-card event-task-card">
@@ -840,22 +858,27 @@ function EventPageView() {
                 </div>
               </div>
               {canEdit && (
-<>
-<form onSubmit={addTask} className="event-task-form">
-                <input name="taskTitle" placeholder="What needs doing?" required maxLength={120} />
-                <select name="taskCategory" aria-label="Task category">
-                  <option>Food</option>
-                  <option>Gifts</option>
-                  <option>Purchases</option>
-                  <option>Other</option>
-                </select>
-                <input name="taskAssignee" placeholder="Assigned to" required maxLength={100} />
-                <button type="submit" className="outline-button">
-                  <ListChecks /> Add task
-                </button>
-              </form>
-</>
-)}
+                <>
+                  <form onSubmit={addTask} className="event-task-form">
+                    <input
+                      name="taskTitle"
+                      placeholder="What needs doing?"
+                      required
+                      maxLength={120}
+                    />
+                    <select name="taskCategory" aria-label="Task category">
+                      <option>Food</option>
+                      <option>Gifts</option>
+                      <option>Purchases</option>
+                      <option>Other</option>
+                    </select>
+                    <input name="taskAssignee" placeholder="Assigned to" required maxLength={100} />
+                    <button type="submit" className="outline-button">
+                      <ListChecks /> Add task
+                    </button>
+                  </form>
+                </>
+              )}
               {event.tasks.length > 0 ? (
                 <ul className="event-task-list">
                   {event.tasks.map((task) => (
@@ -889,7 +912,10 @@ function EventPageView() {
           </div>
         </section>
 
-        <section className="event-coordination-section" aria-label="Guest management and QR check-in">
+        <section
+          className="event-coordination-section"
+          aria-label="Guest management and QR check-in"
+        >
           <div className="event-coordination-header">
             <div>
               <p className="page-kicker">HOST TOOLS</p>
@@ -971,17 +997,23 @@ function EventPageView() {
             <div className="rounded-lg border p-2.5">
               <span className="opacity-70">Expected attendees</span>
               <div className="mt-0.5 text-base font-semibold">
-                {event.rsvps
-                  .filter((r) => r.attending)
-                  .reduce((sum, r) => sum + r.partySize, 0)}
+                {event.rsvps.filter((r) => r.attending).reduce((sum, r) => sum + r.partySize, 0)}
               </div>
             </div>
           </div>
 
-          <form onSubmit={handleAddGuest} className="mt-4 flex flex-wrap items-end gap-2 rounded-lg border p-3 text-xs">
+          <form
+            onSubmit={handleAddGuest}
+            className="mt-4 flex flex-wrap items-end gap-2 rounded-lg border p-3 text-xs"
+          >
             <label className="flex-1 min-w-[140px]">
               Guest name
-              <input name="guestName" required placeholder="e.g. Tariq Mahmood" className="mt-1 w-full rounded border px-2.5 py-1.5 text-sm" />
+              <input
+                name="guestName"
+                required
+                placeholder="e.g. Tariq Mahmood"
+                className="mt-1 w-full rounded border px-2.5 py-1.5 text-sm"
+              />
             </label>
             <label>
               Category
@@ -993,18 +1025,33 @@ function EventPageView() {
             </label>
             <label>
               Family group
-              <input name="familyGroup" placeholder="e.g. Khan Family" className="mt-1 block w-32 rounded border px-2.5 py-1.5 text-sm" />
+              <input
+                name="familyGroup"
+                placeholder="e.g. Khan Family"
+                className="mt-1 block w-32 rounded border px-2.5 py-1.5 text-sm"
+              />
             </label>
             <label>
               Limit
-              <input name="guestLimit" type="number" min="1" defaultValue="1" className="mt-1 block w-16 rounded border px-2.5 py-1.5 text-sm" />
+              <input
+                name="guestLimit"
+                type="number"
+                min="1"
+                defaultValue="1"
+                className="mt-1 block w-16 rounded border px-2.5 py-1.5 text-sm"
+              />
             </label>
             <button type="submit" className="primary-button text-xs">
               Add guest
             </button>
             <label className="secondary-button cursor-pointer text-xs">
               Import CSV
-              <input type="file" accept=".csv,text/csv" onChange={handleCsvImport} className="hidden" />
+              <input
+                type="file"
+                accept=".csv,text/csv"
+                onChange={handleCsvImport}
+                className="hidden"
+              />
             </label>
             <button type="button" onClick={handleExportCsv} className="secondary-button text-xs">
               Export CSV
@@ -1060,7 +1107,10 @@ function EventPageView() {
           <div className="mt-4 space-y-2">
             {event.rsvps
               .filter((rsvp) => {
-                if (guestSearch && !rsvp.guestName.toLowerCase().includes(guestSearch.toLowerCase())) {
+                if (
+                  guestSearch &&
+                  !rsvp.guestName.toLowerCase().includes(guestSearch.toLowerCase())
+                ) {
                   return false;
                 }
                 if (categoryFilter !== "all" && (rsvp.category ?? "family") !== categoryFilter) {
@@ -1068,7 +1118,8 @@ function EventPageView() {
                 }
                 if (guestFilter === "attending") return rsvp.attending;
                 if (guestFilter === "maybe") return rsvp.status === "maybe";
-                if (guestFilter === "checked_in") return rsvp.attending && Boolean(rsvp.checkedInAt);
+                if (guestFilter === "checked_in")
+                  return rsvp.attending && Boolean(rsvp.checkedInAt);
                 if (guestFilter === "declined") return !rsvp.attending && rsvp.status !== "maybe";
                 return true;
               })
@@ -1125,7 +1176,9 @@ function EventPageView() {
                         type="button"
                         onClick={() => void handleToggleCheckIn(rsvp.id)}
                         className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium ${
-                          rsvp.checkedInAt ? "border-emerald-600 bg-emerald-50 text-emerald-700" : ""
+                          rsvp.checkedInAt
+                            ? "border-emerald-600 bg-emerald-50 text-emerald-700"
+                            : ""
                         }`}
                       >
                         <UserCheck className="h-3.5 w-3.5" />
@@ -1134,7 +1187,9 @@ function EventPageView() {
                     )}
                     <button
                       type="button"
-                      onClick={() => void handleGuestAction(rsvp.id, rsvp.blocked ? "unblock" : "block")}
+                      onClick={() =>
+                        void handleGuestAction(rsvp.id, rsvp.blocked ? "unblock" : "block")
+                      }
                       className="rounded-md border px-2.5 py-1.5 text-xs"
                     >
                       {rsvp.blocked ? "Unblock" : "Block"}
@@ -1150,7 +1205,10 @@ function EventPageView() {
                 </div>
               ))}
             {event.rsvps.length === 0 && (
-              <p className="event-empty-copy">No RSVPs yet. Share your event link or WhatsApp invite to start collecting responses.</p>
+              <p className="event-empty-copy">
+                No RSVPs yet. Share your event link or WhatsApp invite to start collecting
+                responses.
+              </p>
             )}
           </div>
         </section>

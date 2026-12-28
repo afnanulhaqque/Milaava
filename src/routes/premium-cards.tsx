@@ -65,7 +65,13 @@ function PremiumCardsPage() {
           >
             <Sparkles size={14} /> Signature Interactive Collection
           </p>
-          <h1 style={{ fontSize: "clamp(2.1rem, 4vw, 3.1rem)", margin: "0 0 0.85rem", color: "#213627" }}>
+          <h1
+            style={{
+              fontSize: "clamp(2.1rem, 4vw, 3.1rem)",
+              margin: "0 0 0.85rem",
+              color: "#213627",
+            }}
+          >
             Premium Digital Invitation Cards
           </h1>
           <p style={{ color: "#516154", fontSize: "1.02rem", lineHeight: 1.65, margin: 0 }}>
@@ -140,10 +146,23 @@ function PremiumCardsPage() {
                     minWidth: 200,
                   }}
                 >
-                  <div style={{ fontSize: "0.72rem", letterSpacing: "0.16em", textTransform: "uppercase", opacity: 0.85 }}>
+                  <div
+                    style={{
+                      fontSize: "0.72rem",
+                      letterSpacing: "0.16em",
+                      textTransform: "uppercase",
+                      opacity: 0.85,
+                    }}
+                  >
                     {theme.category}
                   </div>
-                  <div style={{ fontFamily: "Georgia, serif", fontSize: "1.6rem", margin: "0.35rem 0 0.2rem" }}>
+                  <div
+                    style={{
+                      fontFamily: "Georgia, serif",
+                      fontSize: "1.6rem",
+                      margin: "0.35rem 0 0.2rem",
+                    }}
+                  >
                     {theme.defaultData.couple[0]}{" "}
                     <span style={{ color: theme.palette.accentGold }}>&amp;</span>{" "}
                     {theme.defaultData.couple[1]}
@@ -154,14 +173,42 @@ function PremiumCardsPage() {
                 </div>
               </Link>
 
-              <div style={{ padding: "1.35rem 1.4rem 1.5rem", display: "flex", flexDirection: "column", flex: 1 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" }}>
+              <div
+                style={{
+                  padding: "1.35rem 1.4rem 1.5rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  flex: 1,
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "baseline",
+                    gap: "0.5rem",
+                  }}
+                >
                   <h2 style={{ margin: 0, fontSize: "1.28rem", color: "#213627" }}>{theme.name}</h2>
-                  <div style={{ color: theme.palette.buttonBg, fontSize: "1.05rem", whiteSpace: "nowrap" }}>
+                  <div
+                    style={{
+                      color: theme.palette.buttonBg,
+                      fontSize: "1.05rem",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     <SalePrice price={theme.price} />
                   </div>
                 </div>
-                <p style={{ margin: "0.55rem 0 1.25rem", color: "#58685b", fontSize: "0.92rem", lineHeight: 1.55, flex: 1 }}>
+                <p
+                  style={{
+                    margin: "0.55rem 0 1.25rem",
+                    color: "#58685b",
+                    fontSize: "0.92rem",
+                    lineHeight: 1.55,
+                    flex: 1,
+                  }}
+                >
                   {theme.tagline}
                 </p>
                 <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>

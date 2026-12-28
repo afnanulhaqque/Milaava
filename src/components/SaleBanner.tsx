@@ -26,9 +26,7 @@ export function SaleBannerPreview({ settings }: { settings: SaleSettings }) {
             {settings.discountText}
           </span>
         )}
-        {settings.dateRange && (
-          <span className="opacity-85">({settings.dateRange})</span>
-        )}
+        {settings.dateRange && <span className="opacity-85">({settings.dateRange})</span>}
         {settings.ctaText && settings.ctaLink && (
           <Link
             to={settings.ctaLink}

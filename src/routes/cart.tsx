@@ -27,9 +27,7 @@ function CartPage() {
   const total = items.reduce((sum, item) => {
     const choice = selection[item.id];
     const itemTotal =
-      item.price +
-      getPackagePrice(choice?.packageName) +
-      (choice?.format === "Printed" ? 1800 : 0);
+      item.price + getPackagePrice(choice?.packageName) + (choice?.format === "Printed" ? 1800 : 0);
     return sum + getDiscountedPrice(itemTotal, sale);
   }, 0);
   function remove(id: string) {

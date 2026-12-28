@@ -13,10 +13,9 @@ describe("useDebouncedValue", () => {
   });
 
   it("delays updating the returned value until after the delay", () => {
-    const { result, rerender } = renderHook(
-      ({ value, delay }) => useDebouncedValue(value, delay),
-      { initialProps: { value: "initial", delay: 250 } },
-    );
+    const { result, rerender } = renderHook(({ value, delay }) => useDebouncedValue(value, delay), {
+      initialProps: { value: "initial", delay: 250 },
+    });
 
     expect(result.current).toBe("initial");
 

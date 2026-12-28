@@ -68,12 +68,7 @@ function CornerFlourish({ className }: { className: string }) {
 function LeafSeal() {
   return (
     <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <path
-        d="M18 52c8-11 19-24 29-40"
-        stroke="#e6d089"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
+      <path d="M18 52c8-11 19-24 29-40" stroke="#e6d089" strokeWidth="2.2" strokeLinecap="round" />
       <path
         d="M27 38c-6-1-9-6-9-11 5 1 9 4 9 11ZM34 29c-5-2-7-7-6-12 5 2 8 6 6 12ZM31 40c5 1 10-1 13-5-5-2-10-1-13 5ZM39 30c5 0 9-3 11-8-5-1-9 2-11 8Z"
         fill="#d7bd70"
@@ -129,8 +124,7 @@ function Scratch({ text }: { text: string }) {
       const x = Math.random() * 260;
       const y = Math.random() * 230;
       const r = Math.random() * 1.4;
-      ctx.fillStyle =
-        i % 3 === 0 ? "rgba(255,255,245,0.6)" : "rgba(210,228,208,0.35)";
+      ctx.fillStyle = i % 3 === 0 ? "rgba(255,255,245,0.6)" : "rgba(210,228,208,0.35)";
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();

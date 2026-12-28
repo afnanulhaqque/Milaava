@@ -8,9 +8,7 @@ export interface PollOption {
 }
 
 export function voteInPoll(options: PollOption[], optionId: string): PollOption[] {
-  return options.map((opt) =>
-    opt.id === optionId ? { ...opt, votes: opt.votes + 1 } : opt,
-  );
+  return options.map((opt) => (opt.id === optionId ? { ...opt, votes: opt.votes + 1 } : opt));
 }
 
 export function getWinningPollOption(options: PollOption[]): PollOption | null {

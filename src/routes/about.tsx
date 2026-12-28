@@ -137,10 +137,10 @@ function AboutPage() {
           </div>
           <div className="space-y-4 text-sm md:text-base leading-relaxed text-[var(--muted-foreground)]">
             <p>
-              In South Asian families, an invitation is more than a date and a venue—it is the
-              first glimpse of the warmth, hospitality, and joy waiting at the celebration. Yet
-              creating a digital invite often meant settling for generic templates or juggling
-              endless back-and-forth messages.
+              In South Asian families, an invitation is more than a date and a venue—it is the first
+              glimpse of the warmth, hospitality, and joy waiting at the celebration. Yet creating a
+              digital invite often meant settling for generic templates or juggling endless
+              back-and-forth messages.
             </p>
             <p>
               We built Milaava to bring the poise of fine wedding stationery into a calm, modern
@@ -211,7 +211,10 @@ function AboutPage() {
                 From idea to invite in four simple steps.
               </h2>
             </div>
-            <Link to="/how-it-works" className="text-sm font-medium text-[var(--primary)] underline">
+            <Link
+              to="/how-it-works"
+              className="text-sm font-medium text-[var(--primary)] underline"
+            >
               See full guide
             </Link>
           </div>

@@ -27,12 +27,7 @@ export const Route = createFileRoute("/organizer")({
 });
 
 type OrganizerSection =
-  | "Overview"
-  | "My Events"
-  | "Guests & RSVPs"
-  | "QR Check-In"
-  | "Packages"
-  | "My Profile";
+  "Overview" | "My Events" | "Guests & RSVPs" | "QR Check-In" | "Packages" | "My Profile";
 
 function EventOrganizerPage() {
   const { account, loading, refresh } = useAccount();
@@ -121,9 +116,7 @@ function EventOrganizerPage() {
   const totalCheckedIn = events.reduce(
     (sum, ev) =>
       sum +
-      ev.rsvps
-        .filter((r) => r.attending && r.checkedInAt)
-        .reduce((s, r) => s + r.partySize, 0),
+      ev.rsvps.filter((r) => r.attending && r.checkedInAt).reduce((s, r) => s + r.partySize, 0),
     0,
   );
   const totalRsvps = events.reduce((sum, ev) => sum + ev.rsvps.length, 0);

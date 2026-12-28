@@ -610,7 +610,13 @@ export async function updateGuestEntry(
     action === "remove"
       ? event.rsvps.filter((r) => r.id !== rsvpId)
       : event.rsvps.map((r) =>
-          r.id === rsvpId ? { ...r, blocked: action === "block", attending: action === "block" ? false : r.attending } : r,
+          r.id === rsvpId
+            ? {
+                ...r,
+                blocked: action === "block",
+                attending: action === "block" ? false : r.attending,
+              }
+            : r,
         );
 
   const updated: EventPage = { ...event, rsvps: nextRsvps };

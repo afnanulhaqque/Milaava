@@ -175,9 +175,7 @@ export function AnalyticsDashboard() {
       {/* Controls bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white p-4">
         <div>
-          <h2 className="text-lg font-semibold text-stone-900">
-            Success Metrics Analytics
-          </h2>
+          <h2 className="text-lg font-semibold text-stone-900">Success Metrics Analytics</h2>
           <p className="text-xs text-stone-500">
             Tracking event creation, conversion, guest engagement, and satisfaction
           </p>
@@ -259,18 +257,14 @@ export function AnalyticsDashboard() {
                   <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
                     {card.title}
                   </p>
-                  <p className="mt-1 text-2xl font-bold text-stone-900">
-                    {card.value}
-                  </p>
+                  <p className="mt-1 text-2xl font-bold text-stone-900">{card.value}</p>
                 </div>
                 <span className={`rounded-lg p-2 ${card.accent}`}>
                   <Icon className="h-4 w-4" />
                 </span>
               </div>
               <p className="mt-2 text-xs text-stone-500">{card.subtitle}</p>
-              <p className="mt-0.5 text-xs font-medium text-stone-700">
-                {card.meta}
-              </p>
+              <p className="mt-0.5 text-xs font-medium text-stone-700">{card.meta}</p>
             </article>
           );
         })}
@@ -317,9 +311,7 @@ export function AnalyticsDashboard() {
 
         <section className="rounded-xl border border-stone-200 bg-white p-4">
           <div className="mb-3">
-            <h3 className="text-sm font-semibold text-stone-900">
-              Conversion & Engagement Funnel
-            </h3>
+            <h3 className="text-sm font-semibold text-stone-900">Conversion & Engagement Funnel</h3>
             <p className="text-xs text-stone-500">
               From event creation to paid orders, link opens, and RSVPs
             </p>
@@ -333,10 +325,7 @@ export function AnalyticsDashboard() {
                 <Tooltip />
                 <Bar dataKey="count" name="Count" radius={[6, 6, 0, 0]}>
                   {funnelData.map((_, idx) => (
-                    <Cell
-                      key={idx}
-                      fill={FUNNEL_COLORS[idx % FUNNEL_COLORS.length]}
-                    />
+                    <Cell key={idx} fill={FUNNEL_COLORS[idx % FUNNEL_COLORS.length]} />
                   ))}
                 </Bar>
               </BarChart>
@@ -349,12 +338,8 @@ export function AnalyticsDashboard() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-stone-200 bg-white p-4">
           <div className="mb-3">
-            <h3 className="text-sm font-semibold text-stone-900">
-              Revenue per Event (PKR)
-            </h3>
-            <p className="text-xs text-stone-500">
-              Top paid events in the selected period
-            </p>
+            <h3 className="text-sm font-semibold text-stone-900">Revenue per Event (PKR)</h3>
+            <p className="text-xs text-stone-500">Top paid events in the selected period</p>
           </div>
           {revenueByEvent.length === 0 ? (
             <p className="py-12 text-center text-sm text-stone-500">
@@ -366,12 +351,7 @@ export function AnalyticsDashboard() {
                 <BarChart data={revenueByEvent} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
                   <XAxis type="number" tick={{ fontSize: 12 }} />
-                  <YAxis
-                    type="category"
-                    dataKey="name"
-                    width={120}
-                    tick={{ fontSize: 11 }}
-                  />
+                  <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Bar
                     dataKey="revenue"
@@ -391,14 +371,10 @@ export function AnalyticsDashboard() {
               <h3 className="text-sm font-semibold text-stone-900">
                 Customer Satisfaction & Feedback
               </h3>
-              <p className="text-xs text-stone-500">
-                Recent organizer ratings and reviews
-              </p>
+              <p className="text-xs text-stone-500">Recent organizer ratings and reviews</p>
             </div>
             <span className="rounded-full bg-yellow-50 px-2.5 py-1 text-xs font-semibold text-yellow-700">
-              {summary.satisfactionAvg > 0
-                ? `${summary.satisfactionAvg} ★`
-                : "No ratings"}
+              {summary.satisfactionAvg > 0 ? `${summary.satisfactionAvg} ★` : "No ratings"}
             </span>
           </div>
 
@@ -409,14 +385,9 @@ export function AnalyticsDashboard() {
           ) : (
             <ul className="space-y-3">
               {filteredFeedback.map((item) => (
-                <li
-                  key={item.id}
-                  className="rounded-lg border border-stone-100 bg-stone-50 p-3"
-                >
+                <li key={item.id} className="rounded-lg border border-stone-100 bg-stone-50 p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-stone-800">
-                      {item.author}
-                    </span>
+                    <span className="font-semibold text-stone-800">{item.author}</span>
                     <span className="font-medium text-amber-600">
                       {"★".repeat(item.rating)}
                       {"☆".repeat(5 - item.rating)}

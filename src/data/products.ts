@@ -129,7 +129,8 @@ export const products: Product[] = [
     badge: "Full Screen",
     palette: "#6d2934",
     accent: "#e8dfd6",
-    description: "Embossed cream floral envelope with burgundy wax seal opening to a serene swan lake arch.",
+    description:
+      "Embossed cream floral envelope with burgundy wax seal opening to a serene swan lake arch.",
     demo: "/invite/swan-lake-arch",
   },
   {
@@ -145,7 +146,8 @@ export const products: Product[] = [
     badge: "Full Screen",
     palette: "#254996",
     accent: "#e7e5f0",
-    description: "Illustrated Mediterranean coast & white satin ribbon bow opening to an airy editorial invite.",
+    description:
+      "Illustrated Mediterranean coast & white satin ribbon bow opening to an airy editorial invite.",
     demo: "/invite/coastal-ribbon-bow",
   },
   {

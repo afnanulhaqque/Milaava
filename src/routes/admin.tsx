@@ -358,7 +358,12 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation menu">
+          <div
+            className="fixed inset-0 z-50 lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Admin navigation menu"
+          >
             <div
               className="absolute inset-0 bg-black/45 backdrop-blur-[1px]"
               onClick={() => setMobileMenuOpen(false)}
@@ -366,7 +371,11 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
             />
             <aside className="relative flex h-full w-72 max-w-[85vw] flex-col bg-sidebar shadow-2xl">
               <div className="flex h-16 items-center justify-between border-b border-border px-4">
-                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
+                <Link
+                  to="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5"
+                >
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
                     M
                   </div>
@@ -396,7 +405,10 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
                   />
                 </label>
               </div>
-              <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Admin mobile modules">
+              <nav
+                className="flex-1 space-y-1 overflow-y-auto p-3"
+                aria-label="Admin mobile modules"
+              >
                 {filteredModules.map(({ label, icon: Icon }) => {
                   const isActive = !isPremiumInvitesRoute && activeModule === label;
                   return (
@@ -676,10 +688,29 @@ function DashboardModule({
     { label: "Revenue", value: "PKR 84,500", note: "+12.5%", positive: true, icon: BarChart3 },
     { label: "Orders", value: "24", note: "+8.2%", positive: true, icon: ShoppingBag },
     { label: "Customers", value: "18", note: "+4.1%", positive: true, icon: Users },
-    { label: "Pending", value: "6", note: "Needs attention", positive: false, icon: MessageSquareText },
+    {
+      label: "Pending",
+      value: "6",
+      note: "Needs attention",
+      positive: false,
+      icon: MessageSquareText,
+    },
   ];
 
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
   const heights = [42, 58, 46, 72, 64, 88, 76, 94, 68, 82, 91, 100];
 
   return (
@@ -687,10 +718,7 @@ function DashboardModule({
       {/* KPI Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(({ label, value, note, positive, icon: Icon }) => (
-          <div
-            key={label}
-            className="rounded-xl border border-border bg-card p-4 shadow-sm"
-          >
+          <div key={label} className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-muted-foreground">{label}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">
@@ -719,10 +747,7 @@ function DashboardModule({
                 +12.5% from last month
               </span>
             </div>
-            <div
-              className="flex h-44 items-end gap-2 sm:gap-3"
-              aria-label="Monthly revenue chart"
-            >
+            <div className="flex h-44 items-end gap-2 sm:gap-3" aria-label="Monthly revenue chart">
               {heights.map((height, index) => (
                 <div key={months[index]} className="flex flex-1 flex-col items-center gap-2">
                   <div className="flex h-36 w-full items-end rounded-t-md bg-muted">
@@ -823,15 +848,7 @@ function DashboardModule({
   );
 }
 
-function StatusRow({
-  label,
-  value,
-  dotClass,
-}: {
-  label: string;
-  value: number;
-  dotClass: string;
-}) {
+function StatusRow({ label, value, dotClass }: { label: string; value: number; dotClass: string }) {
   return (
     <div className="flex items-center justify-between rounded-lg bg-background px-3.5 py-2.5 ring-1 ring-border/60">
       <div className="flex items-center gap-2.5">
@@ -1003,7 +1020,10 @@ function OrdersModule(props: {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <MetaBox label="Package" value={order.items[0]?.packageName ?? "Premium"} />
-            <MetaBox label="Revisions" value={`${props.revisionsUsed} / ${props.revisionLimit} used`} />
+            <MetaBox
+              label="Revisions"
+              value={`${props.revisionsUsed} / ${props.revisionLimit} used`}
+            />
             <MetaBox label="Customer" value={order.customer.whatsapp || order.customer.email} />
             <MetaBox label="Event" value={order.event?.names ?? "Not provided"} />
           </div>
@@ -1164,7 +1184,9 @@ function OrdersModule(props: {
 function MetaBox({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg border border-border bg-card p-3">
-      <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">{label}</p>
+      <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+        {label}
+      </p>
       <p className="mt-1 truncate text-sm font-semibold text-foreground">{value}</p>
     </div>
   );
@@ -1172,14 +1194,7 @@ function MetaBox({ label, value }: { label: string; value: string }) {
 
 function CustomersModule({ order }: { order: CheckoutOrder | null }) {
   const customers = order
-    ? [
-        [
-          order.customer.fullName,
-          order.customer.email || "—",
-          order.customer.whatsapp || "—",
-          "1",
-        ],
-      ]
+    ? [[order.customer.fullName, order.customer.email || "—", order.customer.whatsapp || "—", "1"]]
     : [];
   return (
     <PanelCard title={`Customer management (${customers.length})`}>
@@ -1282,10 +1297,7 @@ function PaymentsModule({
           </table>
         </div>
       ) : (
-        <EmptyAdminState
-          icon={CreditCard}
-          text="No transactions available for verification."
-        />
+        <EmptyAdminState icon={CreditCard} text="No transactions available for verification." />
       )}
     </PanelCard>
   );
@@ -1302,10 +1314,7 @@ function CustomizationModule({ order }: { order: CheckoutOrder | null }) {
           <MetaBox label="Venue" value={order.event.venue || "Not provided"} />
         </div>
       ) : (
-        <EmptyAdminState
-          icon={SlidersHorizontal}
-          text="No submitted customization details yet."
-        />
+        <EmptyAdminState icon={SlidersHorizontal} text="No submitted customization details yet." />
       )}
     </PanelCard>
   );

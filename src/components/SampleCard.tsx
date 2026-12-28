@@ -57,7 +57,9 @@ export function SampleCard({ product, view = "front", variant = "gallery" }: Sam
           </>
         ) : (
           <>
-            <span className="sample-kicker">{isDetails ? "THE CELEBRATION" : "YOU'RE INVITED"}</span>
+            <span className="sample-kicker">
+              {isDetails ? "THE CELEBRATION" : "YOU'RE INVITED"}
+            </span>
             {isDetails ? (
               <>
                 <strong className="sample-details-title">Sunday</strong>

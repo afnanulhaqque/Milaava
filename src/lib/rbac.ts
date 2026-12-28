@@ -1,15 +1,7 @@
-export type PlatformRole =
-  | "platform_admin"
-  | "event_organizer"
-  | "co_organizer"
-  | "guest";
+export type PlatformRole = "platform_admin" | "event_organizer" | "co_organizer" | "guest";
 
 export type EventFeaturePermission =
-  | "manage_rsvps"
-  | "manage_album"
-  | "manage_tasks"
-  | "manage_polls"
-  | "manage_schedule";
+  "manage_rsvps" | "manage_album" | "manage_tasks" | "manage_polls" | "manage_schedule";
 
 export type PlatformAction =
   | "manage_platform"
@@ -97,9 +89,7 @@ export function hasRolePermission(actor: RoleActor, action: PlatformAction): boo
 
     case "guest":
       return (
-        action === "view_invitation" ||
-        action === "submit_rsvp" ||
-        action === "use_permitted_tools"
+        action === "view_invitation" || action === "submit_rsvp" || action === "use_permitted_tools"
       );
   }
 }
