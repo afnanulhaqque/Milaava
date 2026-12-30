@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { HoldToConfirmButton } from "../components/HoldToConfirmButton";
 import {
   BarChart3,
   Bell,
@@ -1171,18 +1172,19 @@ function OrdersModule(props: {
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
               Confirm payment
             </button>
-            <button
-              type="button"
-              onClick={() => props.changeStatus("Cancelled")}
+            <HoldToConfirmButton
+              onConfirm={() => props.changeStatus("Cancelled")}
               disabled={
                 order.paymentStatus === "verified" ||
                 order.status === "Completed"
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
+              holdingLabel="Keep holding to cancel..."
+              confirmedLabel="Order cancelled"
+              className="rounded-lg border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100"
             >
               <XCircle className="h-3.5 w-3.5" />
-              Decline order
-            </button>
+              Hold to decline order
+            </HoldToConfirmButton>
             <button
               type="button"
               onClick={() => props.changeStatus("Designing")}

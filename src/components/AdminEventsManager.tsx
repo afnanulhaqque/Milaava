@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ExpandableSearch } from "./ExpandableSearch";
 import { Link } from "@tanstack/react-router";
 import {
   CalendarDays,
@@ -226,15 +227,12 @@ export function AdminEventsManager() {
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
-        <label className="relative flex-1 min-w-[200px]">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search events by title, venue, category..."
-            className="w-full rounded-lg border border-border bg-card py-2 pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none"
-          />
-        </label>
+        <ExpandableSearch
+          value={query}
+          onChange={setQuery}
+          placeholder="Search events by title, venue, category..."
+          expandedWidthClass="w-64 sm:w-80"
+        />
         <div className="flex items-center gap-1 rounded-lg border border-border bg-card p-1">
           {(["all", "published", "draft"] as const).map((status) => (
             <button

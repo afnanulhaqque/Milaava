@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useStoredList } from "../data/store";
 import {
   ArrowRight,
   Baby,
@@ -349,6 +350,8 @@ function HomePage() {
 }
 
 function ProductCard({ product }: { product: (typeof products)[number] }) {
+  const [wishlist, setWishlist] = useStoredList("milaava-wishlist");
+  const isSaved = wishlist.includes(product.id);
   return (
     <article className="product-card">
       <Link
@@ -371,8 +374,19 @@ function ProductCard({ product }: { product: (typeof products)[number] }) {
       </div>
       <button
         type="button"
-        className="wishlist-button"
-        aria-label={`Add ${product.name} to wishlist`}
+        className={
+          isSaved ? "wishlist-button liquid-heart-btn active" : "wishlist-button liquid-heart-btn"
+        }
+        data-active={isSaved}
+        aria-pressed={isSaved}
+        aria-label={isSaved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+        onClick={() =>
+          setWishlist((current) =>
+            current.includes(product.id)
+              ? current.filter((item) => item !== product.id)
+              : [...current, product.id],
+          )
+        }
       >
         <Heart />
       </button>

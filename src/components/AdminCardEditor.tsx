@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ExpandableSearch } from "./ExpandableSearch";
 import { Download, RotateCcw, Save, Search, X } from "lucide-react";
 import {
   cardTemplates,
@@ -181,16 +182,13 @@ export function AdminCardEditor() {
             Admin only: click any template to edit name, city, date, venue, and all card details. Customers can only view and choose templates.
           </p>
         </div>
-        <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search cards..."
-            className="w-full rounded-md border bg-background py-2 pl-9 pr-3 text-sm"
-          />
-        </div>
+        <ExpandableSearch
+          value={search}
+          onChange={setSearch}
+          placeholder="Search cards..."
+          type="text"
+          expandedWidthClass="w-64 sm:w-80"
+        />
       </div>
 
       <div className="flex flex-wrap gap-2">

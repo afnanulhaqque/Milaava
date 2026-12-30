@@ -83,7 +83,13 @@ export function ProductPage() {
       localStorage.setItem(selectionKey, JSON.stringify(previous));
       void navigate({ to: "/checkout" });
     }
-    if (type === "wishlist") setWishlist([...wishlist, product.id]);
+    if (type === "wishlist") {
+      setWishlist((current) =>
+        current.includes(product.id)
+          ? current.filter((item) => item !== product.id)
+          : [...current, product.id],
+      );
+    }
   }
   function toggleCustomization(option: string) {
     setCustomizations((current) =>
@@ -238,7 +244,16 @@ export function ProductPage() {
               <button type="button" className="primary-button" onClick={() => add("cart")}>
                 <ShoppingBag /> Choose This Design
               </button>
-              <button type="button" className="outline-button" onClick={() => add("wishlist")}>
+              <button
+                type="button"
+                className={
+                  wishlist.includes(product.id)
+                    ? "outline-button liquid-heart-btn active"
+                    : "outline-button liquid-heart-btn"
+                }
+                data-active={wishlist.includes(product.id)}
+                onClick={() => add("wishlist")}
+              >
                 <Heart /> {wishlist.includes(product.id) ? "Saved" : "Wishlist"}
               </button>
             </div>

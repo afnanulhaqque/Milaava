@@ -8124,3 +8124,214 @@ body {
     min-height: 2.5rem;
   }
 }
+
+/* ==========================================================================
+   Micro-interaction Transitions
+   1. Search expand
+   2. Skeleton handoff
+   3. Tab pill glide
+   4. Toggle squash
+   5. Origin-aware menu
+   7. Button to progress
+   8. Hold to confirm
+   9. Liquid heart
+   ========================================================================== */
+
+/* 1. Search expand — smooth width + ring + icon focus on every search bar */
+.shop-search {
+  transition:
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex-grow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    background-color 200ms ease;
+}
+
+.shop-search:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 16%, transparent);
+  border-color: var(--primary);
+}
+
+.search-expand {
+  transition:
+    max-width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 200ms ease;
+}
+
+.search-expand:focus-within {
+  max-width: 26rem;
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 14%, transparent);
+}
+
+.search-expand input,
+.shop-search input {
+  transition: padding 220ms ease, background-color 200ms ease;
+}
+
+/* 2. Skeleton handoff — shimmer sweep + smooth fade/rise reveal on load */
+@keyframes milaava-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes milaava-skeleton-handoff {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.992);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    color-mix(in oklch, var(--background) 80%, var(--muted)) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: milaava-shimmer 1.45s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton-handoff {
+  animation: milaava-skeleton-handoff 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3. Tab pill glide — smooth spring indicator for tab lists */
+.tab-pill-indicator {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--background);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 4. Toggle squash & 5. Origin-aware menu removed */
+
+/* 7. Button to progress — subtle width/spinner morph */
+@keyframes milaava-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.btn-progress-bar {
+  position: absolute;
+  inset-x: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  border-radius: inherit;
+  background: color-mix(in oklch, currentColor 20%, transparent);
+}
+
+.btn-progress-bar::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: currentColor;
+  animation: milaava-progress-indeterminate 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* 9. Liquid heart — bubbly fill pop when adding to wishlist */
+@keyframes milaava-liquid-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  22% {
+    transform: scale(0.76, 1.12);
+  }
+  48% {
+    transform: scale(1.28, 0.88);
+  }
+  70% {
+    transform: scale(0.96, 1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes milaava-liquid-heart-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+.liquid-heart-btn {
+  position: relative;
+  overflow: visible;
+}
+
+.liquid-heart-btn svg {
+  transition:
+    fill 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 200ms ease,
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-heart-btn[data-active="true"] svg,
+.liquid-heart-btn.active svg {
+  fill: #e11d48;
+  stroke: #e11d48;
+  animation: milaava-liquid-heart-pop 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-heart-btn[data-active="true"]::after,
+.liquid-heart-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: -0.75rem;
+  margin-top: -0.75rem;
+  border-radius: 9999px;
+  border: 2px solid #e11d48;
+  pointer-events: none;
+  animation: milaava-liquid-heart-ring 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-search,
+  .search-expand,
+  .skeleton-shimmer,
+  .skeleton-handoff,
+  .tab-pill-indicator,
+  .btn-progress-bar::after,
+  .liquid-heart-btn svg,
+  .liquid-heart-btn::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

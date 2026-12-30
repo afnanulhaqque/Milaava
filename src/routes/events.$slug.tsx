@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ExpandableSearch } from "../components/ExpandableSearch";
 import {
   ArrowLeft,
   ArrowRight,
@@ -1012,16 +1013,12 @@ function EventPageView() {
           </form>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 opacity-50" />
-              <input
-                type="search"
-                value={guestSearch}
-                onChange={(e) => setGuestSearch(e.target.value)}
-                placeholder="Search guests by name..."
-                className="w-full rounded-md border py-2 pl-9 pr-3 text-sm"
-              />
-            </div>
+            <ExpandableSearch
+              value={guestSearch}
+              onChange={setGuestSearch}
+              placeholder="Search guests by name..."
+              expandedWidthClass="w-64 sm:w-80"
+            />
             <div className="flex flex-wrap gap-1.5 text-xs">
               {(
                 [

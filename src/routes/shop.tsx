@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, Search, SlidersHorizontal } from "lucide-react";
+import { ExpandableSearch } from "../components/ExpandableSearch";
 import { useMemo, useState } from "react";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { StoreLayout } from "@/components/Storefront";
@@ -110,14 +111,12 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
         <div className="shop-toolbar">
           <div className="shop-toolbar-heading">
             <span className="filter-label">Event type</span>
-            <label className="shop-search">
-              <Search />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search designs"
-              />
-            </label>
+            <ExpandableSearch
+              value={query}
+              onChange={setQuery}
+              placeholder="Search designs"
+              ariaLabel="Search designs"
+            />
           </div>
           <div className="shop-event-filter">
             <div className="filter-tabs" role="group" aria-label="Filter by event type">
@@ -297,9 +296,10 @@ export function ShopPage({ initialCategory = "All" }: { initialCategory?: string
                     type="button"
                     className={
                       wishlist.includes(product.id)
-                        ? "wishlist-button shop-wishlist-button active"
-                        : "wishlist-button shop-wishlist-button"
+                        ? "wishlist-button shop-wishlist-button liquid-heart-btn active"
+                        : "wishlist-button shop-wishlist-button liquid-heart-btn"
                     }
+                    data-active={wishlist.includes(product.id)}
                     onClick={() => toggleWishlist(product.id)}
                     aria-label={
                       wishlist.includes(product.id) ? "Remove from Wishlist" : "Add to Wishlist"

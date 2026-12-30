@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Globe2, Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { Globe2, Heart, Menu, ShoppingBag } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { LocalizedTree, useLocale } from "@/lib/localization";
 import { SaleBanner } from "@/components/SaleBanner";
@@ -80,9 +80,6 @@ export function Header() {
               <Globe2 />
               <span>{locale === "en" ? "EN" : "اردو"}</span>
             </button>
-            <Link to="/shop" className="icon-link" aria-label={t.search}>
-              <Search />
-            </Link>
             <Link to="/wishlist" className="icon-link" aria-label={t.wishlist}>
               <Heart />
             </Link>
