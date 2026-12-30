@@ -32,6 +32,7 @@ export interface PageSeoOptions {
   description?: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
   type?: "website" | "article" | "product";
   noindex?: boolean;
   keywords?: string;
@@ -50,11 +51,21 @@ export function buildImageUrl(image = DEFAULT_OG_IMAGE): string {
   return `${base}${normalized}`;
 }
 
+function getImageMimeType(url: string): string | undefined {
+  const lower = url.split("?")[0].toLowerCase();
+  if (lower.endsWith(".png")) return "image/png";
+  if (lower.endsWith(".webp")) return "image/webp";
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+  if (lower.endsWith(".gif")) return "image/gif";
+  return undefined;
+}
+
 export function createPageHead({
   title,
   description = DEFAULT_DESCRIPTION,
   path = "/",
   image = DEFAULT_OG_IMAGE,
+  imageAlt,
   type = "website",
   noindex = false,
   keywords,
@@ -62,6 +73,8 @@ export function createPageHead({
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
   const canonical = buildCanonicalUrl(path);
   const imageUrl = buildImageUrl(image);
+  const resolvedImageAlt = imageAlt ?? fullTitle;
+  const imageType = getImageMimeType(imageUrl);
 
   const meta: Array<Record<string, string>> = [
     { title: fullTitle },
@@ -76,11 +89,17 @@ export function createPageHead({
     { property: "og:type", content: type },
     { property: "og:url", content: canonical },
     { property: "og:image", content: imageUrl },
+    ...(imageUrl.startsWith("https://")
+      ? [{ property: "og:image:secure_url", content: imageUrl }]
+      : []),
+    ...(imageType ? [{ property: "og:image:type", content: imageType }] : []),
+    { property: "og:image:alt", content: resolvedImageAlt },
     { property: "og:locale", content: "en_US" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: fullTitle },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: imageUrl },
+    { name: "twitter:image:alt", content: resolvedImageAlt },
   ];
 
   if (keywords) {
