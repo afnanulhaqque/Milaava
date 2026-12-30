@@ -404,21 +404,21 @@ function HowItWorksPage() {
               </Link>
             </div>
 
-            <div className="rounded-3xl border border-[var(--border)] bg-[var(--foreground)] p-8 text-[var(--background)] shadow-lg">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase opacity-75">
+            <div className="rounded-3xl border border-[var(--border)] bg-[var(--foreground)] p-8 text-[var(--background)] shadow-lg dark:bg-card dark:text-foreground">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase opacity-75 dark:text-brand-marigold dark:opacity-100">
                 Ready to start?
               </p>
               <h3 className="mt-3 font-display text-3xl font-semibold leading-tight">
                 Let’s design your invitation together.
               </h3>
-              <p className="mt-3 text-sm leading-relaxed opacity-80">
+              <p className="mt-3 text-sm leading-relaxed opacity-80 dark:text-muted-foreground dark:opacity-100">
                 Browse our ready-to-personalise designs or message us directly on WhatsApp if
                 you’d like help picking a package.
               </p>
               <div className="mt-7 flex flex-col gap-3">
                 <Link
                   to="/shop"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--background)] px-5 py-3 text-sm font-medium text-[var(--foreground)] transition hover:opacity-90"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--background)] px-5 py-3 text-sm font-medium text-[var(--foreground)] transition hover:opacity-90 dark:bg-brand-marigold dark:text-[oklch(0.15_0.015_30)]"
                 >
                   Start Your Order
                   <ArrowRight className="h-4 w-4" />
@@ -427,7 +427,7 @@ function HowItWorksPage() {
                   href="https://wa.me/923457837766"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-medium text-[var(--background)] transition hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-medium text-[var(--background)] transition hover:bg-white/10 dark:border-border dark:text-foreground dark:hover:bg-accent"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Chat on WhatsApp

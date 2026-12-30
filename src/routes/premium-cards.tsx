@@ -49,6 +49,7 @@ function PremiumCardsPage() {
       <section className="page-width" style={{ padding: "3.5rem 1.25rem 5rem" }}>
         <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 3rem" }}>
           <p
+            className="premium-card-eyebrow"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -63,10 +64,16 @@ function PremiumCardsPage() {
           >
             <Sparkles size={14} /> Signature Interactive Collection
           </p>
-          <h1 style={{ fontSize: "clamp(2.1rem, 4vw, 3.1rem)", margin: "0 0 0.85rem", color: "#213627" }}>
+          <h1
+            className="premium-card-heading"
+            style={{ fontSize: "clamp(2.1rem, 4vw, 3.1rem)", margin: "0 0 0.85rem", color: "#213627" }}
+          >
             Premium Digital Invitation Cards
           </h1>
-          <p style={{ color: "#516154", fontSize: "1.02rem", lineHeight: 1.65, margin: 0 }}>
+          <p
+            className="premium-card-subtext"
+            style={{ color: "#516154", fontSize: "1.02rem", lineHeight: 1.65, margin: 0 }}
+          >
             Animated wax-seal envelope reveals, live countdowns, Google Maps venue cards,
             scratch-to-reveal dates, and a personalized shareable link for every order.
           </p>
@@ -82,6 +89,7 @@ function PremiumCardsPage() {
           {themes.map((theme) => (
             <article
               key={theme.id}
+              className="premium-card"
               style={{
                 background: "#fff",
                 borderRadius: 20,
@@ -154,12 +162,14 @@ function PremiumCardsPage() {
 
               <div style={{ padding: "1.35rem 1.4rem 1.5rem", display: "flex", flexDirection: "column", flex: 1 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" }}>
-                  <h2 style={{ margin: 0, fontSize: "1.28rem", color: "#213627" }}>{theme.name}</h2>
-                  <div style={{ color: theme.palette.buttonBg, fontSize: "1.05rem", whiteSpace: "nowrap" }}>
+                  <h2 className="premium-card-title" style={{ margin: 0, fontSize: "1.28rem", color: "#213627" }}>
+                    {theme.name}
+                  </h2>
+                  <div className="premium-card-price" style={{ color: theme.palette.buttonBg, fontSize: "1.05rem", whiteSpace: "nowrap" }}>
                     <SalePrice price={theme.price} />
                   </div>
                 </div>
-                <p style={{ margin: "0.55rem 0 1.25rem", color: "#58685b", fontSize: "0.92rem", lineHeight: 1.55, flex: 1 }}>
+                <p className="premium-card-tagline" style={{ margin: "0.55rem 0 1.25rem", color: "#58685b", fontSize: "0.92rem", lineHeight: 1.55, flex: 1 }}>
                   {theme.tagline}
                 </p>
                 <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
@@ -180,6 +190,7 @@ function PremiumCardsPage() {
                   <Link
                     to="/invite/$slug"
                     params={{ slug: theme.id }}
+                    className="premium-card-preview-btn"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",

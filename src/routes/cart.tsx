@@ -7,12 +7,55 @@ import { readList, writeList } from "@/data/store";
 import { getPackagePrice } from "@/data/order-options";
 import { SalePrice } from "@/components/SaleBanner";
 import { getDiscountedPrice, useSaleSettings } from "@/data/sale";
+import { useAccount } from "@/lib/account";
 
 export const Route = createFileRoute("/cart")({ component: CartPage });
 
 function CartPage() {
+  const { account, loading } = useAccount();
   const sale = useSaleSettings();
   const [ids, setIds] = useState(() => readList("mim-cart"));
+  const isCustomer = Boolean(account && (!account.role || account.role === "customer"));
+
+  if (loading) {
+    return (
+      <StoreLayout>
+        <section className="page-width simple-page">
+          <p className="page-kicker">YOUR SELECTION</p>
+          <h1>Shopping Cart</h1>
+          <div className="empty-state">
+            <p>Loading your cart...</p>
+          </div>
+        </section>
+      </StoreLayout>
+    );
+  }
+
+  if (!isCustomer) {
+    return (
+      <StoreLayout>
+        <section className="page-width simple-page">
+          <p className="page-kicker">CUSTOMER ACCESS REQUIRED</p>
+          <h1>Shopping Cart</h1>
+          <div className="empty-state">
+            <h2>
+              {account
+                ? "Customer account required"
+                : "Please log in to use the shopping cart"}
+            </h2>
+            <p>
+              {account
+                ? "The shopping cart is only available when signed in as a customer."
+                : "Sign in as a customer to view your cart and proceed to checkout."}
+            </p>
+            <Link to={account ? "/shop" : "/login"} className="primary-button">
+              {account ? "Explore the gallery" : "Log in as customer"}
+            </Link>
+          </div>
+        </section>
+      </StoreLayout>
+    );
+  }
   const items = products.filter((p) => ids.includes(p.id));
   const selection = (() => {
     try {

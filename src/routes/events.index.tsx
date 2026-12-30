@@ -32,53 +32,53 @@ const categoryStyles: Record<
   }
 > = {
   Wedding: {
-    bg: "from-rose-50 via-amber-50/60 to-background",
-    iconBg: "bg-rose-100 text-rose-700",
+    bg: "from-rose-50 via-amber-50/60 to-background dark:from-rose-950/55 dark:via-amber-950/30 dark:to-card",
+    iconBg: "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300",
     tagline: "From intimate engagements to grand walima receptions.",
   },
   Religious: {
-    bg: "from-emerald-50 via-teal-50/50 to-background",
-    iconBg: "bg-emerald-100 text-emerald-700",
+    bg: "from-emerald-50 via-teal-50/50 to-background dark:from-emerald-950/55 dark:via-teal-950/30 dark:to-card",
+    iconBg: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
     tagline: "Graceful gatherings steeped in faith and tradition.",
   },
   Birthday: {
-    bg: "from-amber-50 to-background",
-    iconBg: "bg-amber-100 text-amber-700",
+    bg: "from-amber-50 to-background dark:from-amber-950/45 dark:to-card",
+    iconBg: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
     tagline: "Playful parties, milestone dinners, and joyful toasts.",
   },
   Family: {
-    bg: "from-orange-50 to-background",
-    iconBg: "bg-orange-100 text-orange-700",
+    bg: "from-orange-50 to-background dark:from-orange-950/45 dark:to-card",
+    iconBg: "bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300",
     tagline: "Warm reunions and dinners that bring everyone home.",
   },
   Anniversary: {
-    bg: "from-pink-50 to-background",
-    iconBg: "bg-pink-100 text-pink-700",
+    bg: "from-pink-50 to-background dark:from-pink-950/45 dark:to-card",
+    iconBg: "bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300",
     tagline: "Honoring every year and every silver or golden chapter.",
   },
   Baby: {
-    bg: "from-sky-50 to-background",
-    iconBg: "bg-sky-100 text-sky-700",
+    bg: "from-sky-50 to-background dark:from-sky-950/45 dark:to-card",
+    iconBg: "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
     tagline: "Sweet beginnings, showers, and welcome celebrations.",
   },
   Graduation: {
-    bg: "from-indigo-50 to-background",
-    iconBg: "bg-indigo-100 text-indigo-700",
+    bg: "from-indigo-50 to-background dark:from-indigo-950/45 dark:to-card",
+    iconBg: "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
     tagline: "Celebrating proud achievements and new journeys ahead.",
   },
   "House Events": {
-    bg: "from-stone-100 to-background",
-    iconBg: "bg-stone-200 text-stone-700",
+    bg: "from-stone-100 to-background dark:from-stone-800/50 dark:to-card",
+    iconBg: "bg-stone-200 text-stone-700 dark:bg-stone-700/50 dark:text-stone-200",
     tagline: "Open your doors to warmth, blessings, and new memories.",
   },
   Parties: {
-    bg: "from-violet-50 to-background",
-    iconBg: "bg-violet-100 text-violet-700",
+    bg: "from-violet-50 to-background dark:from-violet-950/45 dark:to-card",
+    iconBg: "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300",
     tagline: "Bridal showers, farewells, and nights worth remembering.",
   },
   Other: {
-    bg: "from-muted/80 to-background",
-    iconBg: "bg-primary/10 text-primary",
+    bg: "from-muted/80 to-background dark:from-muted/40 dark:to-card",
+    iconBg: "bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary",
     tagline: "Something one-of-a-kind? Design an event page your way.",
   },
 };
@@ -138,8 +138,8 @@ function EventsPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-border/70 bg-foreground p-7 text-background shadow-sm sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-background/60">
+            <div className="rounded-3xl border border-border/70 bg-foreground p-7 text-background shadow-sm dark:border-border dark:bg-card dark:text-foreground sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-background/60 dark:text-brand-marigold">
                 Built for hosts
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -147,34 +147,34 @@ function EventsPage() {
               </h2>
               <div className="mt-6 space-y-4">
                 <div className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10 dark:bg-primary/15 dark:text-primary">
                     <CalendarHeart className="h-4 w-4" />
                   </span>
                   <div>
                     <p className="text-sm font-medium">Custom event pages</p>
-                    <p className="text-xs text-background/70">
+                    <p className="text-xs text-background/70 dark:text-muted-foreground">
                       Dates, venue details, and schedules in one link.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10 dark:bg-primary/15 dark:text-primary">
                     <Users className="h-4 w-4" />
                   </span>
                   <div>
                     <p className="text-sm font-medium">Live RSVP tracking</p>
-                    <p className="text-xs text-background/70">
+                    <p className="text-xs text-background/70 dark:text-muted-foreground">
                       See who is attending and manage guest counts anytime.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-background/10 dark:bg-primary/15 dark:text-primary">
                     <QrCode className="h-4 w-4" />
                   </span>
                   <div>
                     <p className="text-sm font-medium">Instant QR check-in</p>
-                    <p className="text-xs text-background/70">
+                    <p className="text-xs text-background/70 dark:text-muted-foreground">
                       Welcome guests smoothly right from your account.
                     </p>
                   </div>
