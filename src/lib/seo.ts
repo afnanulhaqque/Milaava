@@ -1,4 +1,24 @@
 export const SITE_NAME = "Milaava";
+export const SITE_ALTERNATE_NAMES = [
+  "Milava",
+  "Milaawa",
+  "Milawa",
+  "Milaavah",
+  "Milavah",
+  "Millava",
+  "Millaava",
+  "Millawa",
+  "Millaawa",
+  "Meelaava",
+  "Meelava",
+  "Melaava",
+  "Melava",
+  "Milaaava",
+  "Milaava Cards",
+  "Milava Cards",
+  "Milaava Invitations",
+  "milaava.com",
+];
 export const SITE_TAGLINE = "Bring Everyone Together";
 export const DEFAULT_SITE_URL =
   (typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) ||
@@ -78,7 +98,9 @@ export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${url}#organization`,
     name: SITE_NAME,
+    alternateName: SITE_ALTERNATE_NAMES,
     url,
     logo: buildImageUrl("/logo.png"),
     description: DEFAULT_DESCRIPTION,
@@ -90,8 +112,13 @@ export function getWebsiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${url}#website`,
     name: SITE_NAME,
+    alternateName: SITE_ALTERNATE_NAMES,
     url,
+    publisher: {
+      "@id": `${url}#organization`,
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: `${buildCanonicalUrl("/shop")}?category={search_term_string}`,
