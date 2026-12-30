@@ -424,7 +424,7 @@ function HowItWorksPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href="https://wa.me/923001234567"
+                  href="https://wa.me/923457837766"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-medium text-[var(--background)] transition hover:bg-white/10"

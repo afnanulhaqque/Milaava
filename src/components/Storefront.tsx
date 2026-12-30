@@ -140,9 +140,10 @@ export function Footer() {
         </div>
         <div id="contact">
           <h3>{t.contact}</h3>
-          <a href="https://wa.me/923001234567" target="_blank" rel="noreferrer">
+          <a href="https://wa.me/923457837766" target="_blank" rel="noreferrer">
             {t.whatsapp}
           </a>
+          <a href="tel:+923457837766">+92 345 7837766</a>
           <a href="mailto:hello@milaava.pk">{t.emailUs}</a>
           <p>{t.openingHours}</p>
         </div>

@@ -41,9 +41,11 @@ function ContactPage() {
         </div>
         <div className="contact-grid">
           <a href="https://wa.me/923001234567" target="_blank" rel="noreferrer">
+          <a href="https://wa.me/923457837766" target="_blank" rel="noreferrer">
             <MessageCircle />
             <h2>WhatsApp</h2>
             <p>Fastest response, Mon-Sat 10am-6pm</p>
+            <p>+92 345 7837766 · Mon-Sat 10am-6pm</p>
           </a>
           <a href="mailto:hello@milaava.pk">
             <Mail />
