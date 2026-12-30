@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Globe2, Menu, ShoppingBag } from "lucide-react";
+import { Globe2, Menu, Moon, ShoppingBag, Sun } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { LocalizedTree, useLocale } from "@/lib/localization";
+import { useTheme } from "@/lib/theme";
 import { SaleBanner } from "@/components/SaleBanner";
 
 function InstagramIcon() {
@@ -56,6 +57,7 @@ export function Brand({ light = false, logoOnly = false }: { light?: boolean; lo
 export function Header() {
   const [open, setOpen] = useState(false);
   const { locale, toggleLocale, t } = useLocale();
+  const { isDark, toggleTheme } = useTheme();
   return (
     <>
       <SaleBanner />
@@ -70,6 +72,16 @@ export function Header() {
             <Link to="/account">{t.account}</Link>
           </nav>
           <div className="header-tools">
+            <button
+              type="button"
+              className="icon-link theme-toggle"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              title={isDark ? "Light mode" : "Dark mode"}
+              aria-pressed={isDark}
+            >
+              {isDark ? <Sun /> : <Moon />}
+            </button>
             <button
               type="button"
               className="icon-link locale-toggle"

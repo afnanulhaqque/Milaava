@@ -12,6 +12,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { useEffect, type ReactNode } from "react";
 
 import "../styles.css";
+import { LiveFormFeedback } from "../components/LiveFormFeedback";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
   DEFAULT_DESCRIPTION,
@@ -121,6 +122,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        children: `(function(){try{var t=localStorage.getItem("milaava-theme");if(t==="dark"){document.documentElement.classList.add("dark");document.documentElement.dataset.theme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.dataset.theme="light";}}catch(e){}})();`,
+      },
+      {
         type: "application/ld+json",
         children: JSON.stringify(getOrganizationJsonLd()),
       },
@@ -184,6 +188,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LiveFormFeedback />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div
         id="main-content"

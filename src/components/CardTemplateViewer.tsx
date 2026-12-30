@@ -25,8 +25,13 @@ export function CardTemplateViewer({
   mode = "thumbnail",
 }: CardTemplateViewerProps) {
   const [readOnlyHtml, setReadOnlyHtml] = useState<string | null>(null);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const [scale, setScale] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setImgLoaded(false);
+  }, [template.previewImage]);
 
   useEffect(() => {
     if (mode !== "iframe") return;
@@ -76,15 +81,24 @@ export function CardTemplateViewer({
   if (mode === "thumbnail" && template.previewImage) {
     return (
       <div
-        className={`relative overflow-hidden rounded-lg bg-stone-100 select-none ${className}`}
+        className={`relative overflow-hidden rounded-lg bg-muted select-none ${className}`}
         aria-label={`${template.title} invitation template preview`}
+        aria-busy={!imgLoaded}
       >
+        {!imgLoaded && (
+          <div
+            aria-hidden="true"
+            className="skeleton-shimmer absolute inset-0 rounded-lg bg-muted"
+          />
+        )}
         <img
           src={template.previewImage}
           alt={template.title}
-          className="h-full w-full object-contain pointer-events-none select-none"
+          className={`h-full w-full object-contain pointer-events-none select-none transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
           draggable={false}
           loading="lazy"
+          onLoad={() => setImgLoaded(true)}
+          onError={() => setImgLoaded(true)}
         />
       </div>
     );
@@ -93,10 +107,17 @@ export function CardTemplateViewer({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden rounded-lg bg-stone-100 select-none ${className}`}
+      className={`relative overflow-hidden rounded-lg bg-muted select-none ${className}`}
       style={{ aspectRatio: `${CARD_WIDTH} / ${CARD_HEIGHT}` }}
       aria-label={`${template.title} read-only invitation preview`}
+      aria-busy={!readOnlyHtml && !imgLoaded}
     >
+      {!readOnlyHtml && !imgLoaded && (
+        <div
+          aria-hidden="true"
+          className="skeleton-shimmer absolute inset-0 rounded-lg bg-muted"
+        />
+      )}
       {readOnlyHtml ? (
         <div
           style={{
@@ -124,8 +145,10 @@ export function CardTemplateViewer({
         <img
           src={template.previewImage}
           alt={template.title}
-          className="h-full w-full object-contain pointer-events-none select-none"
+          className={`h-full w-full object-contain pointer-events-none select-none transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
           draggable={false}
+          onLoad={() => setImgLoaded(true)}
+          onError={() => setImgLoaded(true)}
         />
       ) : null}
       {/* Transparent overlay to guarantee customers cannot interact/edit */}

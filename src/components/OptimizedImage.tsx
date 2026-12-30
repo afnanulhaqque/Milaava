@@ -42,7 +42,7 @@ export function OptimizedImage({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-muted/80"
+          className="skeleton-shimmer absolute inset-0 bg-muted"
         />
       )}
       <picture>
