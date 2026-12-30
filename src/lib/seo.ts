@@ -5,7 +5,7 @@ export const DEFAULT_SITE_URL =
   "https://milaava.com";
 export const DEFAULT_OG_IMAGE = "/images/hero-invite-main.jpg";
 export const DEFAULT_DESCRIPTION =
-  "Create and customize beautiful digital and printed invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every special occasion.";
+  "Design and customize stunning digital invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every special occasion — share instantly on WhatsApp or order prints.";
 
 export interface PageSeoOptions {
   title: string;

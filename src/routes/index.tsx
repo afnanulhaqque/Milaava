@@ -53,10 +53,12 @@ const categoryIcons: Record<string, LucideIcon> = {
 export const Route = createFileRoute("/")({
   head: () =>
     createPageHead({
-      title: "Milaava | Digital & Printed Invitation Cards",
+      title: "Digital Invitation Card Maker | Custom Online Invites — Milaava",
       description:
-        "Design and customize stunning digital and printed invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every celebration.",
+        "Create a stunning digital invitation card with Milaava. Design personalized online invitations for weddings, nikkah, mehndi, engagements, birthdays, and every celebration — shared instantly on WhatsApp.",
       path: "/",
+      keywords:
+        "digital invitation card, online invitation card, digital invitation card maker, e-invitation card, e-invite, e-invite Pakistan, digital wedding invitation, online wedding card, shaadi card online, digital shaadi card, WhatsApp invitation card, WhatsApp wedding invite, nikkah invitation card, digital nikkah card, mehndi invitation card, barat invitation card, walima invitation card, engagement invitation card, birthday invitation card online, anniversary invitation card, animated invitation card, video invitation card, customizable invitation card, personalized digital invite, RSVP digital invitation, QR code wedding invitation, Pakistani wedding cards online, luxury digital invitations, affordable digital invitation cards, custom invitation cards, Milaava",
     }),
   component: HomePage,
 });
@@ -73,8 +75,8 @@ function HomePage() {
             Make Every <em>Occasion</em> Special
           </h1>
           <p>
-            Beautiful, personalised invitation cards that turn your most meaningful moments into
-            lasting memories.
+            Beautiful, personalised digital invitation cards that turn your most meaningful moments
+            into lasting memories — ready to share instantly on WhatsApp or print.
           </p>
           <div className="hero-actions">
             <Link to="/events/new" className="primary-button">
