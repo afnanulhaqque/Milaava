@@ -36,6 +36,7 @@ export function Brand({ light = false, logoOnly = false }: { light?: boolean; lo
   return (
     <Link
       to="/"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={`brand-lockup${light ? " brand-light" : ""}${logoOnly ? " brand-logo-only" : ""}`}
       aria-label={locale === "ur" ? "ملاوا، مرکزی صفحہ" : "Milaava home"}
     >
