@@ -274,6 +274,28 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
     setMessage("Final files are ready for delivery.");
   }
 
+  async function clearAllOrders() {
+    if (orders.length === 0) return;
+    const confirmed = window.confirm(
+      `Are you sure you want to clear all ${orders.length} order(s) from the database?`,
+    );
+    if (!confirmed) return;
+    try {
+      if (supabase) {
+        const ids = orders.map((item) => item.id);
+        const { error } = await supabase.from("orders").delete().in("id", ids);
+        if (error) throw error;
+      }
+      setOrders([]);
+      setSelectedOrderId(null);
+      setPreviewUrl("");
+      setFinalFilesUrl("");
+      setMessage("All orders cleared.");
+    } catch (err) {
+      console.error("Failed to clear order table:", err);
+    }
+  }
+
   const revisionsUsed = order ? getRevisionsUsed(order) : 0;
   const revisionLimit = order ? getRevisionLimit(order) : 0;
 
@@ -642,6 +664,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
                     notifyCustomer={notifyCustomer}
                     prepareFinalFiles={prepareFinalFiles}
                     changeStatus={changeStatus}
+                    onClearOrders={clearAllOrders}
                   />
                 )}
                 {activeModule === "Customers" && <CustomersModule order={order} />}
@@ -1185,6 +1208,7 @@ function OrdersModule(props: {
   notifyCustomer: () => void;
   prepareFinalFiles: () => void;
   changeStatus: (status: OrderStatus) => void;
+  onClearOrders: () => Promise<void> | void;
 }) {
   const [activeCategory, setActiveCategory] = useState<OrderCategoryKey>("Active");
   const [orderSearch, setOrderSearch] = useState("");
@@ -1224,7 +1248,12 @@ function OrdersModule(props: {
 
   return (
     <div className="space-y-4">
-      <PanelCard title="Order management" action="Export">
+      <PanelCard
+        title={`Order management (${props.orders.length})`}
+        {...(props.orders.length > 0
+          ? { action: "Clear table", onAction: () => void props.onClearOrders() }
+          : {})}
+      >
         <div className="space-y-4">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2 border-b border-border pb-4">
@@ -1632,8 +1661,35 @@ function CustomersModule({ order }: { order: CheckoutOrder | null }) {
     };
   }, [order?.customer.email]);
 
+  async function handleClearTable() {
+    if (dbCustomers.length === 0) return;
+    const confirmed = window.confirm(
+      `Are you sure you want to clear all ${dbCustomers.length} customer record(s) from the database?`,
+    );
+    if (!confirmed) return;
+    try {
+      if (supabase) {
+        const ids = dbCustomers.map((c) => c.id);
+        const { error } = await supabase
+          .from("user_profiles")
+          .delete()
+          .in("user_id", ids)
+          .eq("role", "customer");
+        if (error) throw error;
+      }
+      setDbCustomers([]);
+    } catch (err) {
+      console.error("Failed to clear customer table:", err);
+    }
+  }
+
   return (
-    <PanelCard title={`Customer management (${dbCustomers.length})`}>
+    <PanelCard
+      title={`Customer management (${dbCustomers.length})`}
+      {...(dbCustomers.length > 0
+        ? { action: "Clear table", onAction: () => void handleClearTable() }
+        : {})}
+    >
       {loading ? (
         <EmptyAdminState icon={Users} text="Loading customers..." />
       ) : dbCustomers.length === 0 ? (
