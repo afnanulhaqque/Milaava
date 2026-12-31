@@ -141,6 +141,35 @@ function TrackOrderPage() {
               const status = getOrderStatus(order);
               const activeIndex = ORDER_PROGRESS.indexOf(status);
               const terminalStatus = status === "Cancelled" || status === "Refunded";
+              if (terminalStatus) {
+                return (
+                  <div className="order-tracking-details">
+                    <div className="tracking-result">
+                      <PackageCheck />
+                      <div>
+                        <strong>Order {status === "Cancelled" ? "Declined" : "Refunded"}</strong>
+                        <p>
+                          {order.id} · This order has been{" "}
+                          {status === "Cancelled" ? "declined by the admin" : "refunded"} and
+                          cannot be tracked. Please contact support on WhatsApp if you need help.
+                        </p>
+                      </div>
+                    </div>
+                    <div style={{ marginTop: "1rem" }}>
+                      <a
+                        className="primary-button"
+                        href={`https://wa.me/923457837766?text=${encodeURIComponent(
+                          `Assalam-o-Alaikum, my order ${order.id} was ${status === "Cancelled" ? "declined" : "refunded"}. Please assist me.`,
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Contact Support on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                );
+              }
               const revisionsUsed = getRevisionsUsed(order);
               const revisionLimit = getRevisionLimit(order);
               const canRequestRevision = revisionsUsed < revisionLimit;
