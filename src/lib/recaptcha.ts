@@ -28,3 +28,25 @@ export async function getRecaptchaToken(action: string): Promise<string | null> 
     });
   });
 }
+
+export async function verifyRecaptchaToken(
+  token: string,
+  action: string,
+): Promise<{ ok: boolean; reason?: string; score?: number }> {
+  const apiUrl = (import.meta.env.VITE_API_URL as string | undefined) || "";
+  if (!apiUrl) {
+    return { ok: true };
+  }
+
+  const response = await fetch(`${apiUrl.replace(/\/$/, "")}/api/recaptcha/verify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, action }),
+  });
+
+  if (!response.ok) {
+    return { ok: false, reason: `HTTP_${response.status}` };
+  }
+
+  return (await response.json()) as { ok: boolean; reason?: string; score?: number };
+}

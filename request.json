@@ -1,0 +1,7 @@
+{
+  "event": {
+    "token": "TOKEN",
+    "expectedAction": "LOGIN",
+    "siteKey": "6LfK2FUuAAAAAOkBrbkORzqtqLAdQuT4hmZxhQ8W"
+  }
+}

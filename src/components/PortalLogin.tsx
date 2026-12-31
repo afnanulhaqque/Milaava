@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
-import { getRecaptchaToken, RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
+import { getRecaptchaToken, RECAPTCHA_SITE_KEY, verifyRecaptchaToken } from "@/lib/recaptcha";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { useAccount, writeFallbackAccount, type PlatformRole } from "@/lib/account";
 
@@ -165,6 +165,11 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
       const token = await getRecaptchaToken(action);
       if (!token) {
         setMessage("Unable to verify reCAPTCHA. Please try again.");
+        return;
+      }
+      const verification = await verifyRecaptchaToken(token, action);
+      if (!verification.ok) {
+        setMessage("reCAPTCHA verification failed. Please try again.");
         return;
       }
     }
