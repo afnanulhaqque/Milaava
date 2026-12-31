@@ -12,6 +12,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { useEffect, type ReactNode } from "react";
 
 import "../styles.css";
+import { CookieConsent } from "../components/CookieConsent";
 import { LiveFormFeedback } from "../components/LiveFormFeedback";
 import { WhatsAppFloat } from "../components/WhatsAppFloat";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -137,9 +138,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: `(function(){try{var t=localStorage.getItem("milaava-theme");if(t==="dark"){document.documentElement.classList.add("dark");document.documentElement.dataset.theme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.dataset.theme="light";}}catch(e){}})();`,
       },
       {
-        children: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "101um43e5hg");`,
-      },
-      {
         type: "application/ld+json",
         children: JSON.stringify(getOrganizationJsonLd()),
       },
@@ -213,6 +211,7 @@ function RootComponent() {
         <Outlet />
       </div>
       <WhatsAppFloat />
+      <CookieConsent />
     </QueryClientProvider>
   );
 }

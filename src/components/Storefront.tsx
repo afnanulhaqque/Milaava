@@ -144,6 +144,8 @@ export function Footer() {
           <Link to="/faq">{t.faqs}</Link>
           <Link to="/contact">{t.contactUs}</Link>
           <Link to="/terms">{t.terms}</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/refund-policy">Refund Policy</Link>
         </div>
         <div id="contact">
           <h3>{t.contact}</h3>
@@ -156,7 +158,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom page-width">
-        <span>© 2026 Milaava</span>
+        <span>© 2027 Milaava ([Your Registered Business Name]). All rights reserved.</span>
       </div>
     </footer>
   );

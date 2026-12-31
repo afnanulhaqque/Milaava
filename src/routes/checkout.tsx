@@ -687,6 +687,29 @@ function CheckoutPage() {
                 Payments are not processed or verified on this demo checkout. Your order will remain
                 pending until a payment method is connected and confirmed.
               </p>
+              <label className="flex items-start gap-2.5 text-xs text-[var(--muted-foreground)] cursor-pointer my-3">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  required
+                  className="mt-0.5 h-4 w-4 rounded border-[var(--border)] accent-[var(--primary)]"
+                />
+                <span>
+                  I agree to the{" "}
+                  <Link to="/terms" className="text-[var(--primary)] underline">
+                    Terms &amp; Conditions
+                  </Link>
+                  ,{" "}
+                  <Link to="/privacy" className="text-[var(--primary)] underline">
+                    Privacy Policy
+                  </Link>
+                  , and{" "}
+                  <Link to="/refund-policy" className="text-[var(--primary)] underline">
+                    Refund Policy
+                  </Link>
+                  .
+                </span>
+              </label>
               <button type="submit" className="primary-button">
                 Create order
               </button>

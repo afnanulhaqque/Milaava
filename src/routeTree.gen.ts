@@ -29,6 +29,8 @@ import { Route as OrganizerRouteImport } from './routes/organizer'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as PremiumCardsRouteImport } from './routes/premium-cards'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -173,6 +175,16 @@ const PaymentRoute = PaymentRouteImport.update({
 const PremiumCardsRoute = PremiumCardsRouteImport.update({
   id: '/premium-cards',
   path: '/premium-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -422,6 +434,8 @@ export interface FileRoutesByFullPath {
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
   '/premium-cards': typeof PremiumCardsRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
@@ -488,6 +502,8 @@ export interface FileRoutesByTo {
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
   '/premium-cards': typeof PremiumCardsRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
@@ -556,6 +572,8 @@ export interface FileRoutesById {
   '/packages': typeof PackagesRoute
   '/payment': typeof PaymentRoute
   '/premium-cards': typeof PremiumCardsRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRouteWithChildren
   '/terms': typeof TermsRoute
@@ -625,6 +643,8 @@ export interface FileRouteTypes {
     | '/packages'
     | '/payment'
     | '/premium-cards'
+    | '/privacy'
+    | '/refund-policy'
     | '/reset-password'
     | '/shop'
     | '/terms'
@@ -691,6 +711,8 @@ export interface FileRouteTypes {
     | '/packages'
     | '/payment'
     | '/premium-cards'
+    | '/privacy'
+    | '/refund-policy'
     | '/reset-password'
     | '/shop'
     | '/terms'
@@ -758,6 +780,8 @@ export interface FileRouteTypes {
     | '/packages'
     | '/payment'
     | '/premium-cards'
+    | '/privacy'
+    | '/refund-policy'
     | '/reset-password'
     | '/shop'
     | '/terms'
@@ -826,6 +850,8 @@ export interface RootRouteChildren {
   PackagesRoute: typeof PackagesRoute
   PaymentRoute: typeof PaymentRoute
   PremiumCardsRoute: typeof PremiumCardsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShopRoute: typeof ShopRouteWithChildren
   TermsRoute: typeof TermsRoute
@@ -978,6 +1004,20 @@ declare module '@tanstack/react-router' {
       path: '/premium-cards'
       fullPath: '/premium-cards'
       preLoaderRoute: typeof PremiumCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1433,6 +1473,8 @@ const rootRouteChildren: RootRouteChildren = {
   PackagesRoute: PackagesRoute,
   PaymentRoute: PaymentRoute,
   PremiumCardsRoute: PremiumCardsRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ShopRoute: ShopRouteWithChildren,
   TermsRoute: TermsRoute,

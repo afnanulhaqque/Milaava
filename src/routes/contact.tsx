@@ -226,6 +226,26 @@ function ContactPage() {
               />
             </label>
 
+            <label className="flex items-start gap-2.5 text-xs text-[var(--muted-foreground)] cursor-pointer">
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                className="mt-0.5 h-4 w-4 rounded border-[var(--border)] accent-[var(--primary)]"
+              />
+              <span>
+                I agree to the{" "}
+                <Link to="/terms" className="text-[var(--primary)] underline">
+                  Terms &amp; Conditions
+                </Link>{" "}
+                and{" "}
+                <Link to="/privacy" className="text-[var(--primary)] underline">
+                  Privacy Policy
+                </Link>
+                .
+              </span>
+            </label>
+
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <button type="submit" className="primary-button inline-flex items-center gap-2">
                 <Send className="h-4 w-4" />

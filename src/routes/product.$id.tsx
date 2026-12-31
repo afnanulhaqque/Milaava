@@ -227,44 +227,6 @@ export function ProductPage() {
             </div>
           </div>
         </div>
-
-        <section className="detail-reviews" id="reviews">
-          <div className="detail-review-heading">
-            <div>
-              <p className="page-kicker">CUSTOMER REVIEWS</p>
-              <h2>Loved by our clients</h2>
-            </div>
-            <div className="review-score">
-              <strong>4.9</strong>
-              <span>★★★★★</span>
-              <small>Based on 24 reviews</small>
-            </div>
-          </div>
-          <div className="review-grid">
-            <blockquote>
-              <div>★★★★★</div>
-              <p>
-                “The final card felt so personal and elegant. The team understood exactly what we
-                wanted.”
-              </p>
-              <footer>
-                <strong>Hira &amp; Adeel</strong>
-                <span>Royal Mehndi Garden</span>
-              </footer>
-            </blockquote>
-            <blockquote>
-              <div>★★★★★</div>
-              <p>
-                “Beautiful quality, quick revisions and everything was ready perfectly for our
-                family WhatsApp.”
-              </p>
-              <footer>
-                <strong>Sana M.</strong>
-                <span>Noor Nikkah</span>
-              </footer>
-            </blockquote>
-          </div>
-        </section>
       </section>
     </StoreLayout>
   );
