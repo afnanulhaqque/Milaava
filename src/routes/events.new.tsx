@@ -202,10 +202,14 @@ function CreateEventPage() {
                     checked={packageSlug === item.slug}
                     onChange={() => setPackageSlug(item.slug)}
                   />
-                  <span>
-                    {item.featured && <small>Recommended</small>}
-                    <strong>{item.name}</strong>
-                    <b>PKR {item.price.toLocaleString("en-IN")}</b>
+                  <span className="event-package-content">
+                    <span className="event-package-head">
+                      <span className="event-package-title">
+                        <strong>{item.name}</strong>
+                        {item.featured && <small>Recommended</small>}
+                      </span>
+                      <b>PKR {item.price.toLocaleString("en-IN")}</b>
+                    </span>
                     <em>
                       Up to {item.guestLimit.toLocaleString("en-IN")} guests · {item.activeDays}{" "}
                       days
