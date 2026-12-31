@@ -233,12 +233,16 @@ export function saveOrder(order: CheckoutOrder): void {
 }
 
 export async function saveOrderRemote(order: CheckoutOrder): Promise<CheckoutOrder> {
+  if (!Number.isFinite(order.total) || order.total < 0) {
+    throw new Error("Order total must be a non-negative amount.");
+  }
+
   saveOrder(order);
   if (!supabase) return order;
 
   const { data, error } = await supabase
     .from("orders")
-    .upsert(orderToRow(order), { onConflict: "id" })
+    .insert(orderToRow(order))
     .select("*")
     .single();
 
@@ -305,17 +309,48 @@ export async function updateOrderRemote(
   return localUpdated;
 }
 
-export async function fetchOrderRemote(orderIdOrPhone: string): Promise<CheckoutOrder | null> {
+export async function fetchOrderRemote(
+  orderIdOrPhone: string,
+  contact?: string,
+): Promise<CheckoutOrder | null> {
   const query = orderIdOrPhone.trim();
   if (!query) return readOrder();
 
   if (supabase) {
+    // Prefer the safe SECURITY DEFINER RPC when order ID + contact are provided
+    if (contact && contact.trim()) {
+      const { data: rpcData, error: rpcError } = await supabase.rpc("track_order", {
+        p_order_id: query,
+        p_contact: contact.trim(),
+      });
+      if (!rpcError && Array.isArray(rpcData) && rpcData[0]) {
+        const row = rpcData[0] as Partial<OrderRow> & { id: string; created_at: string };
+        return rowToOrder({
+          id: row.id,
+          created_at: row.created_at,
+          customer_name: "",
+          customer_email: "",
+          customer_phone: "",
+          customer_whatsapp: "",
+          payment_method: "bank-transfer",
+          payment_status: row.payment_status ?? "pending",
+          format: row.format ?? null,
+          status: row.status ?? "Pending Payment",
+          total: Number(row.total ?? 0),
+          items: [],
+          preview: row.preview ?? null,
+          final_files_url: row.final_files_url ?? null,
+          final_files_ready_at: row.final_files_ready_at ?? null,
+          tracking_number: row.tracking_number ?? null,
+        });
+      }
+    }
+
+    // Authenticated owner/admin lookup by exact ID only (no raw .or() interpolation)
     const { data, error } = await supabase
       .from("orders")
       .select("*")
-      .or(`id.eq.${query},customer_phone.eq.${query},customer_whatsapp.eq.${query}`)
-      .order("created_at", { ascending: false })
-      .limit(1)
+      .eq("id", query)
       .maybeSingle();
 
     if (!error && data) {

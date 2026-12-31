@@ -108,6 +108,8 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [lockoutUntil, setLockoutUntil] = useState<number>(0);
   const navigate = useNavigate();
   const [pendingOrderModal, setPendingOrderModal] = useState<string | null>(null);
   const { account, loading: checkingSession } = useAccount();
@@ -150,6 +152,13 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const now = Date.now();
+    if (mode === "login" && lockoutUntil > now) {
+      const secondsLeft = Math.ceil((lockoutUntil - now) / 1000);
+      setMessage(`Too many failed attempts. Please wait ${secondsLeft}s before trying again.`);
+      return;
+    }
+
     setLoading(true);
     setMessage("");
     const form = new FormData(event.currentTarget);
@@ -181,6 +190,8 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
             : await client.auth.signInWithPassword({ email, password });
 
         if (result.error) throw result.error;
+        setFailedAttempts(0);
+        setLockoutUntil(0);
 
         if (mode === "signup" && !result.data.session) {
           if (result.data.user?.identities?.length === 0) {
@@ -219,6 +230,9 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
                     : "/account";
         await navigate({ to: target });
       } else {
+        if (!import.meta.env.DEV) {
+          throw new Error("Authentication service is not configured.");
+        }
         const isAdminEmail = email.trim().toLowerCase() === "admin@milaava.pk";
         writeFallbackAccount({
           name: isAdminEmail ? "Milaava Studio Admin" : name || email.split("@")[0] || "Customer",
@@ -235,6 +249,16 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
         await navigate({ to: isAdminEmail ? "/admin" : "/account" });
       }
     } catch (error) {
+      if (mode === "login") {
+        const nextAttempts = failedAttempts + 1;
+        setFailedAttempts(nextAttempts);
+        if (nextAttempts >= 5) {
+          setLockoutUntil(Date.now() + 30_000);
+          setFailedAttempts(0);
+          setMessage("Too many failed login attempts. Please wait 30 seconds before trying again.");
+          return;
+        }
+      }
       setMessage(error instanceof Error ? error.message : "We could not complete that request.");
     } finally {
       setLoading(false);
