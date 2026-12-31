@@ -179,6 +179,19 @@ function HomePage() {
         </div>
         <div className="category-cards">
           {eventCategories.map((category, index) => {
+            const categoryImages: Record<string, string> = {
+              Wedding: "/cards/wedding/wedding-royal-pakistani-baraat-invitation/screen.png",
+              Religious: "/cards/islamic/islamic-ramadan-iftar-invitation/screen.png",
+              Birthday: "/cards/birthday/birthday-luxury-birthday-dinner-invitation/screen.png",
+              Family: "/cards/family/family-family-dinner-invitation/screen.png",
+              Anniversary: "/cards/anniversary/anniversary-golden-jubilee-invitation/screen.png",
+              Baby: "/cards/baby/baby-welcome-baby-invitation/screen.png",
+              Graduation: "/cards/graduation/graduation-university-graduation-invitation/screen.png",
+              "House Events": "/cards/house-events/house-events-housewarming-invitation/screen.png",
+              Parties: "/cards/parties/parties-luxury-dinner-party-invitation/screen.png",
+              Other: "/cards/christmas/christmas-merry-christmas-invitation/screen.png",
+            };
+            const image = categoryImages[category.name];
             const Icon = categoryIcons[category.icon] ?? Sparkles;
 
             return (
@@ -188,8 +201,17 @@ function HomePage() {
                 search={{ category: category.name }}
                 className={`category-card category-${category.name.toLowerCase().replaceAll(" ", "-")}`}
               >
+                {image ? (
+                  <img
+                    src={image}
+                    alt={`${category.name} invitations`}
+                    className="category-card-img"
+                    loading="lazy"
+                  />
+                ) : (
+                  <Icon className="category-card-icon" />
+                )}
                 <span className="category-number">{String(index + 1).padStart(2, "0")}</span>
-                <Icon className="category-card-icon" />
                 <div>
                   <h3>{category.name}</h3>
                   <p>

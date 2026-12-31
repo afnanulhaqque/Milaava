@@ -129,6 +129,14 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
       }
       return;
     }
+    const pendingOrder = sessionStorage.getItem("mim-pending-order-alert");
+    if (pendingOrder && portal === "customer") {
+      sessionStorage.removeItem("mim-pending-order-alert");
+      window.alert(`Login ho gaya! Ab "${pendingOrder}" order kar lo.`);
+      void navigate({ to: "/checkout" });
+      return;
+    }
+
     const target =
       account.platformRole === "platform_admin" || account.role === "admin"
         ? "/admin"
@@ -190,6 +198,14 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
           return;
         }
 
+        const pendingOrder = sessionStorage.getItem("mim-pending-order-alert");
+        if (pendingOrder && portal === "customer") {
+          sessionStorage.removeItem("mim-pending-order-alert");
+          window.alert(`Login ho gaya! Ab "${pendingOrder}" order kar lo.`);
+          await navigate({ to: "/checkout" });
+          return;
+        }
+
         const target =
           portal === "admin"
             ? "/admin"
@@ -211,6 +227,13 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
           role: isAdminEmail ? "admin" : "customer",
           platformRole: isAdminEmail ? "platform_admin" : "guest",
         });
+        const pendingOrder = sessionStorage.getItem("mim-pending-order-alert");
+        if (pendingOrder && portal === "customer" && !isAdminEmail) {
+          sessionStorage.removeItem("mim-pending-order-alert");
+          window.alert(`Login ho gaya! Ab "${pendingOrder}" order kar lo.`);
+          await navigate({ to: "/checkout" });
+          return;
+        }
         await navigate({ to: isAdminEmail ? "/admin" : "/account" });
       }
     } catch (error) {

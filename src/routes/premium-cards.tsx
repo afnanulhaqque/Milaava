@@ -4,6 +4,7 @@ import { StoreLayout } from "@/components/Storefront";
 import { SalePrice } from "@/components/SaleBanner";
 import { getPremiumThemes, type PremiumTheme } from "@/data/premium-invites";
 import { readList, writeList } from "@/data/store";
+import { useAccount } from "@/lib/account";
 import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/premium-cards")({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/premium-cards")({
 
 function PremiumCardsPage() {
   const navigate = useNavigate();
+  const { account } = useAccount();
   const themes = getPremiumThemes();
 
   function orderDirect(theme: PremiumTheme) {
@@ -41,6 +43,13 @@ function PremiumCardsPage() {
       customizations: ["Names & details", "Colours", "Venue map"],
     };
     localStorage.setItem(selectionKey, JSON.stringify(previous));
+
+    if (!account) {
+      sessionStorage.setItem("mim-pending-order-alert", theme.name);
+      void navigate({ to: "/login" });
+      return;
+    }
+
     void navigate({ to: "/checkout" });
   }
 
