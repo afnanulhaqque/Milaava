@@ -4,21 +4,25 @@ export const RECAPTCHA_SITE_KEY =
 declare global {
   interface Window {
     grecaptcha?: {
-      ready: (callback: () => void) => void;
-      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+      enterprise?: {
+        ready: (callback: () => void) => void;
+        execute: (siteKey: string, options: { action: string }) => Promise<string>;
+      };
+      ready?: (callback: () => void) => void;
+      execute?: (siteKey: string, options: { action: string }) => Promise<string>;
     };
   }
 }
 
 export async function getRecaptchaToken(action: string): Promise<string | null> {
-  if (typeof window === "undefined" || !RECAPTCHA_SITE_KEY || !window.grecaptcha) {
+  if (typeof window === "undefined" || !RECAPTCHA_SITE_KEY || !window.grecaptcha?.enterprise) {
     return null;
   }
 
   return new Promise((resolve) => {
-    window.grecaptcha!.ready(() => {
+    window.grecaptcha!.enterprise!.ready(() => {
       window
-        .grecaptcha!.execute(RECAPTCHA_SITE_KEY, { action })
+        .grecaptcha!.enterprise!.execute(RECAPTCHA_SITE_KEY, { action })
         .then(resolve)
         .catch(() => resolve(null));
     });

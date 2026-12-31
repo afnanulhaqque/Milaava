@@ -148,7 +148,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ...(import.meta.env.VITE_RECAPTCHA_SITE_KEY
         ? [
             {
-              src: "https://www.google.com/recaptcha/api.js?render=explicit",
+              src: `https://www.google.com/recaptcha/enterprise.js?render=${import.meta.env.VITE_RECAPTCHA_SITE_KEY}`,
               async: true,
               defer: true,
             },

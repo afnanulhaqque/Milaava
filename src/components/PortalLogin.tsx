@@ -10,9 +10,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
-import { RecaptchaWidget } from "@/components/RecaptchaWidget";
 import { StoreLayout } from "@/components/Storefront";
-import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
+import { getRecaptchaToken, RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { useAccount, writeFallbackAccount, type PlatformRole } from "@/lib/account";
 
@@ -112,8 +111,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
   const [message, setMessage] = useState("");
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [lockoutUntil, setLockoutUntil] = useState<number>(0);
-  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
-  const [recaptchaReset, setRecaptchaReset] = useState(0);
   const navigate = useNavigate();
   const [pendingOrderModal, setPendingOrderModal] = useState<string | null>(null);
   const { account, loading: checkingSession } = useAccount();
@@ -163,9 +160,13 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
       return;
     }
 
-    if (mode !== "forgot" && RECAPTCHA_SITE_KEY && !recaptchaToken) {
-      setMessage("Please complete the reCAPTCHA verification first.");
-      return;
+    if (mode !== "forgot" && RECAPTCHA_SITE_KEY) {
+      const action = mode === "signup" ? "SIGNUP" : "LOGIN";
+      const token = await getRecaptchaToken(action);
+      if (!token) {
+        setMessage("Unable to verify reCAPTCHA. Please try again.");
+        return;
+      }
     }
 
     setLoading(true);
@@ -402,10 +403,6 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
                     </button>
                   </span>
                 </label>
-                <RecaptchaWidget
-                  onVerify={setRecaptchaToken}
-                  resetSignal={recaptchaReset}
-                />
               </>
             )}
 
