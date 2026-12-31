@@ -10,18 +10,24 @@ import {
   type SaleSettings,
 } from "@/data/sale";
 import { SaleBannerPreview } from "@/components/SaleBanner";
+import { SkeletonBlock } from "@/components/SkeletonCard";
 
 export function AdminSaleSettings() {
   const [form, setForm] = useState<SaleSettings>(DEFAULT_SALE_SETTINGS);
   const [savedMessage, setSavedMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setForm(readSaleSettings());
     let active = true;
-    void fetchSaleSettings().then((remote) => {
-      if (active) setForm(remote);
-    });
+    void fetchSaleSettings()
+      .then((remote) => {
+        if (active) setForm(remote);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
       active = false;
     };
@@ -77,8 +83,50 @@ export function AdminSaleSettings() {
     },
   }[status];
 
+  if (loading) {
+    return (
+      <div aria-busy="true" aria-label="Loading sale settings" className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <SkeletonBlock className="h-10 w-10 rounded-xl" />
+            <div className="space-y-2">
+              <SkeletonBlock className="h-5 w-44" />
+              <SkeletonBlock className="h-4 w-72" />
+            </div>
+          </div>
+          <SkeletonBlock className="h-9 w-32 rounded-lg" />
+        </div>
+
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+            <SkeletonBlock className="h-3.5 w-36" />
+            <SkeletonBlock className="h-5 w-40 rounded-full" />
+          </div>
+          <div className="p-4">
+            <SkeletonBlock className="h-12 w-full rounded-lg" />
+          </div>
+        </div>
+
+        <div className="space-y-5 rounded-xl border border-border bg-card p-5 shadow-sm">
+          <SkeletonBlock className="h-16 w-full rounded-lg" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div key={index} className="space-y-2">
+                <SkeletonBlock className="h-4 w-28" />
+                <SkeletonBlock className="h-10 w-full rounded-lg" />
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-end border-t border-border pt-4">
+            <SkeletonBlock className="h-10 w-40 rounded-lg" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-6">
+    <div className="skeleton-handoff space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
