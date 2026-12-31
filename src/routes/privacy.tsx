@@ -50,7 +50,7 @@ const SECTIONS = [
     title: "3. Cookies & Analytics",
     content: [
       "We use essential storage (such as your theme preference, language preference, and cart state) to keep the site functioning properly.",
-      "With your consent via our cookie banner, we may load Microsoft Clarity to understand aggregate site usage and improve user experience. You can decline optional analytics cookies at any time.",
+      "With your consent via our cookie banner, we may load Google Analytics (when configured) and Microsoft Clarity to understand aggregate site usage and improve user experience. You can decline optional analytics cookies at any time.",
       "We also use Vercel Analytics for privacy-friendly performance and traffic metrics.",
     ],
   },

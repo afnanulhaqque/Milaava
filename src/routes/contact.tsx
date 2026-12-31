@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
 import { createPageHead, getBreadcrumbJsonLd } from "@/lib/seo";
 
@@ -38,11 +38,27 @@ const TOPICS = [
 ];
 
 function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const navigate = useNavigate();
+  const [spamError, setSpamError] = useState<string | null>(null);
+  const loadedAtRef = useRef<number>(Date.now());
 
   function submitContactForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSpamError(null);
     const form = new FormData(event.currentTarget);
+
+    // Honeypot check: bots often fill hidden fields
+    const honeypot = String(form.get("website") ?? "").trim();
+    if (honeypot) {
+      return;
+    }
+
+    // Timing check: reject instant automated submissions (< 2 seconds)
+    if (Date.now() - loadedAtRef.current < 2000) {
+      setSpamError("Please take a moment to review your message before submitting.");
+      return;
+    }
+
     const name = String(form.get("name") ?? "").trim();
     const email = String(form.get("email") ?? "").trim();
     const topic = String(form.get("topic") ?? "General Inquiry").trim();
@@ -53,7 +69,7 @@ function ContactPage() {
     window.location.href = `mailto:hello@milaava.pk?subject=${encodeURIComponent(
       `[${topic}] ${subject}`,
     )}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
+    navigate({ to: "/thank-you" });
   }
 
   return (
@@ -163,6 +179,14 @@ function ContactPage() {
               </p>
             </div>
 
+            {/* Honeypot spam protection */}
+            <div className="hidden" aria-hidden="true">
+              <label>
+                Website
+                <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
             <div className="grid sm:grid-cols-2 gap-4">
               <label className="grid gap-1.5 text-xs font-semibold text-[var(--foreground)]">
                 Your name
@@ -256,22 +280,12 @@ function ContactPage() {
               </p>
             </div>
 
-            {submitted && (
+            {spamError && (
               <p
-                className="rounded-lg border border-[var(--border)] bg-[var(--secondary)]/60 px-4 py-3 text-xs font-medium text-[var(--foreground)]"
-                role="status"
+                className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive"
+                role="alert"
               >
-                Your email app should open with your message ready to send. Prefer instant chat?
-                Message us on{" "}
-                <a
-                  href="https://wa.me/923457837766"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[var(--primary)] underline"
-                >
-                  WhatsApp
-                </a>
-                .
+                {spamError}
               </p>
             )}
           </form>

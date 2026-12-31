@@ -3,6 +3,35 @@ import { useEffect, useState } from "react";
 
 const CONSENT_KEY = "milaava-cookie-consent";
 const CLARITY_ID = "101um43e5hg";
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+
+function loadGoogleAnalytics() {
+  if (typeof window === "undefined") return;
+  if (!GA_MEASUREMENT_ID) return;
+  if (document.getElementById("milaava-ga-script")) return;
+
+  const w = window as unknown as {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function gtag(...args: unknown[]) {
+    w.dataLayer?.push(args);
+  };
+  w.gtag("js", new Date());
+  w.gtag("config", GA_MEASUREMENT_ID, { anonymize_ip: true });
+
+  const script = document.createElement("script");
+  script.id = "milaava-ga-script";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+  document.head.appendChild(script);
+}
+
+function loadAnalytics() {
+  loadClarity();
+  loadGoogleAnalytics();
+}
 
 function loadClarity() {
   if (typeof window === "undefined") return;
@@ -28,7 +57,7 @@ export function CookieConsent() {
     try {
       const saved = localStorage.getItem(CONSENT_KEY);
       if (saved === "accepted") {
-        loadClarity();
+        loadAnalytics();
       } else if (saved !== "declined") {
         setVisible(true);
       }
@@ -43,7 +72,7 @@ export function CookieConsent() {
     } catch {
       // Ignore storage errors
     }
-    loadClarity();
+    loadAnalytics();
     setVisible(false);
   }
 
@@ -67,7 +96,7 @@ export function CookieConsent() {
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p className="text-xs leading-relaxed text-[var(--muted-foreground)] md:text-sm">
           We use essential storage to keep Milaava working and optional analytics cookies
-          (Microsoft Clarity) to improve our site. Read our{" "}
+          (Google Analytics &amp; Microsoft Clarity) to improve our site. Read our{" "}
           <Link to="/privacy" className="font-medium text-[var(--primary)] underline">
             Privacy Policy
           </Link>

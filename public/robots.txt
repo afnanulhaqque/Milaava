@@ -24,5 +24,6 @@ Disallow: /order-confirmation
 Disallow: /order-success
 Disallow: /cart
 Disallow: /wishlist
+Disallow: /thank-you
 
 Sitemap: https://milaava.store/sitemap.xml

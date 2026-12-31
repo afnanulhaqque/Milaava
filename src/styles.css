@@ -2847,16 +2847,31 @@ main {
 }
 .empty-state {
   min-height: 18rem;
+  padding: 3rem 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.9rem;
   color: var(--muted-foreground);
   text-align: center;
 }
 .empty-state h2 {
+  margin: 0;
   color: var(--foreground);
   font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.empty-state p {
+  margin: 0;
+  max-width: 34rem;
+  line-height: 1.55;
+}
+.empty-state .primary-button,
+.empty-state .outline-button {
+  margin-top: 0.6rem;
 }
 .customize-page {
   min-height: 44rem;
@@ -4163,6 +4178,9 @@ main {
 .checkout-summary h2 {
   margin: 0 0 1.2rem;
   font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .checkout-summary div,
 .account-order {
@@ -4285,6 +4303,9 @@ main {
 .order-receipt h3 {
   margin: 0.5rem 0;
   font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .receipt-item,
 .receipt-total {
@@ -4342,7 +4363,9 @@ main {
 .account-grid h2 {
   margin: 1rem 0 0.35rem;
   font-family: var(--font-display);
+  font-size: 1.55rem;
   font-weight: 500;
+  line-height: 1.2;
 }
 .account-grid aside p,
 .account-order p {
@@ -4622,6 +4645,9 @@ main {
 .dashboard-order-head h3 {
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .status-pill {
   display: inline-flex;
@@ -4698,10 +4724,12 @@ main {
 }
 .dashboard-empty {
   min-height: 20rem;
+  padding: 2.5rem 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   margin-top: 1.5rem;
   border: 1px dashed var(--border);
   text-align: center;
@@ -4712,12 +4740,17 @@ main {
   color: var(--brand-leaf);
 }
 .dashboard-empty h3 {
-  margin: 1rem 0 0.35rem;
+  margin: 0.5rem 0 0;
   font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .dashboard-empty p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.75rem;
+  max-width: 30rem;
   color: var(--muted-foreground);
+  line-height: 1.55;
 }
 .profile-form {
   max-width: 32rem;
@@ -4936,6 +4969,9 @@ main {
 .contact-grid h2 {
   margin: 1rem 0 0.35rem;
   font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .contact-grid p {
   color: var(--muted-foreground);
@@ -4986,8 +5022,11 @@ main {
   margin-top: 2.5rem;
 }
 .terms-copy h2 {
-  margin: 2rem 0 0.35rem;
+  margin: 2rem 0 0.5rem;
   font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 .terms-copy p {
   color: var(--muted-foreground);
