@@ -10,7 +10,9 @@ import {
   UserRound,
 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { RecaptchaWidget } from "@/components/RecaptchaWidget";
 import { StoreLayout } from "@/components/Storefront";
+import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { useAccount, writeFallbackAccount, type PlatformRole } from "@/lib/account";
 
@@ -110,6 +112,8 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
   const [message, setMessage] = useState("");
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [lockoutUntil, setLockoutUntil] = useState<number>(0);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [recaptchaReset, setRecaptchaReset] = useState(0);
   const navigate = useNavigate();
   const [pendingOrderModal, setPendingOrderModal] = useState<string | null>(null);
   const { account, loading: checkingSession } = useAccount();
@@ -156,6 +160,11 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
     if (mode === "login" && lockoutUntil > now) {
       const secondsLeft = Math.ceil((lockoutUntil - now) / 1000);
       setMessage(`Too many failed attempts. Please wait ${secondsLeft}s before trying again.`);
+      return;
+    }
+
+    if (mode !== "forgot" && RECAPTCHA_SITE_KEY && !recaptchaToken) {
+      setMessage("Please complete the reCAPTCHA verification first.");
       return;
     }
 
@@ -371,27 +380,33 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
               </span>
             </label>
             {mode !== "forgot" && (
-              <label>
-                Password
-                <span className="auth-input">
-                  <LockKeyhole />
-                  <input
-                    name="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="At least 8 characters"
-                    minLength={8}
-                    required
-                  />
-                  <button
-                    type="button"
-                    className="password-toggle"
-                    onClick={() => setShowPassword((visible) => !visible)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                  >
-                    {showPassword ? <EyeOff /> : <Eye />}
-                  </button>
-                </span>
-              </label>
+              <>
+                <label>
+                  Password
+                  <span className="auth-input">
+                    <LockKeyhole />
+                    <input
+                      name="password"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="At least 8 characters"
+                      minLength={8}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="password-toggle"
+                      onClick={() => setShowPassword((visible) => !visible)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {showPassword ? <EyeOff /> : <Eye />}
+                    </button>
+                  </span>
+                </label>
+                <RecaptchaWidget
+                  onVerify={setRecaptchaToken}
+                  resetSignal={recaptchaReset}
+                />
+              </>
             )}
 
             {mode === "login" && (

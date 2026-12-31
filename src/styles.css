@@ -24,6 +24,10 @@
   top: 1rem;
 }
 
+.grecaptcha-badge {
+  visibility: hidden !important;
+}
+
 html[dir="rtl"] body {
   font-family: "Noto Nastaliq Urdu", "DM Sans", sans-serif;
 }
