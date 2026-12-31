@@ -171,10 +171,57 @@ function Scratch({ text }: { text: string }) {
   );
 }
 
+function isSafariBrowser() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  const isSafari = /Safari/i.test(ua);
+  const isOtherBrowser = /Chrome|CriOS|FxiOS|Edg|EdgiOS|OPR|Opera|Android/i.test(ua);
+  return isSafari && !isOtherBrowser;
+}
+
+function toCalendarStamp(iso: string) {
+  return new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
+}
+
+function openGoogleCalendar(data: InviteData) {
+  const firstEvent = data.events && data.events.length > 0 ? data.events[0] : null;
+  const startIso = firstEvent ? firstEvent.date : data.date;
+  const startDate = new Date(startIso);
+  const endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
+
+  const title = firstEvent
+    ? `${data.couple.join(" & ")} — ${firstEvent.title}`
+    : `${data.couple.join(" & ")} wedding`;
+  const location = firstEvent
+    ? `${firstEvent.venue}, ${firstEvent.address}`
+    : `${data.venue}, ${data.address}`;
+  const details =
+    data.events && data.events.length > 1
+      ? data.events
+          .map((ev) => `${ev.title} (${ev.venue}, ${ev.address})${ev.description ? ` — ${ev.description}` : ""}`)
+          .join("\n")
+      : firstEvent?.description || "";
+
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: title,
+    dates: `${toCalendarStamp(startDate.toISOString())}/${toCalendarStamp(endDate.toISOString())}`,
+    location,
+    ...(details ? { details } : {}),
+  });
+
+  window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, "_blank", "noopener,noreferrer");
+}
+
 function saveDate(data: InviteData) {
+  if (!isSafariBrowser()) {
+    openGoogleCalendar(data);
+    return;
+  }
+
   const esc = (s: string) => s.replaceAll(",", "\\,");
   const nowStamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
-  const toStamp = (iso: string) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const toStamp = (iso: string) => toCalendarStamp(iso);
 
   const eventBlocks =
     data.events && data.events.length > 0
