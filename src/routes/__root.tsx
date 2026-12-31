@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import "../styles.css";
 import { LiveFormFeedback } from "../components/LiveFormFeedback";
+import { WhatsAppFloat } from "../components/WhatsAppFloat";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
   DEFAULT_DESCRIPTION,
@@ -197,6 +198,7 @@ function RootComponent() {
       >
         <Outlet />
       </div>
+      <WhatsAppFloat />
     </QueryClientProvider>
   );
 }

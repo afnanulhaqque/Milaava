@@ -109,6 +109,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+  const [pendingOrderModal, setPendingOrderModal] = useState<string | null>(null);
   const { account, loading: checkingSession } = useAccount();
 
   useEffect(() => {
@@ -132,8 +133,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
     const pendingOrder = sessionStorage.getItem("mim-pending-order-alert");
     if (pendingOrder && portal === "customer") {
       sessionStorage.removeItem("mim-pending-order-alert");
-      window.alert(`Login ho gaya! Ab "${pendingOrder}" order kar lo.`);
-      void navigate({ to: "/checkout" });
+      setPendingOrderModal(pendingOrder);
       return;
     }
 
@@ -201,8 +201,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
         const pendingOrder = sessionStorage.getItem("mim-pending-order-alert");
         if (pendingOrder && portal === "customer") {
           sessionStorage.removeItem("mim-pending-order-alert");
-          window.alert(`Login ho gaya! Ab "${pendingOrder}" order kar lo.`);
-          await navigate({ to: "/checkout" });
+          setPendingOrderModal(pendingOrder);
           return;
         }
 
@@ -230,8 +229,7 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
         const pendingOrder = sessionStorage.getItem("mim-pending-order-alert");
         if (pendingOrder && portal === "customer" && !isAdminEmail) {
           sessionStorage.removeItem("mim-pending-order-alert");
-          window.alert(`Login ho gaya! Ab "${pendingOrder}" order kar lo.`);
-          await navigate({ to: "/checkout" });
+          setPendingOrderModal(pendingOrder);
           return;
         }
         await navigate({ to: isAdminEmail ? "/admin" : "/account" });
@@ -432,6 +430,88 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
           )}
         </div>
       </section>
+
+      {pendingOrderModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pending-order-modal-title"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 1000,
+            display: "grid",
+            placeItems: "center",
+            padding: "1.25rem",
+            background: "rgba(18, 26, 22, 0.55)",
+            backdropFilter: "blur(4px)",
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: 420,
+              background: "var(--background)",
+              color: "var(--foreground)",
+              border: "1px solid var(--border)",
+              borderRadius: "1.1rem",
+              padding: "1.75rem 1.5rem 1.5rem",
+              boxShadow: "0 24px 60px rgba(0, 0, 0, 0.25)",
+              textAlign: "center",
+            }}
+          >
+            <div
+              style={{
+                width: 52,
+                height: 52,
+                margin: "0 auto 1rem",
+                borderRadius: "999px",
+                display: "grid",
+                placeItems: "center",
+                background: "color-mix(in srgb, var(--primary) 12%, transparent)",
+                color: "var(--primary)",
+                fontSize: "1.5rem",
+                fontWeight: 700,
+              }}
+              aria-hidden="true"
+            >
+              ✓
+            </div>
+            <h2
+              id="pending-order-modal-title"
+              style={{
+                margin: "0 0 0.5rem",
+                fontSize: "1.35rem",
+                fontFamily: "var(--font-display)",
+              }}
+            >
+              Login Successful!
+            </h2>
+            <p
+              style={{
+                margin: "0 0 1.4rem",
+                fontSize: "0.9rem",
+                lineHeight: 1.55,
+                color: "var(--muted-foreground)",
+              }}
+            >
+              Aap login ho chuke hain. Ab <strong>{pendingOrderModal}</strong> ka order
+              complete kar lo.
+            </p>
+            <button
+              type="button"
+              className="primary-button"
+              style={{ width: "100%", justifyContent: "center" }}
+              onClick={() => {
+                setPendingOrderModal(null);
+                void navigate({ to: "/checkout" });
+              }}
+            >
+              Okay
+            </button>
+          </div>
+        </div>
+      )}
     </StoreLayout>
   );
 }
