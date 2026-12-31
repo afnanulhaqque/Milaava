@@ -1637,6 +1637,7 @@ main {
   gap: 1.5rem;
 }
 .primary-button,
+.secondary-button,
 .outline-button,
 .text-button {
   display: inline-flex;
@@ -1655,6 +1656,7 @@ main {
   cursor: pointer;
 }
 .primary-button svg,
+.secondary-button svg,
 .outline-button svg {
   width: 1rem;
 }
@@ -1666,10 +1668,16 @@ main {
   background: transparent;
   color: var(--primary);
 }
+.secondary-button,
 .outline-button {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--foreground);
+}
+.secondary-button:hover,
+.outline-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
 }
 .hero-art {
   position: relative;
