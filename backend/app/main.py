@@ -1,5 +1,7 @@
+import json
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -201,3 +203,56 @@ def list_events_paginated(
         target_field="guests",
     )
     return paginated
+
+
+SALE_SETTINGS_FILE = Path(__file__).resolve().parent / "sale_settings.json"
+SALE_SETTINGS_CACHE_KEY = "milaava:sale_settings:v1"
+
+
+class SaleSettingsPayload(BaseModel):
+    enabled: bool = True
+    title: str = "New Year Sale"
+    discountText: str = "50% off"
+    discountPercent: int = Field(default=50, ge=0, le=100)
+    dateRange: str = "1 - 15 January"
+    startDate: str = "2027-01-01"
+    endDate: str = "2027-01-15"
+    ctaText: str = "Shop Now"
+    ctaLink: str = "/shop"
+    bgColor: str = "#111827"
+    textColor: str = "#f9fafb"
+
+
+def _load_sale_settings() -> dict[str, object]:
+    cached = cache_get(SALE_SETTINGS_CACHE_KEY)
+    if isinstance(cached, dict) and "bgColor" in cached:
+        return cached
+    if SALE_SETTINGS_FILE.exists():
+        try:
+            data = json.loads(SALE_SETTINGS_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                validated = SaleSettingsPayload(**data).model_dump()
+                cache_set(SALE_SETTINGS_CACHE_KEY, validated)
+                return validated
+        except Exception:
+            pass
+    return SaleSettingsPayload().model_dump()
+
+
+def _save_sale_settings(data: dict[str, object]) -> dict[str, object]:
+    validated = SaleSettingsPayload(**data).model_dump()
+    SALE_SETTINGS_FILE.write_text(json.dumps(validated, indent=2), encoding="utf-8")
+    cache_set(SALE_SETTINGS_CACHE_KEY, validated)
+    return validated
+
+
+@app.get("/api/sale-settings", tags=["sale"])
+def get_sale_settings() -> dict[str, object]:
+    """Return the global sale banner settings so every visitor sees the admin's chosen colors."""
+    return _load_sale_settings()
+
+
+@app.put("/api/sale-settings", tags=["sale"])
+def update_sale_settings(payload: SaleSettingsPayload) -> dict[str, object]:
+    """Persist global sale banner settings (including colors) for all visitors."""
+    return _save_sale_settings(payload.model_dump())

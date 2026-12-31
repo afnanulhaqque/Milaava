@@ -2,10 +2,11 @@ import { useState, useEffect, type FormEvent } from "react";
 import { CheckCircle2, RotateCcw, Save, Tag } from "lucide-react";
 import {
   DEFAULT_SALE_SETTINGS,
+  fetchSaleSettings,
   getSaleStatus,
   readSaleSettings,
-  resetSaleSettings,
-  saveSaleSettings,
+  resetSaleSettingsRemote,
+  saveSaleSettingsRemote,
   type SaleSettings,
 } from "@/data/sale";
 import { SaleBannerPreview } from "@/components/SaleBanner";
@@ -13,9 +14,17 @@ import { SaleBannerPreview } from "@/components/SaleBanner";
 export function AdminSaleSettings() {
   const [form, setForm] = useState<SaleSettings>(DEFAULT_SALE_SETTINGS);
   const [savedMessage, setSavedMessage] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setForm(readSaleSettings());
+    let active = true;
+    void fetchSaleSettings().then((remote) => {
+      if (active) setForm(remote);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   function updateField<K extends keyof SaleSettings>(key: K, value: SaleSettings[K]) {
@@ -23,16 +32,29 @@ export function AdminSaleSettings() {
     setSavedMessage("");
   }
 
-  function handleSave(event: FormEvent) {
+  async function handleSave(event: FormEvent) {
     event.preventDefault();
-    saveSaleSettings(form);
-    setSavedMessage("Sale settings saved and updated on the storefront banner.");
+    setSaving(true);
+    const { settings, synced } = await saveSaleSettingsRemote(form);
+    setForm(settings);
+    setSaving(false);
+    setSavedMessage(
+      synced
+        ? "Sale settings saved globally — all visitors will now see these colors."
+        : "Saved locally, but could not sync to the FastAPI server.",
+    );
   }
 
-  function handleReset() {
-    const defaults = resetSaleSettings();
-    setForm(defaults);
-    setSavedMessage("Sale settings reset to New Year Sale (50% off, 1 - 15 January 2027).");
+  async function handleReset() {
+    setSaving(true);
+    const { settings, synced } = await resetSaleSettingsRemote();
+    setForm(settings);
+    setSaving(false);
+    setSavedMessage(
+      synced
+        ? "Sale settings reset globally to New Year Sale (50% off, 1 - 15 January 2027)."
+        : "Reset locally, but could not sync to the FastAPI server.",
+    );
   }
 
   const status = getSaleStatus(form);
@@ -268,10 +290,11 @@ export function AdminSaleSettings() {
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
-            <span>Save Sale Settings</span>
+            <span>{saving ? "Saving..." : "Save Sale Settings"}</span>
           </button>
         </div>
       </form>

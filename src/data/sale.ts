@@ -16,6 +16,8 @@ export interface SaleSettings {
 
 const STORAGE_KEY = "milaava_sale_settings_v1";
 const UPDATE_EVENT = "milaava:sale-updated";
+const API_BASE_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, "") ?? "";
+const SALE_API_ENDPOINT = `${API_BASE_URL}/api/sale-settings`;
 
 export const DEFAULT_SALE_SETTINGS: SaleSettings = {
   enabled: true,
@@ -61,6 +63,63 @@ export function saveSaleSettings(settings: SaleSettings): void {
 export function resetSaleSettings(): SaleSettings {
   saveSaleSettings(DEFAULT_SALE_SETTINGS);
   return DEFAULT_SALE_SETTINGS;
+}
+
+export async function fetchSaleSettings(): Promise<SaleSettings> {
+  if (typeof window === "undefined") {
+    return DEFAULT_SALE_SETTINGS;
+  }
+  try {
+    const response = await fetch(SALE_API_ENDPOINT, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const remote = (await response.json()) as Partial<SaleSettings>;
+    const merged: SaleSettings = {
+      ...DEFAULT_SALE_SETTINGS,
+      ...remote,
+    };
+    saveSaleSettings(merged);
+    return merged;
+  } catch {
+    return readSaleSettings();
+  }
+}
+
+export async function saveSaleSettingsRemote(
+  settings: SaleSettings,
+): Promise<{ settings: SaleSettings; synced: boolean }> {
+  saveSaleSettings(settings);
+  try {
+    const response = await fetch(SALE_API_ENDPOINT, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(settings),
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const saved = (await response.json()) as Partial<SaleSettings>;
+    const merged: SaleSettings = {
+      ...DEFAULT_SALE_SETTINGS,
+      ...saved,
+    };
+    saveSaleSettings(merged);
+    return { settings: merged, synced: true };
+  } catch (error) {
+    console.error("Failed to sync sale settings to API:", error);
+    return { settings, synced: false };
+  }
+}
+
+export async function resetSaleSettingsRemote(): Promise<{
+  settings: SaleSettings;
+  synced: boolean;
+}> {
+  return saveSaleSettingsRemote(DEFAULT_SALE_SETTINGS);
 }
 
 export type SaleStatus = "active" | "scheduled" | "ended" | "disabled";
@@ -155,6 +214,10 @@ export function useSaleSettings(): SaleSettings {
 
   useEffect(() => {
     setSettings(readSaleSettings());
+    let active = true;
+    void fetchSaleSettings().then((remote) => {
+      if (active) setSettings(remote);
+    });
 
     const handleCustomUpdate = (event: Event) => {
       const custom = event as CustomEvent<SaleSettings>;
@@ -174,6 +237,7 @@ export function useSaleSettings(): SaleSettings {
     window.addEventListener(UPDATE_EVENT, handleCustomUpdate);
     window.addEventListener("storage", handleStorage);
     return () => {
+      active = false;
       window.removeEventListener(UPDATE_EVENT, handleCustomUpdate);
       window.removeEventListener("storage", handleStorage);
     };
