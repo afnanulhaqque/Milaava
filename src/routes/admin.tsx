@@ -1782,7 +1782,15 @@ function PaymentsModule({
             payment_status: "pending" | "verified";
             status: string;
             transaction_reference: string | null;
-          }>).map((r) => ({ ...r, total: Number(r.total ?? 0) })),
+          }>)
+            .filter(
+              (r) =>
+                !(
+                  order?.id === r.id &&
+                  (order.status === "Cancelled" || order.status === "Refunded")
+                ),
+            )
+            .map((r) => ({ ...r, total: Number(r.total ?? 0) })),
         );
       } catch (err) {
         console.error("Failed to load payment verifications:", err);
@@ -1795,6 +1803,12 @@ function PaymentsModule({
       active = false;
     };
   }, [order?.id, order?.status, order?.paymentStatus]);
+
+  useEffect(() => {
+    if (order?.id && (order.status === "Cancelled" || order.status === "Refunded")) {
+      setRows((prev) => prev.filter((row) => row.id !== order.id));
+    }
+  }, [order?.id, order?.status]);
 
   async function handleVerify(orderId: string) {
     setVerifyingId(orderId);

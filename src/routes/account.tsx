@@ -397,13 +397,17 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
               payment, please contact our support team.
             </p>
             <div className="mt-6 flex flex-wrap justify-end gap-2.5">
-              <Link
-                to="/account/support"
+              <a
+                href={`https://wa.me/923457837766?text=${encodeURIComponent(
+                  `Assalam-o-Alaikum, my order ${latestOrder.id} was declined. Please assist me.`,
+                )}`}
+                target="_blank"
+                rel="noreferrer"
                 onClick={dismissDeclineModal}
                 className="inline-flex items-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/70"
               >
                 Contact Support
-              </Link>
+              </a>
               <button
                 type="button"
                 onClick={dismissDeclineModal}
@@ -959,7 +963,7 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
               >
                 <div className="grid gap-4 sm:grid-cols-3">
                   <a
-                    href="https://wa.me/923001234567"
+                    href="https://wa.me/923457837766"
                     target="_blank"
                     rel="noreferrer"
                     className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-border hover:bg-background"
