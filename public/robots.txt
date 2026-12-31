@@ -25,4 +25,4 @@ Disallow: /order-success
 Disallow: /cart
 Disallow: /wishlist
 
-Sitemap: https://milaava.com/sitemap.xml
+Sitemap: https://milaava.store/sitemap.xml

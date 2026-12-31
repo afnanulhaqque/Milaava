@@ -5,48 +5,48 @@
 >
   <!-- Core Pages -->
   <url>
-    <loc>https://milaava.com/</loc>
+    <loc>https://milaava.store/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://milaava.com/images/hero-invite-main.jpg</image:loc>
+      <image:loc>https://milaava.store/images/hero-invite-main.jpg</image:loc>
       <image:title>Milaava - Bring Everyone Together</image:title>
       <image:caption>Design and customize digital invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every special occasion.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://milaava.com/logo.png</image:loc>
+      <image:loc>https://milaava.store/logo.png</image:loc>
       <image:title>Milaava Logo</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://milaava.com/premium-cards</loc>
+    <loc>https://milaava.store/premium-cards</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://milaava.com/images/hero-invite-main.jpg</image:loc>
+      <image:loc>https://milaava.store/images/hero-invite-main.jpg</image:loc>
       <image:title>Premium Digital Invitation Cards - Milaava</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://milaava.com/demo/premium</loc>
+    <loc>https://milaava.store/demo/premium</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/packages</loc>
+    <loc>https://milaava.store/packages</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/customize</loc>
+    <loc>https://milaava.store/customize</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -54,70 +54,70 @@
 
   <!-- Shop & Category Pages -->
   <url>
-    <loc>https://milaava.com/shop</loc>
+    <loc>https://milaava.store/shop</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/all-cards</loc>
+    <loc>https://milaava.store/shop/all-cards</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/wedding</loc>
+    <loc>https://milaava.store/shop/wedding</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/nikkah</loc>
+    <loc>https://milaava.store/shop/nikkah</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/mehndi</loc>
+    <loc>https://milaava.store/shop/mehndi</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/engagement</loc>
+    <loc>https://milaava.store/shop/engagement</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/birthday</loc>
+    <loc>https://milaava.store/shop/birthday</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/family-events</loc>
+    <loc>https://milaava.store/shop/family-events</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/religious</loc>
+    <loc>https://milaava.store/shop/religious</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/shop/other-occasions</loc>
+    <loc>https://milaava.store/shop/other-occasions</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -125,42 +125,42 @@
 
   <!-- Informational & Support Pages -->
   <url>
-    <loc>https://milaava.com/how-it-works</loc>
+    <loc>https://milaava.store/how-it-works</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/about</loc>
+    <loc>https://milaava.store/about</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/faq</loc>
+    <loc>https://milaava.store/faq</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/contact</loc>
+    <loc>https://milaava.store/contact</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/track-order</loc>
+    <loc>https://milaava.store/track-order</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://milaava.com/terms</loc>
+    <loc>https://milaava.store/terms</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

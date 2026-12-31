@@ -17,12 +17,13 @@ export const SITE_ALTERNATE_NAMES = [
   "Milaava Cards",
   "Milava Cards",
   "Milaava Invitations",
+  "milaava.store",
   "milaava.com",
 ];
 export const SITE_TAGLINE = "Bring Everyone Together";
 export const DEFAULT_SITE_URL =
   (typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) ||
-  "https://milaava.com";
+  "https://milaava.store";
 export const DEFAULT_OG_IMAGE = "/images/hero-invite-main.jpg";
 export const DEFAULT_DESCRIPTION =
   "Design and customize stunning digital invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every special occasion — share instantly on WhatsApp or order prints.";

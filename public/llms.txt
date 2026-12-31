@@ -2,35 +2,35 @@
 
 > Bring Everyone Together — Design and customize stunning digital invitation cards for weddings, nikkah, mehndi, engagements, birthdays, and every special occasion. Share instantly on WhatsApp or order prints.
 
-Milaava (https://milaava.com) is a digital invitation card and event invite platform tailored for South Asian and global celebrations. Users can browse curated designs, customize text, fonts (including English and Urdu/Nastaliq), colors, and event details, preview interactive premium invites, order digital or printed packages, and share invitations effortlessly via WhatsApp and web links.
+Milaava (https://milaava.store) is a digital invitation card and event invite platform tailored for South Asian and global celebrations. Users can browse curated designs, customize text, fonts (including English and Urdu/Nastaliq), colors, and event details, preview interactive premium invites, order digital or printed packages, and share invitations effortlessly via WhatsApp and web links.
 
-- **Website:** https://milaava.com/
+- **Website:** https://milaava.store/
 - **Tagline:** Bring Everyone Together
 - **Alternate Names:** Milava, Milaawa, Milawa, Milaavah, Millava, Millaava, Meelaava, Melaava, Milaava Cards, Milaava Invitations
 - **Languages Supported:** English, Urdu (Noto Nastaliq Urdu)
 - **Primary Currency:** PKR
-- **Sitemap:** https://milaava.com/sitemap.xml
+- **Sitemap:** https://milaava.store/sitemap.xml
 
 ## Core Pages
 
-- [Home](https://milaava.com/): Overview of Milaava, featured invitation categories, premium digital invites, and quick start options.
-- [Shop](https://milaava.com/shop): Main storefront to browse digital invitation cards by occasion and style.
-- [All Cards](https://milaava.com/shop/all-cards): Complete catalog of all available invitation card designs.
-- [Premium Cards](https://milaava.com/premium-cards): Showcase of interactive, animated, and luxury digital invitation experiences.
-- [Premium Demo](https://milaava.com/demo/premium): Live interactive preview of a premium digital invitation card.
-- [Packages](https://milaava.com/packages): Available pricing tiers and digital/print invitation packages.
-- [Customize](https://milaava.com/customize): Customization studio to personalize invitation text, event details, and styling.
+- [Home](https://milaava.store/): Overview of Milaava, featured invitation categories, premium digital invites, and quick start options.
+- [Shop](https://milaava.store/shop): Main storefront to browse digital invitation cards by occasion and style.
+- [All Cards](https://milaava.store/shop/all-cards): Complete catalog of all available invitation card designs.
+- [Premium Cards](https://milaava.store/premium-cards): Showcase of interactive, animated, and luxury digital invitation experiences.
+- [Premium Demo](https://milaava.store/demo/premium): Live interactive preview of a premium digital invitation card.
+- [Packages](https://milaava.store/packages): Available pricing tiers and digital/print invitation packages.
+- [Customize](https://milaava.store/customize): Customization studio to personalize invitation text, event details, and styling.
 
 ## Invitation Categories
 
-- [Wedding Invitations](https://milaava.com/shop/wedding): Elegant wedding, baraat, and walima digital invitation cards.
-- [Nikkah Invitations](https://milaava.com/shop/nikkah): Traditional and modern Islamic nikkah ceremony cards.
-- [Mehndi Invitations](https://milaava.com/shop/mehndi): Vibrant and festive mehndi, dholki, and mayun invitation designs.
-- [Engagement Invitations](https://milaava.com/shop/engagement): Romantic engagement, mangni, and ring ceremony cards.
-- [Birthday Invitations](https://milaava.com/shop/birthday): Fun and stylish birthday party cards for kids and adults.
-- [Family Events](https://milaava.com/shop/family-events): Invitations for anniversaries, housewarmings, baby showers, and family gatherings.
-- [Religious Events](https://milaava.com/shop/religious): Cards for Quran Khawani, Milad, Aqeeqah, Eid, and other religious occasions.
-- [Other Occasions](https://milaava.com/shop/other-occasions): Custom cards for graduations, corporate events, and miscellaneous celebrations.
+- [Wedding Invitations](https://milaava.store/shop/wedding): Elegant wedding, baraat, and walima digital invitation cards.
+- [Nikkah Invitations](https://milaava.store/shop/nikkah): Traditional and modern Islamic nikkah ceremony cards.
+- [Mehndi Invitations](https://milaava.store/shop/mehndi): Vibrant and festive mehndi, dholki, and mayun invitation designs.
+- [Engagement Invitations](https://milaava.store/shop/engagement): Romantic engagement, mangni, and ring ceremony cards.
+- [Birthday Invitations](https://milaava.store/shop/birthday): Fun and stylish birthday party cards for kids and adults.
+- [Family Events](https://milaava.store/shop/family-events): Invitations for anniversaries, housewarmings, baby showers, and family gatherings.
+- [Religious Events](https://milaava.store/shop/religious): Cards for Quran Khawani, Milad, Aqeeqah, Eid, and other religious occasions.
+- [Other Occasions](https://milaava.store/shop/other-occasions): Custom cards for graduations, corporate events, and miscellaneous celebrations.
 
 ## How It Works
 
@@ -38,16 +38,16 @@ Milaava (https://milaava.com) is a digital invitation card and event invite plat
 2. **Customize Details:** Add names, dates, times, venues, RSVP options, and optional Urdu or English wording.
 3. **Select a Package & Order:** Pick the right digital or print package and complete checkout securely.
 4. **Review & Approve:** Preview your finalized design and request revisions if needed via your account dashboard.
-5. **Share & Celebrate:** Share instantly via WhatsApp or a unique invite link (`https://milaava.com/invite/{slug}`).
+5. **Share & Celebrate:** Share instantly via WhatsApp or a unique invite link (`https://milaava.store/invite/{slug}`).
 
 ## Support & Information
 
-- [How It Works](https://milaava.com/how-it-works): Step-by-step guide to creating, approving, and sharing invitations.
-- [About Milaava](https://milaava.com/about): Our mission to bring families and guests together through modern invitations.
-- [FAQ](https://milaava.com/faq): Frequently asked questions about customization, revisions, delivery times, and payments.
-- [Contact Us](https://milaava.com/contact): Reach out to Milaava support for custom orders and inquiries.
-- [Track Order](https://milaava.com/track-order): Check the live status of an existing invitation order.
-- [Terms & Conditions](https://milaava.com/terms): Policies regarding orders, revisions, digital downloads, and usage.
+- [How It Works](https://milaava.store/how-it-works): Step-by-step guide to creating, approving, and sharing invitations.
+- [About Milaava](https://milaava.store/about): Our mission to bring families and guests together through modern invitations.
+- [FAQ](https://milaava.store/faq): Frequently asked questions about customization, revisions, delivery times, and payments.
+- [Contact Us](https://milaava.store/contact): Reach out to Milaava support for custom orders and inquiries.
+- [Track Order](https://milaava.store/track-order): Check the live status of an existing invitation order.
+- [Terms & Conditions](https://milaava.store/terms): Policies regarding orders, revisions, digital downloads, and usage.
 
 ## Key Capabilities
 
@@ -62,4 +62,4 @@ Milaava (https://milaava.com) is a digital invitation card and event invite plat
 
 - Public catalog, category, package, demo, and informational pages are open for indexing and citation.
 - Private user, checkout, account, organizer, and admin routes (`/admin`, `/organizer`, `/co-organizer`, `/account`, `/login`, `/reset-password`, `/checkout`, `/payment`, `/order-confirmation`, `/order-success`, `/cart`, `/wishlist`) are disallowed in `robots.txt` and should not be indexed.
-- Full sitemap is available at https://milaava.com/sitemap.xml.
+- Full sitemap is available at https://milaava.store/sitemap.xml.
