@@ -303,19 +303,13 @@ html[dir="rtl"] .footer-bottom {
 }
 
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
+  z-index: 30;
   border-bottom: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
   background: color-mix(in oklch, var(--background) 78%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-}
-
-.site-header + * {
-  padding-top: 5.25rem;
 }
 
 .site-header-inner {
@@ -1495,18 +1489,12 @@ main {
 }
 
 .store-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
+  z-index: 30;
   border-bottom: 1px solid var(--border);
   background: color-mix(in oklch, var(--background) 92%, transparent);
   backdrop-filter: blur(14px);
-}
-
-.store-header + * {
-  padding-top: 5.4rem;
 }
 .store-header-inner {
   width: min(100% - 3rem, 82rem);
