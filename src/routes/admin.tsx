@@ -58,6 +58,14 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
+function generateTrackingNumber(orderId?: string): string {
+  const randomPart = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const base = orderId
+    ? orderId.replace(/^MIM-/, "").slice(-4).toUpperCase()
+    : Date.now().toString(36).slice(-4).toUpperCase();
+  return `MLV-TRK-${base}${randomPart}`;
+}
+
 function getStatusBadgeClasses(status: string) {
   switch (status) {
     case "Completed":
@@ -91,18 +99,28 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
   const [activeModule, setActiveModule] = useState(initialModule);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [order, setOrder] = useState<CheckoutOrder | null>(null);
+  const [orders, setOrders] = useState<CheckoutOrder[]>([]);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [finalFilesUrl, setFinalFilesUrl] = useState("");
   const [message, setMessage] = useState("");
 
+  const order =
+    orders.find((item) => item.id === selectedOrderId) ?? orders[0] ?? null;
+
   useEffect(() => {
     const syncOrder = async () => {
       const remoteOrders = await listOrdersRemote();
-      const storedOrder = remoteOrders[0] ?? readOrder();
-      setOrder(storedOrder);
-      setPreviewUrl((prev) => prev || storedOrder?.preview?.url || "");
-      setFinalFilesUrl((prev) => prev || storedOrder?.finalFilesUrl || "");
+      const localOrder = readOrder();
+      const mergedOrders =
+        remoteOrders.length > 0 ? remoteOrders : localOrder ? [localOrder] : [];
+      setOrders(mergedOrders);
+      const currentOrder =
+        mergedOrders.find((item) => item.id === selectedOrderId) ??
+        mergedOrders[0] ??
+        null;
+      setPreviewUrl((prev) => prev || currentOrder?.preview?.url || "");
+      setFinalFilesUrl((prev) => prev || currentOrder?.finalFilesUrl || "");
     };
     void syncOrder();
     window.addEventListener("storage", syncOrder);
@@ -115,7 +133,7 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
       document.removeEventListener("visibilitychange", syncOrder);
       window.clearInterval(interval);
     };
-  }, []);
+  }, [selectedOrderId]);
 
   useEffect(() => {
     if (!accountLoading && !account) {
@@ -168,23 +186,51 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
   function saveOrderUpdate(update: Partial<CheckoutOrder>) {
     if (!order) return;
     const updated = updateOrder(order.id, update);
-    if (updated) setOrder(updated);
+    if (updated) {
+      setOrders((prev) =>
+        prev.map((item) => (item.id === updated.id ? updated : item)),
+      );
+    } else {
+      setOrders((prev) =>
+        prev.map((item) => (item.id === order.id ? { ...item, ...update } : item)),
+      );
+    }
     void updateOrderRemote(order.id, update).then((remote) => {
-      if (remote) setOrder(remote);
+      if (remote) {
+        setOrders((prev) =>
+          prev.map((item) => (item.id === remote.id ? remote : item)),
+        );
+      }
     });
   }
 
+  function handleSelectOrder(nextOrder: CheckoutOrder) {
+    setSelectedOrderId(nextOrder.id);
+    setPreviewUrl(nextOrder.preview?.url || "");
+    setFinalFilesUrl(nextOrder.finalFilesUrl || "");
+    setMessage("");
+  }
+
   function changeStatus(status: OrderStatus) {
+    const nextTracking =
+      status === "Paid"
+        ? order?.trackingNumber || generateTrackingNumber(order?.id)
+        : undefined;
     saveOrderUpdate({
       status,
-      ...(status === "Paid" ? { paymentStatus: "verified" as const } : {}),
+      ...(status === "Paid"
+        ? {
+            paymentStatus: "verified" as const,
+            ...(nextTracking ? { trackingNumber: nextTracking } : {}),
+          }
+        : {}),
       ...(status === "Cancelled" ? { notificationSentAt: new Date().toISOString() } : {}),
     });
     const labels: Partial<Record<OrderStatus, string>> = {
-      Paid: "Payment confirmed. You can now start designing.",
+      Paid: `Payment confirmed. Tracking ID generated: ${nextTracking}. You can now start designing.`,
       Designing: "Order moved to Designing.",
       Completed: "Order marked as Completed.",
-      Cancelled: "Order cancelled. Customer notified in the portal.",
+      Cancelled: "Order declined. Customer will be informed via popup notification in the portal.",
     };
     if (labels[status]) setMessage(labels[status]!);
   }
@@ -581,7 +627,9 @@ export function AdminPage({ initialModule = "Dashboard" }: { initialModule?: str
                 )}
                 {activeModule === "Orders" && (
                   <OrdersModule
+                    orders={orders}
                     order={order}
+                    onSelectOrder={handleSelectOrder}
                     revisionsUsed={revisionsUsed}
                     revisionLimit={revisionLimit}
                     previewUrl={previewUrl}
@@ -1070,8 +1118,61 @@ function CategoriesModule() {
   );
 }
 
+type OrderCategoryKey =
+  | "Active"
+  | "New"
+  | "Confirm Payment"
+  | "In Progress"
+  | "Cancelled"
+  | "All";
+
+const ORDER_CATEGORY_TABS: Array<{ key: OrderCategoryKey; label: string; description: string }> = [
+  { key: "Active", label: "Active", description: "All ongoing & open orders" },
+  { key: "New", label: "New", description: "Newly placed unpaid orders" },
+  { key: "Confirm Payment", label: "Confirm Payment", description: "Awaiting payment verification" },
+  { key: "In Progress", label: "In Progress", description: "Paid, designing & review" },
+  { key: "Cancelled", label: "Cancelled", description: "Cancelled or refunded orders" },
+  { key: "All", label: "All", description: "Every order" },
+];
+
+function matchesOrderCategory(item: CheckoutOrder, category: OrderCategoryKey): boolean {
+  const status = item.status ?? "Pending Payment";
+  const isCancelled = status === "Cancelled" || status === "Refunded";
+  const isCompleted = status === "Completed";
+
+  switch (category) {
+    case "All":
+      return true;
+    case "Active":
+      return !isCancelled && !isCompleted;
+    case "New":
+      return status === "Pending Payment";
+    case "Confirm Payment":
+      return (
+        status === "Payment Verification" ||
+        (status === "Pending Payment" && item.paymentStatus !== "verified")
+      );
+    case "In Progress":
+      return [
+        "Paid",
+        "Designing",
+        "Preview Ready",
+        "Awaiting Customer Approval",
+        "Revision Requested",
+        "Approved",
+        "Ready for Delivery",
+      ].includes(status);
+    case "Cancelled":
+      return isCancelled;
+    default:
+      return true;
+  }
+}
+
 function OrdersModule(props: {
+  orders: CheckoutOrder[];
   order: CheckoutOrder | null;
+  onSelectOrder: (order: CheckoutOrder) => void;
   revisionsUsed: number;
   revisionLimit: number;
   previewUrl: string;
@@ -1085,214 +1186,379 @@ function OrdersModule(props: {
   prepareFinalFiles: () => void;
   changeStatus: (status: OrderStatus) => void;
 }) {
-  const { order } = props;
+  const [activeCategory, setActiveCategory] = useState<OrderCategoryKey>("Active");
+  const [orderSearch, setOrderSearch] = useState("");
+
+  const categoryCounts = ORDER_CATEGORY_TABS.reduce<Record<OrderCategoryKey, number>>(
+    (acc, tab) => {
+      acc[tab.key] = props.orders.filter((item) => matchesOrderCategory(item, tab.key)).length;
+      return acc;
+    },
+    {
+      Active: 0,
+      New: 0,
+      "Confirm Payment": 0,
+      "In Progress": 0,
+      Cancelled: 0,
+      All: 0,
+    },
+  );
+
+  const query = orderSearch.trim().toLowerCase();
+  const filteredOrders = props.orders.filter((item) => {
+    if (!matchesOrderCategory(item, activeCategory)) return false;
+    if (!query) return true;
+    const itemsText = item.items.map((i) => i.name).join(" ").toLowerCase();
+    return (
+      item.id.toLowerCase().includes(query) ||
+      item.customer.fullName.toLowerCase().includes(query) ||
+      item.customer.email.toLowerCase().includes(query) ||
+      itemsText.includes(query)
+    );
+  });
+
+  const selectedOrder =
+    filteredOrders.find((item) => item.id === props.order?.id) ??
+    filteredOrders[0] ??
+    null;
+
   return (
-    <PanelCard title="Order management" action="Export">
-      {!order ? (
-        <EmptyAdminState
-          icon={Package}
-          text="No recent order is available. Create an order from checkout to begin production."
-        />
-      ) : order.status === "Cancelled" ? (
-        <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-background p-4 ring-1 ring-border/70">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
-              Order {order.id}
-            </p>
-            <h3 className="mt-0.5 text-base font-semibold text-foreground">
-              {order.customer.fullName}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {order.items.map((item) => item.name).join(", ")}
-            </p>
-          </div>
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
-              "Cancelled",
-            )}`}
-          >
-            Cancelled
-          </span>
-        </div>
-      ) : (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-background p-4 ring-1 ring-border/70">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
-                Order {order.id}
-              </p>
-              <h3 className="mt-0.5 text-base font-semibold text-foreground">
-                {order.customer.fullName}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                {order.items.map((item) => item.name).join(", ")}
-              </p>
-            </div>
-            <span
-              className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
-                order.status ?? "Pending Payment",
-              )}`}
-            >
-              {order.status ?? "Pending Payment"}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <MetaBox label="Package" value={order.items[0]?.packageName ?? "Premium"} />
-            <MetaBox label="Revisions" value={`${props.revisionsUsed} / ${props.revisionLimit} used`} />
-            <MetaBox label="Customer" value={order.customer.whatsapp || order.customer.email} />
-            <MetaBox label="Event" value={order.event?.names ?? "Not provided"} />
-          </div>
-
-          {order.revisionRequests?.length ? (
-            <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-800">
-                Revision requests
-              </h4>
-              {order.revisionRequests.map((request) => (
-                <p key={request.number} className="text-sm text-amber-900">
-                  <strong className="font-semibold">Revision {request.number}:</strong>{" "}
-                  {request.message}
-                </p>
-              ))}
-            </div>
-          ) : null}
-
-          <div className="flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => props.changeStatus("Paid")}
-              disabled={
-                order.paymentStatus === "verified" ||
-                order.status === "Paid" ||
-                order.status === "Completed"
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-              Confirm payment
-            </button>
-            <HoldToConfirmButton
-              onConfirm={() => props.changeStatus("Cancelled")}
-              disabled={
-                order.paymentStatus === "verified" ||
-                order.status === "Completed"
-              }
-              holdingLabel="Keep holding to cancel..."
-              confirmedLabel="Order cancelled"
-              className="rounded-lg border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100"
-            >
-              <XCircle className="h-3.5 w-3.5" />
-              Hold to decline order
-            </HoldToConfirmButton>
-            <button
-              type="button"
-              onClick={() => props.changeStatus("Designing")}
-              disabled={order.status === "Completed"}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Palette className="h-3.5 w-3.5 text-blue-600" />
-              Start / continue design
-            </button>
-            <button
-              type="button"
-              onClick={() => props.changeStatus("Completed")}
-              disabled={order.status === "Completed"}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Check className="h-3.5 w-3.5" />
-              Complete order
-            </button>
-          </div>
-
-          <div className="space-y-4 rounded-xl border border-border p-4">
-            <div>
-              <h4 className="text-sm font-semibold text-foreground">Watermarked preview</h4>
-              <p className="text-xs text-muted-foreground">
-                Upload a preview or paste a secure preview URL. The customer-facing view adds a
-                watermark overlay.
-              </p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-xs font-medium text-foreground">
-                Preview image
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={props.uploadPreview}
-                  className="mt-1.5 block w-full rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-foreground"
-                />
-              </label>
-              <label className="block text-xs font-medium text-foreground">
-                Preview URL
-                <input
-                  value={props.previewUrl}
-                  onChange={(event) => props.setPreviewUrl(event.target.value)}
-                  placeholder="https://..."
-                  className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none"
-                />
-              </label>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={props.publishPreview}
-                disabled={!props.previewUrl.trim()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Upload className="h-3.5 w-3.5" />
-                Upload preview & notify
-              </button>
-              {order.preview && (
+    <div className="space-y-4">
+      <PanelCard title="Order management" action="Export">
+        <div className="space-y-4">
+          {/* Category Tabs */}
+          <div className="flex flex-wrap items-center gap-2 border-b border-border pb-4">
+            {ORDER_CATEGORY_TABS.map((tab) => {
+              const isActive = activeCategory === tab.key;
+              const count = categoryCounts[tab.key];
+              return (
                 <button
+                  key={tab.key}
                   type="button"
-                  onClick={props.notifyCustomer}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
+                  onClick={() => setActiveCategory(tab.key)}
+                  title={tab.description}
+                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "border border-border bg-background text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                  }`}
                 >
-                  <Bell className="h-3.5 w-3.5" />
-                  Resend notification
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none ${
+                      isActive
+                        ? "bg-primary-foreground/20 text-primary-foreground"
+                        : "bg-muted text-foreground"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
-              )}
-            </div>
+              );
+            })}
           </div>
 
-          {order.status === "Approved" && (
-            <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
-              <div>
-                <h4 className="text-sm font-semibold text-foreground">Final files</h4>
-                <p className="text-xs text-muted-foreground">
-                  Prepare the approved artwork and add the final delivery URL.
-                </p>
-              </div>
+          {/* Search Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <label className="relative flex w-full max-w-sm items-center">
+              <Search className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-muted-foreground/80" />
               <input
-                value={props.finalFilesUrl}
-                onChange={(event) => props.setFinalFilesUrl(event.target.value)}
-                placeholder="https://..."
-                className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:border-ring focus:outline-none"
+                value={orderSearch}
+                onChange={(event) => setOrderSearch(event.target.value)}
+                placeholder="Search by order ID, customer, or item..."
+                aria-label="Search orders"
+                className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:bg-card focus:outline-none"
               />
-              <button
-                type="button"
-                onClick={props.prepareFinalFiles}
-                disabled={!props.finalFilesUrl.trim()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Package className="h-3.5 w-3.5" />
-                Mark final files ready
-              </button>
+            </label>
+            <p className="text-xs text-muted-foreground">
+              Showing <span className="font-semibold text-foreground">{filteredOrders.length}</span>{" "}
+              {filteredOrders.length === 1 ? "order" : "orders"} in{" "}
+              <span className="font-semibold text-foreground">{activeCategory}</span>
+            </p>
+          </div>
+
+          {props.orders.length === 0 ? (
+            <EmptyAdminState
+              icon={Package}
+              text="No orders are available yet. Create an order from checkout to begin production."
+            />
+          ) : filteredOrders.length === 0 ? (
+            <EmptyAdminState
+              icon={Package}
+              text={`No orders found in "${activeCategory}"${query ? ` matching "${orderSearch}"` : ""}.`}
+            />
+          ) : (
+            <div className="grid gap-5 lg:grid-cols-12">
+              {/* Orders List */}
+              <div className="space-y-2 lg:col-span-4 lg:max-h-[700px] lg:overflow-y-auto lg:pr-1">
+                {filteredOrders.map((item) => {
+                  const isSelected = selectedOrder?.id === item.id;
+                  const status = item.status ?? "Pending Payment";
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => props.onSelectOrder(item)}
+                      className={`w-full rounded-xl border p-3.5 text-left transition-all ${
+                        isSelected
+                          ? "border-primary bg-primary/5 ring-1 ring-primary/20"
+                          : "border-border bg-background/60 hover:border-border hover:bg-muted/50"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+                            {item.id}
+                          </p>
+                          <p className="mt-0.5 truncate text-sm font-semibold text-foreground">
+                            {item.customer.fullName}
+                          </p>
+                        </div>
+                        <span
+                          className={`shrink-0 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                            status,
+                          )}`}
+                        >
+                          {status}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 truncate text-xs text-muted-foreground">
+                        {item.items.map((i) => i.name).join(", ")}
+                      </p>
+                      <div className="mt-2.5 flex items-center justify-between text-xs">
+                        <span className="font-semibold text-foreground">
+                          PKR {item.total.toLocaleString()}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground">
+                          {item.items[0]?.packageName ?? "Premium"}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Selected Order Detail */}
+              <div className="lg:col-span-8">
+                {selectedOrder && selectedOrder.status === "Cancelled" ? (
+                  <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-background p-5 ring-1 ring-border/70">
+                    <div>
+                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
+                        Order {selectedOrder.id}
+                      </p>
+                      <h3 className="mt-0.5 text-base font-semibold text-foreground">
+                        {selectedOrder.customer.fullName}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {selectedOrder.items.map((item) => item.name).join(", ")}
+                      </p>
+                    </div>
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                        "Cancelled",
+                      )}`}
+                    >
+                      Cancelled
+                    </span>
+                  </div>
+                ) : selectedOrder ? (
+                  <div className="space-y-5 rounded-xl border border-border bg-card p-5">
+                    <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-background p-4 ring-1 ring-border/70">
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
+                          Order {selectedOrder.id}
+                        </p>
+                        <h3 className="mt-0.5 text-base font-semibold text-foreground">
+                          {selectedOrder.customer.fullName}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          {selectedOrder.items.map((item) => item.name).join(", ")}
+                        </p>
+                      </div>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+                          selectedOrder.status ?? "Pending Payment",
+                        )}`}
+                      >
+                        {selectedOrder.status ?? "Pending Payment"}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      <MetaBox
+                        label="Package"
+                        value={selectedOrder.items[0]?.packageName ?? "Premium"}
+                      />
+                      <MetaBox
+                        label="Revisions"
+                        value={`${getRevisionsUsed(selectedOrder)} / ${getRevisionLimit(selectedOrder)} used`}
+                      />
+                      <MetaBox
+                        label="Customer"
+                        value={selectedOrder.customer.whatsapp || selectedOrder.customer.email}
+                      />
+                      <MetaBox
+                        label="Event"
+                        value={selectedOrder.event?.names ?? "Not provided"}
+                      />
+                    </div>
+
+                    {selectedOrder.revisionRequests?.length ? (
+                      <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+                          Revision requests
+                        </h4>
+                        {selectedOrder.revisionRequests.map((request) => (
+                          <p key={request.number} className="text-sm text-amber-900">
+                            <strong className="font-semibold">Revision {request.number}:</strong>{" "}
+                            {request.message}
+                          </p>
+                        ))}
+                      </div>
+                    ) : null}
+
+                    <div className="flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => props.changeStatus("Paid")}
+                        disabled={
+                          selectedOrder.paymentStatus === "verified" ||
+                          selectedOrder.status === "Paid" ||
+                          selectedOrder.status === "Completed"
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                        Confirm payment
+                      </button>
+                      <HoldToConfirmButton
+                        onConfirm={() => props.changeStatus("Cancelled")}
+                        disabled={
+                          selectedOrder.paymentStatus === "verified" ||
+                          selectedOrder.status === "Completed"
+                        }
+                        holdingLabel="Keep holding to cancel..."
+                        confirmedLabel="Order cancelled"
+                        className="rounded-lg border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100"
+                      >
+                        <XCircle className="h-3.5 w-3.5" />
+                        Hold to decline order
+                      </HoldToConfirmButton>
+                      <button
+                        type="button"
+                        onClick={() => props.changeStatus("Designing")}
+                        disabled={selectedOrder.status === "Completed"}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Palette className="h-3.5 w-3.5 text-blue-600" />
+                        Start / continue design
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => props.changeStatus("Completed")}
+                        disabled={selectedOrder.status === "Completed"}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        Complete order
+                      </button>
+                    </div>
+
+                    <div className="space-y-4 rounded-xl border border-border p-4">
+                      <div>
+                        <h4 className="text-sm font-semibold text-foreground">
+                          Watermarked preview
+                        </h4>
+                        <p className="text-xs text-muted-foreground">
+                          Upload a preview or paste a secure preview URL. The customer-facing view
+                          adds a watermark overlay.
+                        </p>
+                      </div>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label className="block text-xs font-medium text-foreground">
+                          Preview image
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={props.uploadPreview}
+                            className="mt-1.5 block w-full rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-foreground"
+                          />
+                        </label>
+                        <label className="block text-xs font-medium text-foreground">
+                          Preview URL
+                          <input
+                            value={props.previewUrl}
+                            onChange={(event) => props.setPreviewUrl(event.target.value)}
+                            placeholder="https://..."
+                            className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/80 focus:border-ring focus:outline-none"
+                          />
+                        </label>
+                      </div>
+                      <div className="flex flex-wrap gap-2.5">
+                        <button
+                          type="button"
+                          onClick={props.publishPreview}
+                          disabled={!props.previewUrl.trim()}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <Upload className="h-3.5 w-3.5" />
+                          Upload preview & notify
+                        </button>
+                        {selectedOrder.preview && (
+                          <button
+                            type="button"
+                            onClick={props.notifyCustomer}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-background"
+                          >
+                            <Bell className="h-3.5 w-3.5" />
+                            Resend notification
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {selectedOrder.status === "Approved" && (
+                      <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
+                        <div>
+                          <h4 className="text-sm font-semibold text-foreground">Final files</h4>
+                          <p className="text-xs text-muted-foreground">
+                            Prepare the approved artwork and add the final delivery URL.
+                          </p>
+                        </div>
+                        <input
+                          value={props.finalFilesUrl}
+                          onChange={(event) => props.setFinalFilesUrl(event.target.value)}
+                          placeholder="https://..."
+                          className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs text-foreground focus:border-ring focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={props.prepareFinalFiles}
+                          disabled={!props.finalFilesUrl.trim()}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <Package className="h-3.5 w-3.5" />
+                          Mark final files ready
+                        </button>
+                      </div>
+                    )}
+
+                    {props.message && (
+                      <p
+                        className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
+                        role="status"
+                      >
+                        {props.message}
+                      </p>
+                    )}
+                  </div>
+                ) : null}
+              </div>
             </div>
           )}
-
-          {props.message && (
-            <p
-              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
-              role="status"
-            >
-              {props.message}
-            </p>
-          )}
         </div>
-      )}
-    </PanelCard>
+      </PanelCard>
+    </div>
   );
 }
 
@@ -1477,9 +1743,11 @@ function PaymentsModule({
   async function handleVerify(orderId: string) {
     setVerifyingId(orderId);
     try {
+      const targetTracking = generateTrackingNumber(orderId);
       await updateOrderRemote(orderId, {
         status: "Paid",
         paymentStatus: "verified",
+        trackingNumber: targetTracking,
       });
       setRows((prev) =>
         prev.map((row) =>
@@ -1496,8 +1764,31 @@ function PaymentsModule({
     }
   }
 
+  async function handleClearTable() {
+    if (rows.length === 0) return;
+    const confirmed = window.confirm(
+      `Are you sure you want to clear all ${rows.length} payment verification record(s) from the database?`,
+    );
+    if (!confirmed) return;
+    try {
+      if (supabase) {
+        const ids = rows.map((r) => r.id);
+        const { error } = await supabase.from("orders").delete().in("id", ids);
+        if (error) throw error;
+      }
+      setRows([]);
+    } catch (err) {
+      console.error("Failed to clear payment verification table:", err);
+    }
+  }
+
   return (
-    <PanelCard title={`Payment verification (${rows.length})`} action="Export">
+    <PanelCard
+      title={`Payment verification (${rows.length})`}
+      {...(rows.length > 0
+        ? { action: "Clear table", onAction: () => void handleClearTable() }
+        : {})}
+    >
       {loading ? (
         <EmptyAdminState icon={CreditCard} text="Loading transactions..." />
       ) : rows.length > 0 ? (
@@ -1675,6 +1966,19 @@ function DeliveryModule(props: {
   changeStatus: (status: OrderStatus) => void;
   message: string;
 }) {
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopyLink() {
+    if (!props.finalFilesUrl.trim()) return;
+    try {
+      await navigator.clipboard.writeText(props.finalFilesUrl.trim());
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
   return (
     <PanelCard title="Final file delivery">
       {!props.order ? (
@@ -1683,86 +1987,149 @@ function DeliveryModule(props: {
           text="No active order for delivery yet. Final file delivery will appear here when an order is placed."
         />
       ) : (
-        <div className="max-w-xl space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/50 px-3.5 py-2.5 text-xs">
-            <span>
-              <strong className="text-foreground">{props.order.id}</strong> ·{" "}
-              <span className="text-muted-foreground">{props.order.customer.fullName}</span>
-            </span>
+        <div className="space-y-6">
+          {/* Order Summary Header */}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-muted/30 p-4">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {props.order.id}
+                </span>
+                {props.order.trackingNumber && (
+                  <span className="rounded-md bg-background px-2 py-0.5 text-[11px] font-medium text-foreground ring-1 ring-border">
+                    Tracking: {props.order.trackingNumber}
+                  </span>
+                )}
+              </div>
+              <h3 className="text-base font-semibold text-foreground">
+                {props.order.customer.fullName}
+              </h3>
+              <p className="truncate text-xs text-muted-foreground">
+                {props.order.items.map((item) => item.name).join(", ") || "Invitation suite"}
+              </p>
+            </div>
             <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 font-medium ring-1 ring-inset ${getStatusBadgeClasses(
+              className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(
                 props.order.status ?? "Pending Payment",
               )}`}
             >
               {props.order.status ?? "Pending Payment"}
             </span>
           </div>
-          <p className="text-xs text-muted-foreground">
-            Attach the approved final files URL and mark the order ready for delivery or completed.
-          </p>
-          <label className="block text-xs font-medium text-foreground">
-            Final files URL
-            <input
-              value={props.finalFilesUrl}
-              onChange={(event) => props.setFinalFilesUrl(event.target.value)}
-              placeholder="https://..."
-              className="mt-1.5 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:outline-none"
-            />
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={props.prepareFinalFiles}
-              disabled={!props.finalFilesUrl.trim()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Send className="h-3.5 w-3.5" />
-              Mark ready for delivery
-            </button>
-            <button
-              type="button"
-              onClick={() => props.changeStatus("Completed")}
-              disabled={props.order.status === "Completed"}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-              Complete order
-            </button>
+
+          <div className="grid gap-5 lg:grid-cols-3">
+            {/* Left: Delivery Link & Actions */}
+            <div className="space-y-4 rounded-xl border border-border bg-card p-5 lg:col-span-2">
+              <div>
+                <h4 className="text-sm font-semibold text-foreground">Delivery Package URL</h4>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Paste the Google Drive, Dropbox, or direct download link for the approved high-resolution files.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <input
+                  value={props.finalFilesUrl}
+                  onChange={(event) => props.setFinalFilesUrl(event.target.value)}
+                  placeholder="https://drive.google.com/..."
+                  className="flex-1 rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:bg-card focus:outline-none"
+                />
+                {props.finalFilesUrl.trim() && (
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyLink()}
+                      className="rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:bg-muted/70"
+                    >
+                      {copied ? "Copied!" : "Copy"}
+                    </button>
+                    <a
+                      href={props.finalFilesUrl.trim()}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:bg-muted/70"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Open
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 border-t border-border/60 pt-4">
+                <button
+                  type="button"
+                  onClick={props.prepareFinalFiles}
+                  disabled={!props.finalFilesUrl.trim()}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  Mark ready for delivery
+                </button>
+                <button
+                  type="button"
+                  onClick={() => props.changeStatus("Completed")}
+                  disabled={props.order.status === "Completed"}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  Complete order
+                </button>
+              </div>
+
+              {props.order.finalFilesReadyAt && (
+                <p className="text-[11px] text-muted-foreground">
+                  Last updated: {new Date(props.order.finalFilesReadyAt).toLocaleString("en-PK")}
+                </p>
+              )}
+            </div>
+
+            {/* Right: Share Channels */}
+            <div className="space-y-3 rounded-xl border border-border bg-card p-5">
+              <div>
+                <h4 className="text-sm font-semibold text-foreground">Send to Customer</h4>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Deliver the final files link directly through the customer's preferred channel.
+                </p>
+              </div>
+
+              <div className="space-y-2.5 pt-1">
+                {props.order.customer.whatsapp && (
+                  <a
+                    href={`https://wa.me/${props.order.customer.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                      `Assalam-o-Alaikum ${props.order.customer.fullName}! Your Milaava invitation order (${props.order.id}) is ready.${props.finalFilesUrl.trim() ? ` Download link: ${props.finalFilesUrl.trim()}` : ""}`,
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex w-full items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100/70"
+                  >
+                    <span>Send via WhatsApp</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                {props.order.customer.email && (
+                  <a
+                    href={`mailto:${props.order.customer.email}?subject=${encodeURIComponent(
+                      `Your Milaava Invitation is Ready (${props.order.id})`,
+                    )}&body=${encodeURIComponent(
+                      `Assalam-o-Alaikum ${props.order.customer.fullName},\n\nYour invitation order (${props.order.id}) is ready for delivery.${props.finalFilesUrl.trim() ? `\n\nDownload your final files here:\n${props.finalFilesUrl.trim()}` : ""}\n\nThank you for choosing Milaava!`,
+                    )}`}
+                    className="flex w-full items-center justify-between rounded-lg border border-border bg-background px-3.5 py-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted/70"
+                  >
+                    <span>Send via Email</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                {!props.order.customer.whatsapp && !props.order.customer.email && (
+                  <p className="text-xs text-muted-foreground">No contact channels available.</p>
+                )}
+              </div>
+            </div>
           </div>
-          {props.order.finalFilesReadyAt && (
-            <p className="text-xs text-muted-foreground">
-              Last updated: {new Date(props.order.finalFilesReadyAt).toLocaleString("en-PK")}
-            </p>
-          )}
-          <div className="flex flex-wrap gap-2 pt-1">
-            {props.order.customer.whatsapp && (
-              <a
-                href={`https://wa.me/${props.order.customer.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
-                  `Assalam-o-Alaikum ${props.order.customer.fullName}! Your Milaava invitation order (${props.order.id}) is ready.${props.finalFilesUrl.trim() ? ` Download link: ${props.finalFilesUrl.trim()}` : ""}`,
-                )}`}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70"
-              >
-                Send on WhatsApp
-              </a>
-            )}
-            {props.order.customer.email && (
-              <a
-                href={`mailto:${props.order.customer.email}?subject=${encodeURIComponent(
-                  `Your Milaava Invitation is Ready (${props.order.id})`,
-                )}&body=${encodeURIComponent(
-                  `Assalam-o-Alaikum ${props.order.customer.fullName},\n\nYour invitation order (${props.order.id}) is ready for delivery.${props.finalFilesUrl.trim() ? `\n\nDownload your final files here:\n${props.finalFilesUrl.trim()}` : ""}\n\nThank you for choosing Milaava!`,
-                )}`}
-                className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted/70"
-              >
-                Send via Email
-              </a>
-            )}
-          </div>
+
           {props.message && (
             <p
-              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
+              className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
               role="status"
             >
               {props.message}

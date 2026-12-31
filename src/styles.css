@@ -303,8 +303,9 @@ html[dir="rtl"] .footer-bottom {
 }
 
 .site-header {
-  position: relative;
-  z-index: 5;
+  position: sticky;
+  top: 0;
+  z-index: 30;
   border-bottom: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
   background: color-mix(in oklch, var(--background) 78%, transparent);
   backdrop-filter: blur(16px);

@@ -144,6 +144,14 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
   });
   const [revisionNote, setRevisionNote] = useState("");
   const [approvalMessage, setApprovalMessage] = useState("");
+  const [dismissedDeclineIds, setDismissedDeclineIds] = useState<string[]>(() => {
+    try {
+      const saved = window.localStorage.getItem("mim-dismissed-declined-orders");
+      return saved ? (JSON.parse(saved) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
 
   useEffect(() => {
     let active = true;
@@ -338,8 +346,75 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
           ? 1
           : 0;
 
+  const showDeclineModal = Boolean(
+    latestOrder &&
+      latestStatus === "Cancelled" &&
+      !dismissedDeclineIds.includes(latestOrder.id),
+  );
+
+  function dismissDeclineModal() {
+    if (!latestOrder) return;
+    const next = Array.from(new Set([...dismissedDeclineIds, latestOrder.id]));
+    setDismissedDeclineIds(next);
+    try {
+      window.localStorage.setItem("mim-dismissed-declined-orders", JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
   return (
     <StoreLayout>
+      {/* Popup Modal when Admin declines an order */}
+      {showDeclineModal && latestOrder && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="order-declined-title"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-rose-200 bg-card p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+                <Clock3 className="h-5 w-5" />
+              </div>
+              <button
+                type="button"
+                onClick={dismissDeclineModal}
+                aria-label="Close notification"
+                className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <h2 id="order-declined-title" className="mt-4 text-lg font-semibold text-foreground">
+              Order Declined
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              We're sorry, your order{" "}
+              <span className="font-semibold text-foreground">{latestOrder.id}</span> has been
+              declined by the admin. If you have any questions or would like to re-submit your
+              payment, please contact our support team.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-end gap-2.5">
+              <Link
+                to="/account/support"
+                onClick={dismissDeclineModal}
+                className="inline-flex items-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/70"
+              >
+                Contact Support
+              </Link>
+              <button
+                type="button"
+                onClick={dismissDeclineModal}
+                className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                Okay, got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-10 xl:px-14 text-foreground">
         {/* Clean Website-Native Account Hero */}
         <div className="flex flex-col gap-5 border-b border-border/70 pb-7 sm:flex-row sm:items-center sm:justify-between">
@@ -530,6 +605,17 @@ function AccountPortalShell({ initialSection = "Overview" }: { initialSection?: 
                           </span>
                           {" · "}
                           PKR {latestOrder.total.toLocaleString()}
+                          {latestOrder.trackingNumber &&
+                            !["Pending Payment", "Payment Verification", "Cancelled"].includes(
+                              latestStatus || "",
+                            ) && (
+                              <>
+                                {" · "}
+                                <span className="font-medium text-foreground">
+                                  Tracking ID: {latestOrder.trackingNumber}
+                                </span>
+                              </>
+                            )}
                         </div>
                         <Link
                           to="/orders"

@@ -157,15 +157,18 @@ function TrackOrderPage() {
                       </p>
                     </div>
                   </div>
-                  {order.trackingNumber && (
-                    <div className="tracking-number">
-                      <Truck />
-                      <div>
-                        <span>Courier tracking number</span>
-                        <strong>{order.trackingNumber}</strong>
+                  {order.trackingNumber &&
+                    !["Pending Payment", "Payment Verification", "Cancelled"].includes(
+                      status,
+                    ) && (
+                      <div className="tracking-number">
+                        <Truck />
+                        <div>
+                          <span>Tracking ID</span>
+                          <strong>{order.trackingNumber}</strong>
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                   {order.preview && (
                     <div className="design-approval">
                       <div className="design-approval-heading">
