@@ -1,8 +1,22 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { getDiscountedPrice, isSaleActive, useSaleSettings, type SaleSettings } from "@/data/sale";
+import { ArrowRight, Clock, Sparkles } from "lucide-react";
+import {
+  getDiscountedPrice,
+  getSaleCountdown,
+  isSaleActive,
+  useSaleSettings,
+  type SaleCountdown,
+  type SaleSettings,
+} from "@/data/sale";
 
-export function SaleBannerPreview({ settings }: { settings: SaleSettings }) {
+export function SaleBannerPreview({
+  settings,
+  countdown = null,
+}: {
+  settings: SaleSettings;
+  countdown?: SaleCountdown | null;
+}) {
   return (
     <div
       role="region"
@@ -26,6 +40,19 @@ export function SaleBannerPreview({ settings }: { settings: SaleSettings }) {
             {settings.discountText}
           </span>
         )}
+        {countdown && (
+          <span
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums tracking-wide"
+            style={{
+              backgroundColor: "rgba(255, 255, 255, 0.22)",
+              color: settings.textColor,
+            }}
+            aria-live="polite"
+          >
+            <Clock className="h-3 w-3 shrink-0" />
+            <span>{countdown.label}</span>
+          </span>
+        )}
         {settings.dateRange && (
           <span className="opacity-85">({settings.dateRange})</span>
         )}
@@ -45,8 +72,18 @@ export function SaleBannerPreview({ settings }: { settings: SaleSettings }) {
 
 export function SaleBanner() {
   const settings = useSaleSettings();
-  if (!isSaleActive(settings)) return null;
-  return <SaleBannerPreview settings={settings} />;
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const countdown = getSaleCountdown(settings, now);
+  const active = isSaleActive(settings, now);
+
+  if (!active && !countdown) return null;
+  return <SaleBannerPreview settings={settings} countdown={countdown} />;
 }
 
 export function SalePrice({

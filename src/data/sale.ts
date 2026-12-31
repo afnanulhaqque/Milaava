@@ -85,6 +85,59 @@ export function getSaleStatus(settings: SaleSettings, now: Date = new Date()): S
   return "active";
 }
 
+export const SALE_COUNTDOWN_WINDOW_MS = 12 * 60 * 60 * 1000;
+
+export type SaleCountdown = {
+  phase: "starting" | "ending";
+  remainingMs: number;
+  label: string;
+};
+
+export function formatCountdown(remainingMs: number): string {
+  const totalSeconds = Math.max(0, Math.floor(remainingMs / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return [hours, minutes, seconds].map((n) => String(n).padStart(2, "0")).join(":");
+}
+
+export function getSaleCountdown(
+  settings: SaleSettings,
+  now: Date = new Date(),
+): SaleCountdown | null {
+  if (!settings.enabled) return null;
+
+  if (settings.startDate) {
+    const start = new Date(`${settings.startDate}T00:00:00`);
+    if (!Number.isNaN(start.getTime())) {
+      const untilStart = start.getTime() - now.getTime();
+      if (untilStart > 0 && untilStart <= SALE_COUNTDOWN_WINDOW_MS) {
+        return {
+          phase: "starting",
+          remainingMs: untilStart,
+          label: `Starts in ${formatCountdown(untilStart)}`,
+        };
+      }
+    }
+  }
+
+  if (settings.endDate && isSaleActive(settings, now)) {
+    const end = new Date(`${settings.endDate}T23:59:59`);
+    if (!Number.isNaN(end.getTime())) {
+      const untilEnd = end.getTime() - now.getTime();
+      if (untilEnd > 0 && untilEnd <= SALE_COUNTDOWN_WINDOW_MS) {
+        return {
+          phase: "ending",
+          remainingMs: untilEnd,
+          label: `Ends in ${formatCountdown(untilEnd)}`,
+        };
+      }
+    }
+  }
+
+  return null;
+}
+
 export function isSaleActive(settings: SaleSettings, now: Date = new Date()): boolean {
   return getSaleStatus(settings, now) === "active";
 }
