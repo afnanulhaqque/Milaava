@@ -77,7 +77,7 @@ export const DEFAULT_SALE_SETTINGS: SaleSettings = {
   endDate: "2027-01-15",
   ctaText: "Shop Now",
   ctaLink: "/shop",
-  bgColor: "#111827",
+  bgColor: "#971737",
   textColor: "#f9fafb",
 };
 

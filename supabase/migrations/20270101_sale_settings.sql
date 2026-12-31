@@ -10,7 +10,7 @@ create table if not exists public.sale_settings (
   end_date text not null default '2027-01-15',
   cta_text text not null default 'Shop Now',
   cta_link text not null default '/shop',
-  bg_color text not null default '#111827',
+  bg_color text not null default '#971737',
   text_color text not null default '#f9fafb',
   updated_at timestamptz not null default now()
 );
