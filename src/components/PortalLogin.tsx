@@ -9,8 +9,10 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
+import { RecaptchaWidget, isRecaptchaConfigured } from "@/components/RecaptchaWidget";
+import { verifyRecaptchaToken } from "@/lib/recaptcha";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { useAccount, writeFallbackAccount, type PlatformRole } from "@/lib/account";
 
@@ -110,9 +112,26 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
   const [message, setMessage] = useState("");
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [lockoutUntil, setLockoutUntil] = useState<number>(0);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [recaptchaResetSignal, setRecaptchaResetSignal] = useState(0);
   const navigate = useNavigate();
   const [pendingOrderModal, setPendingOrderModal] = useState<string | null>(null);
   const { account, loading: checkingSession } = useAccount();
+
+  const requiresRecaptcha = portal === "customer" && isRecaptchaConfigured();
+
+  const handleRecaptchaVerify = useCallback((token: string) => {
+    setRecaptchaToken(token);
+  }, []);
+
+  const handleRecaptchaExpire = useCallback(() => {
+    setRecaptchaToken("");
+  }, []);
+
+  const resetRecaptcha = useCallback(() => {
+    setRecaptchaToken("");
+    setRecaptchaResetSignal((count) => count + 1);
+  }, []);
 
   useEffect(() => {
     if (checkingSession || !account) return;
@@ -159,8 +178,31 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
       return;
     }
 
-    setLoading(true);
-    setMessage("");
+    if (requiresRecaptcha) {
+      if (!recaptchaToken) {
+        setMessage("Please complete the reCAPTCHA verification.");
+        return;
+      }
+      setLoading(true);
+      setMessage("");
+      try {
+        const verification = await verifyRecaptchaToken({ data: { token: recaptchaToken } });
+        if (!verification.success) {
+          setMessage(verification.error || "reCAPTCHA verification failed. Please try again.");
+          resetRecaptcha();
+          setLoading(false);
+          return;
+        }
+      } catch {
+        setMessage("Could not verify reCAPTCHA. Please try again.");
+        resetRecaptcha();
+        setLoading(false);
+        return;
+      }
+    } else {
+      setLoading(true);
+      setMessage("");
+    }
     const form = new FormData(event.currentTarget);
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
@@ -260,14 +302,38 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
         }
       }
       setMessage(error instanceof Error ? error.message : "We could not complete that request.");
+      if (requiresRecaptcha) resetRecaptcha();
     } finally {
       setLoading(false);
     }
   }
 
   async function handleGoogleSignIn() {
-    setLoading(true);
-    setMessage("");
+    if (requiresRecaptcha) {
+      if (!recaptchaToken) {
+        setMessage("Please complete the reCAPTCHA verification.");
+        return;
+      }
+      setLoading(true);
+      setMessage("");
+      try {
+        const verification = await verifyRecaptchaToken({ data: { token: recaptchaToken } });
+        if (!verification.success) {
+          setMessage(verification.error || "reCAPTCHA verification failed. Please try again.");
+          resetRecaptcha();
+          setLoading(false);
+          return;
+        }
+      } catch {
+        setMessage("Could not verify reCAPTCHA. Please try again.");
+        resetRecaptcha();
+        setLoading(false);
+        return;
+      }
+    } else {
+      setLoading(true);
+      setMessage("");
+    }
     try {
       const client = getSupabaseClient();
       const { error } = await client.auth.signInWithOAuth({
@@ -428,6 +494,14 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
               >
                 Back to sign in
               </button>
+            )}
+
+            {portal === "customer" && (
+              <RecaptchaWidget
+                onVerify={handleRecaptchaVerify}
+                onExpire={handleRecaptchaExpire}
+                resetSignal={recaptchaResetSignal}
+              />
             )}
 
             {message && (
