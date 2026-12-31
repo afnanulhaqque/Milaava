@@ -48,18 +48,12 @@ export function ProductPage() {
   const navigate = useNavigate();
   const product = products.find((item) => item.id === id) ?? products[0];
   const [wishlist, setWishlist] = useState(() => readList("mim-wishlist"));
-  const [preview, setPreview] = useState(0);
   const [language, setLanguage] = useState(product.language);
   const [format, setFormat] = useState<"Digital" | "Printed">("Digital");
   const [packageName, setPackageName] = useState("Premium");
   const [customizations, setCustomizations] = useState(["Names & details", "Colours"]);
   const languages = Array.from(new Set([product.language, "Urdu", "Roman Urdu"]));
   const customizationOptions = ["Names & details", "Colours", "Venue map"];
-  const previews = [
-    { label: "Front", palette: product.palette, accent: product.accent },
-    { label: "Details", palette: product.accent, accent: product.palette },
-    { label: "Back", palette: "#25352f", accent: product.accent },
-  ];
   const selectedPackage =
     packageOfferings.find((item) => item.name === packageName) ?? packageOfferings[1];
   const totalPrice = product.price + selectedPackage.price + (format === "Printed" ? 1800 : 0);
@@ -107,37 +101,11 @@ export function ProductPage() {
             <div
               className="detail-preview"
               style={{
-                background: `linear-gradient(145deg, ${previews[preview].palette}, ${previews[preview].accent})`,
+                background: `linear-gradient(145deg, ${product.palette}, ${product.accent})`,
               }}
             >
               {product.badge && <span className="detail-badge">{product.badge}</span>}
-              <span className="preview-view-label">{previews[preview].label} view</span>
-              <SampleCard
-                product={product}
-                variant="detail"
-                view={preview === 0 ? "front" : preview === 1 ? "details" : "back"}
-              />
-            </div>
-            <div className="preview-thumbnails" aria-label="Preview images">
-              {previews.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.label}
-                  className={preview === index ? "active" : ""}
-                  onClick={() => setPreview(index)}
-                  aria-label={`Show ${item.label} preview`}
-                  aria-pressed={preview === index}
-                >
-                  <span
-                    style={{
-                      background: `linear-gradient(145deg, ${item.palette}, ${item.accent})`,
-                    }}
-                  >
-                    <i />
-                  </span>
-                  <small>{item.label}</small>
-                </button>
-              ))}
+              <SampleCard product={product} variant="detail" view="front" />
             </div>
           </div>
           <div className="detail-info">
