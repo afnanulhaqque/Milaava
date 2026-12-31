@@ -145,15 +145,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify(getWebsiteJsonLd()),
       },
-      ...(import.meta.env.VITE_RECAPTCHA_SITE_KEY
-        ? [
-            {
-              src: `https://www.google.com/recaptcha/enterprise.js?render=${import.meta.env.VITE_RECAPTCHA_SITE_KEY}`,
-              async: true,
-              defer: true,
-            },
-          ]
-        : []),
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

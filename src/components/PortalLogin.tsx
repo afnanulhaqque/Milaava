@@ -11,7 +11,12 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
-import { getRecaptchaToken, RECAPTCHA_SITE_KEY, verifyRecaptchaToken } from "@/lib/recaptcha";
+import {
+  getRecaptchaToken,
+  loadRecaptchaScript,
+  RECAPTCHA_SITE_KEY,
+  verifyRecaptchaToken,
+} from "@/lib/recaptcha";
 import { getSupabaseClient, supabase } from "@/lib/supabase";
 import { useAccount, writeFallbackAccount, type PlatformRole } from "@/lib/account";
 
@@ -114,6 +119,12 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
   const navigate = useNavigate();
   const [pendingOrderModal, setPendingOrderModal] = useState<string | null>(null);
   const { account, loading: checkingSession } = useAccount();
+
+  useEffect(() => {
+    if (mode !== "forgot" && RECAPTCHA_SITE_KEY) {
+      void loadRecaptchaScript();
+    }
+  }, [mode]);
 
   useEffect(() => {
     if (checkingSession || !account) return;
@@ -408,6 +419,49 @@ export function PortalLogin({ portal }: { portal: LoginPortal }) {
                     </button>
                   </span>
                 </label>
+
+                {RECAPTCHA_SITE_KEY && (
+                  <div
+                    className="flex items-center gap-2.5 rounded-lg border px-3 py-2 text-xs"
+                    style={{
+                      background: "color-mix(in srgb, var(--primary) 5%, var(--card))",
+                      borderColor: "var(--border)",
+                      color: "var(--muted-foreground)",
+                    }}
+                  >
+                    <ShieldCheck
+                      className="h-4 w-4 shrink-0"
+                      style={{ color: "var(--primary)" }}
+                      aria-hidden="true"
+                    />
+                    <p className="m-0 leading-snug">
+                      Protected by{" "}
+                      <span className="font-semibold" style={{ color: "var(--foreground)" }}>
+                        reCAPTCHA
+                      </span>{" "}
+                      ·{" "}
+                      <a
+                        href="https://policies.google.com/privacy"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline hover:opacity-80"
+                        style={{ color: "var(--primary)" }}
+                      >
+                        Privacy
+                      </a>{" "}
+                      &amp;{" "}
+                      <a
+                        href="https://policies.google.com/terms"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline hover:opacity-80"
+                        style={{ color: "var(--primary)" }}
+                      >
+                        Terms
+                      </a>
+                    </p>
+                  </div>
+                )}
               </>
             )}
 

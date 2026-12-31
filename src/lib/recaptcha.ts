@@ -14,8 +14,52 @@ declare global {
   }
 }
 
+let recaptchaLoadPromise: Promise<void> | null = null;
+
+export function loadRecaptchaScript(): Promise<void> {
+  if (typeof window === "undefined" || !RECAPTCHA_SITE_KEY) {
+    return Promise.resolve();
+  }
+  if (window.grecaptcha?.enterprise) {
+    return Promise.resolve();
+  }
+  if (recaptchaLoadPromise) {
+    return recaptchaLoadPromise;
+  }
+
+  recaptchaLoadPromise = new Promise((resolve) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[data-milaava-recaptcha="true"]',
+    );
+    if (existing) {
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => resolve(), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = `https://www.google.com/recaptcha/enterprise.js?render=${RECAPTCHA_SITE_KEY}`;
+    script.async = true;
+    script.defer = true;
+    script.dataset["milaavaRecaptcha"] = "true";
+    script.onload = () => resolve();
+    script.onerror = () => resolve();
+    document.head.appendChild(script);
+  });
+
+  return recaptchaLoadPromise;
+}
+
 export async function getRecaptchaToken(action: string): Promise<string | null> {
-  if (typeof window === "undefined" || !RECAPTCHA_SITE_KEY || !window.grecaptcha?.enterprise) {
+  if (typeof window === "undefined" || !RECAPTCHA_SITE_KEY) {
+    return null;
+  }
+
+  if (!window.grecaptcha?.enterprise) {
+    await loadRecaptchaScript();
+  }
+
+  if (!window.grecaptcha?.enterprise) {
     return null;
   }
 
