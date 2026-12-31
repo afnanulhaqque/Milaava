@@ -91,6 +91,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "google-site-verification",
+        content: "uQ-8_h88lb2G2w1qE7vePVppZc4bk6lRPPH_88nxY5E",
+      },
       { title: "Milaava | Bring Everyone Together" },
       {
         name: "description",
