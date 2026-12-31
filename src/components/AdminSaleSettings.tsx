@@ -41,7 +41,7 @@ export function AdminSaleSettings() {
     setSavedMessage(
       synced
         ? "Sale settings saved globally — all visitors will now see these colors."
-        : "Saved locally, but could not sync to the FastAPI server.",
+        : "Saved locally, but could not sync to Supabase.",
     );
   }
 
@@ -53,7 +53,7 @@ export function AdminSaleSettings() {
     setSavedMessage(
       synced
         ? "Sale settings reset globally to New Year Sale (50% off, 1 - 15 January 2027)."
-        : "Reset locally, but could not sync to the FastAPI server.",
+        : "Reset locally, but could not sync to Supabase.",
     );
   }
 

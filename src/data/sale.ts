@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 export interface SaleSettings {
   enabled: boolean;
@@ -16,8 +17,55 @@ export interface SaleSettings {
 
 const STORAGE_KEY = "milaava_sale_settings_v1";
 const UPDATE_EVENT = "milaava:sale-updated";
-const API_BASE_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, "") ?? "";
-const SALE_API_ENDPOINT = `${API_BASE_URL}/api/sale-settings`;
+const SALE_ROW_ID = "default";
+
+interface SaleSettingsRow {
+  id: string;
+  enabled: boolean;
+  title: string;
+  discount_text: string;
+  discount_percent: number;
+  date_range: string;
+  start_date: string;
+  end_date: string;
+  cta_text: string;
+  cta_link: string;
+  bg_color: string;
+  text_color: string;
+}
+
+function rowToSettings(row: Partial<SaleSettingsRow>): SaleSettings {
+  return {
+    enabled: row.enabled ?? DEFAULT_SALE_SETTINGS.enabled,
+    title: row.title ?? DEFAULT_SALE_SETTINGS.title,
+    discountText: row.discount_text ?? DEFAULT_SALE_SETTINGS.discountText,
+    discountPercent: row.discount_percent ?? DEFAULT_SALE_SETTINGS.discountPercent,
+    dateRange: row.date_range ?? DEFAULT_SALE_SETTINGS.dateRange,
+    startDate: row.start_date ?? DEFAULT_SALE_SETTINGS.startDate,
+    endDate: row.end_date ?? DEFAULT_SALE_SETTINGS.endDate,
+    ctaText: row.cta_text ?? DEFAULT_SALE_SETTINGS.ctaText,
+    ctaLink: row.cta_link ?? DEFAULT_SALE_SETTINGS.ctaLink,
+    bgColor: row.bg_color ?? DEFAULT_SALE_SETTINGS.bgColor,
+    textColor: row.text_color ?? DEFAULT_SALE_SETTINGS.textColor,
+  };
+}
+
+function settingsToRow(settings: SaleSettings): SaleSettingsRow {
+  return {
+    id: SALE_ROW_ID,
+    enabled: settings.enabled,
+    title: settings.title,
+    discount_text: settings.discountText,
+    discount_percent: settings.discountPercent,
+    date_range: settings.dateRange,
+    start_date: settings.startDate,
+    end_date: settings.endDate,
+    cta_text: settings.ctaText,
+    cta_link: settings.ctaLink,
+    bg_color: settings.bgColor,
+    text_color: settings.textColor,
+  };
+}
 
 export const DEFAULT_SALE_SETTINGS: SaleSettings = {
   enabled: true,
@@ -66,22 +114,19 @@ export function resetSaleSettings(): SaleSettings {
 }
 
 export async function fetchSaleSettings(): Promise<SaleSettings> {
-  if (typeof window === "undefined") {
-    return DEFAULT_SALE_SETTINGS;
+  if (typeof window === "undefined" || !supabase) {
+    return readSaleSettings();
   }
   try {
-    const response = await fetch(SALE_API_ENDPOINT, {
-      method: "GET",
-      headers: { Accept: "application/json" },
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    const { data, error } = await supabase
+      .from("sale_settings")
+      .select("*")
+      .eq("id", SALE_ROW_ID)
+      .maybeSingle();
+    if (error || !data) {
+      return readSaleSettings();
     }
-    const remote = (await response.json()) as Partial<SaleSettings>;
-    const merged: SaleSettings = {
-      ...DEFAULT_SALE_SETTINGS,
-      ...remote,
-    };
+    const merged = rowToSettings(data as SaleSettingsRow);
     saveSaleSettings(merged);
     return merged;
   } catch {
@@ -93,24 +138,27 @@ export async function saveSaleSettingsRemote(
   settings: SaleSettings,
 ): Promise<{ settings: SaleSettings; synced: boolean }> {
   saveSaleSettings(settings);
+  if (!supabase) {
+    return { settings, synced: false };
+  }
   try {
-    const response = await fetch(SALE_API_ENDPOINT, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(settings),
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const saved = (await response.json()) as Partial<SaleSettings>;
-    const merged: SaleSettings = {
-      ...DEFAULT_SALE_SETTINGS,
-      ...saved,
+    const row = {
+      ...settingsToRow(settings),
+      updated_at: new Date().toISOString(),
     };
+    const { data, error } = await supabase
+      .from("sale_settings")
+      .upsert(row, { onConflict: "id" })
+      .select("*")
+      .single();
+    if (error) {
+      throw error;
+    }
+    const merged = data ? rowToSettings(data as SaleSettingsRow) : settings;
     saveSaleSettings(merged);
     return { settings: merged, synced: true };
   } catch (error) {
-    console.error("Failed to sync sale settings to API:", error);
+    console.error("Failed to sync sale settings to Supabase:", error);
     return { settings, synced: false };
   }
 }
