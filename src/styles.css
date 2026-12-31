@@ -327,6 +327,12 @@ html[dir="rtl"] .footer-bottom {
   gap: 0.7rem;
   color: var(--foreground);
   text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: inherit;
 }
 
 .brand-logo {
