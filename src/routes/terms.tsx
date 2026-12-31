@@ -1,17 +1,55 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CheckCircle2, FileText, Lock, RefreshCw, ShieldCheck } from "lucide-react";
 import { StoreLayout } from "@/components/Storefront";
-import { createPageHead } from "@/lib/seo";
+import { createPageHead, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () =>
-    createPageHead({
+  head: () => ({
+    ...createPageHead({
       title: "Terms & Conditions | Milaava",
       description:
-        "Read Milaava's terms and conditions covering custom invitation orders, revisions, payments, delivery, and privacy.",
+        "Read Milaava's Terms & Conditions covering custom digital invitation orders, proof approvals, revision rounds, pricing, delivery timelines, refunds, intellectual property, and privacy.",
       path: "/terms",
+      keywords:
+        "Milaava terms and conditions, digital invitation policy, refund policy, revision policy, invitation copyright Pakistan",
     }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          getBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Terms & Conditions", path: "/terms" },
+          ]),
+        ),
+      },
+    ],
+  }),
   component: TermsPage,
 });
+
+const HIGHLIGHTS = [
+  {
+    icon: FileText,
+    title: "Bespoke Orders",
+    text: "Every card is custom-made from the details you submit and approve.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Included Revisions",
+    text: "Standard packages include complimentary edit rounds before delivery.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Approval First",
+    text: "Final high-resolution files are released only after your sign-off.",
+  },
+  {
+    icon: Lock,
+    title: "Private Data",
+    text: "Your event details and guest lists are never sold to third parties.",
+  },
+];
 
 const SECTIONS = [
   {
@@ -107,37 +145,59 @@ function TermsPage() {
     <StoreLayout>
       <div className="page-width py-14 md:py-20 space-y-12">
         {/* Header */}
-        <header className="max-w-3xl space-y-4 border-b border-[var(--border)] pb-8">
-          <p className="page-kicker !m-0">POLICIES AND RULES</p>
+        <header className="max-w-3xl space-y-4">
+          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Policies &amp; Guidelines
+          </p>
           <h1
-            className="text-4xl md:text-5xl font-medium tracking-tight"
+            className="text-4xl md:text-6xl font-medium leading-[1.06] tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Terms &amp; Conditions
           </h1>
-          <p className="text-sm md:text-base leading-relaxed text-[var(--muted-foreground)]">
-            Please read these terms carefully before ordering a custom digital invitation or using
-            Milaava&apos;s event tools. These guidelines keep every project clear, fair, and
-            stress-free for both you and our studio.
+          <p className="text-base md:text-lg leading-relaxed text-[var(--muted-foreground)]">
+            Clear, straightforward policies covering custom digital invitation orders, revisions,
+            delivery, and privacy—so every celebration stays stress-free.
           </p>
           <p className="text-xs font-medium text-[var(--muted-foreground)]">
-            Last updated: December 2026
+            Last updated: January 2027
           </p>
         </header>
 
-        {/* Layout: TOC + Content */}
+        {/* Summary Highlights */}
+        <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {HIGHLIGHTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2"
+              >
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <h2 className="text-sm font-semibold text-[var(--foreground)]">{item.title}</h2>
+                <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                  {item.text}
+                </p>
+              </div>
+            );
+          })}
+        </section>
+
+        {/* Layout: Sticky TOC + Policy Content */}
         <div className="grid lg:grid-cols-[260px_1fr] gap-10 lg:gap-14 items-start">
-          {/* Table of Contents */}
-          <aside className="lg:sticky lg:top-24 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
+          <aside className="lg:sticky lg:top-24 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--foreground)]">
               On this page
             </p>
-            <nav aria-label="Terms sections" className="flex flex-col space-y-1.5">
+            <nav aria-label="Terms sections" className="flex flex-col space-y-1">
               {SECTIONS.map((section) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="text-xs leading-snug text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors py-0.5"
+                  className="rounded-md px-2 py-1 text-xs leading-snug text-[var(--muted-foreground)] hover:bg-[var(--secondary)]/60 hover:text-[var(--primary)] transition-colors"
                 >
                   {section.title}
                 </a>
@@ -145,13 +205,12 @@ function TermsPage() {
             </nav>
           </aside>
 
-          {/* Policy Sections */}
-          <div className="space-y-10 max-w-3xl">
+          <div className="space-y-6 max-w-3xl">
             {SECTIONS.map((section) => (
               <section
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-24 space-y-3 border-b border-[var(--border)] pb-8 last:border-b-0"
+                className="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 md:p-8 space-y-3"
               >
                 <h2
                   className="text-xl md:text-2xl font-medium text-[var(--foreground)]"
@@ -175,7 +234,7 @@ function TermsPage() {
                       Contact Support
                     </Link>
                     <Link to="/faq" className="secondary-button">
-                      Visit FAQ
+                      Visit FAQs
                     </Link>
                   </div>
                 )}

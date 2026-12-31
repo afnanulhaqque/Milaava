@@ -1,19 +1,41 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MessageCircle } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { StoreLayout } from "@/components/Storefront";
-import { createPageHead } from "@/lib/seo";
+import { createPageHead, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () =>
-    createPageHead({
-      title: "Contact Us | Milaava",
+  head: () => ({
+    ...createPageHead({
+      title: "Contact Milaava | Custom Invitations & Support",
       description:
-        "Get in touch with Milaava for custom invitation designs, order support, revisions, or event questions.",
+        "Contact Milaava for custom wedding, Nikkah, and Mehndi digital invitations, order updates, revisions, or studio inquiries via WhatsApp or email.",
       path: "/contact",
+      keywords:
+        "contact Milaava, Milaava WhatsApp, Milaava email, custom digital invitation support Pakistan, wedding card inquiry",
     }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          getBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact Us", path: "/contact" },
+          ]),
+        ),
+      },
+    ],
+  }),
   component: ContactPage,
 });
+
+const TOPICS = [
+  "Custom Invitation Design",
+  "Existing Order & Revisions",
+  "Wedding Suite / Package Pricing",
+  "WhatsApp & Delivery Support",
+  "General Inquiry",
+];
 
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -23,63 +45,218 @@ function ContactPage() {
     const form = new FormData(event.currentTarget);
     const name = String(form.get("name") ?? "").trim();
     const email = String(form.get("email") ?? "").trim();
+    const topic = String(form.get("topic") ?? "General Inquiry").trim();
     const subject = String(form.get("subject") ?? "").trim();
     const message = String(form.get("message") ?? "").trim();
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`;
 
-    window.location.href = `mailto:hello@milaava.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hello@milaava.pk?subject=${encodeURIComponent(
+      `[${topic}] ${subject}`,
+    )}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   }
 
   return (
     <StoreLayout>
-      <section className="page-width contact-page">
-        <div>
-          <p className="page-kicker">CUSTOMER SUPPORT</p>
-          <h1>How can we help?</h1>
-          <p>Questions about a design, package or existing order? Our team is happy to help.</p>
-        </div>
-        <div className="contact-grid">
-          <a href="https://wa.me/923457837766" target="_blank" rel="noreferrer">
-            <MessageCircle />
-            <h2>WhatsApp</h2>
-            <p>+92 345 7837766 · Mon-Sat 10am-6pm</p>
-          </a>
-          <a href="mailto:hello@milaava.pk">
-            <Mail />
-            <h2>Email</h2>
-            <p>hello@milaava.pk</p>
-          </a>
-        </div>
-        <form className="contact-form" onSubmit={submitContactForm}>
-          <div className="form-two">
-            <label>
-              Your name
-              <input name="name" type="text" autoComplete="name" required />
+      <div className="page-width py-14 md:py-20 space-y-12">
+        {/* Header */}
+        <header className="max-w-3xl space-y-4">
+          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-marigold)]" />
+            Contact Us
+          </p>
+          <h1
+            className="text-4xl md:text-6xl font-medium leading-[1.06] tracking-tight"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Let&apos;s design something memorable together.
+          </h1>
+          <p className="text-base md:text-lg leading-relaxed text-[var(--muted-foreground)]">
+            Have a question about a design, need help with an existing order, or planning a custom
+            wedding suite? Reach out via WhatsApp, email, or the inquiry form below.
+          </p>
+        </header>
+
+        {/* Two-column layout */}
+        <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-start">
+          {/* Contact Details */}
+          <aside className="space-y-4">
+            <a
+              href="https://wa.me/923457837766"
+              target="_blank"
+              rel="noreferrer"
+              className="group block rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-2 hover:border-[var(--primary)]/50 transition-colors"
+            >
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
+                <MessageCircle className="h-5 w-5" />
+              </span>
+              <h2 className="text-lg font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+                WhatsApp Studio
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)]">+92 345 7837766</p>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                Fastest for quick design questions and preview feedback.
+              </p>
+            </a>
+
+            <a
+              href="mailto:hello@milaava.pk"
+              className="group block rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-2 hover:border-[var(--primary)]/50 transition-colors"
+            >
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
+                <Mail className="h-5 w-5" />
+              </span>
+              <h2 className="text-lg font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+                Email Us
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)]">hello@milaava.pk</p>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                Ideal for detailed event schedules, custom briefs, or collaborations.
+              </p>
+            </a>
+
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4">
+              <div className="flex items-start gap-3">
+                <Clock className="h-4 w-4 mt-0.5 text-[var(--primary)] shrink-0" />
+                <div className="space-y-0.5">
+                  <p className="text-sm font-semibold text-[var(--foreground)]">Studio Hours</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">
+                    Monday – Saturday, 10:00 AM – 6:00 PM PKT
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 border-t border-[var(--border)] pt-4">
+                <MapPin className="h-4 w-4 mt-0.5 text-[var(--primary)] shrink-0" />
+                <div className="space-y-0.5">
+                  <p className="text-sm font-semibold text-[var(--foreground)]">Service Area</p>
+                  <p className="text-xs text-[var(--muted-foreground)]">
+                    Serving families across Pakistan &amp; worldwide digitally.
+                  </p>
+                </div>
+              </div>
+              <div className="border-t border-[var(--border)] pt-4">
+                <Link
+                  to="/faq"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)] hover:underline"
+                >
+                  Browse Frequently Asked Questions
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </aside>
+
+          {/* Inquiry Form */}
+          <form
+            onSubmit={submitContactForm}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 md:p-8 space-y-5 shadow-sm"
+          >
+            <div className="space-y-1">
+              <h2
+                className="text-2xl md:text-3xl font-medium"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Send us a message
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)]">
+                Fill in your details below and we&apos;ll get back to you promptly.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              <label className="grid gap-1.5 text-xs font-semibold text-[var(--foreground)]">
+                Your name
+                <input
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  placeholder="Ayesha Khan"
+                  className="h-11 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 text-sm font-normal focus:border-[var(--primary)] focus:outline-none"
+                />
+              </label>
+              <label className="grid gap-1.5 text-xs font-semibold text-[var(--foreground)]">
+                Email address
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  placeholder="ayesha@example.com"
+                  className="h-11 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 text-sm font-normal focus:border-[var(--primary)] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              <label className="grid gap-1.5 text-xs font-semibold text-[var(--foreground)]">
+                Topic
+                <select
+                  name="topic"
+                  defaultValue={TOPICS[0]}
+                  className="h-11 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm font-normal focus:border-[var(--primary)] focus:outline-none"
+                >
+                  {TOPICS.map((topic) => (
+                    <option key={topic} value={topic}>
+                      {topic}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="grid gap-1.5 text-xs font-semibold text-[var(--foreground)]">
+                Subject
+                <input
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Nikkah & Mehndi Suite"
+                  className="h-11 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 text-sm font-normal focus:border-[var(--primary)] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <label className="grid gap-1.5 text-xs font-semibold text-[var(--foreground)]">
+              Message
+              <textarea
+                name="message"
+                rows={5}
+                required
+                placeholder="Tell us about your event date, preferred style, or order number..."
+                className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 text-sm font-normal focus:border-[var(--primary)] focus:outline-none resize-y"
+              />
             </label>
-            <label>
-              Email address
-              <input name="email" type="email" autoComplete="email" required />
-            </label>
-          </div>
-          <label>
-            Subject
-            <input name="subject" type="text" required />
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows={6} required />
-          </label>
-          <button type="submit" className="primary-button">
-            Send message
-          </button>
-          {submitted && (
-            <p className="contact-form-status" role="status">
-              Your email app should open with the message ready to send.
-            </p>
-          )}
-        </form>
-      </section>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <button type="submit" className="primary-button inline-flex items-center gap-2">
+                <Send className="h-4 w-4" />
+                Send message
+              </button>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                Typically replies within 1 business day.
+              </p>
+            </div>
+
+            {submitted && (
+              <p
+                className="rounded-lg border border-[var(--border)] bg-[var(--secondary)]/60 px-4 py-3 text-xs font-medium text-[var(--foreground)]"
+                role="status"
+              >
+                Your email app should open with your message ready to send. Prefer instant chat?
+                Message us on{" "}
+                <a
+                  href="https://wa.me/923457837766"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[var(--primary)] underline"
+                >
+                  WhatsApp
+                </a>
+                .
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
     </StoreLayout>
   );
 }
