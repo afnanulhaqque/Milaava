@@ -2596,7 +2596,8 @@ main {
   stroke-linejoin: round;
 }
 .footer-social a:nth-child(2) svg,
-.footer-social a:nth-child(3) svg {
+.footer-social a:nth-child(3) svg,
+.footer-social a:nth-child(4) svg {
   fill: currentColor;
   stroke: none;
 }
