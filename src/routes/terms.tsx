@@ -135,7 +135,7 @@ const SECTIONS = [
     id: "contact",
     title: "11. Governing Law, Grievance Officer & Support",
     content: [
-      "These Terms & Conditions are operated by Milaava (Legal Business Name: [Your Registered Business Name], [City], Pakistan) and are governed by the laws of the Islamic Republic of Pakistan.",
+      "These Terms & Conditions are operated by Milaava and are governed by the laws of the Islamic Republic of Pakistan.",
       "Grievance Officer: Afnan Ul Haq · Email: founder@milaava.store · WhatsApp: +92-3317755477 · Response time: within 2–5 business days",
       "If you have any questions about these Terms & Conditions, an existing order, or a custom request, our studio team is happy to help.",
     ],

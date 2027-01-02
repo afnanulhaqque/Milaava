@@ -33,7 +33,7 @@ const SECTIONS = [
     id: "overview",
     title: "1. Who We Are",
     content: [
-      "Milaava (Legal Business Name: [Your Registered Business Name], City, Pakistan) respects your privacy and is committed to protecting the personal information you share when browsing our website, ordering custom digital invitations, or managing events.",
+      "Milaava respects your privacy and is committed to protecting the personal information you share when browsing our website, ordering custom digital invitations, or managing events.",
       "This Privacy Policy explains what information we collect, why we collect it, how we protect it, and what choices you have.",
     ],
   },

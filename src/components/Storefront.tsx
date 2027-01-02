@@ -158,7 +158,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom page-width">
-        <span>© 2027 Milaava ([Your Registered Business Name]). All rights reserved.</span>
+        <span>© 2027 Milaava. All rights reserved.</span>
       </div>
     </footer>
   );
