@@ -6,6 +6,8 @@ Milaava (https://milaava.store) is a digital invitation card and event invite pl
 
 - **Website:** https://milaava.store/
 - **Tagline:** Bring Everyone Together
+- **Founder:** Afnan Ul Haq (https://www.linkedin.com/in/afnanulhaqque/)
+- **Founder Education:** BS in Information Technology, International Islamic University, Islamabad (Sep 2023 – Sep 2027)
 - **Alternate Names:** Milava, Milaawa, Milawa, Milaavah, Millava, Millaava, Meelaava, Melaava, Milaava Cards, Milaava Invitations
 - **Languages Supported:** English, Urdu (Noto Nastaliq Urdu)
 - **Primary Currency:** PKR

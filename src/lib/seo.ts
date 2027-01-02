@@ -21,6 +21,10 @@ export const SITE_ALTERNATE_NAMES = [
   "milaava.com",
 ];
 export const SITE_TAGLINE = "Bring Everyone Together";
+export const FOUNDER_NAME = "Afnan Ul Haq";
+export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/afnanulhaqque/";
+export const FOUNDER_UNIVERSITY = "International Islamic University, Islamabad";
+export const FOUNDER_DEGREE = "BS in Information Technology (Sep 2023 – Sep 2027)";
 export const DEFAULT_SITE_URL =
   (typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) ||
   "https://milaava.store";
@@ -124,6 +128,26 @@ export function getOrganizationJsonLd() {
     url,
     logo: buildImageUrl("/logo.png"),
     description: DEFAULT_DESCRIPTION,
+    founder: {
+      "@type": "Person",
+      name: FOUNDER_NAME,
+      jobTitle: "Founder",
+      url: FOUNDER_LINKEDIN,
+      sameAs: [FOUNDER_LINKEDIN],
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: FOUNDER_UNIVERSITY,
+      },
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: FOUNDER_DEGREE,
+        recognizedBy: {
+          "@type": "CollegeOrUniversity",
+          name: FOUNDER_UNIVERSITY,
+        },
+      },
+    },
   };
 }
 
